@@ -192,6 +192,24 @@ function renderFeed() {
   const chLabels = { all: "Tất cả", web: "Khoa / Trường", facebook: "Facebook", mail: "Mail" };
   $("deadlinesSub").textContent = `Trong 14 ngày tới · ${chLabels[appState.filterChannel]}`;
   $("deadlinesCard").classList.toggle("hidden", deadlines.length === 0);
+  if (deadlines.length && !sessionStorage.getItem("nh_pages_dl_popup")) {
+    const urg = deadlines.find((d) => {
+      const c = getDeadlineCountdown(d.deadline_at);
+      return c.text === "Hạn hôm nay" || c.text === "Hạn ngày mai";
+    });
+    if (urg) {
+      sessionStorage.setItem("nh_pages_dl_popup", "1");
+      const c = getDeadlineCountdown(urg.deadline_at);
+      showPopup({
+        title: `${c.text}: ${urg.title}`,
+        body: `Hạn chót ${formatFullDateVN(urg.deadline_at)} · Đừng bỏ lỡ thông báo đăng ký này.`,
+        url: urg.url,
+        sourceName: urg.source_name,
+        channelTag: "Sắp hết hạn",
+        urgent: true,
+      });
+    }
+  }
   $("deadlinesList").innerHTML = deadlines
     .map((d) => {
       const cd = getDeadlineCountdown(d.deadline_at);
@@ -592,11 +610,30 @@ document.addEventListener("DOMContentLoaded", () => {
   $("studyCoursesBody").addEventListener("input", (e) => {
     const inp = e.target.closest("[data-cid]");
     if (!inp) return;
+    const raw = inp.value.trim();
+    const val = raw === "" ? null : Number(raw);
+    if (val !== null && (isNaN(val) || val < 0 || val > 10)) return;
     const c = appState.studyCourses.find((x) => String(x.id) === inp.dataset.cid);
     if (!c) return;
-    c.score = inp.value === "" ? null : Number(inp.value);
+    c.score = val;
     localStorage.setItem("nh_study_courses", JSON.stringify(appState.studyCourses));
-    renderStudy();
+    const tr = inp.closest("tr");
+    const conv = score10To4(val);
+    if (tr) {
+      tr.children[5].innerHTML = `<b>${conv.letter}</b> ${conv.g4 !== null ? `<span class="muted-text">(${conv.g4.toFixed(1)})</span>` : ""}`;
+      tr.children[6].innerHTML =
+        conv.passed === true
+          ? `<span class="status-tag on">Đạt</span>`
+          : conv.passed === false
+          ? `<span class="status-tag err">Chưa đạt</span>`
+          : `<span class="status-tag">Đang học</span>`;
+    }
+    const curSem = Number($("studyCurrentSem").value) || 1;
+    const viewRows =
+      appState.selectedSemFilter === "all"
+        ? appState.studyCourses
+        : appState.studyCourses.filter((x) => Number(x.semester) === (appState.selectedSemFilter === "current" ? curSem : Number(appState.selectedSemFilter)));
+    recalcGpa(viewRows);
   });
   $("studyCoursesBody").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-del-c]");
@@ -616,12 +653,16 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btnResetDrl").addEventListener("click", () => { appState.drlValues = { c1: 16, c2: 25, c3: 15, c4: 20, c5: 5 }; renderDrl(); });
   $("btnSaveDrl").addEventListener("click", () => {
     const v = appState.drlValues;
+    const term = $("drlTermName").value.trim() || "HK1 (2026-2027)";
     const total = Math.min(100, v.c1 + v.c2 + v.c3 + v.c4 + v.c5);
     const rank = total >= 90 ? "Xuất sắc" : total >= 80 ? "Tốt" : total >= 65 ? "Khá" : total >= 50 ? "Trung bình" : "Yếu";
-    appState.drlHistory.unshift({ term: $("drlTermName").value.trim() || "HK1", total, rank });
+    const entry = { term, c1: v.c1, c2: v.c2, c3: v.c3, c4: v.c4, c5: v.c5, total, rank };
+    const idx = appState.drlHistory.findIndex((r) => String(r.term).toLowerCase() === term.toLowerCase());
+    if (idx >= 0) appState.drlHistory[idx] = entry;
+    else appState.drlHistory.unshift(entry);
     localStorage.setItem("nh_drl_history", JSON.stringify(appState.drlHistory));
     renderDrlHistory();
-    showToast(`Đã lưu ĐRL: ${total}/100 (${rank})!`);
+    showToast(`Đã lưu ĐRL ${term}: ${total}/100 (${rank})!`);
   });
   $("drlHistoryList").addEventListener("click", (e) => {
     const b = e.target.closest("[data-del-drl]");

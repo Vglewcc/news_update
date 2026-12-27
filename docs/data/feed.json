@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27 19:48:37",
-  "next_crawl_at": "2026-12-27 21:48:37",
+  "generated_at": "2026-12-27 20:02:26",
+  "next_crawl_at": "2026-12-27 22:02:26",
   "interval_hours": 2,
   "added_last_run": 70,
   "sources": [
@@ -52,7 +52,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-27 11:24:58",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3319417896,
@@ -64,7 +64,7 @@
       "category": "Cơ hội",
       "published_at": "2026-12-27 08:00:00",
       "deadline_at": "2027-01-15",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2116580819,
@@ -76,7 +76,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-26 20:44:36",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 876002063,
@@ -88,7 +88,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-26 20:00:10",
       "deadline_at": "2027-01-17",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 897446554,
@@ -100,7 +100,7 @@
       "category": "Cơ hội",
       "published_at": "2026-12-26 08:00:58",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3184629234,
@@ -112,7 +112,7 @@
       "category": "Cơ hội",
       "published_at": "2026-12-25 20:00:19",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2522971200,
@@ -124,7 +124,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-25 17:37:25",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 417827703,
@@ -136,7 +136,7 @@
       "category": "Cơ hội",
       "published_at": "2026-12-25 16:05:53",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3598561554,
@@ -148,7 +148,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-25 13:55:35",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1033277572,
@@ -160,7 +160,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-25 12:01:15",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3633939002,
@@ -172,7 +172,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-25 10:31:50",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 21384122,
@@ -184,7 +184,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-24 20:00:38",
       "deadline_at": "2027-01-07",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 356699064,
@@ -196,7 +196,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-24 15:00:13",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2066780558,
@@ -208,7 +208,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-24 08:00:29",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 877126433,
@@ -220,7 +220,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-23 20:40:13",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 326704140,
@@ -232,7 +232,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-23 17:54:14",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1000323690,
@@ -244,7 +244,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-23 14:40:26",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1376372798,
@@ -256,7 +256,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-23 10:31:43",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 647948195,
@@ -268,7 +268,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-23 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2887502795,
@@ -280,7 +280,7 @@
       "category": "Cơ hội",
       "published_at": "2026-12-22 19:30:02",
       "deadline_at": "2027-02-14",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3693546777,
@@ -292,7 +292,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-22 17:15:51",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2692873947,
@@ -304,7 +304,7 @@
       "category": "Học bổng",
       "published_at": "2026-12-22 08:59:33",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 789087862,
@@ -316,7 +316,7 @@
       "category": "TIN TỨC SINH VIÊN",
       "published_at": "2026-12-22 08:56:43",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 496798074,
@@ -328,7 +328,7 @@
       "category": "Học bổng",
       "published_at": "2026-12-21 13:52:27",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1041564491,
@@ -340,7 +340,7 @@
       "category": "Học bổng",
       "published_at": "2026-12-21 13:42:20",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2926363698,
@@ -352,7 +352,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-21 11:28:33",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 987230109,
@@ -364,7 +364,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-21 09:28:07",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 4232534573,
@@ -376,7 +376,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-21 08:42:18",
       "deadline_at": "2027-01-10",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3362836412,
@@ -388,7 +388,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-21 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2450349343,
@@ -400,7 +400,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-21 08:00:00",
       "deadline_at": "2026-12-28",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 852098376,
@@ -412,7 +412,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-21 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2607618579,
@@ -424,7 +424,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-18 16:37:59",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2893280869,
@@ -436,7 +436,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-18 16:18:16",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3613495320,
@@ -448,7 +448,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-18 08:00:07",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 4027028881,
@@ -460,7 +460,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-17 21:39:05",
       "deadline_at": "2026-12-18",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 454860505,
@@ -472,7 +472,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-16 10:15:39",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 10617457,
@@ -484,7 +484,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-15 19:02:30",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 112319058,
@@ -496,7 +496,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-15 18:00:57",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1657254198,
@@ -508,7 +508,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-15 14:49:14",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1920673756,
@@ -520,7 +520,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-15 14:04:30",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2929430812,
@@ -532,7 +532,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-15 11:29:56",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3054478205,
@@ -544,7 +544,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-15 10:39:18",
       "deadline_at": "2026-12-17",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1679410661,
@@ -556,7 +556,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-15 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1310952971,
@@ -568,7 +568,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-15 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3860814679,
@@ -580,7 +580,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-14 16:59:35",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 817752413,
@@ -592,7 +592,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-14 13:00:44",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 848163002,
@@ -604,7 +604,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-14 11:24:49",
       "deadline_at": "2027-01-10",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 492403879,
@@ -616,7 +616,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-14 09:10:40",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3380692719,
@@ -628,7 +628,7 @@
       "category": "Cơ hội",
       "published_at": "2026-12-14 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1762023029,
@@ -640,7 +640,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-11 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1140373081,
@@ -652,7 +652,7 @@
       "category": "Học bổng",
       "published_at": "2026-12-10 11:18:58",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 936842202,
@@ -664,7 +664,7 @@
       "category": "Học bổng",
       "published_at": "2026-12-10 07:56:30",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2794730122,
@@ -676,7 +676,7 @@
       "category": "Cơ hội",
       "published_at": "2026-12-09 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 559684737,
@@ -688,7 +688,7 @@
       "category": "BỘ PHẬN THAM VẤN TÂM LÝ",
       "published_at": "2026-12-08 11:37:27",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3697292168,
@@ -700,7 +700,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-08 09:28:25",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3598381298,
@@ -712,7 +712,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-08 08:06:45",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3125530286,
@@ -724,7 +724,7 @@
       "category": "Sự kiện",
       "published_at": "2026-12-08 07:52:20",
       "deadline_at": "2026-12-10",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 500141961,
@@ -736,7 +736,7 @@
       "category": "Thông báo",
       "published_at": "2026-12-07 20:58:55",
       "deadline_at": "2026-12-12",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1183468248,
@@ -748,7 +748,7 @@
       "category": "Học bổng",
       "published_at": "2026-12-04 17:10:56",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 4093642443,
@@ -756,11 +756,11 @@
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "🌼 12 năm đồng hành cùng Vietnam Education Fund - Tiếp sức ước mơ sinh viên khoa Công nghệ thông tin",
       "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/12-nam-dong-hanh-cung-vietnam-education-fund-tiep-suc-uoc-mo-sinh-vien-khoa-cong-nghe-thong-tin",
-      "summary": "",
+      "summary": "Ngày 03/12/2026 vừa qua, Khoa Công nghệ thông tin (CNTT) hân hạnh đón tiếp Cô Giáng Tiên - Chủ tịch kiêm Tổng Giám đốc điều hành của Vietnam Education Fund (VEF) trong buổi gặp mặt và trao học bổng dành cho sinh viên Khoa. Tham dự chương trình, về phía Khoa…",
       "category": "Cơ hội",
       "published_at": "2026-12-04 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2360271929,
@@ -768,11 +768,11 @@
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Tổ chức khóa đào tạo ngắn hạn “Agentic AI Engineering for Software Systems” (Khóa rút gọn)",
       "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/to-chuc-khoa-dao-tao-ngan-han-agentic-ai-engineering-for-software-systems-khoa-rut-gon",
-      "summary": "",
+      "summary": "Khoa Công nghệ thông tin, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM tổ chức khóa đào tạo ngắn hạn về Agentic AI dành cho sinh viên chương trình Cử nhân Tài năng và sinh viên ngành Trí tuệ nhân tạo. Khóa học giúp sinh viên đi từ một ứng…",
       "category": "Cơ hội",
       "published_at": "2026-12-03 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 35740553,
@@ -780,11 +780,11 @@
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Đăng ký tham tham công ty DXC VIETNAM ngày 16/12",
       "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/dang-ky-tham-tham-cong-ty-dxc-vietnam-ngay-16-12",
-      "summary": "",
+      "summary": "Sinh viên đăng ký thông qua hệ thống quản lý của Khoa tại:",
       "category": "Cơ hội",
       "published_at": "2026-12-03 08:00:00",
-      "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "deadline_at": "2026-12-06",
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3098585563,
@@ -796,7 +796,7 @@
       "category": "Học vụ",
       "published_at": "2026-12-02 17:10:27",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2225152565,
@@ -808,7 +808,7 @@
       "category": "Học bổng",
       "published_at": "2026-12-01 16:03:25",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3257158819,
@@ -820,7 +820,7 @@
       "category": "Học bổng",
       "published_at": "2026-12-01 11:29:41",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2608678009,
@@ -828,11 +828,11 @@
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Tổng kết Buổi giới thiệu Học bổng Thạc sỹ và Nghiên cứu sinh Fulbright năm học 2028-2029",
       "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/tong-ket-buoi-gioi-thieu-hoc-bong-thac-sy-va-nghien-cuu-sinh-fulbright-nam-hoc-2028-2029",
-      "summary": "",
+      "summary": "Buổi giới thiệu Học bổng Thạc sỹ và Nghiên cứu sinh Fulbright năm học 2028-2029 đã được tổ chức thành công vào ngày 01/12/2026. Cảm ơn chị Huy Thị Hạnh (Điều phối Chương trình Fulbright, Đại sứ quán Hoa Kỳ tại Hà Nội) và chị Lê Trần Trúc Vân (ứng viên đã…",
       "category": "Học bổng",
       "published_at": "2026-12-01 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3800810094,
@@ -844,7 +844,7 @@
       "category": "Học bổng",
       "published_at": "2026-11-30 14:00:39",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 1255239131,
@@ -856,7 +856,7 @@
       "category": "BỘ PHẬN THAM VẤN TÂM LÝ",
       "published_at": "2026-11-27 14:03:26",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 3335168318,
@@ -864,11 +864,11 @@
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Mời tham dự buổi bảo vệ LATS cấp CSĐT của NCS Hồ Thị Thanh Tuyến (14g00, 07/12/2026, Phòng F102)",
       "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/moi-tham-du-buoi-bao-ve-lats-cap-csdt-cua-ncs-ho-thi-thanh-tuyen-14g00-07-12-2026-phong-f102",
-      "summary": "",
+      "summary": "Website: https://www.fit.hcmus.edu.vn/sau-dai-hoc",
       "category": "Cơ hội",
       "published_at": "2026-11-27 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     },
     {
       "id": 2994261631,
@@ -880,7 +880,7 @@
       "category": "Thông báo",
       "published_at": "2026-11-26 19:01:35",
       "deadline_at": "",
-      "created_at": "2026-12-27 19:48:37"
+      "created_at": "2026-12-27 20:02:26"
     }
   ]
 }

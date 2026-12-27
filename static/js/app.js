@@ -232,6 +232,7 @@ function renderAuthUI() {
   $("adminScheduleBox").classList.toggle("hidden", !(loggedIn && state.user.role === "admin"));
   const isAdmin = loggedIn && state.user.role === "admin";
   if ($("btnOpenAddSource")) $("btnOpenAddSource").classList.toggle("hidden", !isAdmin);
+  if (state.sources && state.sources.length) renderSourcesList();
 }
 
 function openAuthModal(mode = "login") {

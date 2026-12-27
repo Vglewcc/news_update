@@ -265,8 +265,8 @@ def parse_html_page(html: str, source: dict, max_items: int = 25):
             )
             if len(items) >= max_items:
                 break
-        # Enrich newest HTML items lacking summary/deadline (e.g., FIT homepage cards)
-        for it in items[:10]:
+        # Enrich newest HTML items lacking summary/deadline (e.g., all 15 FIT homepage cards)
+        for it in items[:15]:
             if not it["summary"] or not it["deadline_at"]:
                 _enrich_article_from_detail(it)
         return items

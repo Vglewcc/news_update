@@ -484,7 +484,12 @@ function bindStudyEvents() {
       const parsed = JSON.parse(await file.text());
       if (Array.isArray(parsed.studyCourses)) {
         if (state.user) {
+          const existingKeys = new Set(
+            studyState.courses.map((x) => `${x.semester}|${(x.code || "").toUpperCase()}|${x.name}`)
+          );
           for (const c of parsed.studyCourses) {
+            const key = `${c.semester || 1}|${(c.code || "").toUpperCase()}|${c.name || "Môn học"}`;
+            if (existingKeys.has(key)) continue;
             await api("/api/study/courses", {
               method: "POST",
               body: JSON.stringify({
@@ -496,13 +501,36 @@ function bindStudyEvents() {
               }),
             });
           }
-          await initStudyTab();
         } else {
           studyState.courses = parsed.studyCourses;
-          renderStudyAll();
         }
-        showToast("Đã nhập dữ liệu sao lưu thành công!");
       }
+      if (Array.isArray(parsed.drlHistory)) {
+        if (state.user) {
+          for (const d of parsed.drlHistory) {
+            const term = d.term_name || d.term;
+            if (!term) continue;
+            await api("/api/study/drl", {
+              method: "POST",
+              body: JSON.stringify({
+                term_name: term,
+                c1: d.c1 ?? 16,
+                c2: d.c2 ?? 25,
+                c3: d.c3 ?? 15,
+                c4: d.c4 ?? 20,
+                c5: d.c5 ?? 5,
+                note: d.note || "",
+              }),
+            });
+          }
+        } else {
+          studyState.drlHistory = parsed.drlHistory;
+          renderDrlHistory();
+        }
+      }
+      if (state.user) await initStudyTab();
+      else renderStudyAll();
+      showToast("Đã khôi phục bảng điểm GPA & lịch sử ĐRL thành công!");
     } catch (_) {
       showToast("File sao lưu không hợp lệ.", true);
     }
