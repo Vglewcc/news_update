@@ -670,6 +670,22 @@ def api_sources():
     if not ok_url:
         return jsonify({"error": url_or_err}), 400
 
+    # Block duplicate URLs even when differing by trailing slash, www./m., or casing
+    def _norm_url(u: str) -> str:
+        from urllib.parse import urlparse
+        p = urlparse(u.strip())
+        host = (p.hostname or "").lower()
+        for prefix in ("www.", "m."):
+            if host.startswith(prefix):
+                host = host[len(prefix):]
+        path = (p.path or "").rstrip("/").lower()
+        return f"{host}{path}?{p.query}" if p.query else f"{host}{path}"
+
+    new_norm = _norm_url(url_or_err)
+    for existing in db.list_sources():
+        if _norm_url(existing.get("url", "")) == new_norm:
+            return jsonify({"error": f'Link nguồn này đã tồn tại ("{existing["name"]}") — không thể thêm trùng.'}), 409
+
     data["name"] = name
     data["url"] = url_or_err
     owner_id = None if g.user.get("role") == "admin" else g.user["id"]
@@ -712,6 +728,22 @@ def api_source_detail(source_id: int):
     ok_url, url_or_err = security.validate_safe_url(raw_url, resolve_dns=True)
     if not ok_url:
         return jsonify({"error": url_or_err}), 400
+
+    # Block duplicate URLs even when differing by trailing slash, www./m., or casing
+    def _norm_url(u: str) -> str:
+        from urllib.parse import urlparse
+        p = urlparse(u.strip())
+        host = (p.hostname or "").lower()
+        for prefix in ("www.", "m."):
+            if host.startswith(prefix):
+                host = host[len(prefix):]
+        path = (p.path or "").rstrip("/").lower()
+        return f"{host}{path}?{p.query}" if p.query else f"{host}{path}"
+
+    new_norm = _norm_url(url_or_err)
+    for existing in db.list_sources():
+        if existing["id"] != source_id and _norm_url(existing.get("url", "")) == new_norm:
+            return jsonify({"error": f'Link nguồn này đã tồn tại ("{existing["name"]}") — không thể thêm trùng.'}), 409
 
     data["name"] = name
     data["url"] = url_or_err

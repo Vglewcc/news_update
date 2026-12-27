@@ -838,7 +838,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const ch = fac.channels[idx];
       if (!ch) return;
       if (ch.sourceId) newLiveIds.add(ch.sourceId);
-      else if (!appState.customSources.some((s) => s.url === ch.url)) {
+      else if (!appState.customSources.some((s) => normalizeSourceUrl(s.url) === normalizeSourceUrl(ch.url))) {
         appState.customSources.push({ id: `cs-${Date.now()}-${idx}`, name: ch.name, url: ch.url, type: "auto", category: "Thông báo" });
       }
     });
@@ -912,6 +912,49 @@ document.addEventListener("DOMContentLoaded", () => {
     "doankhoalienchihoi.cntt.khtn": { name: "Facebook - Đoàn Khoa LCH CNTT", rss: "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml" },
   };
 
+  function normalizeSourceUrl(raw) {
+    try {
+      const u = new URL(String(raw || "").trim());
+      const host = u.hostname.toLowerCase().replace(/^(?:www\.|m\.)/, "");
+      const path = (u.pathname || "/").replace(/\/+$/, "") || "";
+      return `${host}${path.toLowerCase()}${u.search}`;
+    } catch (_) {
+      return String(raw || "").trim().toLowerCase().replace(/\/+$/, "");
+    }
+  }
+
+  const SCHOOL_URL_ALIASES = [
+    { norm: "hcmus.edu.vn", sourceId: 1, name: "HCMUS - Thông tin chung" },
+    { norm: "ctsv.hcmus.edu.vn", sourceId: 3, name: "Phòng Công tác Sinh viên (CTSV)" },
+    { norm: "facebook.com/osa.hcmus", sourceId: 5, name: "Facebook - Phòng CTSV (OSA)" },
+    { norm: "ktdbcl.hcmus.edu.vn", sourceId: 8, name: "Phòng Khảo thí & ĐBCL (KTĐBCL)" },
+    { norm: "facebook.com/ktdbcl.hcmus", sourceId: 9, name: "Facebook - Phòng Khảo thí & ĐBCL (KTĐBCL)" },
+  ];
+
+  function findDuplicateSource(rawUrl) {
+    const norm = normalizeSourceUrl(rawUrl);
+    if (!norm) return null;
+
+    // 1. Check active default school sources & enabled faculty sources
+    const activeSys = appState.sources.filter(
+      (s) => DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id)) || appState.enabledFacultySourceIds.has(Number(s.id))
+    );
+    for (const s of activeSys) {
+      if (s.url && normalizeSourceUrl(s.url) === norm) return s.name;
+    }
+
+    // 2. Check root homepage aliases for default school sources (e.g. https://hcmus.edu.vn/ vs wp-json)
+    for (const al of SCHOOL_URL_ALIASES) {
+      if (norm === al.norm) return al.name;
+    }
+
+    // 3. Check personal custom sources
+    for (const cs of appState.customSources) {
+      if (normalizeSourceUrl(cs.url) === norm) return cs.name;
+    }
+    return null;
+  }
+
   $("csUrl").addEventListener("change", () => {
     const val = $("csUrl").value.trim();
     const m = val.match(/^https?:\/\/(?:www\.|m\.)?(?:facebook|fb)\.com\/([A-Za-z0-9._\-]+)/i);
@@ -929,8 +972,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("customSourceForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = $("csName").value.trim(), url = $("csUrl").value.trim(), type = $("csType").value, category = $("csCategory").value.trim() || "Thông báo";
+    let name = $("csName").value.trim();
+    let url = $("csUrl").value.trim();
+    let type = $("csType").value;
+    const category = $("csCategory").value.trim() || "Thông báo";
     if (!/^https?:\/\//i.test(url)) return showToast("URL phải bắt đầu bằng http:// hoặc https://");
+
+    // Auto-convert known Facebook URL on submit as well
+    const fbMatch = url.match(/^https?:\/\/(?:www\.|m\.)?(?:facebook|fb)\.com\/([A-Za-z0-9._\-]+)/i);
+    if (fbMatch && KNOWN_FB_RSS_MAP[fbMatch[1].toLowerCase()]) {
+      const hit = KNOWN_FB_RSS_MAP[fbMatch[1].toLowerCase()];
+      url = hit.rss;
+      type = "rss";
+      if (!name) name = hit.name;
+    }
+
+    // Block duplicate source URLs (normalized across system + personal sources)
+    const dupName = findDuplicateSource(url);
+    if (dupName) {
+      $("csUrl").focus();
+      showToast(`Link nguồn này đã tồn tại ("${dupName}") — không thể thêm trùng!`);
+      return;
+    }
+
     appState.customSources.push({ id: `cs-${Date.now()}`, name, url, type, category });
     localStorage.setItem("nh_custom_sources", JSON.stringify(appState.customSources));
     $("customSourceForm").reset();
