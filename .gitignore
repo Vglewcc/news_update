@@ -1,0 +1,13 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Sensitive runtime data & encryption keys (NEVER commit)
+data/
+*.db
+*.db-wal
+*.db-shm
+.secret.key
+.env
