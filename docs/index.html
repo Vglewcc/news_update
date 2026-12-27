@@ -138,7 +138,7 @@
       <div class="section-header">
         <div>
           <h1>Không gian học tập HCMUS (K2026)</h1>
-          <p class="muted-text">Theo dõi môn học kỳ hiện tại theo 6 CTĐT chính thức K2026, tính GPA (thang 10 &amp; 4) và Điểm rèn luyện (tự lưu riêng trên thiết bị của bạn).</p>
+          <p class="muted-text">Theo dõi môn học kỳ hiện tại theo <b>26 CTĐT chính thức K2026 (9 Khoa HCMUS)</b>, tự đề xuất kênh thông báo của khoa theo ngành/lớp, tính GPA &amp; Điểm rèn luyện.</p>
         </div>
         <div class="channel-bar" style="margin-bottom:0;">
           <button class="channel-tab active" data-study-sub="gpa">CTĐT &amp; Tính GPA</button>
@@ -158,8 +158,8 @@
               <select id="studyProgram"></select>
             </div>
             <div class="field">
-              <label for="studyClassCode">Mã lớp / Khóa (VD: 26TTNT1, 24CTT1)</label>
-              <input type="text" id="studyClassCode" placeholder="VD: 26TTNT1" />
+              <label for="studyClassCode">Mã lớp / Khóa (VD: 26TTNT1, 26KHDL1, 26KHVL1, 26CNSH1)</label>
+              <input type="text" id="studyClassCode" placeholder="VD: 26TTNT1, 26KHDL1, 26KHVL1..." />
             </div>
             <div class="field">
               <label for="studyCurrentSem">Học kỳ đang diễn ra</label>
@@ -181,6 +181,7 @@
           </div>
           <div class="inline-actions mt-12">
             <button id="btnApplyStudySetup" class="pill-btn primary-btn">Nạp CTĐT &amp; Lưu</button>
+            <a id="studyOfficialPdfLink" class="pill-btn soft-btn hidden" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Xem CTĐT K2026 chính thức ↗</a>
             <button id="btnExportBackup" class="pill-btn outline-btn">Xuất sao lưu (.json)</button>
             <button id="btnImportBackup" class="pill-btn outline-btn">Nhập sao lưu</button>
             <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden" />

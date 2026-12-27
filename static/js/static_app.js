@@ -198,43 +198,49 @@ const FACULTY_CHANNELS_CATALOG = {
   math: {
     name: "Khoa Toán - Tin học",
     channels: [
-      { sourceId: null, name: "Website Khoa Toán - Tin học", url: "https://math.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Toán - Tin học (math.hcmus.edu.vn)", url: "https://math.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Facebook - Khoa Toán - Tin học", url: "https://www.facebook.com/khoatoantinhoc", type: "Facebook", live: false },
     ],
   },
   phys: {
     name: "Khoa Vật lý - Vật lý Kỹ thuật",
     channels: [
-      { sourceId: null, name: "Website Khoa Vật lý - VLKT", url: "https://phys.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Vật lý - VLKT (phys.hcmus.edu.vn)", url: "https://phys.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Facebook - Khoa Vật lý - VLKT", url: "https://www.facebook.com/Khoavatly.HCMUS", type: "Facebook", live: false },
     ],
   },
   chem: {
     name: "Khoa Hóa học",
     channels: [
-      { sourceId: null, name: "Website Khoa Hóa học", url: "https://chemistry.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Hóa học (chemistry.hcmus.edu.vn)", url: "https://chemistry.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
     ],
   },
   bio: {
     name: "Khoa Sinh học - Công nghệ Sinh học",
     channels: [
-      { sourceId: null, name: "Website Khoa Sinh học - CNSH", url: "https://fbb.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Sinh học - CNSH (fbb.hcmus.edu.vn)", url: "https://fbb.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Facebook - Khoa Sinh học - CNSH", url: "https://www.facebook.com/khoashcnsh", type: "Facebook", live: false },
     ],
   },
   fetel: {
     name: "Khoa Điện tử - Viễn thông",
     channels: [
-      { sourceId: null, name: "Website Khoa Điện tử - Viễn thông", url: "https://fetel.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Điện tử - Viễn thông (fetel.hcmus.edu.vn)", url: "https://fetel.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Facebook - Trợ lý Sinh viên Khoa ĐTVT", url: "https://www.facebook.com/trolysinhvienfetelhcmus", type: "Facebook", live: false },
     ],
   },
   geo: {
     name: "Khoa Địa chất",
     channels: [
-      { sourceId: null, name: "Website Khoa Địa chất", url: "https://geology.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Địa chất (geology.hcmus.edu.vn)", url: "https://geology.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Facebook - Khoa Địa chất HCMUS", url: "https://www.facebook.com/khoadiachatKHTNHCM", type: "Facebook", live: false },
     ],
   },
   env: {
     name: "Khoa Môi trường",
     channels: [
-      { sourceId: null, name: "Website Khoa Môi trường", url: "https://environment.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Môi trường (environment.hcmus.edu.vn)", url: "https://environment.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Facebook - Khoa Môi trường HCMUS", url: "https://www.facebook.com/khoamoitruongKHTN/", type: "Facebook", live: false },
     ],
   },
 };
@@ -371,7 +377,21 @@ async function initStudy() {
   }
   const curricula = Object.values(appState.studyData.curricula);
   const sel = $("studyProgram");
-  sel.innerHTML = curricula.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.total_credits} TC)</option>`).join("");
+  // Group 26 K2026 curricula cleanly by Faculty
+  const byFaculty = new Map();
+  curricula.forEach((c) => {
+    const fName = c.faculty || "Khoa Công nghệ thông tin - HCMUS";
+    if (!byFaculty.has(fName)) byFaculty.set(fName, []);
+    byFaculty.get(fName).push(c);
+  });
+  sel.innerHTML = [...byFaculty.entries()]
+    .map(
+      ([fName, list]) =>
+        `<optgroup label="${escapeHtml(fName)}">` +
+        list.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.total_credits} TC)</option>`).join("") +
+        `</optgroup>`
+    )
+    .join("");
 
   const elecSel = $("electiveQuickPick");
   if (elecSel && appState.studyData.electives) {
@@ -435,9 +455,39 @@ function score10To4(s) {
   return { g4: 0.0, letter: "F", passed: false };
 }
 
+function detectProgramFromClass(classCode) {
+  if (!appState.studyData || !appState.studyData.curricula || !classCode) return null;
+  const norm = String(classCode).toUpperCase().replace(/[^A-Z0-9_]/g, "");
+  let bestProg = null;
+  let bestLen = 0;
+  Object.values(appState.studyData.curricula).forEach((prog) => {
+    (prog.class_prefixes || []).forEach((pfx) => {
+      const p = String(pfx || "").toUpperCase();
+      if (p.length >= 2 && norm.includes(p) && p.length > bestLen) {
+        bestLen = p.length;
+        bestProg = prog;
+      }
+    });
+  });
+  return bestProg;
+}
+
+function updateOfficialPdfLink(programId) {
+  const linkEl = $("studyOfficialPdfLink");
+  if (!linkEl || !appState.studyData) return;
+  const prog = appState.studyData.curricula[programId];
+  if (prog && prog.official_url) {
+    linkEl.href = prog.official_url;
+    linkEl.classList.remove("hidden");
+  } else {
+    linkEl.classList.add("hidden");
+  }
+}
+
 function renderStudy() {
   const curSem = Number($("studyCurrentSem").value) || 1;
   $("studyDetectedBadge").textContent = `Đang ở HK${curSem}`;
+  updateOfficialPdfLink($("studyProgram").value);
   const pills = [{ id: "current", label: `HK đang học (HK${curSem})` }, { id: "all", label: "Tất cả 8 HK" }, ...[1,2,3,4,5,6,7,8].map((n) => ({ id: String(n), label: `HK${n}` }))];
   $("studySemPills").innerHTML = pills.map((p) => `<button class="sem-pill ${String(appState.selectedSemFilter) === p.id ? "active" : ""}" data-sem-f="${p.id}">${p.label}</button>`).join("");
 
@@ -598,8 +648,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!code) return;
     const det = detectSemesterFromClass(code);
     $("studyCurrentSem").value = String(det.semNum);
-    $("studyDetectedBadge").textContent = `${det.label} · Gợi ý HK${det.semNum} (K${String(det.yearIn).slice(-2)})`;
+    const matchedProg = detectProgramFromClass(code);
+    if (matchedProg) {
+      $("studyProgram").value = matchedProg.id;
+      $("studyDetectedBadge").textContent = `${matchedProg.name.split("(")[0].trim()} · Gợi ý HK${det.semNum} (K${String(det.yearIn).slice(-2)})`;
+      maybePromptFacultyForProgram(matchedProg.id, `Mã lớp ${code.toUpperCase()} thuộc ngành ${matchedProg.name}`);
+    } else {
+      $("studyDetectedBadge").textContent = `${det.label} · Gợi ý HK${det.semNum} (K${String(det.yearIn).slice(-2)})`;
+    }
     renderStudy();
+  });
+
+  $("studyProgram").addEventListener("change", () => {
+    const programId = $("studyProgram").value;
+    updateOfficialPdfLink(programId);
+    const prog = appState.studyData && appState.studyData.curricula[programId];
+    if (prog) {
+      maybePromptFacultyForProgram(programId, `Bạn vừa chọn ngành ${prog.name}`);
+    }
   });
 
   $("btnApplyStudySetup").addEventListener("click", () => {
@@ -613,6 +679,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (changedProg) loadProgramTemplate(programId, true);
     renderStudy();
     showToast("Đã lưu CTĐT K2026 trên thiết bị của bạn!");
+    const prog = appState.studyData && appState.studyData.curricula[programId];
+    if (prog) {
+      maybePromptFacultyForProgram(programId, `Bạn vừa nạp CTĐT ngành ${prog.name}`);
+    }
   });
 
   $("studySemPills").addEventListener("click", (e) => {
@@ -771,11 +841,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function openFacultyPopup(facKey) {
+  function openFacultyPopup(facKey, customIntro = "") {
     const fac = FACULTY_CHANNELS_CATALOG[facKey];
     if (!fac) return;
     pendingFacultyKey = facKey;
     $("facultyPopupTitle").textContent = `Kênh thông báo chính — ${fac.name}`;
+    $("facultyPopupDesc").textContent = customIntro
+      ? `${customIntro}. Đề xuất thêm tất cả các kênh thông báo chính của ${fac.name} làm mặc định trong bảng tin của bạn:`
+      : `Đề xuất thêm tất cả các kênh thông báo chính thức của ${fac.name} vào bảng tin (bên cạnh tin chung HCMUS, Phòng CTSV & Phòng Khảo thí):`;
     $("facultyChannelsChecklist").innerHTML = fac.channels
       .map(
         (ch, idx) => `
@@ -795,6 +868,17 @@ document.addEventListener("DOMContentLoaded", () => {
       )
       .join("");
     $("facultyPopupModal").classList.remove("hidden");
+  }
+
+  function maybePromptFacultyForProgram(programId, introText) {
+    if (!appState.studyData || !appState.studyData.curricula) return;
+    const prog = appState.studyData.curricula[programId];
+    if (!prog || !prog.faculty_key) return;
+    const facKey = prog.faculty_key;
+    if (!FACULTY_CHANNELS_CATALOG[facKey]) return;
+    // Skip if user already enabled this exact faculty as default
+    if (appState.selectedFaculty === facKey) return;
+    openFacultyPopup(facKey, introText);
   }
 
   $("facultyQuickSelect").addEventListener("change", (e) => {
