@@ -186,13 +186,20 @@ class NewsHubSecurityTest(unittest.TestCase):
         csrf_b = rb.get_json()["csrf_token"]
         uid_a = ra.get_json()["user"]["id"]
 
+        # Ensure an article exists in the isolated test DB
+        src_id = db.list_sources()[0]["id"]
+        inserted = db.insert_articles(
+            src_id, "FIT", [{"title": "Test Article", "url": "https://example.com/art-1", "summary": "S"}]
+        )
+        art_id = inserted[0]["id"] if inserted else 1
+
         # Add a private notification only for User A
         notif_id_a = db.add_notification(
             uid_a,
-            {"id": 1, "title": "Private Alert For User A Only", "summary": "Secret", "url": "https://example.com", "source_name": "FIT"},
+            {"id": art_id, "title": "Private Alert For User A Only", "summary": "Secret", "url": "https://example.com/art-1", "source_name": "FIT"},
         )
-        # User A saves article 1
-        c_a.post("/api/articles/1/save", headers={"X-CSRF-Token": csrf_a})
+        # User A saves article
+        c_a.post(f"/api/articles/{art_id}/save", headers={"X-CSRF-Token": csrf_a})
 
         # User B must NOT see User A's notification or saved article
         notifs_b = c_b.get("/api/notifications").get_json()

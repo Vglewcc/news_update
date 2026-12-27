@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/style.css?v=12" />
 </head>
 <body>
   <!-- Top Header -->
@@ -25,6 +25,7 @@
         </a>
         <nav class="nav-tabs" aria-label="Điều hướng chính">
           <button class="nav-tab active" data-tab="feed">Bảng tin</button>
+          <button class="nav-tab" data-tab="study">Học tập (CTĐT · GPA · ĐRL)</button>
           <button class="nav-tab" data-tab="sources">Quản lý nguồn</button>
           <button class="nav-tab" data-tab="settings">Thông báo &amp; Cài đặt</button>
         </nav>
@@ -44,7 +45,10 @@
           <div id="notifDropdown" class="notif-dropdown hidden">
             <div class="notif-dropdown-header">
               <span>Thông báo mới</span>
-              <button id="btnMarkAllRead" class="link-btn">Đánh dấu đã đọc</button>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button id="btnTestPopupQuick" class="link-btn">Thử Pop-up</button>
+                <button id="btnMarkAllRead" class="link-btn">Đã đọc hết</button>
+              </div>
             </div>
             <div id="notifList" class="notif-list">
               <div class="empty-mini">Chưa có thông báo nào.</div>
@@ -57,11 +61,6 @@
           <span id="userChipName" class="user-chip-name"></span>
           <button id="btnLogout" class="link-btn danger" title="Đăng xuất">Thoát</button>
         </div>
-
-        <button id="btnThemeToggle" class="icon-btn" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển giao diện">
-          <svg id="iconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-          <svg id="iconSun" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        </button>
       </div>
     </div>
   </header>
@@ -69,6 +68,26 @@
   <main class="container main-content">
     <!-- ==================== TAB 1: BẢNG TIN ==================== -->
     <section id="tab-feed" class="tab-panel active">
+      <!-- One-click Popup Permission Prompt -->
+      <div id="popupPermBanner" class="perm-banner hidden">
+        <span><b>Bật thông báo Pop-up:</b> Nhận thông báo nổi ngay trên màn hình mỗi khi có tin mới từ Khoa, Trường, Facebook hoặc Mail.</span>
+        <div class="inline-actions">
+          <button id="btnEnablePopupBanner" class="pill-btn primary-btn" style="padding:6px 14px;font-size:12.5px;">Bật Pop-up ngay</button>
+          <button id="btnDismissPopupBanner" class="link-btn">Để sau</button>
+        </div>
+      </div>
+
+      <!-- Channel Switcher: All / Khoa-Trường / Facebook / Mail -->
+      <div class="channel-bar" role="tablist" aria-label="Chọn kênh thông báo">
+        <button class="channel-tab active" data-channel="all">Tất cả tin</button>
+        <button class="channel-tab" data-channel="web">Từ Khoa / Trường</button>
+        <button class="channel-tab" data-channel="facebook">Từ Facebook</button>
+        <button class="channel-tab" data-channel="mail">Thông báo Mail (Outlook / Gmail)</button>
+      </div>
+
+      <!-- Mail Channel Status Banner (shown when channel = mail) -->
+      <div id="mailChannelBanner" class="mail-banner hidden"></div>
+
       <!-- Filter & Crawl Status Bar -->
       <div class="toolbar">
         <div class="toolbar-left">
@@ -97,13 +116,51 @@
         </div>
       </div>
 
-      <!-- Secondary Category Filter -->
+      <!-- Compact Overview & Notification Bar -->
+      <div class="overview-strip">
+        <div class="overview-metrics">
+          <div class="metric-pill">
+            <span class="metric-label">Tổng tin</span>
+            <strong id="statTotal" class="metric-val">0</strong>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">Mới hôm nay</span>
+            <strong id="statToday" class="metric-val accent">0</strong>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">Nguồn bật</span>
+            <strong id="statSources" class="metric-val">0</strong>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">Đã lưu</span>
+            <strong id="statSaved" class="metric-val">0</strong>
+          </div>
+        </div>
+        <div class="overview-channels">
+          <button id="btnQuickBrowserPerm" class="mini-pill">Bật thông báo web</button>
+          <span class="channel-dot-item">Email: <span id="sideEmailStatus" class="status-tag">Cần đăng nhập</span></span>
+          <span class="channel-dot-item">App/ntfy: <span id="sideNtfyStatus" class="status-tag">Cần đăng nhập</span></span>
+          <button class="link-btn" data-goto-tab="settings">Cài đặt →</button>
+        </div>
+      </div>
+
+      <!-- Secondary Category Filter & View Switcher -->
       <div class="sub-toolbar">
         <label for="filterCategory" class="sub-label">Loại tin</label>
         <select id="filterCategory" class="pill-select small-select">
           <option value="all">Tất cả loại</option>
         </select>
         <span id="feedCountLabel" class="feed-count"></span>
+        <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+          <button id="btnViewGrid" class="view-btn active" title="Xem dạng lưới">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Lưới</span>
+          </button>
+          <button id="btnViewList" class="view-btn" title="Xem dạng danh sách">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            <span>Danh sách</span>
+          </button>
+        </div>
       </div>
 
       <!-- Upcoming Deadlines Card -->
@@ -115,60 +172,202 @@
         <div id="deadlinesList" class="deadlines-list"></div>
       </div>
 
-      <!-- Main Grid: Feed + Right Sidebar -->
-      <div class="feed-grid">
-        <div id="articlesList" class="articles-list">
-          <div class="loading-box">Đang tải bảng tin...</div>
-        </div>
-
-        <aside class="sidebar">
-          <div class="side-card highlight-card">
-            <span class="side-pill">TỔNG QUAN HỆ THỐNG</span>
-            <h3 class="side-title">Theo dõi tin tức tự động</h3>
-            <div class="stats-grid">
-              <div class="stat-item">
-                <div id="statTotal" class="stat-num">0</div>
-                <div class="stat-label">Tổng bài viết</div>
-              </div>
-              <div class="stat-item">
-                <div id="statToday" class="stat-num accent">0</div>
-                <div class="stat-label">Mới hôm nay</div>
-              </div>
-              <div class="stat-item">
-                <div id="statSources" class="stat-num">0</div>
-                <div class="stat-label">Nguồn đang bật</div>
-              </div>
-              <div class="stat-item">
-                <div id="statSaved" class="stat-num">0</div>
-                <div class="stat-label">Tin đã lưu</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="side-card">
-            <h3 class="side-title-sm">Kênh nhận thông báo</h3>
-            <p class="side-desc">Nhận cảnh báo tức thì ngay khi crawler phát hiện bài viết mới từ các trang bạn theo dõi.</p>
-            <div class="channel-status-list">
-              <div class="channel-row">
-                <span>Trình duyệt (Web)</span>
-                <button id="btnQuickBrowserPerm" class="mini-pill">Bật ngay</button>
-              </div>
-              <div class="channel-row">
-                <span>Email (SMTP)</span>
-                <span id="sideEmailStatus" class="status-tag">Chưa bật</span>
-              </div>
-              <div class="channel-row">
-                <span>Điện thoại (ntfy / PWA)</span>
-                <span id="sideNtfyStatus" class="status-tag">Chưa bật</span>
-              </div>
-            </div>
-            <button class="pill-btn outline-btn full-width mt-12" data-goto-tab="settings">Cấu hình thông báo →</button>
-          </div>
-        </aside>
+      <!-- Full-Width News Feed -->
+      <div id="articlesList" class="articles-grid">
+        <div class="loading-box">Đang tải bảng tin...</div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: QUẢN LÝ NGUỒN ==================== -->
+    <!-- ==================== TAB 2: KHÔNG GIAN HỌC TẬP ==================== -->
+    <section id="tab-study" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1>Không gian học tập HCMUS</h1>
+          <p class="muted-text">Theo dõi các môn học kỳ hiện tại theo Chương trình đào tạo, tính điểm GPA (thang 10 &amp; 4) và Điểm rèn luyện (5 tiêu chí).</p>
+        </div>
+        <div class="channel-bar" style="margin-bottom:0;">
+          <button class="channel-tab active" data-study-sub="gpa">CTĐT &amp; Tính GPA</button>
+          <button class="channel-tab" data-study-sub="drl">Tính Điểm Rèn Luyện (ĐRL)</button>
+        </div>
+      </div>
+
+      <div id="studyGuestHint" class="mail-banner hidden">
+        <div><b>Chế độ xem thử:</b> Bạn có thể tra cứu CTĐT, tính GPA &amp; ĐRL ngay. Đăng nhập để lưu bảng điểm và lịch sử ĐRL vào tài khoản cá nhân.</div>
+        <button class="pill-btn primary-btn" id="btnStudyLogin">Đăng nhập để lưu</button>
+      </div>
+
+      <!-- SUB-PANEL A: CTĐT & GPA -->
+      <div id="study-sub-gpa" class="study-sub-panel active">
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Thiết lập Chương trình đào tạo &amp; Lớp</h2>
+            <span id="studyDetectedBadge" class="status-tag on"></span>
+          </div>
+          <div class="study-setup-grid mt-12">
+            <div class="field">
+              <label for="studyProgram">Ngành / Chương trình đào tạo</label>
+              <select id="studyProgram"></select>
+            </div>
+            <div class="field">
+              <label for="studyClassCode">Mã lớp / Khóa (VD: 24CTT1, 25CLC2)</label>
+              <input type="text" id="studyClassCode" placeholder="VD: 24CTT1" />
+            </div>
+            <div class="field">
+              <label for="studyCurrentSem">Học kỳ đang diễn ra</label>
+              <select id="studyCurrentSem">
+                <option value="1">Học kỳ 1 (Năm 1)</option>
+                <option value="2">Học kỳ 2 (Năm 1)</option>
+                <option value="3">Học kỳ 3 (Năm 2)</option>
+                <option value="4">Học kỳ 4 (Năm 2)</option>
+                <option value="5">Học kỳ 5 (Năm 3)</option>
+                <option value="6">Học kỳ 6 (Năm 3)</option>
+                <option value="7">Học kỳ 7 (Năm 4)</option>
+                <option value="8">Học kỳ 8 (Năm 4)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="studyTargetGpa">Mục tiêu GPA (thang 10)</label>
+              <input type="number" id="studyTargetGpa" min="5" max="10" step="0.1" value="8.0" />
+            </div>
+          </div>
+          <div class="inline-actions mt-12">
+            <button id="btnApplyStudySetup" class="pill-btn primary-btn">Nạp CTĐT &amp; Lưu thiết lập</button>
+            <button id="btnToggleImportUrl" class="pill-btn outline-btn">Nhập CTĐT từ link trang trường</button>
+          </div>
+          <div id="studyImportUrlBox" class="hidden mt-12" style="padding-top:12px;border-top:1px dashed var(--border);">
+            <div class="inline-actions">
+              <input type="url" id="studyImportUrlInput" placeholder="Dán URL trang Chương trình đào tạo của trường/khoa..." style="flex:1;min-width:240px;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:var(--bg);" />
+              <button id="btnRunImportUrl" class="pill-btn soft-btn">Quét &amp; Nhập môn</button>
+            </div>
+            <small class="hint">Hệ thống tự nhận diện bảng mã môn (CSCxxxx, MTHxxxx...) và số tín chỉ trên trang.</small>
+          </div>
+        </div>
+
+        <!-- GPA Summary Cards -->
+        <div class="gpa-summary-grid mt-12">
+          <div class="gpa-card">
+            <span class="gpa-label">GPA Học kỳ đang xem</span>
+            <div id="gpaSem10" class="gpa-big">--</div>
+            <div id="gpaSem4" class="gpa-sub">Thang 4: --</div>
+          </div>
+          <div class="gpa-card highlight">
+            <span class="gpa-label">GPA Tích lũy (CPA)</span>
+            <div id="gpaCpa10" class="gpa-big">--</div>
+            <div id="gpaCpa4" class="gpa-sub">Thang 4: -- · Chưa có điểm</div>
+          </div>
+          <div class="gpa-card">
+            <span class="gpa-label">Tín chỉ tích lũy</span>
+            <div id="gpaCredits" class="gpa-big">0</div>
+            <div id="gpaCreditsSub" class="gpa-sub">Môn đã có điểm: 0</div>
+          </div>
+          <div class="gpa-card sun">
+            <span class="gpa-label">Dự báo mục tiêu GPA</span>
+            <div id="gpaGoalNeed" class="gpa-big">--</div>
+            <div id="gpaGoalSub" class="gpa-sub">Nhập điểm để xem dự báo</div>
+          </div>
+        </div>
+
+        <!-- Semester Switcher + Add Course -->
+        <div class="study-sem-bar mt-12">
+          <div id="studySemPills" class="study-sem-pills"></div>
+          <button id="btnOpenAddCourse" class="pill-btn soft-btn">+ Thêm môn</button>
+        </div>
+
+        <!-- Add Course Form -->
+        <div id="addCourseBox" class="card hidden mt-12">
+          <form id="addCourseForm" class="study-setup-grid">
+            <div class="field">
+              <label for="newCourseCode">Mã môn</label>
+              <input type="text" id="newCourseCode" placeholder="VD: CSC13008" />
+            </div>
+            <div class="field">
+              <label for="newCourseName">Tên môn học *</label>
+              <input type="text" id="newCourseName" required placeholder="VD: Phát triển ứng dụng Web" />
+            </div>
+            <div class="field">
+              <label for="newCourseSem">Học kỳ</label>
+              <input type="number" id="newCourseSem" min="1" max="8" value="1" />
+            </div>
+            <div class="field">
+              <label for="newCourseCredits">Số tín chỉ</label>
+              <input type="number" id="newCourseCredits" min="1" max="15" value="4" />
+            </div>
+            <div class="form-actions" style="grid-column:1/-1;">
+              <button type="submit" class="pill-btn primary-btn">Thêm vào bảng điểm</button>
+              <button type="button" id="btnCancelAddCourse" class="pill-btn outline-btn">Hủy</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Courses Table -->
+        <div class="card mt-12" style="padding:0;overflow-x:auto;">
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th>HK</th>
+                <th>Mã môn</th>
+                <th>Tên môn học</th>
+                <th>Tín chỉ</th>
+                <th>Điểm (Hệ 10)</th>
+                <th>Hệ 4 / Chữ</th>
+                <th>Trạng thái</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="studyCoursesBody">
+              <tr><td colspan="8" class="empty-mini">Đang tải chương trình đào tạo...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL B: ĐIỂM RÈN LUYỆN (ĐRL) -->
+      <div id="study-sub-drl" class="study-sub-panel">
+        <div class="drl-grid">
+          <div class="card">
+            <h2>Đánh giá Điểm Rèn Luyện (5 tiêu chí HCMUS)</h2>
+            <div class="form-grid mt-12">
+              <div class="field">
+                <label for="drlTermName">Học kỳ đánh giá *</label>
+                <input type="text" id="drlTermName" placeholder="VD: HK1 (2026-2027)" />
+              </div>
+              <div class="field">
+                <label for="drlNote">Ghi chú hoạt động (tùy chọn)</label>
+                <input type="text" id="drlNote" placeholder="VD: Xuân tình nguyện, hiến máu..." />
+              </div>
+            </div>
+
+            <div id="drlCriteriaList" class="drl-criteria-list mt-12"></div>
+
+            <div class="inline-actions mt-12">
+              <button id="btnSaveDrl" class="pill-btn primary-btn">Lưu điểm ĐRL học kỳ này</button>
+              <button id="btnResetDrl" class="pill-btn outline-btn">Đặt mức chuẩn (81đ)</button>
+            </div>
+          </div>
+
+          <div class="drl-side">
+            <div class="card drl-score-card">
+              <span class="side-pill">KẾT QUẢ DỰ KIẾN</span>
+              <div class="drl-big-score"><span id="drlLiveTotal">81</span><small>/100</small></div>
+              <div id="drlLiveRank" class="drl-rank-pill">Tốt</div>
+              <p class="muted-text mt-8">Xuất sắc: ≥90 · Tốt: 80–89 · Khá: 65–79 · Trung bình: 50–64</p>
+            </div>
+
+            <div class="card mt-12">
+              <div class="card-header-row">
+                <h2>Lịch sử ĐRL các học kỳ</h2>
+                <span id="drlAvgBadge" class="status-tag on">TB: --</span>
+              </div>
+              <div id="drlHistoryList" class="mt-12">
+                <div class="empty-mini">Chưa có học kỳ nào được lưu.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: QUẢN LÝ NGUỒN ==================== -->
     <section id="tab-sources" class="tab-panel">
       <div class="section-header">
         <div>
@@ -197,8 +396,9 @@
           <div class="field">
             <label for="srcType">Kiểu thu thập</label>
             <select id="srcType">
-              <option value="auto">Tự động nhận diện (RSS hoặc HTML)</option>
+              <option value="auto">Tự động nhận diện (RSS, JSON hoặc HTML)</option>
               <option value="rss">RSS / Atom Feed</option>
+              <option value="json">JSON API (WordPress / REST)</option>
               <option value="html">Trang HTML (Web thường)</option>
             </select>
           </div>
@@ -343,9 +543,19 @@
           </div>
           <div class="inline-actions mt-12">
             <button type="button" id="btnReqBrowserPerm" class="pill-btn soft-btn">Cấp quyền thông báo</button>
-            <button type="button" id="btnTestBrowserNotif" class="pill-btn outline-btn">Thử thông báo</button>
+            <button type="button" id="btnTestBrowserNotif" class="pill-btn outline-btn">Test nhanh trình duyệt</button>
           </div>
           <div id="browserPermStatus" class="hint mt-8"></div>
+
+          <div class="mt-12" style="padding-top:12px;border-top:1px dashed var(--border);">
+            <label style="font-size:13px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:8px;">Test Pop-up theo từng kênh (chạy thật qua máy chủ SSE)</label>
+            <div class="inline-actions">
+              <button type="button" class="pill-btn soft-btn" data-test-popup="web">Test Khoa / Trường</button>
+              <button type="button" class="pill-btn soft-btn" data-test-popup="facebook">Test Facebook</button>
+              <button type="button" class="pill-btn soft-btn" data-test-popup="mail">Test Mail</button>
+              <button type="button" class="pill-btn outline-btn" data-test-popup="deadline">Test Sắp hết hạn</button>
+            </div>
+          </div>
 
           <div class="field mt-12">
             <label for="setKeywords">Từ khóa quan tâm (tùy chọn)</label>
@@ -455,9 +665,13 @@
     </div>
   </div>
 
+  <!-- Rich Notification Popup Stack -->
+  <div id="popupStack" class="popup-stack" aria-live="polite"></div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container"></div>
 
-  <script src="/static/js/app.js"></script>
+  <script src="/static/js/app.js?v=13"></script>
+  <script src="/static/js/study.js?v=11"></script>
 </body>
 </html>

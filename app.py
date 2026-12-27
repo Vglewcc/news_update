@@ -8,12 +8,15 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from flask import Flask, Response, g, jsonify, make_response, render_template, request, send_from_directory
 
 import crawler
+import curriculum
 import db
 import notifier
 import security
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024  # 1MB max request body
+app.config["TEMPLATES_AUTO_RELOAD"] = True
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
 SESSION_COOKIE_NAME = "newshub_session"
 FORCE_SECURE_COOKIE = os.environ.get("FORCE_SECURE_COOKIE", "0") == "1"
@@ -41,10 +44,13 @@ def load_authenticated_user():
 
 @app.after_request
 def apply_security_headers(resp: Response):
+    is_hf = os.environ.get("HF_SPACE", "0") == "1"
     resp.headers["X-Content-Type-Options"] = "nosniff"
-    resp.headers["X-Frame-Options"] = "DENY"
+    if not is_hf:
+        resp.headers["X-Frame-Options"] = "DENY"
     resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     resp.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    frame_ancestors = "'self' https://huggingface.co" if is_hf else "'none'"
     resp.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
         "script-src 'self'; "
@@ -52,11 +58,11 @@ def apply_security_headers(resp: Response):
         "font-src 'self' https://fonts.gstatic.com; "
         "img-src 'self' data:; "
         "connect-src 'self'; "
-        "frame-ancestors 'none'; "
+        f"frame-ancestors {frame_ancestors}; "
         "base-uri 'self'; "
         "form-action 'self'"
     )
-    if request.path.startswith(("/api/auth", "/api/user", "/api/notifications", "/api/settings")):
+    if request.path == "/" or request.path.startswith(("/api/auth", "/api/user", "/api/notifications", "/api/settings")):
         resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
         resp.headers["Pragma"] = "no-cache"
     return resp
@@ -438,12 +444,71 @@ def api_user_test_ntfy():
     return jsonify({"ok": ok, "message": msg}), (200 if ok else 400)
 
 
+@app.route("/api/user/test-popup", methods=["POST"])
+@login_required(require_csrf=True)
+def api_user_test_popup():
+    """End-to-end real SSE + DB + Browser Notification popup test per channel."""
+    uid = g.user["id"]
+    allowed, retry = security.rate_limiter.check(f"testpopup:{uid}", limit=20, window_seconds=60)
+    if not allowed:
+        return jsonify({"error": f"Bạn đang bấm test quá nhanh, vui lòng chờ {retry} giây."}), 429
+
+    data = request.get_json(silent=True) or {}
+    channel = str(data.get("channel", "web")).lower()
+
+    samples = {
+        "web": {
+            "source_name": "Khoa CNTT (FIT - HCMUS)",
+            "title": "[TEST] Thông báo mở đăng ký học phần & học bổng học kỳ mới",
+            "summary": "Đây là thông báo thử nghiệm chạy thật qua SSE từ máy chủ cho kênh Khoa / Trường.",
+            "url": "https://www.fit.hcmus.edu.vn/",
+        },
+        "facebook": {
+            "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+            "title": "[TEST] Mở đơn đăng ký hoạt động tình nguyện & sự kiện sinh viên",
+            "summary": "Đây là thông báo thử nghiệm chạy thật qua SSE từ máy chủ cho kênh Facebook.",
+            "url": "https://www.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN",
+        },
+        "mail": {
+            "source_name": "Thông báo Mail (Outlook / Gmail)",
+            "title": "[TEST] Bản tin tổng hợp mới đã sẵn sàng gửi về hộp thư của bạn",
+            "summary": "Đây là thông báo thử nghiệm chạy thật qua SSE từ máy chủ cho kênh Mail.",
+            "url": request.host_url,
+        },
+        "deadline": {
+            "source_name": "Phòng Công tác Sinh viên (CTSV)",
+            "title": "[TEST] Hạn ngày mai: Hoàn tất đăng ký hoạt động & nộp hồ sơ",
+            "summary": "Cảnh báo thử nghiệm cho thông báo sắp hết hạn trong 24 giờ tới.",
+            "url": "https://ctsv.hcmus.edu.vn/",
+        },
+    }
+    art = samples.get(channel, samples["web"])
+    db.add_notification(uid, art)
+    prefs = db.get_user_prefs(uid, include_decrypted_secret=False)
+
+    notifier.broker.publish_to_user(
+        uid,
+        "new_articles",
+        {
+            "count": 1,
+            "articles": [art],
+            "notify_browser": bool(prefs.get("notify_browser", 1)),
+            "urgent": channel == "deadline",
+            "channel_tag": "Sắp hết hạn" if channel == "deadline" else "",
+        },
+    )
+    return jsonify({"ok": True, "message": "Đã phát thông báo Pop-up thử nghiệm qua máy chủ SSE!"})
+
+
 # ---------- Feed & Article APIs ----------
 
 @app.route("/api/feed")
 def api_feed():
     source_id = request.args.get("source_id")
     category = request.args.get("category")
+    channel = (request.args.get("channel") or "all").strip().lower()
+    if channel not in ("all", "web", "facebook", "mail"):
+        channel = "all"
     saved_only = request.args.get("saved") == "1"
     q = (request.args.get("q") or "").strip()[:120]
     try:
@@ -460,16 +525,41 @@ def api_feed():
             return jsonify({"error": "source_id không hợp lệ."}), 400
 
     uid = g.user["id"] if g.user else None
-    articles, total = db.query_articles(
-        user_id=uid,
-        source_id=parsed_source_id,
-        category=category if category and category != "all" else None,
-        saved_only=saved_only,
-        q=q or None,
-        limit=limit,
-        offset=offset,
-    )
-    deadlines = db.get_upcoming_deadlines(days=14)
+    mail_keywords = None
+    mail_summary = None
+    mail_active = False
+    if channel == "mail" and uid:
+        prefs = db.get_user_prefs(uid, include_decrypted_secret=False)
+        mail_keywords = prefs.get("notify_keywords", "")
+        mail_active = bool(prefs.get("notify_email"))
+        mail_summary = {
+            "notify_email": mail_active,
+            "email_provider": prefs.get("email_provider", "outlook"),
+            "recipient_email": prefs.get("recipient_email") or g.user["email"],
+            "notify_keywords": mail_keywords,
+        }
+
+    if channel == "mail" and not mail_active:
+        articles, total = [], 0
+        deadlines = []
+    else:
+        articles, total = db.query_articles(
+            user_id=uid,
+            source_id=parsed_source_id,
+            category=category if category and category != "all" else None,
+            channel=channel if channel in ("web", "facebook") else None,
+            keywords=mail_keywords if channel == "mail" else None,
+            saved_only=saved_only,
+            q=q or None,
+            limit=limit,
+            offset=offset,
+        )
+        deadlines = db.get_upcoming_deadlines(
+            days=14,
+            channel=channel if channel in ("web", "facebook") else None,
+            keywords=mail_keywords if channel == "mail" else None,
+            source_id=parsed_source_id,
+        )
     settings = db.get_settings()
 
     return jsonify(
@@ -479,6 +569,7 @@ def api_feed():
             "deadlines": deadlines,
             "categories": db.get_categories(),
             "stats": db.get_stats(user_id=uid),
+            "mail_summary": mail_summary,
             "crawl_status": {
                 "interval_hours": int(settings.get("crawl_interval_hours", "2")),
                 "last_crawl_at": settings.get("last_crawl_at", ""),
@@ -710,6 +801,251 @@ def api_settings():
         configure_scheduler()
 
     return jsonify({"ok": True, "next_crawl_at": get_next_crawl_time_str()})
+
+
+# ---------- Study Workspace APIs (Curriculum, GPA, DRL) ----------
+
+@app.route("/api/study/catalog", methods=["GET"])
+def api_study_catalog():
+    return jsonify(
+        {
+            "curricula": curriculum.list_curricula_summary(),
+            "drl_criteria": curriculum.DRL_CRITERIA,
+            "default_term": curriculum.detect_current_semester(),
+        }
+    )
+
+
+@app.route("/api/study/preview", methods=["GET"])
+def api_study_preview():
+    program_id = (request.args.get("program_id") or "fit-ttnt-2026").strip()
+    class_code = security.sanitize_header_value(request.args.get("class_code", ""), 32)
+    try:
+        cohort_year = int(request.args.get("cohort_year") or 0)
+    except ValueError:
+        cohort_year = 0
+
+    prog = curriculum.get_curriculum(program_id)
+    detected = curriculum.detect_current_semester(class_code=class_code, cohort_year=cohort_year)
+    flat_courses = []
+    for sem, clist in sorted(prog["semesters"].items()):
+        for idx, c in enumerate(clist):
+            flat_courses.append(
+                {
+                    "id": f"preview-{sem}-{idx}",
+                    "semester": sem,
+                    "code": c["code"],
+                    "name": c["name"],
+                    "credits": c["credits"],
+                    "score": None,
+                }
+            )
+    return jsonify(
+        {
+            "program": {
+                "id": prog["id"],
+                "name": prog["name"],
+                "faculty": prog["faculty"],
+                "total_credits": prog["total_credits"],
+                "official_url": prog["official_url"],
+            },
+            "detected": detected,
+            "courses": flat_courses,
+        }
+    )
+
+
+@app.route("/api/study/state", methods=["GET"])
+@login_required(require_csrf=False)
+def api_study_state():
+    uid = g.user["id"]
+    profile = db.get_study_profile(uid)
+    courses = db.list_user_courses(uid)
+    drl = db.list_user_drl(uid)
+    return jsonify(
+        {
+            "profile": profile,
+            "courses": courses,
+            "drl": drl,
+            "curricula": curriculum.list_curricula_summary(),
+            "drl_criteria": curriculum.DRL_CRITERIA,
+            "default_term": curriculum.detect_current_semester(),
+        }
+    )
+
+
+@app.route("/api/study/setup", methods=["POST"])
+@login_required(require_csrf=True)
+def api_study_setup():
+    uid = g.user["id"]
+    data = request.get_json(silent=True) or {}
+    program_id = (data.get("program_id") or "fit-ttnt-2026").strip()
+    if program_id not in curriculum.CURRICULA:
+        program_id = "fit-ttnt-2026"
+    class_code = security.sanitize_header_value(data.get("class_code", ""), 32)
+    try:
+        cohort_year = int(data.get("cohort_year") or 0)
+    except ValueError:
+        cohort_year = 0
+    detected = curriculum.detect_current_semester(class_code=class_code, cohort_year=cohort_year)
+
+    try:
+        cur_sem = int(data.get("current_semester") or detected["semester_number"])
+        cur_sem = max(1, min(8, cur_sem))
+    except ValueError:
+        cur_sem = detected["semester_number"]
+
+    try:
+        target_gpa = float(data.get("target_gpa") or 8.0)
+        target_gpa = max(5.0, min(10.0, round(target_gpa, 2)))
+    except ValueError:
+        target_gpa = 8.0
+
+    db.save_study_profile(uid, program_id, class_code, detected["cohort_year"], cur_sem, target_gpa)
+
+    if data.get("load_template", False) or not db.list_user_courses(uid):
+        prog = curriculum.get_curriculum(program_id)
+        flat = []
+        for sem, clist in sorted(prog["semesters"].items()):
+            for c in clist:
+                flat.append(
+                    {
+                        "semester": sem,
+                        "code": c["code"],
+                        "name": c["name"],
+                        "credits": c["credits"],
+                        "score": None,
+                    }
+                )
+        db.replace_user_courses(uid, flat)
+
+    return jsonify(
+        {
+            "ok": True,
+            "profile": db.get_study_profile(uid),
+            "courses": db.list_user_courses(uid),
+            "detected": detected,
+        }
+    )
+
+
+@app.route("/api/study/import-url", methods=["POST"])
+@login_required(require_csrf=True)
+def api_study_import_url():
+    uid = g.user["id"]
+    data = request.get_json(silent=True) or {}
+    url = (data.get("url") or "").strip()
+    try:
+        imported = curriculum.import_curriculum_from_url(url)
+    except Exception as exc:
+        return jsonify({"error": f"Không thể nhập CTĐT từ URL: {exc}"}), 400
+
+    if not imported:
+        return jsonify({"error": "Không tìm thấy bảng môn học (mã môn dạng CSC10001 / MTH00003...) trên trang này."}), 400
+
+    db.replace_user_courses(uid, imported)
+    return jsonify({"ok": True, "count": len(imported), "courses": db.list_user_courses(uid)})
+
+
+@app.route("/api/study/courses", methods=["POST"])
+@login_required(require_csrf=True)
+def api_study_add_course():
+    uid = g.user["id"]
+    data = request.get_json(silent=True) or {}
+    name = security.sanitize_header_value(data.get("name", ""), 140)
+    if not name:
+        return jsonify({"error": "Tên môn học không được để trống."}), 400
+    code = security.sanitize_header_value(data.get("code", ""), 24).upper()
+    try:
+        semester = max(1, min(8, int(data.get("semester", 1))))
+        credits = max(1, min(15, int(data.get("credits", 3))))
+    except ValueError:
+        return jsonify({"error": "Học kỳ và số tín chỉ phải là số nguyên."}), 400
+
+    score = None
+    if data.get("score") not in (None, ""):
+        try:
+            score = round(float(data["score"]), 2)
+            if not (0.0 <= score <= 10.0):
+                return jsonify({"error": "Điểm phải nằm trong khoảng 0 đến 10."}), 400
+        except ValueError:
+            return jsonify({"error": "Điểm không hợp lệ."}), 400
+
+    cid = db.add_user_course(uid, semester, code, name, credits, score)
+    return jsonify({"ok": True, "id": cid, "courses": db.list_user_courses(uid)}), 201
+
+
+@app.route("/api/study/courses/<int:course_id>", methods=["PUT", "DELETE"])
+@login_required(require_csrf=True)
+def api_study_course_detail(course_id: int):
+    uid = g.user["id"]
+    if request.method == "DELETE":
+        db.delete_user_course(uid, course_id)
+        return jsonify({"ok": True, "courses": db.list_user_courses(uid)})
+
+    data = request.get_json(silent=True) or {}
+    score_val = "__KEEP__"
+    if "score" in data:
+        if data["score"] in (None, ""):
+            score_val = None
+        else:
+            try:
+                score_val = round(float(data["score"]), 2)
+                if not (0.0 <= score_val <= 10.0):
+                    return jsonify({"error": "Điểm phải từ 0 đến 10."}), 400
+            except ValueError:
+                return jsonify({"error": "Điểm không hợp lệ."}), 400
+
+    credits_val = None
+    if "credits" in data:
+        try:
+            credits_val = max(1, min(15, int(data["credits"])))
+        except ValueError:
+            return jsonify({"error": "Số tín chỉ không hợp lệ."}), 400
+
+    name_val = security.sanitize_header_value(data["name"], 140) if "name" in data else None
+    sem_val = None
+    if "semester" in data:
+        try:
+            sem_val = max(1, min(8, int(data["semester"])))
+        except ValueError:
+            return jsonify({"error": "Học kỳ không hợp lệ."}), 400
+
+    ok = db.update_user_course(uid, course_id, score=score_val, credits=credits_val, name=name_val, semester=sem_val)
+    if not ok:
+        return jsonify({"error": "Không tìm thấy môn học."}), 404
+    return jsonify({"ok": True, "courses": db.list_user_courses(uid)})
+
+
+@app.route("/api/study/drl", methods=["POST"])
+@login_required(require_csrf=True)
+def api_study_save_drl():
+    uid = g.user["id"]
+    data = request.get_json(silent=True) or {}
+    term_name = security.sanitize_header_value(data.get("term_name", ""), 60)
+    if not term_name:
+        return jsonify({"error": "Tên học kỳ không được để trống."}), 400
+    try:
+        res = db.upsert_user_drl(
+            uid,
+            term_name,
+            int(data.get("c1", 0)),
+            int(data.get("c2", 0)),
+            int(data.get("c3", 0)),
+            int(data.get("c4", 0)),
+            int(data.get("c5", 0)),
+            security.sanitize_header_value(data.get("note", ""), 200),
+        )
+    except ValueError:
+        return jsonify({"error": "Điểm các tiêu chí phải là số nguyên."}), 400
+    return jsonify({"ok": True, "saved": res, "drl": db.list_user_drl(uid)})
+
+
+@app.route("/api/study/drl/<int:record_id>", methods=["DELETE"])
+@login_required(require_csrf=True)
+def api_study_delete_drl(record_id: int):
+    db.delete_user_drl(g.user["id"], record_id)
+    return jsonify({"ok": True, "drl": db.list_user_drl(g.user["id"])})
 
 
 if not scheduler.running:

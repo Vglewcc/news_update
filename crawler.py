@@ -27,7 +27,8 @@ CATEGORY_RULES = [
 ]
 
 DEADLINE_PATTERNS = [
-    r"(?:hạn\s*(?:nộp|chót|đăng\s*ký)?|deadline|trước\s*ngày|đến\s*hết\s*ngày)\s*[:\-]?\s*(\d{1,2})[/\-.](\d{1,2})(?:[/\-.](\d{2,4}))?",
+    r"(?:hạn\s*(?:nộp|chót|cuối|đăng\s*ký|nhận\s*hồ\s*sơ|hoàn\s*tất)?|thời\s*hạn(?:\s*đăng\s*ký|\s*nộp)?|hết\s*hạn|deadline)\s*[:\-]?\s*(?:trước\s*)?(?:\d{1,2}\s*[h:]\s*\d{0,2}\s*)?(?:ngày\s*)?(\d{1,2})[/\-.](\d{1,2})(?:[/\-.](\d{2,4}))?",
+    r"(?:trước|đến\s*hết|đến|đóng\s*(?:đơn|form|link|cổng)|kết\s*thúc)\s*[:\-]?\s*(?:\d{1,2}\s*[h:]\s*\d{0,2}\s*)?(?:ngày\s*)?(\d{1,2})[/\-.](\d{1,2})(?:[/\-.](\d{2,4}))?",
     r"\b(?:hạn)\s+(\d{1,2})[/\-.](\d{1,2})(?:[/\-.](\d{2,4}))?",
 ]
 
@@ -134,8 +135,9 @@ def parse_rss_or_atom(content: bytes, base_url: str, default_category: str, max_
             if not title or not link:
                 continue
             link = urljoin(base_url, link)
-            summary = clean_html_text(desc)
-            combined = f"{title} {summary}"
+            full_desc = clean_html_text(desc, 3500)
+            summary = clean_html_text(desc, 260)
+            combined = f"{title} {full_desc}"
             items.append(
                 {
                     "title": clean_html_text(title, 200),
@@ -171,8 +173,9 @@ def parse_rss_or_atom(content: bytes, base_url: str, default_category: str, max_
             if not title or not link:
                 continue
             link = urljoin(base_url, link)
-            summary = clean_html_text(summary_raw)
-            combined = f"{title} {summary}"
+            full_desc = clean_html_text(summary_raw, 3500)
+            summary = clean_html_text(summary_raw, 260)
+            combined = f"{title} {full_desc}"
             items.append(
                 {
                     "title": clean_html_text(title, 200),
@@ -240,6 +243,10 @@ def parse_html_page(html: str, source: dict, max_items: int = 25):
             )
             if len(items) >= max_items:
                 break
+        # Enrich newest HTML items lacking summary/deadline (e.g., FIT homepage cards)
+        for it in items[:10]:
+            if not it["summary"] or not it["deadline_at"]:
+                _enrich_article_from_detail(it)
         return items
 
     # Smart auto-extraction when no CSS selector is specified:
@@ -305,6 +312,92 @@ def parse_html_page(html: str, source: dict, max_items: int = 25):
     return items
 
 
+def _enrich_article_from_detail(item: dict):
+    """Fetch detail page briefly to extract summary & deadline when listing page only has title."""
+    url = item.get("url", "")
+    ok, _ = security.validate_safe_url(url, resolve_dns=False)
+    if not ok:
+        return
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=6, allow_redirects=True)
+        if r.status_code != 200 or "html" not in (r.headers.get("Content-Type") or "").lower():
+            return
+        soup = BeautifulSoup(r.text, "html.parser")
+        # Remove nav/header/footer noise
+        for tag in soup.select("nav, header, footer, script, style, aside"):
+            tag.decompose()
+        main = soup.select_one("article, .post-content, .entry-content, main, .content") or soup.body
+        if not main:
+            return
+        full_text = clean_html_text(main.get_text(" ", strip=True), 3500)
+        if not item.get("summary"):
+            paragraphs = [clean_html_text(p.get_text(" ", strip=True), 260) for p in main.find_all("p")]
+            paragraphs = [p for p in paragraphs if len(p) >= 35]
+            item["summary"] = paragraphs[0] if paragraphs else clean_html_text(full_text, 240)
+        if not item.get("deadline_at"):
+            item["deadline_at"] = extract_deadline(f"{item.get('title', '')} {full_text}")
+    except Exception:
+        pass
+
+
+def parse_json_feed(data, base_url: str, default_category: str, max_items: int = 25):
+    """Parse public JSON news APIs (WordPress wp-json/wp/v2/posts, CTSV /api/news, generic JSON)."""
+    records = data if isinstance(data, list) else (data.get("data") or data.get("items") or data.get("posts") or [])
+    items = []
+    for rec in records[:max_items]:
+        if not isinstance(rec, dict):
+            continue
+        # WordPress REST API format
+        raw_title = rec.get("title")
+        if isinstance(raw_title, dict):
+            title = clean_html_text(raw_title.get("rendered", ""), 200)
+        else:
+            title = clean_html_text(str(raw_title or ""), 200)
+
+        link = rec.get("link") or rec.get("url") or ""
+        if not link and rec.get("slug"):
+            if "ctsv.hcmus.edu.vn" in base_url:
+                link = f"https://ctsv.hcmus.edu.vn/news/{rec['slug']}"
+            else:
+                link = urljoin(base_url, str(rec["slug"]))
+        if not title or not link:
+            continue
+        link = urljoin(base_url, str(link))
+
+        raw_summary = rec.get("summary") or rec.get("excerpt") or rec.get("description") or ""
+        if isinstance(raw_summary, dict):
+            summary = clean_html_text(raw_summary.get("rendered", ""))
+        else:
+            summary = clean_html_text(str(raw_summary))
+
+        # Check full content for deadline extraction if available
+        raw_content = rec.get("content") or ""
+        if isinstance(raw_content, dict):
+            content_text = clean_html_text(raw_content.get("rendered", ""), 1200)
+        else:
+            content_text = clean_html_text(str(raw_content), 1200)
+
+        pub = rec.get("date") or rec.get("publishedAt") or rec.get("createdAt") or rec.get("updatedAt") or ""
+        cat_field = rec.get("category")
+        cat_default = (
+            cat_field.get("name", default_category)
+            if isinstance(cat_field, dict) and cat_field.get("name")
+            else default_category
+        )
+        combined = f"{title} {summary} {content_text}"
+        items.append(
+            {
+                "title": title,
+                "url": link,
+                "summary": summary,
+                "category": detect_category(title, summary, cat_default),
+                "published_at": parse_date_string(str(pub)),
+                "deadline_at": extract_deadline(combined),
+            }
+        )
+    return items
+
+
 def crawl_source(source: dict, timeout: int = 15):
     """Fetch and parse a single source dict with SSRF protection. Returns list of article dicts."""
     url = source["url"].strip()
@@ -324,6 +417,10 @@ def crawl_source(source: dict, timeout: int = 15):
 
     content_type = (resp.headers.get("Content-Type") or "").lower()
     body_head = resp.content[:400].lstrip()
+
+    if source_type == "json" or (source_type == "auto" and ("application/json" in content_type or body_head.startswith((b"{", b"[")))):
+        return parse_json_feed(resp.json(), resp.url, default_category)
+
     looks_like_xml = (
         "xml" in content_type
         or "rss" in content_type

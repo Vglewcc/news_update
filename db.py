@@ -134,6 +134,50 @@ def init_db():
                 value TEXT NOT NULL
             );
 
+            CREATE TABLE IF NOT EXISTS user_study_profiles (
+                user_id INTEGER PRIMARY KEY,
+                program_id TEXT NOT NULL DEFAULT 'fit-cntt',
+                class_code TEXT NOT NULL DEFAULT '',
+                cohort_year INTEGER NOT NULL DEFAULT 2024,
+                current_semester INTEGER NOT NULL DEFAULT 1,
+                target_gpa REAL NOT NULL DEFAULT 8.0,
+                updated_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            );
+
+            CREATE TABLE IF NOT EXISTS user_courses (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                semester INTEGER NOT NULL DEFAULT 1,
+                code TEXT NOT NULL DEFAULT '',
+                name TEXT NOT NULL,
+                credits INTEGER NOT NULL DEFAULT 3,
+                score REAL,
+                is_completed INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            );
+
+            CREATE TABLE IF NOT EXISTS user_drl_records (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                term_name TEXT NOT NULL,
+                c1 INTEGER NOT NULL DEFAULT 16,
+                c2 INTEGER NOT NULL DEFAULT 25,
+                c3 INTEGER NOT NULL DEFAULT 15,
+                c4 INTEGER NOT NULL DEFAULT 20,
+                c5 INTEGER NOT NULL DEFAULT 5,
+                total INTEGER NOT NULL DEFAULT 81,
+                rank_label TEXT NOT NULL DEFAULT 'Tốt',
+                note TEXT DEFAULT '',
+                updated_at TEXT NOT NULL,
+                UNIQUE(user_id, term_name),
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_user_courses_uid ON user_courses(user_id, semester);
+            CREATE INDEX IF NOT EXISTS idx_user_drl_uid ON user_drl_records(user_id);
+
             CREATE INDEX IF NOT EXISTS idx_articles_published ON articles(published_at DESC);
             CREATE INDEX IF NOT EXISTS idx_articles_deadline ON articles(deadline_at);
             CREATE INDEX IF NOT EXISTS idx_articles_source ON articles(source_id);
@@ -168,25 +212,46 @@ def init_db():
             now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             seed_sources = [
                 (
-                    "VnExpress - Giáo dục",
-                    "https://vnexpress.net/rss/giao-duc.rss",
-                    "rss",
-                    "Tin tức",
+                    "HCMUS - Thông tin chung",
+                    "https://hcmus.edu.vn/wp-json/wp/v2/posts?per_page=20",
+                    "json",
+                    "Thông báo",
                     "", "", "", "", "", 1, now_str,
                 ),
                 (
-                    "VnExpress - Số hóa",
-                    "https://vnexpress.net/rss/so-hoa.rss",
-                    "rss",
-                    "Công nghệ",
-                    "", "", "", "", "", 1, now_str,
-                ),
-                (
-                    "Nguồn mẫu - Khoa CNTT (FIT)",
-                    "https://example.edu.vn/fit-thong-bao",
+                    "Khoa CNTT (FIT - HCMUS)",
+                    "https://www.fit.hcmus.edu.vn/",
                     "html",
                     "Cơ hội",
-                    ".post-item", "h3 a", "h3 a", ".excerpt", ".date", 0, now_str,
+                    "article", ".post-header h6 a", ".post-header h6 a", "", ".post-footer .post-date", 1, now_str,
+                ),
+                (
+                    "Phòng Công tác Sinh viên (CTSV)",
+                    "https://ctsv.hcmus.edu.vn/api/news?limit=20",
+                    "json",
+                    "Thông báo",
+                    "", "", "", "", "", 1, now_str,
+                ),
+                (
+                    "Facebook - Khoa FIT",
+                    "https://rss.app/feeds/ZgteILmibZlNa0it.xml",
+                    "rss",
+                    "Sự kiện",
+                    "", "", "", "", "", 1, now_str,
+                ),
+                (
+                    "Facebook - Phòng CTSV (OSA)",
+                    "https://rss.app/feeds/iDNeHFjdjiciwZf9.xml",
+                    "rss",
+                    "Thông báo",
+                    "", "", "", "", "", 1, now_str,
+                ),
+                (
+                    "Facebook - Đoàn Khoa LCH CNTT",
+                    "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml",
+                    "rss",
+                    "Sự kiện",
+                    "", "", "", "", "", 1, now_str,
                 ),
             ]
             conn.executemany(
@@ -198,59 +263,6 @@ def init_db():
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 seed_sources,
-            )
-
-            sample_source_id = conn.execute(
-                "SELECT id FROM sources WHERE name = ?", ("Nguồn mẫu - Khoa CNTT (FIT)",)
-            ).fetchone()[0]
-            today = datetime.now()
-            tomorrow = (today + timedelta(days=1)).strftime("%Y-%m-%d")
-            in_5_days = (today + timedelta(days=5)).strftime("%Y-%m-%d")
-            in_12_days = (today + timedelta(days=12)).strftime("%Y-%m-%d")
-
-            seed_articles = [
-                (
-                    sample_source_id,
-                    "Nguồn mẫu - Khoa CNTT (FIT)",
-                    "Chương trình học bổng trao đổi quốc tế & Nghiên cứu khoa học 2027",
-                    "https://example.edu.vn/fit-thong-bao/hoc-bong-2027",
-                    "Thông báo tiếp nhận hồ sơ ứng tuyển chương trình học bổng và giao lưu nghiên cứu dành cho sinh viên. Vui lòng hoàn tất hồ sơ trực tuyến trước hạn.",
-                    "Học bổng",
-                    today.strftime("%Y-%m-%d %H:%M:%S"),
-                    tomorrow,
-                    0, 0, now_str,
-                ),
-                (
-                    sample_source_id,
-                    "Nguồn mẫu - Khoa CNTT (FIT)",
-                    "Tuyển dụng thực tập sinh & Chuyên viên phát triển phần mềm",
-                    "https://example.edu.vn/fit-thong-bao/tuyen-dung-chuyen-vien",
-                    "Cơ hội thực tập và làm việc thực tế với các dự án AI, Web và Hệ thống phân tán. Hỗ trợ xác nhận thực tập và phụ cấp hàng tháng.",
-                    "Cơ hội",
-                    today.strftime("%Y-%m-%d %H:%M:%S"),
-                    in_12_days,
-                    0, 0, now_str,
-                ),
-                (
-                    sample_source_id,
-                    "Nguồn mẫu - Khoa CNTT (FIT)",
-                    "Thông báo đăng ký tham dự Hội thảo công nghệ & Định hướng nghề nghiệp",
-                    "https://example.edu.vn/fit-thong-bao/hoi-thao-cong-nghe",
-                    "Hội thảo chia sẻ kinh nghiệm thực chiến từ các kỹ sư đầu ngành, kèm phần Q&A và nhận giấy chứng nhận tham gia.",
-                    "Sự kiện",
-                    (today - timedelta(days=1)).strftime("%Y-%m-%d %H:%M:%S"),
-                    in_5_days,
-                    0, 0, now_str,
-                ),
-            ]
-            conn.executemany(
-                """
-                INSERT OR IGNORE INTO articles (
-                    source_id, source_name, title, url, summary, category,
-                    published_at, deadline_at, is_saved, is_read, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                seed_articles,
             )
 
 
@@ -659,7 +671,7 @@ def insert_articles(source_id: int, source_name: str, items: list):
 
 
 def query_articles(
-    user_id=None, source_id=None, category=None, saved_only=False, q=None, limit=80, offset=0
+    user_id=None, source_id=None, category=None, channel=None, keywords=None, saved_only=False, q=None, limit=80, offset=0
 ):
     clauses = []
     params = []
@@ -669,6 +681,19 @@ def query_articles(
     if category and category != "all":
         clauses.append("a.category = ?")
         params.append(category)
+    if channel == "facebook":
+        clauses.append("(a.source_name LIKE 'Facebook%' OR a.url LIKE '%facebook.com%')")
+    elif channel == "web":
+        clauses.append("NOT (a.source_name LIKE 'Facebook%' OR a.url LIKE '%facebook.com%')")
+    if keywords:
+        kw_list = [k.strip() for k in keywords.split(",") if k.strip()]
+        if kw_list:
+            kw_clauses = []
+            for kw in kw_list:
+                kw_clauses.append("(a.title LIKE ? OR a.summary LIKE ? OR a.category LIKE ?)")
+                like_kw = f"%{kw}%"
+                params.extend([like_kw, like_kw, like_kw])
+            clauses.append(f"({' OR '.join(kw_clauses)})")
     if saved_only:
         if user_id:
             clauses.append("usa.article_id IS NOT NULL")
@@ -708,19 +733,39 @@ def query_articles(
         return [dict(r) for r in rows], total
 
 
-def get_upcoming_deadlines(days=14):
+def get_upcoming_deadlines(days=14, channel=None, keywords=None, source_id=None):
     today = datetime.now().strftime("%Y-%m-%d")
     until = (datetime.now() + timedelta(days=days)).strftime("%Y-%m-%d")
+    clauses = ["deadline_at != ''", "deadline_at >= ?", "deadline_at <= ?"]
+    params = [today, until]
+    if source_id:
+        clauses.append("source_id = ?")
+        params.append(int(source_id))
+    if channel == "facebook":
+        clauses.append("(source_name LIKE 'Facebook%' OR url LIKE '%facebook.com%')")
+    elif channel == "web":
+        clauses.append("NOT (source_name LIKE 'Facebook%' OR url LIKE '%facebook.com%')")
+    if keywords:
+        kw_list = [k.strip() for k in keywords.split(",") if k.strip()]
+        if kw_list:
+            kw_clauses = []
+            for kw in kw_list:
+                kw_clauses.append("(title LIKE ? OR summary LIKE ? OR category LIKE ?)")
+                like_kw = f"%{kw}%"
+                params.extend([like_kw, like_kw, like_kw])
+            clauses.append(f"({' OR '.join(kw_clauses)})")
+
+    where = " AND ".join(clauses)
     with get_db() as conn:
         rows = conn.execute(
-            """
+            f"""
             SELECT id, source_id, source_name, title, url, category, deadline_at
             FROM articles
-            WHERE deadline_at != '' AND deadline_at >= ? AND deadline_at <= ?
+            WHERE {where}
             ORDER BY deadline_at ASC, id DESC
             LIMIT 12
             """,
-            (today, until),
+            tuple(params),
         ).fetchall()
         return [dict(r) for r in rows]
 
@@ -843,3 +888,156 @@ def mark_user_notifications_read(user_id: int, notif_id=None):
                 "UPDATE notifications SET is_read = 1 WHERE user_id = ? AND is_read = 0",
                 (user_id,),
             )
+
+
+# ---------- Study Workspace (Curriculum, GPA, DRL) ----------
+
+def get_study_profile(user_id: int):
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT * FROM user_study_profiles WHERE user_id = ?", (user_id,)
+        ).fetchone()
+        return dict(row) if row else None
+
+
+def save_study_profile(user_id: int, program_id: str, class_code: str, cohort_year: int, current_semester: int, target_gpa: float):
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with get_db() as conn:
+        conn.execute(
+            """
+            INSERT INTO user_study_profiles (user_id, program_id, class_code, cohort_year, current_semester, target_gpa, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(user_id) DO UPDATE SET
+                program_id = excluded.program_id,
+                class_code = excluded.class_code,
+                cohort_year = excluded.cohort_year,
+                current_semester = excluded.current_semester,
+                target_gpa = excluded.target_gpa,
+                updated_at = excluded.updated_at
+            """,
+            (user_id, program_id, class_code, cohort_year, current_semester, target_gpa, now_str),
+        )
+
+
+def list_user_courses(user_id: int):
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT id, semester, code, name, credits, score, is_completed FROM user_courses "
+            "WHERE user_id = ? ORDER BY semester ASC, id ASC",
+            (user_id,),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def replace_user_courses(user_id: int, courses: list):
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with get_db() as conn:
+        conn.execute("DELETE FROM user_courses WHERE user_id = ?", (user_id,))
+        conn.executemany(
+            """
+            INSERT INTO user_courses (user_id, semester, code, name, credits, score, is_completed, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
+                (
+                    user_id,
+                    max(1, min(8, int(c.get("semester", 1)))),
+                    str(c.get("code", ""))[:24],
+                    str(c.get("name", ""))[:140],
+                    max(1, min(15, int(c.get("credits", 3)))),
+                    c.get("score"),
+                    1 if c.get("score") is not None else 0,
+                    now_str,
+                )
+                for c in courses
+            ],
+        )
+
+
+def add_user_course(user_id: int, semester: int, code: str, name: str, credits: int, score=None):
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with get_db() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO user_courses (user_id, semester, code, name, credits, score, is_completed, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (user_id, semester, code, name, credits, score, 1 if score is not None else 0, now_str),
+        )
+        return cur.lastrowid
+
+
+def update_user_course(user_id: int, course_id: int, score=None, credits=None, name=None, semester=None):
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT * FROM user_courses WHERE id = ? AND user_id = ?", (course_id, user_id)
+        ).fetchone()
+        if not row:
+            return False
+        new_score = score if score != "__KEEP__" else row["score"]
+        new_credits = credits if credits is not None else row["credits"]
+        new_name = name if name is not None else row["name"]
+        new_sem = semester if semester is not None else row["semester"]
+        conn.execute(
+            """
+            UPDATE user_courses SET semester = ?, name = ?, credits = ?, score = ?, is_completed = ?
+            WHERE id = ? AND user_id = ?
+            """,
+            (new_sem, new_name, new_credits, new_score, 1 if new_score is not None else 0, course_id, user_id),
+        )
+        return True
+
+
+def delete_user_course(user_id: int, course_id: int):
+    with get_db() as conn:
+        conn.execute("DELETE FROM user_courses WHERE id = ? AND user_id = ?", (course_id, user_id))
+
+
+def list_user_drl(user_id: int):
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT id, term_name, c1, c2, c3, c4, c5, total, rank_label, note, updated_at "
+            "FROM user_drl_records WHERE user_id = ? ORDER BY id DESC",
+            (user_id,),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def upsert_user_drl(user_id: int, term_name: str, c1: int, c2: int, c3: int, c4: int, c5: int, note: str = ""):
+    c1 = max(0, min(20, int(c1)))
+    c2 = max(0, min(25, int(c2)))
+    c3 = max(0, min(20, int(c3)))
+    c4 = max(0, min(25, int(c4)))
+    c5 = max(0, min(10, int(c5)))
+    total = min(100, c1 + c2 + c3 + c4 + c5)
+    if total >= 90:
+        rank = "Xuất sắc"
+    elif total >= 80:
+        rank = "Tốt"
+    elif total >= 65:
+        rank = "Khá"
+    elif total >= 50:
+        rank = "Trung bình"
+    elif total >= 35:
+        rank = "Yếu"
+    else:
+        rank = "Kém"
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with get_db() as conn:
+        conn.execute(
+            """
+            INSERT INTO user_drl_records (user_id, term_name, c1, c2, c3, c4, c5, total, rank_label, note, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(user_id, term_name) DO UPDATE SET
+                c1 = excluded.c1, c2 = excluded.c2, c3 = excluded.c3,
+                c4 = excluded.c4, c5 = excluded.c5, total = excluded.total,
+                rank_label = excluded.rank_label, note = excluded.note, updated_at = excluded.updated_at
+            """,
+            (user_id, term_name, c1, c2, c3, c4, c5, total, rank, note, now_str),
+        )
+    return {"term_name": term_name, "c1": c1, "c2": c2, "c3": c3, "c4": c4, "c5": c5, "total": total, "rank_label": rank}
+
+
+def delete_user_drl(user_id: int, record_id: int):
+    with get_db() as conn:
+        conn.execute("DELETE FROM user_drl_records WHERE id = ? AND user_id = ?", (record_id, user_id))

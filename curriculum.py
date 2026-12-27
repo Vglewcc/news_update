@@ -1,0 +1,589 @@
+import re
+from datetime import datetime
+
+import requests
+from bs4 import BeautifulSoup
+
+import security
+
+# Official HCMUS FIT K2026 Curricula (QĐ 3108 & 3109/QĐ-KHTN ngày 30/09/2026)
+CURRICULA = {
+    "fit-ttnt-2026": {
+        "id": "fit-ttnt-2026",
+        "name": "Trí tuệ nhân tạo (K2026 · 7480107)",
+        "faculty": "Khoa Công nghệ thông tin - HCMUS",
+        "total_credits": 138,
+        "official_url": "https://www.fit.hcmus.edu.vn/",
+        "semesters": {
+            1: [
+                {"code": "ADD00031", "name": "Anh văn 1 (không tính GPA)", "credits": 3},
+                {"code": "BAA00021", "name": "Thể dục 1 (không tính GPA)", "credits": 2},
+                {"code": "MTH00021", "name": "Vi tích phân 1 [BB]", "credits": 4},
+                {"code": "MTH00045", "name": "Toán rời rạc [BB]", "credits": 4},
+                {"code": "CSC00009", "name": "Giới thiệu ngành Trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "CSC10013", "name": "Cơ sở lập trình cho trí tuệ nhân tạo [BB]", "credits": 4},
+            ],
+            2: [
+                {"code": "BAA00022", "name": "Thể dục 2 (không tính GPA)", "credits": 2},
+                {"code": "ADD00032", "name": "Anh văn 2 (không tính GPA)", "credits": 3},
+                {"code": "BAA00004", "name": "Pháp luật đại cương [BB]", "credits": 3},
+                {"code": "MTH00022", "name": "Vi tích phân 2 [BB]", "credits": 4},
+                {"code": "MTH00035", "name": "Đại số tuyến tính [BB]", "credits": 4},
+                {"code": "CSC10004", "name": "Cấu trúc dữ liệu và giải thuật [BB]", "credits": 4},
+                {"code": "PHY00001", "name": "Vật lý đại cương 1 (Cơ - Nhiệt) [TC KHTN]", "credits": 3},
+                {"code": "PHY00081", "name": "Thực hành Vật lý đại cương [TC KHTN]", "credits": 2},
+            ],
+            3: [
+                {"code": "ADD00033", "name": "Anh văn 3 (không tính GPA)", "credits": 3},
+                {"code": "MTH00044", "name": "Xác suất thống kê [BB]", "credits": 4},
+                {"code": "MTH00050", "name": "Toán học tổ hợp [BB]", "credits": 4},
+                {"code": "CSC10003", "name": "Phương pháp lập trình hướng đối tượng [BB]", "credits": 4},
+                {"code": "CSC14003", "name": "Cơ sở trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "BAA00030", "name": "Giáo dục quốc phòng - An ninh (không tính GPA)", "credits": 4},
+            ],
+            4: [
+                {"code": "ADD00034", "name": "Anh văn 4 (không tính GPA)", "credits": 3},
+                {"code": "BAA00101", "name": "Triết học Mác - Lênin [BB]", "credits": 3},
+                {"code": "BAA00005", "name": "Kinh tế đại cương (hoặc Tâm lý / PPL sáng tạo) [TC]", "credits": 2},
+                {"code": "MTH00056", "name": "Phương pháp toán cho trí tuệ nhân tạo [TC Toán]", "credits": 4},
+                {"code": "CSC10015", "name": "Tư duy tính toán cho trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "CSC10006", "name": "Cơ sở dữ liệu [BB]", "credits": 4},
+                {"code": "CSC14005", "name": "Nhập môn học máy [TC ngành]", "credits": 4},
+            ],
+            5: [
+                {"code": "BAA00102", "name": "Kinh tế chính trị Mác - Lênin [BB]", "credits": 2},
+                {"code": "ENV00001", "name": "Môi trường đại cương (hoặc KHTĐ / Con người & MT) [TC]", "credits": 2},
+                {"code": "CSC10007", "name": "Hệ điều hành [BB]", "credits": 4},
+                {"code": "CSC10008", "name": "Mạng máy tính [BB]", "credits": 4},
+                {"code": "CSC14004", "name": "Khai thác dữ liệu và ứng dụng [TC ngành]", "credits": 4},
+                {"code": "CSC15006", "name": "Nhập môn xử lý ngôn ngữ tự nhiên [TC ngành]", "credits": 4},
+            ],
+            6: [
+                {"code": "BAA00103", "name": "Chủ nghĩa xã hội khoa học [BB]", "credits": 2},
+                {"code": "CSC10011", "name": "Công nghệ phần mềm cho hệ thống trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "CSC10009", "name": "Hệ thống máy tính [BB]", "credits": 2},
+                {"code": "CSC16004", "name": "Thị giác máy tính [TC ngành]", "credits": 4},
+                {"code": "CSC16109", "name": "Ứng dụng xử lý ảnh số và video số [TC]", "credits": 4},
+            ],
+            7: [
+                {"code": "BAA00104", "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]", "credits": 2},
+                {"code": "CSC18001", "name": "Nhập môn học sâu [TC ngành]", "credits": 4},
+                {"code": "CSC18002", "name": "Nhập môn Trí tuệ nhân tạo tạo sinh [TC ngành]", "credits": 4},
+                {"code": "CSC18101", "name": "Trí tuệ nhân tạo cho an ninh thông tin [TC]", "credits": 4},
+            ],
+            8: [
+                {"code": "BAA00003", "name": "Tư tưởng Hồ Chí Minh [BB]", "credits": 2},
+                {"code": "CSC18106", "name": "Mô hình ngôn ngữ lớn [TC]", "credits": 4},
+                {"code": "CSC10251", "name": "Khóa luận tốt nghiệp (hoặc Thực tập TN) [TC TN]", "credits": 10},
+            ],
+        },
+    },
+    "fit-cntn-2026": {
+        "id": "fit-cntn-2026",
+        "name": "Cử nhân Tài năng - CNTT (K2026 · QĐ 3109)",
+        "faculty": "Khoa Công nghệ thông tin - HCMUS",
+        "total_credits": 138,
+        "official_url": "https://www.fit.hcmus.edu.vn/",
+        "semesters": {
+            1: [
+                {"code": "BAA00021", "name": "Thể dục 1 (không tính GPA)", "credits": 2},
+                {"code": "ADD00031", "name": "Anh văn 1 (không tính GPA)", "credits": 3},
+                {"code": "MTH00021", "name": "Vi tích phân 1 [BB]", "credits": 4},
+                {"code": "MTH00045", "name": "Toán rời rạc [BB]", "credits": 4},
+                {"code": "CSC00004", "name": "Nhập môn công nghệ thông tin [BB]", "credits": 4},
+                {"code": "CSC10012", "name": "Cơ sở lập trình [BB]", "credits": 4},
+            ],
+            2: [
+                {"code": "BAA00022", "name": "Thể dục 2 (không tính GPA)", "credits": 2},
+                {"code": "ADD00032", "name": "Anh văn 2 (không tính GPA)", "credits": 3},
+                {"code": "BAA00004", "name": "Pháp luật đại cương [BB]", "credits": 3},
+                {"code": "MTH00022", "name": "Vi tích phân 2 [BB]", "credits": 4},
+                {"code": "MTH00035", "name": "Đại số tuyến tính [BB]", "credits": 4},
+                {"code": "CSC10004", "name": "Cấu trúc dữ liệu và giải thuật [BB]", "credits": 4},
+                {"code": "CSC10121", "name": "Kỹ năng mềm [TC CNTN]", "credits": 3},
+                {"code": "PHY00001", "name": "Vật lý đại cương 1 (hoặc Hóa/Sinh 6 TC) [TC KHTN]", "credits": 3},
+            ],
+            3: [
+                {"code": "ADD00033", "name": "Anh văn 3 (không tính GPA)", "credits": 3},
+                {"code": "MTH00044", "name": "Xác suất thống kê [BB]", "credits": 4},
+                {"code": "MTH00050", "name": "Toán học tổ hợp [BB]", "credits": 4},
+                {"code": "CSC10003", "name": "Phương pháp lập trình hướng đối tượng [BB]", "credits": 4},
+                {"code": "CSC10008", "name": "Mạng máy tính [BB]", "credits": 4},
+                {"code": "BAA00030", "name": "Giáo dục quốc phòng - An ninh (không tính GPA)", "credits": 4},
+            ],
+            4: [
+                {"code": "ADD00034", "name": "Anh văn 4 (không tính GPA)", "credits": 3},
+                {"code": "BAA00101", "name": "Triết học Mác - Lênin [BB]", "credits": 3},
+                {"code": "BAA00005", "name": "Kinh tế đại cương (hoặc Tâm lý / PPL sáng tạo) [TC]", "credits": 2},
+                {"code": "MTH00051", "name": "Toán ứng dụng và thống kê [TC Toán]", "credits": 4},
+                {"code": "CSC10014", "name": "Tư duy tính toán [BB]", "credits": 4},
+                {"code": "CSC10006", "name": "Cơ sở dữ liệu [BB]", "credits": 4},
+                {"code": "CSC10009", "name": "Hệ thống máy tính [BB]", "credits": 2},
+                {"code": "CSC14008", "name": "Phương pháp nghiên cứu khoa học [BB]", "credits": 4},
+            ],
+            5: [
+                {"code": "BAA00102", "name": "Kinh tế chính trị Mác - Lênin [BB]", "credits": 2},
+                {"code": "ENV00001", "name": "Môi trường đại cương [TC]", "credits": 2},
+                {"code": "CSC10007", "name": "Hệ điều hành [BB]", "credits": 4},
+                {"code": "CSC13002", "name": "Nhập môn công nghệ phần mềm [BB]", "credits": 4},
+                {"code": "CSC14003", "name": "Cơ sở trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "CSC10105", "name": "Nhập môn tư duy thuật toán [TC CNTN]", "credits": 4},
+            ],
+            6: [
+                {"code": "BAA00103", "name": "Chủ nghĩa xã hội khoa học [BB]", "credits": 2},
+                {"code": "CSC14007", "name": "Nhập môn phân tích độ phức tạp thuật toán [BB]", "credits": 4},
+                {"code": "CSC10106", "name": "Thuật toán tổ hợp và ứng dụng [TC CNTN]", "credits": 4},
+                {"code": "CSC14004", "name": "Khai thác dữ liệu và ứng dụng [TC ngành]", "credits": 4},
+            ],
+            7: [
+                {"code": "BAA00104", "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]", "credits": 2},
+                {"code": "CSC10107", "name": "Thực tập thực tế [TC CNTN]", "credits": 4},
+                {"code": "CSC13007", "name": "Phát triển game (hoặc HP tự chọn ngành) [TC]", "credits": 4},
+            ],
+            8: [
+                {"code": "BAA00003", "name": "Tư tưởng Hồ Chí Minh [BB]", "credits": 2},
+                {"code": "CSC10251", "name": "Khóa luận tốt nghiệp [BB]", "credits": 10},
+            ],
+        },
+    },
+    "fit-cntt-2026": {
+        "id": "fit-cntt-2026",
+        "name": "Công nghệ thông tin (K2026 · 7480201)",
+        "faculty": "Khoa Công nghệ thông tin - HCMUS",
+        "total_credits": 138,
+        "official_url": "https://www.fit.hcmus.edu.vn/",
+        "semesters": {
+            1: [
+                {"code": "BAA00021", "name": "Thể dục 1 (không tính GPA)", "credits": 2},
+                {"code": "ADD00031", "name": "Anh văn 1 (không tính GPA)", "credits": 3},
+                {"code": "MTH00021", "name": "Vi tích phân 1 [BB]", "credits": 4},
+                {"code": "MTH00045", "name": "Toán rời rạc [BB]", "credits": 4},
+                {"code": "CSC00004", "name": "Nhập môn công nghệ thông tin [BB]", "credits": 4},
+                {"code": "CSC10012", "name": "Cơ sở lập trình [BB]", "credits": 4},
+            ],
+            2: [
+                {"code": "BAA00022", "name": "Thể dục 2 (không tính GPA)", "credits": 2},
+                {"code": "ADD00032", "name": "Anh văn 2 (không tính GPA)", "credits": 3},
+                {"code": "BAA00004", "name": "Pháp luật đại cương [BB]", "credits": 3},
+                {"code": "MTH00022", "name": "Vi tích phân 2 [BB]", "credits": 4},
+                {"code": "MTH00035", "name": "Đại số tuyến tính [BB]", "credits": 4},
+                {"code": "CSC10004", "name": "Cấu trúc dữ liệu và giải thuật [BB]", "credits": 4},
+                {"code": "PHY00001", "name": "Vật lý đại cương 1 (hoặc Hóa/Sinh 6 TC) [TC KHTN]", "credits": 3},
+                {"code": "PHY00081", "name": "Thực hành Vật lý đại cương [TC KHTN]", "credits": 2},
+            ],
+            3: [
+                {"code": "ADD00033", "name": "Anh văn 3 (không tính GPA)", "credits": 3},
+                {"code": "MTH00044", "name": "Xác suất thống kê [BB]", "credits": 4},
+                {"code": "MTH00050", "name": "Toán học tổ hợp [BB]", "credits": 4},
+                {"code": "CSC10003", "name": "Phương pháp lập trình hướng đối tượng [BB]", "credits": 4},
+                {"code": "CSC10008", "name": "Mạng máy tính [BB]", "credits": 4},
+                {"code": "BAA00030", "name": "Giáo dục quốc phòng - An ninh (không tính GPA)", "credits": 4},
+            ],
+            4: [
+                {"code": "ADD00034", "name": "Anh văn 4 (không tính GPA)", "credits": 3},
+                {"code": "BAA00101", "name": "Triết học Mác - Lênin [BB]", "credits": 3},
+                {"code": "BAA00005", "name": "Kinh tế đại cương (hoặc Tâm lý / PPL sáng tạo) [TC]", "credits": 2},
+                {"code": "MTH00051", "name": "Toán ứng dụng và thống kê [TC Toán]", "credits": 4},
+                {"code": "CSC10014", "name": "Tư duy tính toán [BB]", "credits": 4},
+                {"code": "CSC10006", "name": "Cơ sở dữ liệu [BB]", "credits": 4},
+                {"code": "CSC10009", "name": "Hệ thống máy tính [BB]", "credits": 2},
+            ],
+            5: [
+                {"code": "BAA00102", "name": "Kinh tế chính trị Mác - Lênin [BB]", "credits": 2},
+                {"code": "ENV00001", "name": "Môi trường đại cương [TC]", "credits": 2},
+                {"code": "CSC10007", "name": "Hệ điều hành [BB]", "credits": 4},
+                {"code": "CSC13002", "name": "Nhập môn công nghệ phần mềm [BB]", "credits": 4},
+                {"code": "CSC14003", "name": "Cơ sở trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "CSC11004", "name": "Mạng máy tính nâng cao [TC chuyên ngành]", "credits": 4},
+            ],
+            6: [
+                {"code": "BAA00103", "name": "Chủ nghĩa xã hội khoa học [BB]", "credits": 2},
+                {"code": "CSC11006", "name": "Nhập môn điện toán đám mây [TC chuyên ngành]", "credits": 4},
+                {"code": "CSC11007", "name": "Nhập môn DevOps [TC chuyên ngành]", "credits": 4},
+                {"code": "CSC13008", "name": "Phát triển ứng dụng web [TC chuyên ngành]", "credits": 4},
+            ],
+            7: [
+                {"code": "BAA00104", "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]", "credits": 2},
+                {"code": "CSC11008", "name": "Nhập môn an toàn thông tin [TC chuyên ngành]", "credits": 4},
+                {"code": "CSC10102", "name": "Kiến tập nghề nghiệp [TC]", "credits": 2},
+                {"code": "CSC13009", "name": "Phát triển phần mềm cho thiết bị di động [TC]", "credits": 4},
+            ],
+            8: [
+                {"code": "BAA00003", "name": "Tư tưởng Hồ Chí Minh [BB]", "credits": 2},
+                {"code": "CSC10251", "name": "Khóa luận tốt nghiệp (hoặc Thực tập TN) [TC TN]", "credits": 10},
+            ],
+        },
+    },
+    "fit-khmt-2026": {
+        "id": "fit-khmt-2026",
+        "name": "Khoa học máy tính (K2026 · 7480101)",
+        "faculty": "Khoa Công nghệ thông tin - HCMUS",
+        "total_credits": 138,
+        "official_url": "https://www.fit.hcmus.edu.vn/",
+        "semesters": {
+            1: [
+                {"code": "BAA00021", "name": "Thể dục 1 (không tính GPA)", "credits": 2},
+                {"code": "ADD00031", "name": "Anh văn 1 (không tính GPA)", "credits": 3},
+                {"code": "MTH00021", "name": "Vi tích phân 1 [BB]", "credits": 4},
+                {"code": "MTH00045", "name": "Toán rời rạc [BB]", "credits": 4},
+                {"code": "CSC00004", "name": "Nhập môn công nghệ thông tin [BB]", "credits": 4},
+                {"code": "CSC10012", "name": "Cơ sở lập trình [BB]", "credits": 4},
+            ],
+            2: [
+                {"code": "BAA00022", "name": "Thể dục 2 (không tính GPA)", "credits": 2},
+                {"code": "ADD00032", "name": "Anh văn 2 (không tính GPA)", "credits": 3},
+                {"code": "BAA00004", "name": "Pháp luật đại cương [BB]", "credits": 3},
+                {"code": "MTH00022", "name": "Vi tích phân 2 [BB]", "credits": 4},
+                {"code": "MTH00035", "name": "Đại số tuyến tính [BB]", "credits": 4},
+                {"code": "CSC10004", "name": "Cấu trúc dữ liệu và giải thuật [BB]", "credits": 4},
+                {"code": "PHY00001", "name": "Vật lý đại cương 1 (hoặc Hóa/Sinh 6 TC) [TC KHTN]", "credits": 3},
+                {"code": "PHY00081", "name": "Thực hành Vật lý đại cương [TC KHTN]", "credits": 2},
+            ],
+            3: [
+                {"code": "ADD00033", "name": "Anh văn 3 (không tính GPA)", "credits": 3},
+                {"code": "MTH00044", "name": "Xác suất thống kê [BB]", "credits": 4},
+                {"code": "MTH00050", "name": "Toán học tổ hợp [BB]", "credits": 4},
+                {"code": "CSC10003", "name": "Phương pháp lập trình hướng đối tượng [BB]", "credits": 4},
+                {"code": "CSC10008", "name": "Mạng máy tính [BB]", "credits": 4},
+                {"code": "BAA00030", "name": "Giáo dục quốc phòng - An ninh (không tính GPA)", "credits": 4},
+            ],
+            4: [
+                {"code": "ADD00034", "name": "Anh văn 4 (không tính GPA)", "credits": 3},
+                {"code": "BAA00101", "name": "Triết học Mác - Lênin [BB]", "credits": 3},
+                {"code": "BAA00005", "name": "Kinh tế đại cương [TC]", "credits": 2},
+                {"code": "MTH00051", "name": "Toán ứng dụng và thống kê [TC Toán]", "credits": 4},
+                {"code": "CSC10014", "name": "Tư duy tính toán [BB]", "credits": 4},
+                {"code": "CSC10006", "name": "Cơ sở dữ liệu [BB]", "credits": 4},
+                {"code": "CSC10009", "name": "Hệ thống máy tính [BB]", "credits": 2},
+            ],
+            5: [
+                {"code": "BAA00102", "name": "Kinh tế chính trị Mác - Lênin [BB]", "credits": 2},
+                {"code": "ENV00001", "name": "Môi trường đại cương [TC]", "credits": 2},
+                {"code": "CSC10007", "name": "Hệ điều hành [BB]", "credits": 4},
+                {"code": "CSC13002", "name": "Nhập môn công nghệ phần mềm [BB]", "credits": 4},
+                {"code": "CSC14003", "name": "Cơ sở trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "CSC14005", "name": "Nhập môn học máy [TC chuyên ngành]", "credits": 4},
+            ],
+            6: [
+                {"code": "BAA00103", "name": "Chủ nghĩa xã hội khoa học [BB]", "credits": 2},
+                {"code": "CSC14004", "name": "Khai thác dữ liệu và ứng dụng [TC chuyên ngành]", "credits": 4},
+                {"code": "CSC14007", "name": "Nhập môn phân tích độ phức tạp thuật toán [TC]", "credits": 4},
+                {"code": "CSC14118", "name": "Nhập môn dữ liệu lớn [TC]", "credits": 4},
+            ],
+            7: [
+                {"code": "BAA00104", "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]", "credits": 2},
+                {"code": "CSC14008", "name": "Phương pháp nghiên cứu khoa học [TC]", "credits": 4},
+                {"code": "CSC14120", "name": "Lập trình song song [TC]", "credits": 4},
+                {"code": "CSC15006", "name": "Nhập môn xử lý ngôn ngữ tự nhiên [TC]", "credits": 4},
+            ],
+            8: [
+                {"code": "BAA00003", "name": "Tư tưởng Hồ Chí Minh [BB]", "credits": 2},
+                {"code": "CSC10251", "name": "Khóa luận tốt nghiệp (hoặc Thực tập TN) [TC TN]", "credits": 10},
+            ],
+        },
+    },
+    "fit-ktpm-2026": {
+        "id": "fit-ktpm-2026",
+        "name": "Kỹ thuật phần mềm (K2026 · 7480103)",
+        "faculty": "Khoa Công nghệ thông tin - HCMUS",
+        "total_credits": 138,
+        "official_url": "https://www.fit.hcmus.edu.vn/",
+        "semesters": {
+            1: [
+                {"code": "BAA00021", "name": "Thể dục 1 (không tính GPA)", "credits": 2},
+                {"code": "ADD00031", "name": "Anh văn 1 (không tính GPA)", "credits": 3},
+                {"code": "MTH00021", "name": "Vi tích phân 1 [BB]", "credits": 4},
+                {"code": "MTH00045", "name": "Toán rời rạc [BB]", "credits": 4},
+                {"code": "CSC00004", "name": "Nhập môn công nghệ thông tin [BB]", "credits": 4},
+                {"code": "CSC10012", "name": "Cơ sở lập trình [BB]", "credits": 4},
+            ],
+            2: [
+                {"code": "BAA00022", "name": "Thể dục 2 (không tính GPA)", "credits": 2},
+                {"code": "ADD00032", "name": "Anh văn 2 (không tính GPA)", "credits": 3},
+                {"code": "BAA00004", "name": "Pháp luật đại cương [BB]", "credits": 3},
+                {"code": "MTH00022", "name": "Vi tích phân 2 [BB]", "credits": 4},
+                {"code": "MTH00035", "name": "Đại số tuyến tính [BB]", "credits": 4},
+                {"code": "CSC10004", "name": "Cấu trúc dữ liệu và giải thuật [BB]", "credits": 4},
+                {"code": "PHY00001", "name": "Vật lý đại cương 1 (hoặc Hóa/Sinh 6 TC) [TC KHTN]", "credits": 3},
+                {"code": "PHY00081", "name": "Thực hành Vật lý đại cương [TC KHTN]", "credits": 2},
+            ],
+            3: [
+                {"code": "ADD00033", "name": "Anh văn 3 (không tính GPA)", "credits": 3},
+                {"code": "MTH00044", "name": "Xác suất thống kê [BB]", "credits": 4},
+                {"code": "MTH00050", "name": "Toán học tổ hợp [BB]", "credits": 4},
+                {"code": "CSC10003", "name": "Phương pháp lập trình hướng đối tượng [BB]", "credits": 4},
+                {"code": "CSC10008", "name": "Mạng máy tính [BB]", "credits": 4},
+                {"code": "BAA00030", "name": "Giáo dục quốc phòng - An ninh (không tính GPA)", "credits": 4},
+            ],
+            4: [
+                {"code": "ADD00034", "name": "Anh văn 4 (không tính GPA)", "credits": 3},
+                {"code": "BAA00101", "name": "Triết học Mác - Lênin [BB]", "credits": 3},
+                {"code": "BAA00005", "name": "Kinh tế đại cương [TC]", "credits": 2},
+                {"code": "MTH00051", "name": "Toán ứng dụng và thống kê [TC Toán]", "credits": 4},
+                {"code": "CSC10014", "name": "Tư duy tính toán [BB]", "credits": 4},
+                {"code": "CSC10006", "name": "Cơ sở dữ liệu [BB]", "credits": 4},
+                {"code": "CSC10009", "name": "Hệ thống máy tính [BB]", "credits": 2},
+            ],
+            5: [
+                {"code": "BAA00102", "name": "Kinh tế chính trị Mác - Lênin [BB]", "credits": 2},
+                {"code": "ENV00001", "name": "Môi trường đại cương [TC]", "credits": 2},
+                {"code": "CSC10007", "name": "Hệ điều hành [BB]", "credits": 4},
+                {"code": "CSC13002", "name": "Nhập môn công nghệ phần mềm [BB]", "credits": 4},
+                {"code": "CSC14003", "name": "Cơ sở trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "CSC13008", "name": "Phát triển ứng dụng web [TC ngành]", "credits": 4},
+            ],
+            6: [
+                {"code": "BAA00103", "name": "Chủ nghĩa xã hội khoa học [BB]", "credits": 2},
+                {"code": "CSC13003", "name": "Kiểm thử phần mềm [TC ngành]", "credits": 4},
+                {"code": "CSC13005", "name": "Phân tích và quản lý yêu cầu phần mềm [TC ngành]", "credits": 4},
+                {"code": "CSC13010", "name": "Thiết kế phần mềm [TC ngành]", "credits": 4},
+                {"code": "CSC13009", "name": "Phát triển phần mềm cho thiết bị di động [TC]", "credits": 4},
+            ],
+            7: [
+                {"code": "BAA00104", "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]", "credits": 2},
+                {"code": "CSC13006", "name": "Quản lý dự án phần mềm [TC ngành]", "credits": 4},
+                {"code": "CSC13106", "name": "Kiến trúc phần mềm [TC]", "credits": 4},
+                {"code": "CSC13124", "name": "Phát triển hệ thống tác tử Trí tuệ nhân tạo [TC]", "credits": 4},
+            ],
+            8: [
+                {"code": "BAA00003", "name": "Tư tưởng Hồ Chí Minh [BB]", "credits": 2},
+                {"code": "CSC10251", "name": "Khóa luận tốt nghiệp (hoặc Thực tập TN) [TC TN]", "credits": 10},
+            ],
+        },
+    },
+    "fit-httt-2026": {
+        "id": "fit-httt-2026",
+        "name": "Hệ thống thông tin (K2026 · 7480104)",
+        "faculty": "Khoa Công nghệ thông tin - HCMUS",
+        "total_credits": 138,
+        "official_url": "https://www.fit.hcmus.edu.vn/",
+        "semesters": {
+            1: [
+                {"code": "BAA00021", "name": "Thể dục 1 (không tính GPA)", "credits": 2},
+                {"code": "ADD00031", "name": "Anh văn 1 (không tính GPA)", "credits": 3},
+                {"code": "MTH00021", "name": "Vi tích phân 1 [BB]", "credits": 4},
+                {"code": "MTH00045", "name": "Toán rời rạc [BB]", "credits": 4},
+                {"code": "CSC00004", "name": "Nhập môn công nghệ thông tin [BB]", "credits": 4},
+                {"code": "CSC10012", "name": "Cơ sở lập trình [BB]", "credits": 4},
+            ],
+            2: [
+                {"code": "BAA00022", "name": "Thể dục 2 (không tính GPA)", "credits": 2},
+                {"code": "ADD00032", "name": "Anh văn 2 (không tính GPA)", "credits": 3},
+                {"code": "BAA00004", "name": "Pháp luật đại cương [BB]", "credits": 3},
+                {"code": "MTH00022", "name": "Vi tích phân 2 [BB]", "credits": 4},
+                {"code": "MTH00035", "name": "Đại số tuyến tính [BB]", "credits": 4},
+                {"code": "CSC10004", "name": "Cấu trúc dữ liệu và giải thuật [BB]", "credits": 4},
+                {"code": "PHY00001", "name": "Vật lý đại cương 1 (hoặc Hóa/Sinh 6 TC) [TC KHTN]", "credits": 3},
+                {"code": "PHY00081", "name": "Thực hành Vật lý đại cương [TC KHTN]", "credits": 2},
+            ],
+            3: [
+                {"code": "ADD00033", "name": "Anh văn 3 (không tính GPA)", "credits": 3},
+                {"code": "MTH00044", "name": "Xác suất thống kê [BB]", "credits": 4},
+                {"code": "MTH00050", "name": "Toán học tổ hợp [BB]", "credits": 4},
+                {"code": "CSC10003", "name": "Phương pháp lập trình hướng đối tượng [BB]", "credits": 4},
+                {"code": "CSC10008", "name": "Mạng máy tính [BB]", "credits": 4},
+                {"code": "BAA00030", "name": "Giáo dục quốc phòng - An ninh (không tính GPA)", "credits": 4},
+            ],
+            4: [
+                {"code": "ADD00034", "name": "Anh văn 4 (không tính GPA)", "credits": 3},
+                {"code": "BAA00101", "name": "Triết học Mác - Lênin [BB]", "credits": 3},
+                {"code": "BAA00005", "name": "Kinh tế đại cương [TC]", "credits": 2},
+                {"code": "MTH00051", "name": "Toán ứng dụng và thống kê [TC Toán]", "credits": 4},
+                {"code": "CSC10014", "name": "Tư duy tính toán [BB]", "credits": 4},
+                {"code": "CSC10006", "name": "Cơ sở dữ liệu [BB]", "credits": 4},
+                {"code": "CSC10009", "name": "Hệ thống máy tính [BB]", "credits": 2},
+            ],
+            5: [
+                {"code": "BAA00102", "name": "Kinh tế chính trị Mác - Lênin [BB]", "credits": 2},
+                {"code": "ENV00001", "name": "Môi trường đại cương [TC]", "credits": 2},
+                {"code": "CSC10007", "name": "Hệ điều hành [BB]", "credits": 4},
+                {"code": "CSC13002", "name": "Nhập môn công nghệ phần mềm [BB]", "credits": 4},
+                {"code": "CSC14003", "name": "Cơ sở trí tuệ nhân tạo [BB]", "credits": 4},
+                {"code": "CSC12002", "name": "Cơ sở dữ liệu nâng cao [TC ngành]", "credits": 4},
+            ],
+            6: [
+                {"code": "BAA00103", "name": "Chủ nghĩa xã hội khoa học [BB]", "credits": 2},
+                {"code": "CSC12001", "name": "An toàn và bảo mật dữ liệu trong hệ thống thông tin [TC ngành]", "credits": 4},
+                {"code": "CSC12003", "name": "Hệ quản trị cơ sở dữ liệu [TC ngành]", "credits": 4},
+                {"code": "CSC12004", "name": "Phân tích thiết kế hệ thống thông tin [TC ngành]", "credits": 4},
+            ],
+            7: [
+                {"code": "BAA00104", "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]", "credits": 2},
+                {"code": "CSC12005", "name": "Phát triển ứng dụng hệ thống thông tin hiện đại [TC ngành]", "credits": 4},
+                {"code": "CSC12107", "name": "Hệ thống thông tin phục vụ trí tuệ kinh doanh [TC]", "credits": 4},
+                {"code": "CSC12111", "name": "Quản trị cơ sở dữ liệu hiện đại [TC]", "credits": 4},
+            ],
+            8: [
+                {"code": "BAA00003", "name": "Tư tưởng Hồ Chí Minh [BB]", "credits": 2},
+                {"code": "CSC10251", "name": "Khóa luận tốt nghiệp (hoặc Thực tập TN) [TC TN]", "credits": 10},
+            ],
+        },
+    },
+}
+
+NON_GPA_CODES = {"ADD00031", "ADD00032", "ADD00033", "ADD00034", "BAA00021", "BAA00022", "BAA00030"}
+
+DRL_CRITERIA = [
+    {
+        "key": "c1",
+        "title": "1. Ý thức tham gia học tập",
+        "max": 20,
+        "hint": "Đi học đầy đủ, kết quả học tập, nghiên cứu khoa học, thi Olympic/học thuật.",
+    },
+    {
+        "key": "c2",
+        "title": "2. Ý thức chấp hành nội quy, quy chế nhà trường",
+        "max": 25,
+        "hint": "Chấp hành nội quy thi cử, đóng học phí/BHYT đúng hạn, không vi phạm quy chế.",
+    },
+    {
+        "key": "c3",
+        "title": "3. Tham gia hoạt động chính trị, xã hội, văn hóa, thể thao",
+        "max": 20,
+        "hint": "Xuân tình nguyện, Mùa hè xanh, hội thảo khoa/trường, CLB, thể thao.",
+    },
+    {
+        "key": "c4",
+        "title": "4. Ý thức công dân trong quan hệ cộng đồng",
+        "max": 25,
+        "hint": "Chấp hành pháp luật, tuyên truyền tích cực, hoạt động thiện nguyện/hiến máu.",
+    },
+    {
+        "key": "c5",
+        "title": "5. Công tác cán bộ lớp, Đoàn - Hội hoặc thành tích đặc biệt",
+        "max": 10,
+        "hint": "Ban cán sự lớp, BCH Đoàn/Hội, giải thưởng cấp trường/thành phố/quốc gia.",
+    },
+]
+
+
+def detect_current_semester(class_code: str = "", cohort_year: int = 0) -> dict:
+    """
+    Auto-detect current academic term (HK1..HK8) from class code like '26TTNT1', '26CNT1', '24CTT1'
+    or explicit admission year (e.g., 2026).
+    """
+    now = datetime.now()
+    year_in = int(cohort_year) if cohort_year else 0
+    if not year_in and class_code:
+        m = re.search(r"(?:20)?(2[0-9]|1[8-9])", class_code.strip())
+        if m:
+            y = int(m.group(1))
+            year_in = 2000 + y if y < 100 else y
+
+    if not year_in:
+        year_in = now.year
+
+    if now.month >= 9:
+        acad_start = now.year
+        term_in_year = 1
+        acad_label = f"HK1 ({acad_start}-{acad_start + 1})"
+    elif now.month <= 1:
+        acad_start = now.year - 1
+        term_in_year = 1
+        acad_label = f"HK1 ({acad_start}-{acad_start + 1})"
+    elif now.month <= 6:
+        acad_start = now.year - 1
+        term_in_year = 2
+        acad_label = f"HK2 ({acad_start}-{acad_start + 1})"
+    else:
+        acad_start = now.year - 1
+        term_in_year = 2
+        acad_label = f"HK Hè ({acad_start}-{acad_start + 1})"
+
+    study_year = max(1, min(4, acad_start - year_in + 1))
+    sem_num = max(1, min(8, (study_year - 1) * 2 + term_in_year))
+    return {
+        "cohort_year": year_in,
+        "semester_number": sem_num,
+        "academic_term": acad_label,
+    }
+
+
+def list_curricula_summary():
+    return [
+        {
+            "id": c["id"],
+            "name": c["name"],
+            "faculty": c["faculty"],
+            "total_credits": c["total_credits"],
+            "official_url": c["official_url"],
+        }
+        for c in CURRICULA.values()
+    ]
+
+
+def get_curriculum(program_id: str):
+    return CURRICULA.get(program_id) or CURRICULA["fit-ttnt-2026"]
+
+
+def import_curriculum_from_url(url: str) -> list:
+    """Safely fetch a university curriculum page (with SSRF protection) and parse course rows."""
+    ok, clean_url = security.validate_safe_url(url, resolve_dns=True)
+    if not ok:
+        raise ValueError(clean_url)
+
+    resp = requests.get(
+        clean_url,
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) NewsHubStudy/1.0"},
+        timeout=12,
+        allow_redirects=True,
+    )
+    ok_final, err_final = security.validate_safe_url(resp.url, resolve_dns=True)
+    if not ok_final:
+        raise ValueError(err_final)
+    resp.raise_for_status()
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    code_re = re.compile(r"\b([A-Z]{2,4}\d{4,6})\b")
+    courses = []
+    seen = set()
+    current_sem = 1
+
+    for tr in soup.find_all("tr"):
+        row_text = " ".join(tr.get_text(" ", strip=True).split())
+        sem_m = re.search(r"học\s*kỳ\s*(\d)|hk\s*(\d)", row_text, re.I)
+        if sem_m:
+            val = int(sem_m.group(1) or sem_m.group(2))
+            if 1 <= val <= 8:
+                current_sem = val
+
+        cells = [" ".join(td.get_text(" ", strip=True).split()) for td in tr.find_all(["td", "th"])]
+        if len(cells) < 2:
+            continue
+        code_match = None
+        code_idx = -1
+        for idx, c in enumerate(cells):
+            m = code_re.search(c)
+            if m:
+                code_match = m.group(1)
+                code_idx = idx
+                break
+        if not code_match or code_match in seen:
+            continue
+
+        name = ""
+        credits = 3
+        for idx, c in enumerate(cells):
+            if idx == code_idx:
+                continue
+            if re.fullmatch(r"\d{1,2}", c):
+                v = int(c)
+                if 1 <= v <= 12:
+                    credits = v
+            elif len(c) > len(name) and len(c) >= 4:
+                name = c[:120]
+
+        if name:
+            seen.add(code_match)
+            courses.append(
+                {
+                    "semester": current_sem,
+                    "code": code_match,
+                    "name": name,
+                    "credits": credits,
+                }
+            )
+        if len(courses) >= 80:
+            break
+
+    return courses

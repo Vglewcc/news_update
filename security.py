@@ -152,14 +152,10 @@ def validate_safe_url(url: str, resolve_dns: bool = True) -> tuple[bool, str]:
     def _is_forbidden_ip(ip_str: str) -> bool:
         try:
             ip_obj = ipaddress.ip_address(ip_str)
-            return (
-                ip_obj.is_private
-                or ip_obj.is_loopback
-                or ip_obj.is_link_local
-                or ip_obj.is_multicast
-                or ip_obj.is_reserved
-                or ip_obj.is_unspecified
-            )
+            if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj in ipaddress.ip_network("64:ff9b::/96"):
+                embedded_v4 = ipaddress.IPv4Address(int(ip_obj) & 0xFFFFFFFF)
+                return not embedded_v4.is_global
+            return not ip_obj.is_global
         except ValueError:
             return False
 

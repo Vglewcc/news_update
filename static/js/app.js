@@ -5,8 +5,10 @@ const state = {
   sources: [],
   filterSource: "all",
   filterCategory: "all",
+  filterChannel: "all",
   filterSaved: false,
   filterSearch: "",
+  viewMode: localStorage.getItem("newshub_view") || "grid",
   deferredPwaPrompt: null,
   sse: null,
 };
@@ -43,6 +45,69 @@ function showToast(message, isError = false) {
   setTimeout(() => el.remove(), 4500);
 }
 
+function playPopupChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    [660, 880].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+      gain.gain.setValueAtTime(0.06, now + idx * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.11);
+      osc.stop(now + idx * 0.11 + 0.23);
+    });
+  } catch (_) {}
+}
+
+function detectChannelTag(sourceName) {
+  const s = String(sourceName || "").toLowerCase();
+  if (s.includes("facebook")) return "Facebook";
+  if (s.includes("mail") || s.includes("outlook") || s.includes("gmail")) return "Mail";
+  return "Khoa / Trường";
+}
+
+function showNotificationPopup({ title, body = "", url = "/", sourceName = "NewsHub", channelTag = "", urgent = false, extraCount = 0 }) {
+  const stack = $("popupStack");
+  if (!stack) return;
+  const tag = channelTag || detectChannelTag(sourceName);
+  const card = document.createElement("div");
+  card.className = `notif-popup ${urgent ? "urgent" : ""}`;
+  const extraText = extraCount > 0 ? ` (+${extraCount} tin mới khác)` : "";
+  card.innerHTML = `
+    <div class="notif-popup-head">
+      <div class="notif-popup-badges">
+        <span class="popup-channel-tag">${escapeHtml(tag)}</span>
+        <span class="popup-source-tag">${escapeHtml(sourceName)}</span>
+      </div>
+      <button class="popup-close-btn" aria-label="Đóng">✕</button>
+    </div>
+    <a class="notif-popup-title" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">
+      ${escapeHtml(title)}${escapeHtml(extraText)}
+    </a>
+    ${body ? `<p class="notif-popup-body">${escapeHtml(body)}</p>` : ""}
+    <div class="notif-popup-actions">
+      <a class="action-chip primary-chip" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">Xem ngay ↗</a>
+      <span class="muted-text" style="font-size:11.5px;">Vừa xong</span>
+    </div>
+  `;
+  card.querySelector(".popup-close-btn").addEventListener("click", () => card.remove());
+  stack.prepend(card);
+  while (stack.children.length > 4) {
+    stack.lastElementChild.remove();
+  }
+  playPopupChime();
+  setTimeout(() => {
+    if (card.parentNode) card.remove();
+  }, 12000);
+}
+
 function formatDateTimeVN(str) {
   if (!str) return "Chưa có";
   const d = new Date(str.replace(" ", "T"));
@@ -67,16 +132,59 @@ function formatShortDate(yyyyMmDd) {
   return `${parts[2]}/${parts[1]}`;
 }
 
+function formatDateBanner(str) {
+  if (!str) return { dateText: "Chưa rõ ngày", relText: "" };
+  const d = new Date(str.replace(" ", "T"));
+  if (isNaN(d.getTime())) return { dateText: str, relText: "" };
+  const pad = (n) => String(n).padStart(2, "0");
+  const dateText = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const dayOnly = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const diff = Math.round((today - dayOnly) / (1000 * 60 * 60 * 24));
+  let relText = "";
+  if (diff === 0) relText = "Hôm nay";
+  else if (diff === 1) relText = "Hôm qua";
+  else if (diff > 1 && diff <= 14) relText = `${diff} ngày trước`;
+  return { dateText, relText };
+}
+
+function formatFullDateVN(yyyyMmDd) {
+  if (!yyyyMmDd) return "";
+  const parts = yyyyMmDd.split("-");
+  if (parts.length !== 3) return yyyyMmDd;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function isRegistrationActivity(art) {
+  const txt = `${art.title || ""} ${art.summary || ""} ${art.category || ""}`.toLowerCase();
+  return [
+    "đăng ký",
+    "mở đơn",
+    "đóng đơn",
+    "nộp hồ sơ",
+    "ứng tuyển",
+    "tuyển dụng",
+    "học bổng",
+    "khảo sát",
+    "nộp báo cáo",
+    "gia hạn",
+    "đội hình",
+    "xét duyệt",
+  ].some((kw) => txt.includes(kw));
+}
+
 function getDeadlineCountdown(yyyyMmDd) {
-  if (!yyyyMmDd) return { text: "", urgent: false };
+  if (!yyyyMmDd) return { text: "", urgent: false, expired: false };
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const target = new Date(`${yyyyMmDd}T00:00:00`);
   const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-  if (diffDays <= 0) return { text: "Hạn hôm nay", urgent: true };
-  if (diffDays === 1) return { text: "Hạn ngày mai", urgent: true };
-  if (diffDays <= 3) return { text: `Còn ${diffDays} ngày`, urgent: true };
-  return { text: `Còn ${diffDays} ngày`, urgent: false };
+  if (diffDays < 0) return { text: "Đã hết hạn", urgent: false, expired: true };
+  if (diffDays === 0) return { text: "Hạn hôm nay", urgent: true, expired: false };
+  if (diffDays === 1) return { text: "Hạn ngày mai", urgent: true, expired: false };
+  if (diffDays <= 3) return { text: `Còn ${diffDays} ngày`, urgent: true, expired: false };
+  return { text: `Còn ${diffDays} ngày`, urgent: false, expired: false };
 }
 
 async function api(url, options = {}) {
@@ -194,7 +302,7 @@ async function handleLogout() {
   showToast("Đã đăng xuất an toàn.");
 }
 
-// ---------- Tabs & Theme ----------
+// ---------- Tabs ----------
 function switchTab(tabName) {
   document.querySelectorAll(".nav-tab[data-tab]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
@@ -207,27 +315,12 @@ function switchTab(tabName) {
   if (tabName === "feed") loadFeed();
 }
 
-function initTheme() {
-  const saved = localStorage.getItem("newshub_theme");
-  const isDark = saved === "dark";
-  document.body.classList.toggle("dark", isDark);
-  $("iconMoon").classList.toggle("hidden", isDark);
-  $("iconSun").classList.toggle("hidden", !isDark);
-}
-
-function toggleTheme() {
-  const isDark = !document.body.classList.contains("dark");
-  document.body.classList.toggle("dark", isDark);
-  localStorage.setItem("newshub_theme", isDark ? "dark" : "light");
-  $("iconMoon").classList.toggle("hidden", isDark);
-  $("iconSun").classList.toggle("hidden", !isDark);
-}
-
 // ---------- Feed Loading & Rendering ----------
 async function loadFeed() {
   const params = new URLSearchParams();
   if (state.filterSource !== "all") params.set("source_id", state.filterSource);
   if (state.filterCategory !== "all") params.set("category", state.filterCategory);
+  if (state.filterChannel !== "all") params.set("channel", state.filterChannel);
   if (state.filterSaved) params.set("saved", "1");
   if (state.filterSearch) params.set("q", state.filterSearch);
 
@@ -236,6 +329,7 @@ async function loadFeed() {
     renderCrawlStatus(data.crawl_status);
     renderCategories(data.categories);
     renderDeadlines(data.deadlines);
+    renderMailBanner(data.mail_summary);
     renderArticles(data.articles, data.total);
     renderStats(data.stats);
   } catch (err) {
@@ -264,12 +358,74 @@ function renderCategories(categories) {
   }
 }
 
+function renderMailBanner(mailSummary) {
+  const banner = $("mailChannelBanner");
+  if (state.filterChannel !== "mail") {
+    banner.classList.add("hidden");
+    return;
+  }
+  banner.classList.remove("hidden");
+  if (!state.user) {
+    banner.innerHTML = `
+      <div>
+        <b>Nhận thông báo qua Outlook / Gmail:</b> Đăng nhập tài khoản để bật gửi bản tin tự động về hộp thư cá nhân của bạn.
+      </div>
+      <button class="pill-btn primary-btn" id="btnBannerLogin">Đăng nhập ngay</button>
+    `;
+    $("btnBannerLogin").addEventListener("click", () => openAuthModal("login"));
+    return;
+  }
+  const on = mailSummary && mailSummary.notify_email;
+  const prov = ((mailSummary && mailSummary.email_provider) || "outlook").toUpperCase();
+  const to = (mailSummary && mailSummary.recipient_email) || state.user.email;
+  const kw = mailSummary && mailSummary.notify_keywords;
+  banner.innerHTML = `
+    <div>
+      <b>Kênh Email (${escapeHtml(prov)}):</b>
+      <span class="status-tag ${on ? "on" : ""}" style="margin:0 6px;">${on ? "Đang bật" : "Chưa bật"}</span>
+      Hộp thư nhận: <b>${escapeHtml(to)}</b>
+      ${kw ? ` · Lọc từ khóa: <i>${escapeHtml(kw)}</i>` : " · Nhận tất cả tin mới"}
+    </div>
+    <button class="pill-btn primary-soft-btn" id="btnBannerMailConfig">Cấu hình Outlook / Gmail →</button>
+  `;
+  $("btnBannerMailConfig").addEventListener("click", () => switchTab("settings"));
+}
+
 function renderDeadlines(deadlines) {
   const card = $("deadlinesCard");
   const list = $("deadlinesList");
+  const channelLabels = {
+    all: "Tất cả",
+    web: "Khoa / Trường",
+    facebook: "Facebook",
+    mail: "Mail",
+  };
+  const sub = card.querySelector(".deadlines-header .muted-text");
+  if (sub) {
+    sub.textContent = `Trong 14 ngày tới · ${channelLabels[state.filterChannel] || "Tất cả"}`;
+  }
   if (!deadlines || deadlines.length === 0) {
     card.classList.add("hidden");
     return;
+  }
+  // Pop up urgent deadline alert (due today or tomorrow) once per browser session
+  if (!sessionStorage.getItem("newshub_deadline_popup_shown")) {
+    const urgentItem = deadlines.find((d) => {
+      const c = getDeadlineCountdown(d.deadline_at);
+      return c.text === "Hạn hôm nay" || c.text === "Hạn ngày mai";
+    });
+    if (urgentItem) {
+      sessionStorage.setItem("newshub_deadline_popup_shown", "1");
+      const c = getDeadlineCountdown(urgentItem.deadline_at);
+      showNotificationPopup({
+        title: `${c.text}: ${urgentItem.title}`,
+        body: `Hạn chót ${formatFullDateVN(urgentItem.deadline_at)} · Đừng bỏ lỡ thông báo đăng ký này.`,
+        url: urgentItem.url,
+        sourceName: urgentItem.source_name,
+        channelTag: "Sắp hết hạn",
+        urgent: true,
+      });
+    }
   }
   card.classList.remove("hidden");
   list.innerHTML = deadlines
@@ -294,8 +450,17 @@ function renderArticles(articles, total) {
   $("feedCountLabel").textContent = `${total} tin`;
   const list = $("articlesList");
   if (!articles || articles.length === 0) {
+    if (state.filterChannel === "mail") {
+      list.innerHTML = `
+        <div class="card empty-box" style="grid-column:1/-1;">
+          <b>Chưa có tin trong kênh Thông báo Mail.</b><br/>
+          Hãy đăng nhập và bật tính năng <b>Gửi Email (Outlook / Gmail)</b> trong mục Cài đặt để nhận &amp; theo dõi tin gửi về hộp thư cá nhân.
+        </div>
+      `;
+      return;
+    }
     list.innerHTML = `
-      <div class="card empty-box">
+      <div class="card empty-box" style="grid-column:1/-1;">
         Chưa có tin tức nào phù hợp với bộ lọc hiện tại.
       </div>
     `;
@@ -304,53 +469,86 @@ function renderArticles(articles, total) {
 
   list.innerHTML = articles
     .map((art) => {
-      const dm = formatDayMonth(art.published_at);
-      const deadlineShort = formatShortDate(art.deadline_at);
+      const dbadge = formatDateBanner(art.published_at);
+      const deadlineFull = formatFullDateVN(art.deadline_at);
+      const cd = getDeadlineCountdown(art.deadline_at);
+      const isReg = isRegistrationActivity(art);
       const savedClass = art.is_saved ? "saved" : "";
       const bookmarkFill = art.is_saved ? "currentColor" : "none";
 
+      let deadlineStripHtml = "";
+      if (deadlineFull) {
+        const stripClass = cd.expired ? "expired" : cd.urgent ? "urgent" : "";
+        deadlineStripHtml = `
+          <div class="deadline-strip ${stripClass}">
+            <div class="deadline-strip-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>Hạn thông báo: <b>${escapeHtml(deadlineFull)}</b></span>
+              <span class="deadline-strip-pill">${escapeHtml(cd.text)}</span>
+            </div>
+            ${
+              !cd.expired
+                ? `<a class="link-btn" style="padding:0;font-size:12px;" href="/api/articles/${art.id}/reminder.ics">+ Nhắc lịch</a>`
+                : ""
+            }
+          </div>
+        `;
+      } else if (isReg) {
+        deadlineStripHtml = `
+          <div class="deadline-strip info">
+            <div class="deadline-strip-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Hoạt động đăng ký · Xem thời hạn chi tiết trong bài viết</span>
+            </div>
+          </div>
+        `;
+      }
+
       return `
         <article class="article-card">
-          <div class="date-box">
-            <span class="date-day">${escapeHtml(dm.day)}</span>
-            <span class="date-month">${escapeHtml(dm.month)}</span>
-          </div>
           <div class="article-body">
-            <div class="article-top">
-              <div class="article-meta">
-                <span class="meta-source">${escapeHtml(art.source_name)}</span>
-                <span class="meta-cat">${escapeHtml(art.category)}</span>
-                ${deadlineShort ? `<span class="meta-deadline">Hạn ${escapeHtml(deadlineShort)}</span>` : ""}
-              </div>
+            <div class="article-card-head">
+              <span class="article-date-banner">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span>Ngày đăng: ${escapeHtml(dbadge.dateText)}</span>
+                ${dbadge.relText ? `<span class="date-rel">· ${escapeHtml(dbadge.relText)}</span>` : ""}
+              </span>
               <button class="bookmark-btn ${savedClass}" data-save-id="${art.id}" title="${art.is_saved ? "Bỏ lưu" : "Lưu tin"}">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="${bookmarkFill}" stroke="currentColor" stroke-width="2">
                   <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
                 </svg>
               </button>
             </div>
+            <div class="article-meta" style="margin:8px 0 6px;">
+              <span class="meta-source">${escapeHtml(art.source_name)}</span>
+              <span class="meta-cat">${escapeHtml(art.category)}</span>
+            </div>
             <a class="article-title" href="${safeHref(art.url)}" target="_blank" rel="noopener noreferrer">
               ${escapeHtml(art.title)}
             </a>
             ${art.summary ? `<p class="article-summary">${escapeHtml(art.summary)}</p>` : ""}
+            ${deadlineStripHtml}
             <div class="article-footer">
-              ${
-                deadlineShort
-                  ? `<a class="action-chip" href="/api/articles/${art.id}/reminder.ics">
-                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                       Nhắc hạn
-                     </a>
-                     <span class="muted-text">Hạn ${escapeHtml(deadlineShort)}</span>`
-                  : ""
-              }
-              <a class="action-chip" href="${safeHref(art.url)}" target="_blank" rel="noopener noreferrer">
-                Xem tại nguồn ↗
-              </a>
+              <div class="article-footer-actions">
+                <a class="action-chip primary-chip" href="${safeHref(art.url)}" target="_blank" rel="noopener noreferrer">
+                  Xem chi tiết ↗
+                </a>
+              </div>
+              <span class="muted-text" style="font-size:12px;">${escapeHtml(art.source_name)}</span>
             </div>
           </div>
         </article>
       `;
     })
     .join("");
+}
+
+function applyViewMode(mode) {
+  state.viewMode = mode === "list" ? "list" : "grid";
+  localStorage.setItem("newshub_view", state.viewMode);
+  $("articlesList").classList.toggle("list-mode", state.viewMode === "list");
+  $("btnViewGrid").classList.toggle("active", state.viewMode === "grid");
+  $("btnViewList").classList.toggle("active", state.viewMode === "list");
 }
 
 function renderStats(stats) {
@@ -599,6 +797,11 @@ function updateBrowserPermissionUI() {
     return;
   }
   const perm = Notification.permission;
+  const permBanner = $("popupPermBanner");
+  if (permBanner) {
+    const dismissed = sessionStorage.getItem("newshub_perm_dismissed") === "1";
+    permBanner.classList.toggle("hidden", perm !== "default" || dismissed);
+  }
   if (perm === "granted") {
     if (statusEl) statusEl.textContent = "Trạng thái: Đã cấp quyền thông báo trình duyệt.";
     quickBtn.textContent = "Đã bật";
@@ -735,14 +938,30 @@ function reconnectSSE() {
   es.addEventListener("new_articles", (e) => {
     const data = JSON.parse(e.data || "{}");
     if (!data.count) return;
-    const first = (data.articles && data.articles[0]) || {};
-    const msg =
-      data.count === 1
-        ? `Tin mới: ${first.title}`
-        : `Có ${data.count} tin mới từ ${first.source_name || "hệ thống"}`;
-    showToast(msg);
+    const list = data.articles || [];
+    const first = list[0] || {};
+    const channelTag = detectChannelTag(first.source_name);
+
+    // 1. Rich in-app popup card (show up to 2 latest items, summarize rest)
+    list.slice(0, 2).forEach((art, idx) => {
+      showNotificationPopup({
+        title: art.title || "Có thông báo mới",
+        body: art.summary || "",
+        url: art.url || "/",
+        sourceName: art.source_name || "NewsHub",
+        channelTag: data.channel_tag || detectChannelTag(art.source_name),
+        urgent: Boolean(data.urgent),
+        extraCount: idx === 0 && data.count > 2 ? data.count - 2 : 0,
+      });
+    });
+
+    // 2. Native OS / Mobile PWA Browser Popup
     if (data.notify_browser) {
-      sendLocalBrowserNotification(`NewsHub · ${data.count} tin mới`, first.title || msg, first.url || "/");
+      sendLocalBrowserNotification(
+        `[${channelTag}] ${first.source_name || "NewsHub"} (${data.count} tin mới)`,
+        first.title || `Có ${data.count} thông báo mới`,
+        first.url || "/"
+      );
     }
     loadNotifications();
     loadFeed();
@@ -784,7 +1003,18 @@ function bindEvents() {
     el.addEventListener("click", () => switchTab(el.dataset.gotoTab));
   });
 
-  $("btnThemeToggle").addEventListener("click", toggleTheme);
+  // Channel switcher (All / Web / Facebook / Mail)
+  document.querySelectorAll(".channel-tab[data-channel]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.filterChannel = btn.dataset.channel;
+      state.filterSource = "all";
+      $("filterSource").value = "all";
+      document.querySelectorAll(".channel-tab[data-channel]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.channel === state.filterChannel);
+      });
+      loadFeed();
+    });
+  });
 
   // Auth modal events
   $("btnOpenAuth").addEventListener("click", () => openAuthModal("login"));
@@ -811,6 +1041,43 @@ function bindEvents() {
     if (!state.user) return;
     await api("/api/notifications/read", { method: "POST", body: "{}" });
     loadNotifications();
+  });
+  $("btnTestPopupQuick").addEventListener("click", async () => {
+    $("notifDropdown").classList.add("hidden");
+    if (state.user) {
+      try {
+        await api("/api/user/test-popup", { method: "POST", body: JSON.stringify({ channel: "web" }) });
+        return;
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+    showNotificationPopup({
+      title: "Thử nghiệm thông báo Pop-up thành công!",
+      body: "Đăng nhập để kiểm thử toàn luồng qua máy chủ SSE và lưu vào hộp thư thông báo.",
+      url: "/",
+      sourceName: "Khoa CNTT (FIT - HCMUS)",
+      channelTag: "Khoa / Trường",
+    });
+  });
+
+  document.querySelectorAll("[data-test-popup]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (!state.user) return openAuthModal("login");
+      const ch = btn.dataset.testPopup;
+      try {
+        await api("/api/user/test-popup", { method: "POST", body: JSON.stringify({ channel: ch }) });
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+  });
+  $("btnEnablePopupBanner").addEventListener("click", () => {
+    requestBrowserPermission();
+  });
+  $("btnDismissPopupBanner").addEventListener("click", () => {
+    sessionStorage.setItem("newshub_perm_dismissed", "1");
+    $("popupPermBanner").classList.add("hidden");
   });
 
   // Filters
@@ -844,6 +1111,8 @@ function bindEvents() {
   });
 
   $("btnCrawlNow").addEventListener("click", triggerCrawlNow);
+  $("btnViewGrid").addEventListener("click", () => applyViewMode("grid"));
+  $("btnViewList").addEventListener("click", () => applyViewMode("list"));
 
   // Article bookmark delegation
   $("articlesList").addEventListener("click", async (e) => {
@@ -982,9 +1251,9 @@ function bindEvents() {
 
 // ---------- Boot ----------
 document.addEventListener("DOMContentLoaded", async () => {
-  initTheme();
   initPWA();
   bindEvents();
+  applyViewMode(state.viewMode);
   await loadAuthMe();
   await loadSources();
   await loadSettings();
