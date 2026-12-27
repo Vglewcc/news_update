@@ -392,12 +392,15 @@ def parse_json_feed(data, base_url: str, default_category: str, max_items: int =
         else:
             summary = clean_html_text(str(raw_summary))
 
-        # Check full content for deadline extraction if available
+        # Check full content for deadline extraction & fallback summary when summary is empty (e.g. CTSV)
         raw_content = rec.get("content") or ""
         if isinstance(raw_content, dict):
             content_text = clean_html_text(raw_content.get("rendered", ""), 1200)
         else:
             content_text = clean_html_text(str(raw_content), 1200)
+
+        if not summary and content_text:
+            summary = clean_html_text(content_text, 240)
 
         pub = rec.get("date") or rec.get("publishedAt") or rec.get("createdAt") or rec.get("updatedAt") or ""
         cat_field = rec.get("category")

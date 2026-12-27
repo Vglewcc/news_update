@@ -34,6 +34,9 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           NOTIFY_KEYWORDS: ${{ secrets.NOTIFY_KEYWORDS }}
+          FB_FIT_RSS_URL: ${{ secrets.FB_FIT_RSS_URL }}
+          FB_CTSV_RSS_URL: ${{ secrets.FB_CTSV_RSS_URL }}
+          FB_DOANKHOA_RSS_URL: ${{ secrets.FB_DOANKHOA_RSS_URL }}
         run: python scripts/build_static_site.py
 
       - name: Commit updated feed to GitHub Pages (docs/)

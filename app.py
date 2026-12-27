@@ -816,6 +816,7 @@ def api_study_catalog():
     return jsonify(
         {
             "curricula": curriculum.list_curricula_summary(),
+            "electives": curriculum.ELECTIVES_CATALOG,
             "drl_criteria": curriculum.DRL_CRITERIA,
             "default_term": curriculum.detect_current_semester(),
         }
@@ -874,6 +875,7 @@ def api_study_state():
             "courses": courses,
             "drl": drl,
             "curricula": curriculum.list_curricula_summary(),
+            "electives": curriculum.ELECTIVES_CATALOG,
             "drl_criteria": curriculum.DRL_CRITERIA,
             "default_term": curriculum.detect_current_semester(),
         }

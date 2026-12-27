@@ -7,6 +7,7 @@ Runs in GitHub Actions every 2 hours (or locally) to:
      using GitHub Repository Secrets (zero secrets stored in code).
   4. Export the complete static web app into docs/ for GitHub Pages.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -57,21 +58,21 @@ SOURCES = [
     {
         "id": 4,
         "name": "Facebook - Khoa FIT",
-        "url": "https://rss.app/feeds/ZgteILmibZlNa0it.xml",
+        "url": os.environ.get("FB_FIT_RSS_URL", "").strip() or "https://rss.app/feeds/ZgteILmibZlNa0it.xml",
         "source_type": "rss",
         "default_category": "Sự kiện",
     },
     {
         "id": 5,
         "name": "Facebook - Phòng CTSV (OSA)",
-        "url": "https://rss.app/feeds/iDNeHFjdjiciwZf9.xml",
+        "url": os.environ.get("FB_CTSV_RSS_URL", "").strip() or "https://rss.app/feeds/iDNeHFjdjiciwZf9.xml",
         "source_type": "rss",
         "default_category": "Thông báo",
     },
     {
         "id": 6,
         "name": "Facebook - Đoàn Khoa LCH CNTT",
-        "url": "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml",
+        "url": os.environ.get("FB_DOANKHOA_RSS_URL", "").strip() or "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml",
         "source_type": "rss",
         "default_category": "Sự kiện",
     },
@@ -155,8 +156,9 @@ def build_static_site(notify: bool = True):
                 if not url:
                     continue
                 is_new = url not in existing_by_url
+                stable_id = int(hashlib.sha256(url.encode("utf-8")).hexdigest()[:8], 16)
                 record = {
-                    "id": abs(hash(url)) % 10_000_000,
+                    "id": stable_id,
                     "source_id": src["id"],
                     "source_name": src["name"],
                     "title": it.get("title", ""),

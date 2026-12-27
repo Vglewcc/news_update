@@ -1,6 +1,7 @@
 /* Study Workspace Module: Curriculum, GPA (10 & 4 scale), and DRL (5 criteria HCMUS) */
 const studyState = {
   curricula: [],
+  electives: [],
   drlCriteria: [],
   profile: null,
   courses: [],
@@ -62,12 +63,14 @@ async function initStudyTab() {
     if (state.user) {
       const data = await api("/api/study/state");
       studyState.curricula = data.curricula || [];
+      studyState.electives = data.electives || [];
       studyState.drlCriteria = data.drl_criteria || [];
       studyState.profile = data.profile;
       studyState.courses = data.courses || [];
       studyState.drlHistory = data.drl || [];
 
       populateProgramSelect();
+      populateElectivesSelect();
       renderDrlCriteriaInputs();
       renderDrlHistory();
 
@@ -93,8 +96,10 @@ async function initStudyTab() {
     } else {
       const cat = await api("/api/study/catalog");
       studyState.curricula = cat.curricula || [];
+      studyState.electives = cat.electives || [];
       studyState.drlCriteria = cat.drl_criteria || [];
       populateProgramSelect();
+      populateElectivesSelect();
       renderDrlCriteriaInputs();
       if (cat.default_term && !$("drlTermName").value) {
         $("drlTermName").value = cat.default_term.academic_term;
@@ -113,11 +118,21 @@ async function initStudyTab() {
 function populateProgramSelect() {
   const sel = $("studyProgram");
   if (!sel || !studyState.curricula.length) return;
-  const current = sel.value || (studyState.profile && studyState.profile.program_id) || "fit-cntt";
+  const current = sel.value || (studyState.profile && studyState.profile.program_id) || "fit-ttnt-2026";
   sel.innerHTML = studyState.curricula
     .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.total_credits} TC)</option>`)
     .join("");
   if (studyState.curricula.some((c) => c.id === current)) sel.value = current;
+}
+
+function populateElectivesSelect() {
+  const sel = $("localElectiveQuickPick");
+  if (!sel || !studyState.electives.length) return;
+  sel.innerHTML =
+    `<option value="">-- Chọn nhanh 1 môn tự chọn Phụ lục 1 (K2026) --</option>` +
+    studyState.electives
+      .map((e, i) => `<option value="${i}">${escapeHtml(e.code)} · ${escapeHtml(e.name)} (${e.credits} TC)</option>`)
+      .join("");
 }
 
 async function previewCurriculum() {
@@ -427,6 +442,71 @@ function bindStudyEvents() {
     );
   });
   $("btnCancelAddCourse").addEventListener("click", () => $("addCourseBox").classList.add("hidden"));
+
+  $("localElectiveQuickPick").addEventListener("change", (e) => {
+    const idx = e.target.value;
+    if (idx === "" || !studyState.electives.length) return;
+    const item = studyState.electives[Number(idx)];
+    if (item) {
+      $("newCourseCode").value = item.code;
+      $("newCourseName").value = `${item.name} [TC]`;
+      $("newCourseCredits").value = String(item.credits);
+    }
+  });
+
+  $("btnLocalExportStudy").addEventListener("click", () => {
+    const backup = {
+      version: 1,
+      exported_at: new Date().toISOString(),
+      studyProfile: studyState.profile || {
+        programId: $("studyProgram").value,
+        classCode: $("studyClassCode").value.trim(),
+        currentSemester: Number($("studyCurrentSem").value) || 1,
+        targetGpa: Number($("studyTargetGpa").value) || 8.0,
+      },
+      studyCourses: studyState.courses,
+      drlHistory: studyState.drlHistory,
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `newshub-study-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    showToast("Đã xuất file sao lưu GPA & ĐRL!");
+  });
+
+  $("btnLocalImportStudy").addEventListener("click", () => $("localImportStudyFile").click());
+  $("localImportStudyFile").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (Array.isArray(parsed.studyCourses)) {
+        if (state.user) {
+          for (const c of parsed.studyCourses) {
+            await api("/api/study/courses", {
+              method: "POST",
+              body: JSON.stringify({
+                semester: c.semester || 1,
+                code: c.code || "",
+                name: c.name || "Môn học",
+                credits: c.credits || 3,
+                score: c.score ?? null,
+              }),
+            });
+          }
+          await initStudyTab();
+        } else {
+          studyState.courses = parsed.studyCourses;
+          renderStudyAll();
+        }
+        showToast("Đã nhập dữ liệu sao lưu thành công!");
+      }
+    } catch (_) {
+      showToast("File sao lưu không hợp lệ.", true);
+    }
+    e.target.value = "";
+  });
 
   $("addCourseForm").addEventListener("submit", async (e) => {
     e.preventDefault();

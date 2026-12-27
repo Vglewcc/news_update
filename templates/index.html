@@ -233,6 +233,9 @@
           <div class="inline-actions mt-12">
             <button id="btnApplyStudySetup" class="pill-btn primary-btn">Nạp CTĐT &amp; Lưu thiết lập</button>
             <button id="btnToggleImportUrl" class="pill-btn outline-btn">Nhập CTĐT từ link trang trường</button>
+            <button id="btnLocalExportStudy" class="pill-btn outline-btn">Xuất sao lưu (.json)</button>
+            <button id="btnLocalImportStudy" class="pill-btn outline-btn">Nhập sao lưu</button>
+            <input type="file" id="localImportStudyFile" accept=".json,application/json" class="hidden" />
           </div>
           <div id="studyImportUrlBox" class="hidden mt-12" style="padding-top:12px;border-top:1px dashed var(--border);">
             <div class="inline-actions">
@@ -275,6 +278,12 @@
 
         <!-- Add Course Form -->
         <div id="addCourseBox" class="card hidden mt-12">
+          <div class="field" style="margin-bottom:12px;">
+            <label for="localElectiveQuickPick">Chọn nhanh môn Tự chọn Phụ lục 1 (K2026)</label>
+            <select id="localElectiveQuickPick">
+              <option value="">-- Chọn nhanh 1 môn tự chọn hoặc tự nhập bên dưới --</option>
+            </select>
+          </div>
           <form id="addCourseForm" class="study-setup-grid">
             <div class="field">
               <label for="newCourseCode">Mã môn</label>
@@ -672,6 +681,6 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <script src="/static/js/app.js?v=13"></script>
-  <script src="/static/js/study.js?v=11"></script>
+  <script src="/static/js/study.js?v=12"></script>
 </body>
 </html>
