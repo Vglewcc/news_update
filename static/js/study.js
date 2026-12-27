@@ -286,9 +286,10 @@ function recalcGpaSummary() {
 
   const viewStats = calc(getFilteredCourses());
   const allStats = calc(studyState.courses);
-  const totalPlanCredits = studyState.courses
+  const tableTc = studyState.courses
     .filter((c) => !isNonGpaCourse(c))
     .reduce((acc, c) => acc + (Number(c.credits) || 0), 0);
+  const totalPlanCredits = Math.max(138, tableTc);
 
   $("gpaSem10").textContent = viewStats.gpa10 !== null ? viewStats.gpa10.toFixed(2) : "--";
   $("gpaSem4").textContent = viewStats.gpa4 !== null ? `Thang 4: ${viewStats.gpa4.toFixed(2)} (${viewStats.tc} TC)` : "Chưa nhập điểm HK này";

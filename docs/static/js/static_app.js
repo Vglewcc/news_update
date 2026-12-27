@@ -302,6 +302,27 @@ function loadProgramTemplate(programId, save = true) {
   if (save) localStorage.setItem("nh_study_courses", JSON.stringify(flat));
 }
 
+function detectSemesterFromClass(classCode) {
+  const now = new Date();
+  const m = String(classCode || "").match(/(?:20)?(2[0-9]|1[8-9])/);
+  const yearIn = m ? (Number(m[1]) < 100 ? 2000 + Number(m[1]) : Number(m[1])) : now.getFullYear();
+  const month = now.getMonth() + 1;
+  let acadStart = month >= 9 ? now.getFullYear() : now.getFullYear() - 1;
+  let termInYear = (month >= 9 || month <= 1) ? 1 : 2;
+  const studyYear = Math.max(1, Math.min(4, acadStart - yearIn + 1));
+  const semNum = Math.max(1, Math.min(8, (studyYear - 1) * 2 + termInYear));
+  return { yearIn, semNum, label: `HK${termInYear} (${acadStart}-${acadStart + 1})` };
+}
+
+function academicRank(g10) {
+  if (g10 >= 9.0) return "Xuất sắc";
+  if (g10 >= 8.0) return "Giỏi";
+  if (g10 >= 7.0) return "Khá";
+  if (g10 >= 6.0) return "Trung bình khá";
+  if (g10 >= 5.0) return "Trung bình";
+  return "Cảnh báo học vụ";
+}
+
 function score10To4(s) {
   if (s === null || s === "" || isNaN(Number(s))) return { g4: null, letter: "--", passed: null };
   const v = Number(s);
@@ -354,12 +375,13 @@ function recalcGpa(viewRows) {
     return { g10: tc ? w10 / tc : null, g4: tc ? w4 / tc : null, tc, passedTc, cnt };
   };
   const vs = calc(viewRows), as = calc(appState.studyCourses);
-  const planTc = appState.studyCourses.filter((c) => !nonGpa.has(String(c.code || "").toUpperCase())).reduce((a, c) => a + (Number(c.credits) || 0), 0);
+  const tableTc = appState.studyCourses.filter((c) => !nonGpa.has(String(c.code || "").toUpperCase())).reduce((a, c) => a + (Number(c.credits) || 0), 0);
+  const planTc = Math.max(138, tableTc);
   $("gpaSem10").textContent = vs.g10 !== null ? vs.g10.toFixed(2) : "--";
   $("gpaSem4").textContent = vs.g4 !== null ? `Thang 4: ${vs.g4.toFixed(2)}` : "Chưa nhập điểm";
   $("gpaCpa10").textContent = as.g10 !== null ? as.g10.toFixed(2) : "--";
-  $("gpaCpa4").textContent = as.g4 !== null ? `Thang 4: ${as.g4.toFixed(2)}` : "Chưa có điểm tích lũy";
-  $("gpaCredits").textContent = `${as.passedTc}/${planTc || 138}`;
+  $("gpaCpa4").textContent = as.g4 !== null ? `Thang 4: ${as.g4.toFixed(2)} · ${academicRank(as.g10)}` : "Chưa có điểm tích lũy";
+  $("gpaCredits").textContent = `${as.passedTc}/${planTc}`;
   $("gpaCreditsSub").textContent = `Đã có điểm: ${as.cnt} môn`;
   const target = Number($("studyTargetGpa").value) || 8.0;
   const rem = Math.max(0, planTc - as.tc);
@@ -413,6 +435,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".channel-tab[data-channel]").forEach((b) => {
     b.addEventListener("click", () => {
       appState.filterChannel = b.dataset.channel;
+      appState.filterSource = "all";
+      $("filterSource").value = "all";
       document.querySelectorAll(".channel-tab[data-channel]").forEach((x) => x.classList.toggle("active", x === b));
       renderFeed();
     });
@@ -469,6 +493,15 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll("[data-study-sub]").forEach((x) => x.classList.toggle("active", x === b));
       document.querySelectorAll(".study-sub-panel").forEach((p) => p.classList.toggle("active", p.id === `study-sub-${b.dataset.studySub}`));
     });
+  });
+
+  $("studyClassCode").addEventListener("change", () => {
+    const code = $("studyClassCode").value.trim();
+    if (!code) return;
+    const det = detectSemesterFromClass(code);
+    $("studyCurrentSem").value = String(det.semNum);
+    $("studyDetectedBadge").textContent = `${det.label} · Gợi ý HK${det.semNum} (K${String(det.yearIn).slice(-2)})`;
+    renderStudy();
   });
 
   $("btnApplyStudySetup").addEventListener("click", () => {
