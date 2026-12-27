@@ -678,6 +678,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- Custom Faculty Sources Manager (GitHub Pages) ----------
   const FACULTY_PRESETS = {
+    mst: { name: "Khoa Khoa học & Công nghệ Vật liệu (MST - HCMUS)", url: "https://mst.hcmus.edu.vn/", type: "auto" },
     math: { name: "Khoa Toán - Tin học (HCMUS)", url: "https://math.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
     phys: { name: "Khoa Vật lý - VLKT (HCMUS)", url: "https://phys.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
     chem: { name: "Khoa Hóa học (HCMUS)", url: "https://chemistry.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
