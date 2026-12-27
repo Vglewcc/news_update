@@ -861,8 +861,14 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderSourcesTab() {
     const defBox = $("defaultSourcesList");
     if (defBox) {
-      defBox.innerHTML = appState.sources
-        .map((s) => `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div></div></div>`)
+      const visible = appState.sources.filter(
+        (s) => DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id)) || appState.enabledFacultySourceIds.has(Number(s.id))
+      );
+      defBox.innerHTML = visible
+        .map((s) => {
+          const isSchool = DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id));
+          return `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag ${isSchool ? "on" : ""}">${isSchool ? "Mặc định toàn trường" : "Kênh của Khoa"}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div></div></div>`;
+        })
         .join("");
     }
     const cusBox = $("customSourcesList");
