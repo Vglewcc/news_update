@@ -5,7 +5,7 @@ __pycache__/
 *.pyo
 
 # Sensitive runtime data & encryption keys (NEVER commit)
-data/
+/data/
 *.db
 *.db-wal
 *.db-shm
