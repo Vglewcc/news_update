@@ -1,47 +1,59 @@
 {
-  "generated_at": "2026-12-27 20:02:26",
-  "next_crawl_at": "2026-12-27 22:02:26",
+  "generated_at": "2026-12-28 01:45:12",
+  "next_crawl_at": "2026-12-28 03:45:12",
   "interval_hours": 2,
-  "added_last_run": 70,
+  "added_last_run": 1,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +20 mới)"
+      "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 2,
       "name": "Khoa CNTT (FIT - HCMUS)",
       "type": "html",
-      "status": "OK (15 tin, +15 mới)"
+      "status": "OK (15 tin, +0 mới)"
     },
     {
       "id": 3,
       "name": "Phòng Công tác Sinh viên (CTSV)",
       "type": "json",
-      "status": "OK (20 tin, +20 mới)"
+      "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 4,
       "name": "Facebook - Khoa FIT",
       "type": "rss",
-      "status": "OK (5 tin, +5 mới)"
+      "status": "OK (5 tin, +0 mới)"
     },
     {
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (5 tin, +5 mới)"
+      "status": "OK (5 tin, +0 mới)"
     },
     {
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
-      "status": "OK (5 tin, +5 mới)"
+      "status": "OK (6 tin, +1 mới)"
     }
   ],
   "articles": [
+    {
+      "id": 1410001973,
+      "source_id": 6,
+      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+      "title": "🧧 [XUÂN TÌNH NGUYỆN 2027] - SAN CHÚT LỘC XUÂN, TRAO NGÀN ÂN CẦN 🧧 “Ai se tơ nắng tàn đông, Ta đem tơ nghĩa thêu hồng...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02r2JhmYr2SQNBL4eTpUXActgkZYXoakUH3P3rb9T9AjyfCvZQXawjGHTsdKxKyWPDl",
+      "summary": "🧧 [XUÂN TÌNH NGUYỆN 2027] - SAN CHÚT LỘC XUÂN, TRAO NGÀN ÂN CẦN 🧧 “Ai se tơ nắng tàn đông, Ta đem tơ nghĩa thêu hồng áo xuân. Chắt chiu từng chút ân cần, Dệt nên gấm Tết trong ngần yêu thương.” 🍃 Có những cái Tết đến rất khẽ, khẽ đến mức chưa kịp gõ cửa một…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-27 13:15:04",
+      "deadline_at": "",
+      "created_at": "2026-12-28 01:45:12"
+    },
     {
       "id": 1158813964,
       "source_id": 1,
@@ -74,7 +86,7 @@
       "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid03J3EjvrAgaVmcgtfAwHH1kotJxPHJF5utCqFep22SE6jEtZR3tqtgYZQu2tb8mFFl",
       "summary": "🔐 [XUÂN TÌNH NGUYỆN 2027] - ĐÓNG ĐƠN ĐĂNG KÝ ĐỘI HÌNH XUÂN ĐONG ĐẦY! 🔐 “Xuân về nhuộm thắm trời xanh, Đong bao tia nắng, dệt thành yêu thương. Đầy thêm hơi ấm muôn phương, Dẫu chưa chung bước, vẫn vương nắng hồng.” ☀️ Nắng xuân ngập tràn CHỈ SAU 45 PHÚT MỞ…",
       "category": "Sự kiện",
-      "published_at": "2026-12-26 20:44:36",
+      "published_at": "2026-12-26 13:44:36",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -86,7 +98,7 @@
       "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02i5z5p4zsX82Jizp1k6cbPddRJYsEu3zoaBEUrtGoE3xo1fUYZAuEHyh1b1avp6YWl",
       "summary": "🌸 [XUÂN TÌNH NGUYỆN 2027] - MỞ ĐƠN ĐĂNG KÝ ĐỘI HÌNH XUÂN ĐONG ĐẦY 🌸 📲 Link đăng ký: https://bit.ly/XTN27_DangkyXuanDongDay “Xuân sang gõ cửa từng nhà, Đong Đầy hơi ấm, trao quà yêu thương. Bạn ơi, chung bước lên đường, Mang mùa xuân thắm muôn phương sum…",
       "category": "Sự kiện",
-      "published_at": "2026-12-26 20:00:10",
+      "published_at": "2026-12-26 13:00:10",
       "deadline_at": "2027-01-17",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -99,30 +111,6 @@
       "summary": "Bốn tham luận tại Diễn đàn Khoa học – Doanh nghiệp và Đổi mới sáng tạo lần III – năm 2026 (FIIS 2026) mang đến những góc nhìn từ doanh…",
       "category": "Cơ hội",
       "published_at": "2026-12-26 08:00:58",
-      "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 3184629234,
-      "source_id": 6,
-      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
-      "title": "❤️‍🔥 [XUÂN TÌNH NGUYỆN 2027] - RA MẮT ĐỘI HÌNH XUÂN ĐONG ĐẦY ❤️‍🔥 🧧 Tết là dịp để sum vầy, sẻ chia và đón chào những...",
-      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02PPrbGx73ku225dJAdREd3QJLys6RFX9HLQ5hUMSusmmgqhFYh4X9jbZriAYkEBwTl",
-      "summary": "❤️‍🔥 [XUÂN TÌNH NGUYỆN 2027] - RA MẮT ĐỘI HÌNH XUÂN ĐONG ĐẦY ❤️‍🔥 🧧 Tết là dịp để sum vầy, sẻ chia và đón chào những khởi đầu mới trong niềm vui, hạnh phúc. Thế nhưng, đâu đó vẫn còn những mảnh đời kém may mắn, những hoàn cảnh khó khăn chưa có cơ hội đón một…",
-      "category": "Cơ hội",
-      "published_at": "2026-12-25 20:00:19",
-      "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 2522971200,
-      "source_id": 4,
-      "source_name": "Facebook - Khoa FIT",
-      "title": "🎓 Một hành trình khép lại, những chặng đường mới bắt đầu Có những ngày rồi sẽ trở thành ký ức mà chúng ta muốn cất giữ...",
-      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid06BEspDM81uiJDUjePseAQNV1Ak7s23ijtqkHhUC7mYMrkQjH3ATnZkhQRbkvFjCNl",
-      "summary": "🎓 Một hành trình khép lại, những chặng đường mới bắt đầu Có những ngày rồi sẽ trở thành ký ức mà chúng ta muốn cất giữ thật lâu. Ngày tốt nghiệp có lẽ là một ngày như thế! 💙 Ngày 06/12/2026, hơn 500 sinh viên Khoa Công nghệ thông tin đã cùng nhau ghi dấu một…",
-      "category": "Học vụ",
-      "published_at": "2026-12-25 17:37:25",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -151,14 +139,26 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
-      "id": 1033277572,
+      "id": 3184629234,
       "source_id": 6,
       "source_name": "Facebook - Đoàn Khoa LCH CNTT",
-      "title": "🌸 [XUÂN TÌNH NGUYỆN 2027] - SẴN SÀNG HÀNH TRANG, TỰ TIN ĐĂNG KÝ 🌸 🧧 Mỗi hành trình ý nghĩa đều bắt đầu từ những bước...",
-      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02LzWApM4dA7acbzvAyW6oS4q3fSighUNagNk3Px21cZeaQuDNfWk91TFceFX71JGSl",
-      "summary": "🌸 [XUÂN TÌNH NGUYỆN 2027] - SẴN SÀNG HÀNH TRANG, TỰ TIN ĐĂNG KÝ 🌸 🧧 Mỗi hành trình ý nghĩa đều bắt đầu từ những bước chuẩn bị chu đáo. Trước khi chính thức ghi tên mình vào hành trình Xuân Tình Nguyện 2027 cùng Mặt trận khoa Công nghệ thông tin, hãy dành vài…",
-      "category": "Sự kiện",
-      "published_at": "2026-12-25 12:01:15",
+      "title": "❤️‍🔥 [XUÂN TÌNH NGUYỆN 2027] - RA MẮT ĐỘI HÌNH XUÂN ĐONG ĐẦY ❤️‍🔥 🧧 Tết là dịp để sum vầy, sẻ chia và đón chào những...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02PPrbGx73ku225dJAdREd3QJLys6RFX9HLQ5hUMSusmmgqhFYh4X9jbZriAYkEBwTl",
+      "summary": "❤️‍🔥 [XUÂN TÌNH NGUYỆN 2027] - RA MẮT ĐỘI HÌNH XUÂN ĐONG ĐẦY ❤️‍🔥 🧧 Tết là dịp để sum vầy, sẻ chia và đón chào những khởi đầu mới trong niềm vui, hạnh phúc. Thế nhưng, đâu đó vẫn còn những mảnh đời kém may mắn, những hoàn cảnh khó khăn chưa có cơ hội đón một…",
+      "category": "Cơ hội",
+      "published_at": "2026-12-25 13:00:19",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
+      "id": 2522971200,
+      "source_id": 4,
+      "source_name": "Facebook - Khoa FIT",
+      "title": "🎓 Một hành trình khép lại, những chặng đường mới bắt đầu Có những ngày rồi sẽ trở thành ký ức mà chúng ta muốn cất giữ...",
+      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid06BEspDM81uiJDUjePseAQNV1Ak7s23ijtqkHhUC7mYMrkQjH3ATnZkhQRbkvFjCNl",
+      "summary": "🎓 Một hành trình khép lại, những chặng đường mới bắt đầu Có những ngày rồi sẽ trở thành ký ức mà chúng ta muốn cất giữ thật lâu. Ngày tốt nghiệp có lẽ là một ngày như thế! 💙 Ngày 06/12/2026, hơn 500 sinh viên Khoa Công nghệ thông tin đã cùng nhau ghi dấu một…",
+      "category": "Học vụ",
+      "published_at": "2026-12-25 10:37:25",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -175,6 +175,18 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
+      "id": 1033277572,
+      "source_id": 6,
+      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+      "title": "🌸 [XUÂN TÌNH NGUYỆN 2027] - SẴN SÀNG HÀNH TRANG, TỰ TIN ĐĂNG KÝ 🌸 🧧 Mỗi hành trình ý nghĩa đều bắt đầu từ những bước...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02LzWApM4dA7acbzvAyW6oS4q3fSighUNagNk3Px21cZeaQuDNfWk91TFceFX71JGSl",
+      "summary": "🌸 [XUÂN TÌNH NGUYỆN 2027] - SẴN SÀNG HÀNH TRANG, TỰ TIN ĐĂNG KÝ 🌸 🧧 Mỗi hành trình ý nghĩa đều bắt đầu từ những bước chuẩn bị chu đáo. Trước khi chính thức ghi tên mình vào hành trình Xuân Tình Nguyện 2027 cùng Mặt trận khoa Công nghệ thông tin, hãy dành vài…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-25 05:01:15",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
       "id": 21384122,
       "source_id": 6,
       "source_name": "Facebook - Đoàn Khoa LCH CNTT",
@@ -182,20 +194,8 @@
       "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02bCiJH7gqQHKmpUBXmG8UDYxEWSoJ8GMkqWvG6iQxzV1URBmNV7ew81de9ToSdxL1l",
       "summary": "🌸 [XUÂN TÌNH NGUYỆN 2027] - HOÀN TẤT ĐĂNG KÝ, TRỞ THÀNH MỘT MẢNH GHÉP CỦA XUÂN TÌNH NGUYỆN 🌸 🧧 Có những mùa Xuân không chỉ được đếm bằng ngày tháng, mà được nhớ bằng những chuyến đi, những nụ cười và những yêu thương trao đi. Với tinh thần “Học trong dân,…",
       "category": "Sự kiện",
-      "published_at": "2026-12-24 20:00:38",
+      "published_at": "2026-12-24 13:00:38",
       "deadline_at": "2027-01-07",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 356699064,
-      "source_id": 5,
-      "source_name": "Facebook - Phòng CTSV (OSA)",
-      "title": "KHẢO SÁT NHU CẦU HỌC TIẾNG NGA CỦA NGƯỜI HỌC Trong khuôn khổ hợp tác với Đại học Quốc gia Saint Petersburg (Liên bang Ng...",
-      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid0LPSyqkLERTLVEdfNMCuiHdWFe2KXXDwfZCmHDqKv2WAstt6PtsHMqa6Fy4mHvk1Al",
-      "summary": "KHẢO SÁT NHU CẦU HỌC TIẾNG NGA CỦA NGƯỜI HỌC Trong khuôn khổ hợp tác với Đại học Quốc gia Saint Petersburg (Liên bang Nga), ĐHQG-HCM đang triển khai xây dựng các khóa học trực tuyến đại chúng mở (MOOC) dành cho người học, bên cạnh các hoạt động trao đổi sinh…",
-      "category": "Thông báo",
-      "published_at": "2026-12-24 15:00:13",
-      "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
     {
@@ -211,14 +211,14 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
-      "id": 877126433,
+      "id": 356699064,
       "source_id": 5,
       "source_name": "Facebook - Phòng CTSV (OSA)",
-      "title": "THÔNG BÁO V/v kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-...",
-      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid0MCqzYUFKVZQhzPR6vMAhp9Bq7YRiaonYk4yWR2KraieMZ3xhv2d5xSarN8eiJwbBl",
-      "summary": "THÔNG BÁO V/v kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-2027 Nhà trường thông báo đến tất cả sinh viên đã nộp hồ sơ vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm…",
+      "title": "KHẢO SÁT NHU CẦU HỌC TIẾNG NGA CỦA NGƯỜI HỌC Trong khuôn khổ hợp tác với Đại học Quốc gia Saint Petersburg (Liên bang Ng...",
+      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid0LPSyqkLERTLVEdfNMCuiHdWFe2KXXDwfZCmHDqKv2WAstt6PtsHMqa6Fy4mHvk1Al",
+      "summary": "KHẢO SÁT NHU CẦU HỌC TIẾNG NGA CỦA NGƯỜI HỌC Trong khuôn khổ hợp tác với Đại học Quốc gia Saint Petersburg (Liên bang Nga), ĐHQG-HCM đang triển khai xây dựng các khóa học trực tuyến đại chúng mở (MOOC) dành cho người học, bên cạnh các hoạt động trao đổi sinh…",
       "category": "Thông báo",
-      "published_at": "2026-12-23 20:40:13",
+      "published_at": "2026-12-24 08:00:13",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -235,14 +235,14 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
-      "id": 1000323690,
+      "id": 877126433,
       "source_id": 5,
       "source_name": "Facebook - Phòng CTSV (OSA)",
-      "title": "🎭 KHI LỊCH SỬ BƯỚC LÊN SÂN KHẤU – DẤU ẤN VỞ DIỄN “THÀNH THĂNG LONG THUỞ ẤY” Tối ngày 22/12/2026, tại Hội trường B, Trườ...",
-      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid02Ksxh1oevL4qThGyRUGUSRUbJS8jwnduoDvCz38qtS1kADMECHWWphtouyvek7fwwl",
-      "summary": "🎭 KHI LỊCH SỬ BƯỚC LÊN SÂN KHẤU – DẤU ẤN VỞ DIỄN “THÀNH THĂNG LONG THUỞ ẤY” Tối ngày 22/12/2026, tại Hội trường B, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM phối hợp cùng Trường Đại học Sân khấu – Điện ảnh Thành phố Hồ Chí Minh và Quỹ Giáo dục Thiện Tâm tổ…",
+      "title": "THÔNG BÁO V/v kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-...",
+      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid0MCqzYUFKVZQhzPR6vMAhp9Bq7YRiaonYk4yWR2KraieMZ3xhv2d5xSarN8eiJwbBl",
+      "summary": "THÔNG BÁO V/v kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-2027 Nhà trường thông báo đến tất cả sinh viên đã nộp hồ sơ vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm…",
       "category": "Thông báo",
-      "published_at": "2026-12-23 14:40:26",
+      "published_at": "2026-12-23 13:40:13",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -271,6 +271,18 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
+      "id": 1000323690,
+      "source_id": 5,
+      "source_name": "Facebook - Phòng CTSV (OSA)",
+      "title": "🎭 KHI LỊCH SỬ BƯỚC LÊN SÂN KHẤU – DẤU ẤN VỞ DIỄN “THÀNH THĂNG LONG THUỞ ẤY” Tối ngày 22/12/2026, tại Hội trường B, Trườ...",
+      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid02Ksxh1oevL4qThGyRUGUSRUbJS8jwnduoDvCz38qtS1kADMECHWWphtouyvek7fwwl",
+      "summary": "🎭 KHI LỊCH SỬ BƯỚC LÊN SÂN KHẤU – DẤU ẤN VỞ DIỄN “THÀNH THĂNG LONG THUỞ ẤY” Tối ngày 22/12/2026, tại Hội trường B, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM phối hợp cùng Trường Đại học Sân khấu – Điện ảnh Thành phố Hồ Chí Minh và Quỹ Giáo dục Thiện Tâm tổ…",
+      "category": "Thông báo",
+      "published_at": "2026-12-23 07:40:26",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
       "id": 2887502795,
       "source_id": 5,
       "source_name": "Facebook - Phòng CTSV (OSA)",
@@ -278,7 +290,7 @@
       "url": "https://m.facebook.com/osa.hcmus/posts/pfbid02kfAaiuy1g6YRhnw1VXUTiqSoiCZtZsiBXJGk9vinQ8AASJa8umaRs8n9faF6sLgdl",
       "summary": "🚀TRIỂN KHAI ĐĂNG KÝ THAM GIA CUỘC THI \"HỌC SINH, SINH VIÊN VỚI Ý TƯỞNG KHỞI NGHIỆP\" (SV_STARTUP) LẦN THỨ IX 🚀 📍 SV_STARTUP lần IX đã chính thức quay trở lại, mở ra cơ hội vàng cho các bạn sinh viên HCMUS chinh phục 05 lĩnh vực trọng điểm: 1️⃣ Công nghiệp,…",
       "category": "Cơ hội",
-      "published_at": "2026-12-22 19:30:02",
+      "published_at": "2026-12-22 12:30:02",
       "deadline_at": "2027-02-14",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -290,7 +302,7 @@
       "url": "https://m.facebook.com/osa.hcmus/posts/pfbid02wDwgCr9Luwj3CadN1wAzJ4DdheUSsqtVCfdEei5PTYbBFDfZb4uUrULgG6jwyLkPl",
       "summary": "Kính mời thầy, cô và các bạn sinh viên đến hưởng thức vở kịch THÀNH THĂNG LONG THUỞ ẤY ngay tại HỘI TRƯỜNG B (cơ sở Khu đô thị ĐHQH-HCM) lúc 18g00 tối hôm nay (22/12/2026). -- THÀNH THĂNG LONG THUỞ ẤY -- Tác giả: Chu Thơm Đạo diễn: NSND Giang Mạnh Hà Họa sĩ…",
       "category": "Thông báo",
-      "published_at": "2026-12-22 17:15:51",
+      "published_at": "2026-12-22 10:15:51",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -302,7 +314,7 @@
       "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid02mJQYG2LAFJPqtCLUTHBBAB9sHhoKYJSq2eGwRi6j86aP4YA2yagjeaKxwLrjgD1wl",
       "summary": "📢 THÔNG BÁO KẾT QUẢ XÉT DUYỆT HỌC BỔNG THEO NGHỊ ĐỊNH 179/2026/NĐ-CP NĂM HỌC 2026–2027 Trường Đại học Khoa học tự nhiên, ĐHQG-HCM thông báo kết quả xét duyệt học bổng dành cho sinh viên các ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược…",
       "category": "Học bổng",
-      "published_at": "2026-12-22 08:59:33",
+      "published_at": "2026-12-22 01:59:33",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -314,19 +326,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/sinh-vien-truong-dai-hoc-khoa-hoc-tu-nhien-dhqg-hcm-dat-giai-khuyen-khich-hoi-thi-tim-hieu-phap-luat-ve-phong-chong-ma-tuy",
       "summary": "Trong hai ngày 19 và 20/12/2026, đội tuyển Trường Đại học Khoa học tự nhiên, ĐHQG-HCM đã tham gia Hội thi “Tìm hiểu pháp luật về phòng, chống ma túy” dành cho học sinh, sinh viên của các cơ sở giáo dục đại học, cơ sở giáo và giành giải Khuyến khích.",
       "category": "TIN TỨC SINH VIÊN",
-      "published_at": "2026-12-22 08:56:43",
-      "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 496798074,
-      "source_id": 3,
-      "source_name": "Phòng Công tác Sinh viên (CTSV)",
-      "title": "Thông báo kết quả học bổng sinh viên các ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược năm học 2026-2027 theo Nghị định 179/2026/NĐ-CP",
-      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-ket-qua-hoc-bong-sinh-vien-cac-nganh-khoa-hoc-co-ban-ky-thuat-then-chot-va-cong-nghe-chien-luoc-nam-hoc-2026-2027-theo-nghi-dinh-179-2026-nd",
-      "summary": "Kết quả học bổng sinh viên các ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược năm học 2026-2027 theo Nghị định 179/2026/NĐ-CP",
-      "category": "Học bổng",
-      "published_at": "2026-12-21 13:52:27",
+      "published_at": "2026-12-22 01:56:43",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -340,42 +340,6 @@
       "category": "Học bổng",
       "published_at": "2026-12-21 13:42:20",
       "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 2926363698,
-      "source_id": 3,
-      "source_name": "Phòng Công tác Sinh viên (CTSV)",
-      "title": "Thông báo làm bài thu hoạch Sinh hoạt công dân – sinh viên đầu năm, năm học 2026-2027 (Chuyên đề A)",
-      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-lam-bai-thu-hoach-sinh-hoat-cong-dan-sinh-vien-dau-nam-nam-hoc-2026-2027-chuyen-de-a",
-      "summary": "THÔNG BÁO Làm bài thu hoạch Sinh hoạt công dân – sinh viên đầu năm, năm học 2026-2027 (Chuyên đề A) Thực hiện Kế hoạch số 1259/KH-KHTN ngày 04/9/2026 của Trường Đại học Khoa học tự nhiên, ĐHQG-HCM về việc tổ chức Tuần sinh hoạt công dân -…",
-      "category": "Thông báo",
-      "published_at": "2026-12-21 11:28:33",
-      "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 987230109,
-      "source_id": 3,
-      "source_name": "Phòng Công tác Sinh viên (CTSV)",
-      "title": "Thông báo về việc kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-2027",
-      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-ve-viec-ket-qua-sinh-vien-vay-von-theo-chuong-trinh-acb-dong-hanh-cung-sinh-vien-dhqg-hcm-hoc-ky-1-nam-hoc-2026-2027",
-      "summary": "THÔNG BÁO V/v kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-2027 Nhà trường thông báo đến tất cả sinh viên đã nộp hồ sơ vay vốn theo chương trình “ACB đồng hành cùng sinh viên…",
-      "category": "Thông báo",
-      "published_at": "2026-12-21 09:28:07",
-      "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 4232534573,
-      "source_id": 4,
-      "source_name": "Facebook - Khoa FIT",
-      "title": "KHẢO SÁT SINH VIÊN KHÔNG VỀ QUÊ ĐÓN TẾT NGUYÊN ĐÁN NĂM 2027 (Đón Tết xa nhà) ❤️ Nhằm chăm lo đời sống, động viên tin...",
-      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid0WyD7Cjwdri5xef3YbUUejRHPbdYvUKQyEVgHNTyW9A8aTjSHznQKZiMCtKi6jPyLl",
-      "summary": "KHẢO SÁT SINH VIÊN KHÔNG VỀ QUÊ ĐÓN TẾT NGUYÊN ĐÁN NĂM 2027 (Đón Tết xa nhà) ❤️ Nhằm chăm lo đời sống, động viên tinh thần và kịp thời hỗ trợ sinh viên nhân dịp Tết Nguyên đán Đinh Mùi năm 2027, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM triển khai khảo…",
-      "category": "Sự kiện",
-      "published_at": "2026-12-21 08:42:18",
-      "deadline_at": "2027-01-10",
       "created_at": "2026-12-27 20:02:26"
     },
     {
@@ -415,15 +379,51 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
-      "id": 2607618579,
+      "id": 496798074,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
-      "title": "Hướng dẫn đánh giá kết quả rèn luyện sinh viên",
-      "url": "https://ctsv.hcmus.edu.vn/news/huong-dan-v-v-danh-gia-ket-qua-ren-luyen-sinh-vien",
-      "summary": "Hướng dẫn 1962/HD-KHTN ngày 18/12/2026 Hướng dẫn đánh giá kết quả rèn luyện của sinh viên Xem hướng dẫn tại file đính kèm.",
-      "category": "Thông báo",
-      "published_at": "2026-12-18 16:37:59",
+      "title": "Thông báo kết quả học bổng sinh viên các ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược năm học 2026-2027 theo Nghị định 179/2026/NĐ-CP",
+      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-ket-qua-hoc-bong-sinh-vien-cac-nganh-khoa-hoc-co-ban-ky-thuat-then-chot-va-cong-nghe-chien-luoc-nam-hoc-2026-2027-theo-nghi-dinh-179-2026-nd",
+      "summary": "Kết quả học bổng sinh viên các ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược năm học 2026-2027 theo Nghị định 179/2026/NĐ-CP",
+      "category": "Học bổng",
+      "published_at": "2026-12-21 06:52:27",
       "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
+      "id": 2926363698,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "Thông báo làm bài thu hoạch Sinh hoạt công dân – sinh viên đầu năm, năm học 2026-2027 (Chuyên đề A)",
+      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-lam-bai-thu-hoach-sinh-hoat-cong-dan-sinh-vien-dau-nam-nam-hoc-2026-2027-chuyen-de-a",
+      "summary": "THÔNG BÁO Làm bài thu hoạch Sinh hoạt công dân – sinh viên đầu năm, năm học 2026-2027 (Chuyên đề A) Thực hiện Kế hoạch số 1259/KH-KHTN ngày 04/9/2026 của Trường Đại học Khoa học tự nhiên, ĐHQG-HCM về việc tổ chức Tuần sinh hoạt công dân -…",
+      "category": "Thông báo",
+      "published_at": "2026-12-21 04:28:33",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
+      "id": 987230109,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "Thông báo về việc kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-2027",
+      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-ve-viec-ket-qua-sinh-vien-vay-von-theo-chuong-trinh-acb-dong-hanh-cung-sinh-vien-dhqg-hcm-hoc-ky-1-nam-hoc-2026-2027",
+      "summary": "THÔNG BÁO V/v kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-2027 Nhà trường thông báo đến tất cả sinh viên đã nộp hồ sơ vay vốn theo chương trình “ACB đồng hành cùng sinh viên…",
+      "category": "Thông báo",
+      "published_at": "2026-12-21 02:28:07",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
+      "id": 4232534573,
+      "source_id": 4,
+      "source_name": "Facebook - Khoa FIT",
+      "title": "KHẢO SÁT SINH VIÊN KHÔNG VỀ QUÊ ĐÓN TẾT NGUYÊN ĐÁN NĂM 2027 (Đón Tết xa nhà) ❤️ Nhằm chăm lo đời sống, động viên tin...",
+      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid0WyD7Cjwdri5xef3YbUUejRHPbdYvUKQyEVgHNTyW9A8aTjSHznQKZiMCtKi6jPyLl",
+      "summary": "KHẢO SÁT SINH VIÊN KHÔNG VỀ QUÊ ĐÓN TẾT NGUYÊN ĐÁN NĂM 2027 (Đón Tết xa nhà) ❤️ Nhằm chăm lo đời sống, động viên tinh thần và kịp thời hỗ trợ sinh viên nhân dịp Tết Nguyên đán Đinh Mùi năm 2027, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM triển khai khảo…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-21 01:42:18",
+      "deadline_at": "2027-01-10",
       "created_at": "2026-12-27 20:02:26"
     },
     {
@@ -435,6 +435,18 @@
       "summary": "Ngày Giờ Địa điểm Nội dung cuộc họp Đơn vị chuẩn bị Thành phần tham dự Thứ 2 21/12/2026 8:00 F.102 Hội nghị Ban Chấp hành Đảng bộ định kỳ…",
       "category": "Thông báo",
       "published_at": "2026-12-18 16:18:16",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
+      "id": 2607618579,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "Hướng dẫn đánh giá kết quả rèn luyện sinh viên",
+      "url": "https://ctsv.hcmus.edu.vn/news/huong-dan-v-v-danh-gia-ket-qua-ren-luyen-sinh-vien",
+      "summary": "Hướng dẫn 1962/HD-KHTN ngày 18/12/2026 Hướng dẫn đánh giá kết quả rèn luyện của sinh viên Xem hướng dẫn tại file đính kèm.",
+      "category": "Thông báo",
+      "published_at": "2026-12-18 09:37:59",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -475,18 +487,6 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
-      "id": 10617457,
-      "source_id": 4,
-      "source_name": "Facebook - Khoa FIT",
-      "title": "Tổng kết Seminar học thuật Câu lạc bộ Nghiên cứu khoa học Tháng 12 năm 2026 https://www.fit.hcmus.edu.vn/…/tong-ket-semi...",
-      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid0hJt8BbC7Y3zcri5RuKsuh8BGWLJ9RL8otJBNYwf1YT7atTRZyUE3u5Uia23z61xzl",
-      "summary": "Tổng kết Seminar học thuật Câu lạc bộ Nghiên cứu khoa học Tháng 12 năm 2026 https://www.fit.hcmus.edu.vn/…/tong-ket-seminar-hoc-thuat-c… 🌈 Vào ngày 15/12/2026, buổi Seminar học thuật tháng 12 do Câu lạc bộ Nghiên cứu Khoa học của Khoa Công nghệ thông tin tổ…",
-      "category": "Sự kiện",
-      "published_at": "2026-12-15 19:02:30",
-      "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
       "id": 112319058,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
@@ -523,6 +523,18 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
+      "id": 10617457,
+      "source_id": 4,
+      "source_name": "Facebook - Khoa FIT",
+      "title": "Tổng kết Seminar học thuật Câu lạc bộ Nghiên cứu khoa học Tháng 12 năm 2026 https://www.fit.hcmus.edu.vn/…/tong-ket-semi...",
+      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid0hJt8BbC7Y3zcri5RuKsuh8BGWLJ9RL8otJBNYwf1YT7atTRZyUE3u5Uia23z61xzl",
+      "summary": "Tổng kết Seminar học thuật Câu lạc bộ Nghiên cứu khoa học Tháng 12 năm 2026 https://www.fit.hcmus.edu.vn/…/tong-ket-seminar-hoc-thuat-c… 🌈 Vào ngày 15/12/2026, buổi Seminar học thuật tháng 12 do Câu lạc bộ Nghiên cứu Khoa học của Khoa Công nghệ thông tin tổ…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-15 12:02:30",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
       "id": 2929430812,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
@@ -532,18 +544,6 @@
       "category": "Học vụ",
       "published_at": "2026-12-15 11:29:56",
       "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 3054478205,
-      "source_id": 4,
-      "source_name": "Facebook - Khoa FIT",
-      "title": "🌸 HÀNH TRÌNH MÙA XUÂN 2027 – ĐƯA HỌC SINH, SINH VIÊN VỀ QUÊ ĐÓN TẾT ĐINH MÙI 🌸 Tết là để trở về. Năm nay, vẫn còn nhiề...",
-      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid02dm8S5JjTDWaCoUn9zZ1ayznNVTJnkjaHV4ZgjdsLdUcwkvRUSj86BreuyBr2hTDGl",
-      "summary": "🌸 HÀNH TRÌNH MÙA XUÂN 2027 – ĐƯA HỌC SINH, SINH VIÊN VỀ QUÊ ĐÓN TẾT ĐINH MÙI 🌸 Tết là để trở về. Năm nay, vẫn còn nhiều bạn học sinh, sinh viên đang lo không biết lấy đâu ra một tấm vé để về sum họp cùng gia đình. Để không bạn nào bị bỏ lại phía sau trong…",
-      "category": "Sự kiện",
-      "published_at": "2026-12-15 10:39:18",
-      "deadline_at": "2026-12-17",
       "created_at": "2026-12-27 20:02:26"
     },
     {
@@ -571,6 +571,18 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
+      "id": 3054478205,
+      "source_id": 4,
+      "source_name": "Facebook - Khoa FIT",
+      "title": "🌸 HÀNH TRÌNH MÙA XUÂN 2027 – ĐƯA HỌC SINH, SINH VIÊN VỀ QUÊ ĐÓN TẾT ĐINH MÙI 🌸 Tết là để trở về. Năm nay, vẫn còn nhiề...",
+      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid02dm8S5JjTDWaCoUn9zZ1ayznNVTJnkjaHV4ZgjdsLdUcwkvRUSj86BreuyBr2hTDGl",
+      "summary": "🌸 HÀNH TRÌNH MÙA XUÂN 2027 – ĐƯA HỌC SINH, SINH VIÊN VỀ QUÊ ĐÓN TẾT ĐINH MÙI 🌸 Tết là để trở về. Năm nay, vẫn còn nhiều bạn học sinh, sinh viên đang lo không biết lấy đâu ra một tấm vé để về sum họp cùng gia đình. Để không bạn nào bị bỏ lại phía sau trong…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-15 03:39:18",
+      "deadline_at": "2026-12-17",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
       "id": 3860814679,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
@@ -592,18 +604,6 @@
       "category": "Học vụ",
       "published_at": "2026-12-14 13:00:44",
       "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 848163002,
-      "source_id": 3,
-      "source_name": "Phòng Công tác Sinh viên (CTSV)",
-      "title": "Thông báo gia hạn thời gian đóng bảo hiểm y tế năm 2027 đối với sinh viên khóa 2025 trở về trước",
-      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-gia-han-thoi-gian-dong-bao-hiem-y-te-nam-2027-doi-voi-sinh-vien-khoa-2025-tro-ve-truoc",
-      "summary": "Căn cứ Hướng dẫn số 7364/HDLS/BHXH-GDĐT ngày 09/9/2026 về việc hướng dẫn thực hiện Bảo hiểm y tế học sinh sinh viên năm học 2026 - 2027, Trường Đại học Khoa học tự nhiên thông báo gia hạn thời gian đóng Bảo hiểm y tế (BHYT) năm 2027 như…",
-      "category": "Thông báo",
-      "published_at": "2026-12-14 11:24:49",
-      "deadline_at": "2027-01-10",
       "created_at": "2026-12-27 20:02:26"
     },
     {
@@ -631,6 +631,18 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
+      "id": 848163002,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "Thông báo gia hạn thời gian đóng bảo hiểm y tế năm 2027 đối với sinh viên khóa 2025 trở về trước",
+      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-gia-han-thoi-gian-dong-bao-hiem-y-te-nam-2027-doi-voi-sinh-vien-khoa-2025-tro-ve-truoc",
+      "summary": "Căn cứ Hướng dẫn số 7364/HDLS/BHXH-GDĐT ngày 09/9/2026 về việc hướng dẫn thực hiện Bảo hiểm y tế học sinh sinh viên năm học 2026 - 2027, Trường Đại học Khoa học tự nhiên thông báo gia hạn thời gian đóng Bảo hiểm y tế (BHYT) năm 2027 như…",
+      "category": "Thông báo",
+      "published_at": "2026-12-14 04:24:49",
+      "deadline_at": "2027-01-10",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
       "id": 1762023029,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
@@ -650,7 +662,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-ket-qua-du-kien-hoc-bong-khuyen-khich-hk3-2025-2026-chuong-trinh-de-an",
       "summary": "Thông báo kết quả dự kiến học bổng khuyến khích HK3/2025-2026 (Chương trình Đề án)",
       "category": "Học bổng",
-      "published_at": "2026-12-10 11:18:58",
+      "published_at": "2026-12-10 04:18:58",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -662,7 +674,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/chuong-trinh-hoc-bong-sau-dai-hoc-nam-2026-do-tap-doan-ct-group-tai-tro",
       "summary": "Dành cho Học viên, Nghiên cứu sinh nhập học năm 2026",
       "category": "Học bổng",
-      "published_at": "2026-12-10 07:56:30",
+      "published_at": "2026-12-10 00:56:30",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -686,7 +698,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/trac-an-voi-chinh-minh-manh-dat-lanh-nuoi-duong-suc-khoe-tinh-than",
       "summary": "TRẮC ẨN VỚI CHÍNH MÌNH: MẢNH ĐẤT LÀNH NUÔI DƯỠNG SỨC KHỎE TINH THẦN Lòng trắc ẩn (Compassion) là khả năng nhận biết, thấu hiểu và quan tâm đến nỗi đau, khó khăn của con người, đồng thời nuôi dưỡng mong muốn làm vơi đi những đau khổ ấy.…",
       "category": "BỘ PHẬN THAM VẤN TÂM LÝ",
-      "published_at": "2026-12-08 11:37:27",
+      "published_at": "2026-12-08 04:37:27",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -698,7 +710,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-chuong-trinh-hoc-bong-sau-dai-hoc-do-ngan-hang-lpbank-tai-tro-dot-2-nam-2026",
       "summary": "Thông báo chương trình học bổng Sau Đại học do Ngân hàng LPBank tài trợ đợt 2 năm 2026 Căn cứ theo thông báo của ĐHQG-HCM về chương trình học bổng Sau Đại học do Ngân hàng LPBank tài trợ đợt 2 năm 2026, Nhà trường thông tin đến các…",
       "category": "Thông báo",
-      "published_at": "2026-12-08 09:28:25",
+      "published_at": "2026-12-08 02:28:25",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -710,7 +722,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-ket-qua-du-kien-cap-hoc-bong-nam-hoc-2025-2026-cho-sinh-vien-cac-nganh-khoa-hoc-co-ban-kho-tuyen",
       "summary": "Thông báo kết quả dự kiến cấp học bổng năm học 2025-2026 cho sinh viên các ngành khoa học cơ bản khó tuyển Thực hiện kế hoạch số 221/KH-KHTN ngày 02/3/2026 của Hiệu trưởng Trường Đại học Khoa học tự nhiên về việc cải tiến và duy trì…",
       "category": "Thông báo",
-      "published_at": "2026-12-08 08:06:45",
+      "published_at": "2026-12-08 01:06:45",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -722,7 +734,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-to-chuc-chuong-trinh-workshop-du-nang-hoa-se-no",
       "summary": "THÔNG BÁO Tổ chức Chương trình Workshop “Đủ nắng hoa sẽ nở” Thực hiện Kế hoạch số 16/KH-CTSV ngày 15/01/2026 của Phòng Công tác sinh viên về việc tổ chức hoạt động chăm sóc sức khỏe tinh thần – năm 2026; nhằm nâng cao nhận thức và thúc…",
       "category": "Sự kiện",
-      "published_at": "2026-12-08 07:52:20",
+      "published_at": "2026-12-08 00:52:20",
       "deadline_at": "2026-12-10",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -734,7 +746,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-dang-ky-co-so-kham-chua-benh-bao-hiem-y-te-nam-2027-doi-voi-sinh-vien-co-nhu-cau-thay-doi-noi-kcb-ban-dau",
       "summary": "Nhà trường thông báo v/v đăng ký cơ sở khám chữa bệnh của bảo hiểm y tế (BHYT) năm 2027 như sau: 1. Đối tượng đăng ký: sinh viên, học viên tham gia BHYT năm 2027 tại Trường có nhu cầu thay đổi nơi KCB ban đầu so với hiện tại. Sinh viên…",
       "category": "Thông báo",
-      "published_at": "2026-12-07 20:58:55",
+      "published_at": "2026-12-07 13:58:55",
       "deadline_at": "2026-12-12",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -746,7 +758,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/chuong-trinh-hoc-bong-do-ngan-hang-tmcp-phat-trien-thanh-pho-ho-chi-minh-tai-tro-nam-2026",
       "summary": "Chương trình Học bổng do Ngân hàng TMCP Phát triển Thành phố Hồ Chí Minh tài trợ năm 2026 Đối tượng xét duyệt học bổng: Sinh viên đang theo học tại Trường Đại học Khoa học tự nhiên, ĐHQG-HCM Chương trình học bổng 2.1. Chương trình học…",
       "category": "Học bổng",
-      "published_at": "2026-12-04 17:10:56",
+      "published_at": "2026-12-04 10:10:56",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -794,7 +806,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-nhan-hinh-le-trao-bang-tot-nghiep-cu-nhan-khoa-hoc-dot-2-nam-2026-do-truong-to-chuc-ngay-21-11-va-26-11-2026",
       "summary": "Nhận hình Lễ Trao Bằng tốt nghiệp Cử nhân Khoa học Đợt 2 năm 2026 do Trường tổ chức ngày 21/11 và 26/11/2026",
       "category": "Học vụ",
-      "published_at": "2026-12-02 17:10:27",
+      "published_at": "2026-12-02 10:10:27",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -806,19 +818,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/chuong-trinh-hoc-bong-toan-phan-cho-hoc-sinh-sinh-vien-co-hoan-canh-dac-biet-kho-khan-khuyet-tat-nam-hoc-2026-2027",
       "summary": "Chương trình học bổng toàn phần cho học sinh, sinh viên có hoàn cảnh đặc biệt khó khăn, khuyết tật năm học 2026-2027 1. Đối tượng xét chọn Là sinh viên đang theo học tại các Trường Đại học Khoa học tự nhiên, ĐHQG-HCM. 2. Điều kiện nhận…",
       "category": "Học bổng",
-      "published_at": "2026-12-01 16:03:25",
-      "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 3257158819,
-      "source_id": 3,
-      "source_name": "Phòng Công tác Sinh viên (CTSV)",
-      "title": "Quy định về Học bổng Tinh hoa Khoa học",
-      "url": "https://ctsv.hcmus.edu.vn/news/quy-dinh-ve-hoc-bong-tinh-hoa-khoa-hoc",
-      "summary": "Quyết định về việc ban hành Quy định về Học bổng Tinh hoa Khoa học (25/11/2026): tại đây",
-      "category": "Học bổng",
-      "published_at": "2026-12-01 11:29:41",
+      "published_at": "2026-12-01 09:03:25",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -835,6 +835,18 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
+      "id": 3257158819,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "Quy định về Học bổng Tinh hoa Khoa học",
+      "url": "https://ctsv.hcmus.edu.vn/news/quy-dinh-ve-hoc-bong-tinh-hoa-khoa-hoc",
+      "summary": "Quyết định về việc ban hành Quy định về Học bổng Tinh hoa Khoa học (25/11/2026): tại đây",
+      "category": "Học bổng",
+      "published_at": "2026-12-01 04:29:41",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
       "id": 3800810094,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
@@ -842,19 +854,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/chuong-trinh-hoc-bong-bao-giac-ngo-2026",
       "summary": "Giá trị học bổng: 5.000.000 đồng/suất. Đối tượng xét nộp học bổng: Sinh viên có thành tích học tập, rèn luyện tốt và có hoàn cảnh khó khăn. Hồ sơ học bổng: Bảng điểm các học kỳ: HK1 năm học 2025 - 2026; HK2 năm học 2025-2026 và bảng điểm…",
       "category": "Học bổng",
-      "published_at": "2026-11-30 14:00:39",
-      "deadline_at": "",
-      "created_at": "2026-12-27 20:02:26"
-    },
-    {
-      "id": 1255239131,
-      "source_id": 3,
-      "source_name": "Phòng Công tác Sinh viên (CTSV)",
-      "title": "NGHỆ THUẬT NÓI “KHÔNG” VỚI NGƯỜI KHÁC ĐỂ BẢO VỆ SỨC KHỎE TINH THẦN CHO CHÍNH MÌNH",
-      "url": "https://ctsv.hcmus.edu.vn/news/nghe-thuat-noi-khong-voi-nguoi-khac-de-bao-ve-suc-khoe-tinh-than-cho-chinh-minh",
-      "summary": "NGHỆ THUẬT NÓI “KHÔNG” VỚI NGƯỜI KHÁC ĐỂ BẢO VỆ SỨC KHỎE TINH THẦN CHO CHÍNH MÌNH Trong môi trường đại học – nơi nhịp sống học tập, nghiên cứu và kết nối xã hội diễn ra dồn dập – nhiều sinh viên rơi vào vòng xoáy của hành vi làm hài lòng…",
-      "category": "BỘ PHẬN THAM VẤN TÂM LÝ",
-      "published_at": "2026-11-27 14:03:26",
+      "published_at": "2026-11-30 07:00:39",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     },
@@ -871,6 +871,18 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
+      "id": 1255239131,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "NGHỆ THUẬT NÓI “KHÔNG” VỚI NGƯỜI KHÁC ĐỂ BẢO VỆ SỨC KHỎE TINH THẦN CHO CHÍNH MÌNH",
+      "url": "https://ctsv.hcmus.edu.vn/news/nghe-thuat-noi-khong-voi-nguoi-khac-de-bao-ve-suc-khoe-tinh-than-cho-chinh-minh",
+      "summary": "NGHỆ THUẬT NÓI “KHÔNG” VỚI NGƯỜI KHÁC ĐỂ BẢO VỆ SỨC KHỎE TINH THẦN CHO CHÍNH MÌNH Trong môi trường đại học – nơi nhịp sống học tập, nghiên cứu và kết nối xã hội diễn ra dồn dập – nhiều sinh viên rơi vào vòng xoáy của hành vi làm hài lòng…",
+      "category": "BỘ PHẬN THAM VẤN TÂM LÝ",
+      "published_at": "2026-11-27 07:03:26",
+      "deadline_at": "",
+      "created_at": "2026-12-27 20:02:26"
+    },
+    {
       "id": 2994261631,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
@@ -878,7 +890,7 @@
       "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-phat-thuoc-tay-giun-cho-nguoi-hoc-dot-2-nam-2026",
       "summary": "Xem thông báo chi tiết tại đây",
       "category": "Thông báo",
-      "published_at": "2026-11-26 19:01:35",
+      "published_at": "2026-11-26 12:01:35",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
     }
