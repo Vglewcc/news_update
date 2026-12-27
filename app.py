@@ -7,6 +7,7 @@ from functools import wraps
 from apscheduler.schedulers.background import BackgroundScheduler
 from flask import Flask, Response, g, jsonify, make_response, render_template, request, send_from_directory
 
+import ai_assistant
 import crawler
 import curriculum
 import db
@@ -1054,6 +1055,30 @@ def api_study_save_drl():
 def api_study_delete_drl(record_id: int):
     db.delete_user_drl(g.user["id"], record_id)
     return jsonify({"ok": True, "drl": db.list_user_drl(g.user["id"])})
+
+
+# ---------- AI Assistant API (Hỏi AI) ----------
+
+@app.route("/api/ai/ask", methods=["POST"])
+def api_ai_ask():
+    ip = _client_ip()
+    uid = g.user["id"] if g.user else None
+    if g.user and not _verify_csrf():
+        return jsonify({"error": "CSRF token không hợp lệ."}), 403
+
+    allowed, retry = security.rate_limiter.check(f"ai:{uid or ip}", limit=15, window_seconds=120)
+    if not allowed:
+        return jsonify({"error": f"Bạn hỏi AI hơi nhanh, vui lòng đợi {retry} giây."}), 429
+
+    data = request.get_json(silent=True) or {}
+    question = security.sanitize_header_value(data.get("question", ""), 400)
+    if len(question) < 2:
+        return jsonify({"error": "Vui lòng nhập câu hỏi."}), 400
+
+    # Optional user-supplied Gemini key for this session (never logged or returned)
+    user_key = (data.get("gemini_key") or "").strip()
+    result = ai_assistant.ask_ai(question, user_id=uid, api_key_override=user_key)
+    return jsonify(result)
 
 
 if not scheduler.running:

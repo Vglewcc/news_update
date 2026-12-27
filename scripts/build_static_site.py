@@ -234,6 +234,10 @@ def build_static_site(notify: bool = True):
         os.path.join(BASE_DIR, "static", "js", "static_app.js"),
         os.path.join(DOCS_STATIC_DIR, "js", "static_app.js"),
     )
+    shutil.copy2(
+        os.path.join(BASE_DIR, "static", "js", "supabase_client.js"),
+        os.path.join(DOCS_STATIC_DIR, "js", "supabase_client.js"),
+    )
 
     manifest = {
         "name": "NewsHub - Bảng tin & Học tập HCMUS",

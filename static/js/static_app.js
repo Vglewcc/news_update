@@ -674,4 +674,205 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loadFeed(false);
   setInterval(() => loadFeed(true), 5 * 60 * 1000); // Auto-poll every 5 min for live popups
+
+  // ---------- Cloud Sync (Supabase Free Auth + RLS Postgres) ----------
+  let sbMode = "login";
+  let cloudSyncTimer = null;
+
+  function renderCloudAuthUI() {
+    const sess = typeof SupabaseCloud !== "undefined" ? SupabaseCloud.getSession() : null;
+    const loggedIn = Boolean(sess && sess.user);
+    $("btnCloudAuth").classList.toggle("hidden", loggedIn);
+    $("cloudUserChip").classList.toggle("hidden", !loggedIn);
+    if (loggedIn) $("cloudUserEmail").textContent = sess.user.email || "Cloud";
+  }
+
+  function scheduleCloudPush() {
+    if (typeof SupabaseCloud === "undefined" || !SupabaseCloud.getSession()) return;
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      SupabaseCloud.pushCloudState({
+        studyProfile: appState.studyProfile,
+        studyCourses: appState.studyCourses,
+        drlHistory: appState.drlHistory,
+        savedUrls: [...appState.savedUrls],
+      });
+    }, 600);
+  }
+
+  async function pullAndMergeCloud() {
+    if (typeof SupabaseCloud === "undefined" || !SupabaseCloud.getSession()) return;
+    const remote = await SupabaseCloud.pullCloudState();
+    if (!remote) {
+      scheduleCloudPush();
+      return;
+    }
+    if (remote.study_profile && remote.study_profile.programId) {
+      appState.studyProfile = remote.study_profile;
+      localStorage.setItem("nh_study_profile", JSON.stringify(remote.study_profile));
+    }
+    if (Array.isArray(remote.study_courses) && remote.study_courses.length) {
+      appState.studyCourses = remote.study_courses;
+      localStorage.setItem("nh_study_courses", JSON.stringify(remote.study_courses));
+    }
+    if (Array.isArray(remote.drl_history) && remote.drl_history.length) {
+      appState.drlHistory = remote.drl_history;
+      localStorage.setItem("nh_drl_history", JSON.stringify(remote.drl_history));
+    }
+    if (Array.isArray(remote.saved_urls)) {
+      appState.savedUrls = new Set(remote.saved_urls);
+      localStorage.setItem("nh_saved_urls", JSON.stringify(remote.saved_urls));
+      $("statSaved").textContent = appState.savedUrls.size;
+    }
+    renderFeed();
+    if (appState.studyData) { renderStudy(); renderDrl(); }
+  }
+
+  // Hook cloud push whenever local data changes
+  ["btnApplyStudySetup", "btnSaveDrl"].forEach((id) => $(id).addEventListener("click", scheduleCloudPush));
+  $("articlesList").addEventListener("click", (e) => { if (e.target.closest("[data-save-url]")) scheduleCloudPush(); });
+  $("studyCoursesBody").addEventListener("input", scheduleCloudPush);
+  $("studyCoursesBody").addEventListener("click", (e) => { if (e.target.closest("[data-del-c]")) scheduleCloudPush(); });
+  $("addCourseForm").addEventListener("submit", scheduleCloudPush);
+
+  $("btnCloudAuth").addEventListener("click", () => {
+    const cfg = SupabaseCloud.getConfig();
+    if (cfg) { $("sbUrl").value = cfg.url; $("sbAnonKey").value = cfg.anonKey; }
+    else { $("sbConfigDetails").open = true; }
+    $("sbAuthErr").textContent = "";
+    $("cloudModal").classList.remove("hidden");
+  });
+  $("btnCloseCloudModal").addEventListener("click", () => $("cloudModal").classList.add("hidden"));
+  $("cloudModal").querySelector(".modal-backdrop").addEventListener("click", () => $("cloudModal").classList.add("hidden"));
+
+  $("btnSaveSbConfig").addEventListener("click", () => {
+    const cfg = SupabaseCloud.setConfig($("sbUrl").value, $("sbAnonKey").value);
+    showToast(cfg ? "Đã lưu kết nối Supabase!" : "Đã xóa cấu hình Supabase.");
+  });
+  $("sbTabLogin").addEventListener("click", () => {
+    sbMode = "login";
+    $("sbTabLogin").classList.add("active"); $("sbTabSignup").classList.remove("active");
+    $("btnSbSubmit").textContent = "Đăng nhập & Đồng bộ";
+  });
+  $("sbTabSignup").addEventListener("click", () => {
+    sbMode = "signup";
+    $("sbTabSignup").classList.add("active"); $("sbTabLogin").classList.remove("active");
+    $("btnSbSubmit").textContent = "Đăng ký tài khoản Cloud";
+  });
+  $("sbAuthForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("sbAuthErr").textContent = "";
+    try {
+      const email = $("sbEmail").value.trim(), pw = $("sbPassword").value;
+      if (sbMode === "signup") {
+        const r = await SupabaseCloud.signUp(email, pw);
+        if (!r.access_token) {
+          showToast("Đã gửi email xác nhận! Hãy kiểm tra hộp thư rồi đăng nhập.");
+          $("cloudModal").classList.add("hidden");
+          return;
+        }
+      } else {
+        await SupabaseCloud.signIn(email, pw);
+      }
+      renderCloudAuthUI();
+      await pullAndMergeCloud();
+      $("cloudModal").classList.add("hidden");
+      showToast("Đã đăng nhập & đồng bộ dữ liệu Cloud thành công!");
+    } catch (err) {
+      $("sbAuthErr").textContent = err.message;
+    }
+  });
+  $("btnCloudLogout").addEventListener("click", async () => {
+    await SupabaseCloud.signOut();
+    renderCloudAuthUI();
+    showToast("Đã đăng xuất Cloud.");
+  });
+  renderCloudAuthUI();
+  pullAndMergeCloud();
+
+  // ---------- Floating "Hỏi AI" (Gemini 2.5 Flash Free Tier + Instant Local Q&A) ----------
+  function appendAiMsg(role, text, sources = []) {
+    const box = $("aiMessages");
+    const div = document.createElement("div");
+    div.className = `ai-msg ${role}`;
+    div.textContent = text;
+    if (sources.length && role === "bot") {
+      const sb = document.createElement("div");
+      sb.style.cssText = "margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);font-size:11.5px;";
+      sb.innerHTML = sources.map((s) => `<div>• <a href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">${escapeHtml(s.title)}</a></div>`).join("");
+      div.appendChild(sb);
+    }
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function askStaticAi(q) {
+    const text = String(q || "").trim();
+    if (!text) return;
+    appendAiMsg("user", text);
+    $("aiQuestionInput").value = "";
+
+    const ql = text.toLowerCase();
+    const words = ql.split(/\s+/).filter((w) => w.length >= 2);
+    const ranked = appState.articles
+      .map((a) => {
+        const h = `${a.title} ${a.summary} ${a.source_name} ${a.category}`.toLowerCase();
+        const sc = words.reduce((acc, w) => acc + (a.title.toLowerCase().includes(w) ? 2 : h.includes(w) ? 1 : 0), 0);
+        return { sc, a };
+      })
+      .filter((x) => x.sc > 0)
+      .sort((x, y) => y.sc - x.sc)
+      .slice(0, 6)
+      .map((x) => x.a);
+    const top = ranked.length ? ranked : appState.articles.slice(0, 5);
+
+    const apiKey = localStorage.getItem("nh_pages_gemini_key") || "";
+    if (!apiKey) {
+      const dlList = appState.articles.filter((a) => a.deadline_at && !getDeadlineCountdown(a.deadline_at).expired);
+      if (ql.includes("hạn") || ql.includes("deadline") || ql.includes("đăng ký")) {
+        const ans = dlList.length
+          ? "Các thông báo sắp hết hạn:\n" + dlList.slice(0, 6).map((d) => `• Hạn ${formatFullDateVN(d.deadline_at)} — ${d.title}`).join("\n")
+          : "Hiện chưa có hạn đăng ký nào sắp tới.";
+        appendAiMsg("bot", ans + "\n\n(Dán Gemini API Key miễn phí ở thanh trên để bật AI trả lời chuyên sâu!)", dlList.slice(0, 4));
+      } else {
+        const ans = "Các tin liên quan nhất mình tìm thấy:\n" + top.slice(0, 5).map((a) => `• [${a.published_at.slice(0, 10)}] ${a.title}`).join("\n");
+        appendAiMsg("bot", ans + "\n\n(Dán Gemini API Key miễn phí ở thanh trên để bật AI tóm tắt & tư vấn chi tiết!)", top.slice(0, 4));
+      }
+      return;
+    }
+
+    const thinking = document.createElement("div");
+    thinking.className = "ai-msg bot";
+    thinking.textContent = "Gemini AI đang đọc tin tức & trả lời...";
+    $("aiMessages").appendChild(thinking);
+    try {
+      const ctx = top.map((a) => `- [${a.published_at.slice(0, 10)}] (${a.source_name}${a.deadline_at ? ", Hạn " + a.deadline_at : ""}) ${a.title}: ${(a.summary || "").slice(0, 160)}`).join("\n");
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: `Bạn là trợ lý học tập HCMUS. Trả lời ngắn gọn tiếng Việt dựa trên tin tức sau:\n${ctx}\n\nCâu hỏi: ${text}` }] }],
+          generationConfig: { temperature: 0.3, maxOutputTokens: 550 },
+        }),
+      });
+      const data = await resp.json();
+      thinking.remove();
+      const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi từ Gemini (kiểm tra lại API Key).";
+      appendAiMsg("bot", ans, top.slice(0, 4));
+    } catch (_) {
+      thinking.remove();
+      appendAiMsg("bot", "Không kết nối được tới Gemini API. Vui lòng kiểm tra lại API Key của bạn.", top.slice(0, 3));
+    }
+  }
+
+  $("btnAiFab").addEventListener("click", () => $("aiDrawer").classList.toggle("hidden"));
+  $("btnCloseAiDrawer").addEventListener("click", () => $("aiDrawer").classList.add("hidden"));
+  if (localStorage.getItem("nh_pages_gemini_key")) $("aiGeminiKeyInput").placeholder = "Đã lưu Gemini API Key!";
+  $("btnSaveGeminiKey").addEventListener("click", () => {
+    const k = $("aiGeminiKeyInput").value.trim();
+    if (k) { localStorage.setItem("nh_pages_gemini_key", k); $("aiGeminiKeyInput").value = ""; $("aiGeminiKeyInput").placeholder = "Đã lưu Gemini API Key!"; showToast("Đã lưu Gemini API Key trên trình duyệt!"); }
+    else { localStorage.removeItem("nh_pages_gemini_key"); $("aiGeminiKeyInput").placeholder = "Dán Gemini API Key miễn phí (tùy chọn)"; showToast("Đã xóa Gemini API Key."); }
+  });
+  $("aiChatForm").addEventListener("submit", (e) => { e.preventDefault(); askStaticAi($("aiQuestionInput").value); });
+  document.querySelectorAll(".ai-chip[data-ai-q]").forEach((c) => c.addEventListener("click", () => askStaticAi(c.dataset.aiQ)));
 });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://*.supabase.co; base-uri 'self'; form-action 'self'" />
   <meta name="theme-color" content="#0284c7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>newshub. · Bảng tin &amp; Học tập HCMUS</title>
@@ -32,6 +32,11 @@
       <div class="topbar-actions">
         <button id="btnTestPopup" class="pill-btn soft-btn">Thử Pop-up</button>
         <button id="btnQuickPerm" class="pill-btn outline-btn">Bật Pop-up</button>
+        <button id="btnCloudAuth" class="pill-btn primary-btn">Đăng nhập Cloud</button>
+        <div id="cloudUserChip" class="user-chip hidden">
+          <span id="cloudUserEmail" class="user-chip-name"></span>
+          <button id="btnCloudLogout" class="link-btn danger">Thoát</button>
+        </div>
       </div>
     </div>
   </header>
@@ -281,9 +286,90 @@
     </section>
   </main>
 
+  <!-- Supabase Cloud Auth & Sync Modal -->
+  <div id="cloudModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" style="max-width:460px;">
+      <div class="card-header-row">
+        <h3>Đồng bộ Cloud (Supabase Free · 0đ)</h3>
+        <button id="btnCloseCloudModal" class="link-btn">Đóng</button>
+      </div>
+      <p class="muted-text mt-4">Đăng nhập để tự động đồng bộ GPA, ĐRL &amp; Tin đã lưu giữa điện thoại và máy tính (bảo vệ bằng Postgres Row Level Security).</p>
+
+      <details class="advanced-selectors mt-12" id="sbConfigDetails">
+        <summary>Cấu hình máy chủ Supabase (nhập 1 lần)</summary>
+        <div class="form-grid mt-8">
+          <div class="field full-col">
+            <label for="sbUrl">Supabase Project URL</label>
+            <input type="url" id="sbUrl" placeholder="https://xxxx.supabase.co" />
+          </div>
+          <div class="field full-col">
+            <label for="sbAnonKey">Supabase Anon Public Key</label>
+            <input type="text" id="sbAnonKey" placeholder="eyJhbGciOi..." />
+          </div>
+          <div class="form-actions full-col">
+            <button type="button" id="btnSaveSbConfig" class="pill-btn soft-btn">Lưu kết nối Supabase</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="auth-switch mt-12">
+        <button type="button" id="sbTabLogin" class="nav-tab active">Đăng nhập</button>
+        <button type="button" id="sbTabSignup" class="nav-tab">Đăng ký mới</button>
+      </div>
+      <form id="sbAuthForm" class="form-grid mt-12">
+        <div class="field full-col">
+          <label for="sbEmail">Email</label>
+          <input type="email" id="sbEmail" required placeholder="ban@student.hcmus.edu.vn" />
+        </div>
+        <div class="field full-col">
+          <label for="sbPassword">Mật khẩu (ít nhất 8 ký tự)</label>
+          <input type="password" id="sbPassword" required minlength="8" />
+        </div>
+        <div id="sbAuthErr" class="full-col" style="color:var(--danger-text);font-size:13px;"></div>
+        <div class="form-actions full-col">
+          <button type="submit" id="btnSbSubmit" class="pill-btn primary-btn full-width">Đăng nhập &amp; Đồng bộ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating "Hỏi AI" Button & Drawer -->
+  <button id="btnAiFab" class="ai-fab" title="Hỏi trợ lý AI NewsHub">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10.7l-5.2 3.7L16.7 21 12 17.3 7.3 21l1.9-6.6L4 10.7l6.1-1.9L12 3z"/></svg>
+    <span>Hỏi AI</span>
+  </button>
+
+  <div id="aiDrawer" class="ai-drawer hidden">
+    <div class="ai-drawer-head">
+      <div>
+        <h3>Trợ lý AI NewsHub</h3>
+        <div class="ai-drawer-sub">Hỏi về tin tức HCMUS, hạn đăng ký &amp; CTĐT K2026</div>
+      </div>
+      <button id="btnCloseAiDrawer" class="popup-close-btn" style="color:#fff;">✕</button>
+    </div>
+    <div class="ai-key-bar">
+      <input type="password" id="aiGeminiKeyInput" placeholder="Dán Gemini API Key miễn phí (tùy chọn)" autocomplete="off" />
+      <button id="btnSaveGeminiKey" class="mini-pill">Lưu key</button>
+    </div>
+    <div id="aiMessages" class="ai-messages">
+      <div class="ai-msg bot">Xin chào! Mình có thể tra cứu nhanh toàn bộ tin HCMUS, FIT, CTSV, Facebook và 6 CTĐT K2026. Bạn cần tìm gì nào?</div>
+    </div>
+    <div class="ai-chips">
+      <button class="ai-chip" data-ai-q="Tuần này có hạn đăng ký nào sắp hết hạn?">Hạn sắp hết?</button>
+      <button class="ai-chip" data-ai-q="Thông báo học bổng mới nhất là gì?">Học bổng mới?</button>
+      <button class="ai-chip" data-ai-q="Ngành Trí tuệ nhân tạo K2026 học môn gì ở HK1?">Môn HK1 TTNT?</button>
+    </div>
+    <form id="aiChatForm" class="ai-input-row">
+      <input type="text" id="aiQuestionInput" placeholder="Nhập câu hỏi của bạn..." required />
+      <button type="submit" class="pill-btn primary-btn" style="padding:8px 14px;">Gửi</button>
+    </form>
+  </div>
+
   <div id="popupStack" class="popup-stack" aria-live="polite"></div>
   <div id="toastContainer" class="toast-container"></div>
 
+  <script src="./static/js/supabase_client.js"></script>
   <script src="./static/js/static_app.js"></script>
 </body>
 </html>
