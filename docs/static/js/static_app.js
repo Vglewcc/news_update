@@ -369,6 +369,33 @@ function renderFeed() {
     .join("");
 }
 
+function renderSourcesTab() {
+  const defBox = $("defaultSourcesList");
+  if (defBox) {
+    const visible = appState.sources.filter(
+      (s) => DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id)) || appState.enabledFacultySourceIds.has(Number(s.id))
+    );
+    defBox.innerHTML = visible
+      .map((s) => {
+        const isSchool = DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id));
+        const urlHtml = s.url
+          ? `<div class="source-url"><a href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:none;">${escapeHtml(s.url)}</a></div>`
+          : "";
+        return `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag ${isSchool ? "on" : ""}">${isSchool ? "Mặc định toàn trường" : "Kênh của Khoa"}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div>${urlHtml}</div></div>`;
+      })
+      .join("");
+  }
+  const cusBox = $("customSourcesList");
+  if (!cusBox) return;
+  if (!appState.customSources.length) {
+    cusBox.innerHTML = `<div class="empty-mini">Chưa có nguồn cá nhân nào. Hãy chọn khoa của bạn ở trên để thêm!</div>`;
+    return;
+  }
+  cusBox.innerHTML = appState.customSources
+    .map((s, idx) => `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag">${escapeHtml((s.type || "json").toUpperCase())}</span></div><div class="source-url">${escapeHtml(s.url)}</div></div><button class="link-btn danger" data-del-cs="${idx}">Xóa</button></div>`)
+    .join("");
+}
+
 // ---------- Study Workspace (K2026 CTĐT, GPA, ĐRL - localStorage persisted) ----------
 async function initStudy() {
   if (!appState.studyData) {
@@ -955,33 +982,6 @@ document.addEventListener("DOMContentLoaded", () => {
     geo: { name: "Khoa Địa chất (HCMUS)", url: "https://geology.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
     env: { name: "Khoa Môi trường (HCMUS)", url: "https://environment.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
   };
-
-  function renderSourcesTab() {
-    const defBox = $("defaultSourcesList");
-    if (defBox) {
-      const visible = appState.sources.filter(
-        (s) => DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id)) || appState.enabledFacultySourceIds.has(Number(s.id))
-      );
-      defBox.innerHTML = visible
-        .map((s) => {
-          const isSchool = DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id));
-          const urlHtml = s.url
-            ? `<div class="source-url"><a href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:none;">${escapeHtml(s.url)}</a></div>`
-            : "";
-          return `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag ${isSchool ? "on" : ""}">${isSchool ? "Mặc định toàn trường" : "Kênh của Khoa"}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div>${urlHtml}</div></div>`;
-        })
-        .join("");
-    }
-    const cusBox = $("customSourcesList");
-    if (!cusBox) return;
-    if (!appState.customSources.length) {
-      cusBox.innerHTML = `<div class="empty-mini">Chưa có nguồn cá nhân nào. Hãy chọn khoa của bạn ở trên để thêm!</div>`;
-      return;
-    }
-    cusBox.innerHTML = appState.customSources
-      .map((s, idx) => `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag">${escapeHtml((s.type || "json").toUpperCase())}</span></div><div class="source-url">${escapeHtml(s.url)}</div></div><button class="link-btn danger" data-del-cs="${idx}">Xóa</button></div>`)
-      .join("");
-  }
 
   $("facultyPresetSelect").addEventListener("change", (e) => {
     const val = e.target.value;
