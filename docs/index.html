@@ -45,6 +45,26 @@
   <main class="container main-content">
     <!-- ==================== TAB 1: BẢNG TIN ==================== -->
     <section id="tab-feed" class="tab-panel active">
+      <!-- Faculty Selector Bar (Defaults to HCMUS + CTSV only) -->
+      <div class="perm-banner" style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <b>Khoa của bạn:</b>
+          <select id="facultyQuickSelect" class="pill-select small-select">
+            <option value="none">Chỉ tin chung toàn trường (HCMUS · CTSV)</option>
+            <option value="fit">Khoa Công nghệ thông tin (FIT)</option>
+            <option value="mst">Khoa Khoa học &amp; Công nghệ Vật liệu (MST)</option>
+            <option value="math">Khoa Toán - Tin học</option>
+            <option value="phys">Khoa Vật lý - Vật lý Kỹ thuật</option>
+            <option value="chem">Khoa Hóa học</option>
+            <option value="bio">Khoa Sinh học - Công nghệ Sinh học</option>
+            <option value="fetel">Khoa Điện tử - Viễn thông</option>
+            <option value="geo">Khoa Địa chất</option>
+            <option value="env">Khoa Môi trường</option>
+          </select>
+        </div>
+        <span id="activeFacultySummary" class="muted-text" style="font-size:12.5px;">Mặc định: HCMUS Thông tin chung &amp; Phòng CTSV</span>
+      </div>
+
       <div class="channel-bar" role="tablist">
         <button class="channel-tab active" data-channel="all">Tất cả tin</button>
         <button class="channel-tab" data-channel="web">Từ Khoa / Trường</button>
@@ -351,6 +371,23 @@
       </div>
     </section>
   </main>
+
+  <!-- Faculty Channels Popup Modal -->
+  <div id="facultyPopupModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" style="max-width:520px;">
+      <div class="card-header-row">
+        <h3 id="facultyPopupTitle">Kênh thông báo chính của Khoa</h3>
+        <button id="btnCloseFacultyPopup" class="link-btn">Đóng</button>
+      </div>
+      <p id="facultyPopupDesc" class="muted-text mt-4">Chọn các kênh bạn muốn tự động hiển thị chung với tin toàn trường (HCMUS &amp; CTSV):</p>
+      <div id="facultyChannelsChecklist" class="sources-list mt-12"></div>
+      <div class="form-actions mt-12">
+        <button type="button" id="btnConfirmFacultyChannels" class="pill-btn primary-btn">Theo dõi các kênh đã chọn</button>
+        <button type="button" id="btnCancelFacultyPopup" class="pill-btn outline-btn">Hủy</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Supabase Cloud Auth & Sync Modal -->
   <div id="cloudModal" class="modal hidden">

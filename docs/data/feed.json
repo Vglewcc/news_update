@@ -1,47 +1,125 @@
 {
-  "generated_at": "2026-12-27 20:02:26",
-  "next_crawl_at": "2026-12-27 22:02:26",
+  "generated_at": "2026-12-27 23:20:50",
+  "next_crawl_at": "2026-12-28 01:20:50",
   "interval_hours": 2,
-  "added_last_run": 70,
+  "added_last_run": 6,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +20 mới)"
+      "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 2,
       "name": "Khoa CNTT (FIT - HCMUS)",
       "type": "html",
-      "status": "OK (15 tin, +15 mới)"
+      "status": "OK (15 tin, +0 mới)"
     },
     {
       "id": 3,
       "name": "Phòng Công tác Sinh viên (CTSV)",
       "type": "json",
-      "status": "OK (20 tin, +20 mới)"
+      "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 4,
       "name": "Facebook - Khoa FIT",
       "type": "rss",
-      "status": "OK (5 tin, +5 mới)"
+      "status": "OK (5 tin, +0 mới)"
     },
     {
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (5 tin, +5 mới)"
+      "status": "OK (5 tin, +0 mới)"
     },
     {
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
+      "status": "OK (6 tin, +1 mới)"
+    },
+    {
+      "id": 7,
+      "name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+      "type": "auto",
       "status": "OK (5 tin, +5 mới)"
     }
   ],
   "articles": [
+    {
+      "id": 3213838252,
+      "source_id": 7,
+      "source_name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+      "title": "THÔNG BÁO XÉT TUYỂN CHƯƠNG TRÌNH ĐÀO TẠO TRÌNH ĐỘ THẠC SĨ, NĂM 2026- ĐỢT 2",
+      "url": "https://mst.hcmus.edu.vn/thong-bao-xet-tuyen-chuong-trinh-dao-tao-trinh-do-thac-si-nam-2026-dot-2.html",
+      "summary": "10/08/2026",
+      "category": "Thông báo",
+      "published_at": "2026-12-27 23:21:01",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:20:50"
+    },
+    {
+      "id": 2465809138,
+      "source_id": 7,
+      "source_name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+      "title": "THÔNG BÁO XÉT TUYỂN NGHIÊN CỨU SINH TRONG NƯỚC NĂM 2026 – ĐỢT 2",
+      "url": "https://mst.hcmus.edu.vn/thong-bao-xet-tuyen-nghien-cuu-sinh-trong-nuoc-nam-2026-dot-2.html",
+      "summary": "11/08/2026",
+      "category": "Thông báo",
+      "published_at": "2026-12-27 23:21:01",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:20:50"
+    },
+    {
+      "id": 2036432088,
+      "source_id": 7,
+      "source_name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+      "title": "THÔNG BÁO TUYỂN THẲNG CHƯƠNG TRÌNH ĐÀO TẠO TRÌNH ĐỘ THẠC SĨ NĂM 2026 – ĐỢT 2",
+      "url": "https://mst.hcmus.edu.vn/thong-bao-tuyen-thang-chuong-trinh-dao-tao-trinh-do-thac-si-nam-2026-dot-2.html",
+      "summary": "10/08/2026",
+      "category": "Thông báo",
+      "published_at": "2026-12-27 23:21:01",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:20:50"
+    },
+    {
+      "id": 799223432,
+      "source_id": 7,
+      "source_name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+      "title": "Chương trình đào tạo cử nhân Khoa học Vật liệu tăng cường tiếng Anh – Vững chuyên môn thạo ngoại ngữ",
+      "url": "https://mst.hcmus.edu.vn/chuong-trinh-dao-tao-cu-nhan-khoa-hoc-vat-lieu-tang-cuong-tieng-anh-vung-chuyen-mon-thao-ngoai-ngu.html",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-12-27 23:21:01",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:20:50"
+    },
+    {
+      "id": 730041435,
+      "source_id": 7,
+      "source_name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+      "title": "Nghiên cứu khoa học",
+      "url": "https://mst.hcmus.edu.vn/nghien-cuu-khoa-hoc",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-12-27 23:21:01",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:20:50"
+    },
+    {
+      "id": 1410001973,
+      "source_id": 6,
+      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+      "title": "🧧 [XUÂN TÌNH NGUYỆN 2027] - SAN CHÚT LỘC XUÂN, TRAO NGÀN ÂN CẦN 🧧 “Ai se tơ nắng tàn đông, Ta đem tơ nghĩa thêu hồng...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02r2JhmYr2SQNBL4eTpUXActgkZYXoakUH3P3rb9T9AjyfCvZQXawjGHTsdKxKyWPDl",
+      "summary": "🧧 [XUÂN TÌNH NGUYỆN 2027] - SAN CHÚT LỘC XUÂN, TRAO NGÀN ÂN CẦN 🧧 “Ai se tơ nắng tàn đông, Ta đem tơ nghĩa thêu hồng áo xuân. Chắt chiu từng chút ân cần, Dệt nên gấm Tết trong ngần yêu thương.” 🍃 Có những cái Tết đến rất khẽ, khẽ đến mức chưa kịp gõ cửa một…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-27 20:15:04",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:20:50"
+    },
     {
       "id": 1158813964,
       "source_id": 1,

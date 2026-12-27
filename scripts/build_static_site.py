@@ -76,6 +76,13 @@ SOURCES = [
         "source_type": "rss",
         "default_category": "Sự kiện",
     },
+    {
+        "id": 7,
+        "name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+        "url": "https://mst.hcmus.edu.vn/",
+        "source_type": "auto",
+        "default_category": "Thông báo",
+    },
 ]
 
 
