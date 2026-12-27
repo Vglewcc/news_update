@@ -2,22 +2,26 @@
 const SupabaseCloud = (() => {
   const CFG_KEY = "nh_supabase_cfg";
   const SESS_KEY = "nh_supabase_sess";
+  const DEFAULT_CFG = {
+    url: "https://iflajdutzlzdwdzbhwbz.supabase.co",
+    anonKey: "sb_publishable_f6nPwUDAGIOxXZBI-yKs2A_ynxDPcEX",
+  };
 
   function getConfig() {
     try {
-      return JSON.parse(localStorage.getItem(CFG_KEY) || "null");
-    } catch (_) {
-      return null;
-    }
+      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
+      if (saved && saved.url && saved.anonKey) return saved;
+    } catch (_) {}
+    return DEFAULT_CFG;
   }
 
   function setConfig(url, anonKey) {
-    const cleanUrl = String(url || "").trim().replace(/\/+$/, "");
+    const cleanUrl = String(url || "").trim().replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
     const cleanKey = String(anonKey || "").trim();
     if (!cleanUrl || !cleanKey) {
       localStorage.removeItem(CFG_KEY);
       localStorage.removeItem(SESS_KEY);
-      return null;
+      return DEFAULT_CFG;
     }
     const cfg = { url: cleanUrl, anonKey: cleanKey };
     localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
