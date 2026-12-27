@@ -45,6 +45,27 @@
   <main class="container main-content">
     <!-- ==================== TAB 1: BẢNG TIN ==================== -->
     <section id="tab-feed" class="tab-panel active">
+      <!-- Faculty Selector Bar (Defaults to HCMUS + CTSV + Phòng Khảo thí only) -->
+      <div class="perm-banner" style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <b>Khoa của bạn:</b>
+          <select id="facultyQuickSelect" class="pill-select small-select">
+            <option value="none">Chỉ tin chung toàn trường (HCMUS · CTSV · Phòng Khảo thí)</option>
+            <option value="fit">Khoa Công nghệ thông tin (FIT)</option>
+            <option value="mst">Khoa Khoa học &amp; Công nghệ Vật liệu (MST)</option>
+            <option value="math">Khoa Toán - Tin học</option>
+            <option value="phys">Khoa Vật lý - Vật lý Kỹ thuật</option>
+            <option value="chem">Khoa Hóa học</option>
+            <option value="bio">Khoa Sinh học - Công nghệ Sinh học</option>
+            <option value="fetel">Khoa Điện tử - Viễn thông</option>
+            <option value="geo">Khoa Địa chất</option>
+            <option value="env">Khoa Môi trường</option>
+          </select>
+          <button type="button" id="btnEditFacultyChannels" class="pill-btn soft-btn hidden" style="padding:6px 12px;font-size:12.5px;">Chọn lại kênh khoa</button>
+        </div>
+        <span id="activeFacultySummary" class="muted-text" style="font-size:12.5px;">Mặc định: HCMUS · Phòng CTSV · Phòng Khảo thí &amp; ĐBCL</span>
+      </div>
+
       <div class="channel-bar" role="tablist">
         <button class="channel-tab active" data-channel="all">Tất cả tin</button>
         <button class="channel-tab" data-channel="web">Từ Khoa / Trường</button>
@@ -79,7 +100,7 @@
       <div class="overview-strip">
         <div class="overview-metrics">
           <div class="metric-pill"><span class="metric-label">Tổng tin</span><strong id="statTotal" class="metric-val">0</strong></div>
-          <div class="metric-pill"><span class="metric-label">Nguồn bật</span><strong id="statSources" class="metric-val accent">6</strong></div>
+          <div class="metric-pill"><span class="metric-label">Nguồn bật</span><strong id="statSources" class="metric-val accent">4</strong></div>
           <div class="metric-pill"><span class="metric-label">Đã lưu</span><strong id="statSaved" class="metric-val">0</strong></div>
         </div>
         <div class="overview-channels">
@@ -265,9 +286,11 @@
       <div class="card">
         <h2>Thêm nguồn mới của khoa / ngành bạn</h2>
         <div class="field mt-12">
-          <label for="facultyPresetSelect">Chọn nhanh các khoa của ĐH KHTN (HCMUS)</label>
+          <label for="facultyPresetSelect">Chọn 1 khoa bất kỳ của ĐH KHTN (HCMUS) — hệ thống sẽ pop-up toàn bộ link của khoa để đề xuất thêm</label>
           <select id="facultyPresetSelect">
-            <option value="">-- Chọn nhanh 1 khoa để tự điền URL hoặc tự nhập bên dưới --</option>
+            <option value="">-- Chọn 1 khoa để xem &amp; bật pop-up đề xuất tất cả kênh của khoa --</option>
+            <option value="fit">Khoa Công nghệ thông tin (FIT - Website &amp; 2 Fanpage)</option>
+            <option value="mst">Khoa Khoa học và Công nghệ Vật liệu (MST - Website &amp; Fanpage)</option>
             <option value="math">Khoa Toán - Tin học (math.hcmus.edu.vn)</option>
             <option value="phys">Khoa Vật lý - Vật lý Kỹ thuật (phys.hcmus.edu.vn)</option>
             <option value="chem">Khoa Hóa học (chemistry.hcmus.edu.vn)</option>
@@ -289,6 +312,7 @@
           <div class="field">
             <label for="csType">Định dạng</label>
             <select id="csType">
+              <option value="auto">Tự động nhận diện (HTML / JSON / RSS)</option>
               <option value="json">WordPress JSON API</option>
               <option value="rss">RSS / Atom (.xml)</option>
             </select>
@@ -311,7 +335,7 @@
       </div>
 
       <div class="card mt-12">
-        <h2>6 nguồn mặc định của hệ thống (tự động cập nhật mỗi 2 giờ)</h2>
+        <h2>Nguồn mặc định toàn trường (HCMUS · CTSV · Phòng Khảo thí) &amp; Khoa đang theo dõi</h2>
         <div id="defaultSourcesList" class="sources-list mt-12"></div>
       </div>
     </section>
@@ -321,7 +345,7 @@
       <div class="section-header">
         <div>
           <h1>Cấu hình Thông báo 24/7 (0đ · Chạy ngay cả khi tắt máy)</h1>
-          <p class="muted-text">Hệ thống dùng <b>GitHub Actions</b> tự động quét 6 nguồn mỗi 2 giờ và gửi thẳng về điện thoại (<b>ntfy</b>) + <b>Email Outlook / Gmail</b> của bạn.</p>
+          <p class="muted-text">Hệ thống dùng <b>GitHub Actions</b> tự động quét các nguồn HCMUS mỗi 2 giờ và gửi thẳng về điện thoại (<b>ntfy</b>) + <b>Email Outlook / Gmail</b> của bạn.</p>
         </div>
       </div>
       <div class="settings-grid">
@@ -349,6 +373,23 @@
       </div>
     </section>
   </main>
+
+  <!-- Faculty Channels Popup Modal -->
+  <div id="facultyPopupModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" style="max-width:520px;">
+      <div class="card-header-row">
+        <h3 id="facultyPopupTitle">Kênh thông báo chính của Khoa</h3>
+        <button id="btnCloseFacultyPopup" class="link-btn">Đóng</button>
+      </div>
+      <p id="facultyPopupDesc" class="muted-text mt-4">Đề xuất thêm tất cả các kênh thông báo chính thức của khoa này vào bảng tin (bên cạnh tin chung HCMUS, Phòng CTSV &amp; Phòng Khảo thí):</p>
+      <div id="facultyChannelsChecklist" class="sources-list mt-12"></div>
+      <div class="form-actions mt-12">
+        <button type="button" id="btnConfirmFacultyChannels" class="pill-btn primary-btn">Thêm các kênh đã chọn</button>
+        <button type="button" id="btnCancelFacultyPopup" class="pill-btn outline-btn">Không thêm</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Supabase Cloud Auth & Sync Modal -->
   <div id="cloudModal" class="modal hidden">

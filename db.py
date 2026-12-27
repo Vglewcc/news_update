@@ -224,24 +224,10 @@ def init_db():
                     "", "", "", "", "", 1, now_str,
                 ),
                 (
-                    "Khoa CNTT (FIT - HCMUS)",
-                    "https://www.fit.hcmus.edu.vn/",
-                    "html",
-                    "Cơ hội",
-                    "article", ".post-header h6 a", ".post-header h6 a", "", ".post-footer .post-date", 1, now_str,
-                ),
-                (
                     "Phòng Công tác Sinh viên (CTSV)",
                     "https://ctsv.hcmus.edu.vn/api/news?limit=20",
                     "json",
                     "Thông báo",
-                    "", "", "", "", "", 1, now_str,
-                ),
-                (
-                    "Facebook - Khoa FIT",
-                    "https://rss.app/feeds/ZgteILmibZlNa0it.xml",
-                    "rss",
-                    "Sự kiện",
                     "", "", "", "", "", 1, now_str,
                 ),
                 (
@@ -252,10 +238,10 @@ def init_db():
                     "", "", "", "", "", 1, now_str,
                 ),
                 (
-                    "Facebook - Đoàn Khoa LCH CNTT",
-                    "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml",
+                    "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+                    "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao?format=feed&type=rss",
                     "rss",
-                    "Sự kiện",
+                    "Thông báo",
                     "", "", "", "", "", 1, now_str,
                 ),
             ]

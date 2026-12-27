@@ -18,6 +18,8 @@ const appState = {
   studyCourses: JSON.parse(localStorage.getItem("nh_study_courses") || "[]"),
   drlHistory: JSON.parse(localStorage.getItem("nh_drl_history") || "[]"),
   customSources: JSON.parse(localStorage.getItem("nh_custom_sources") || "[]"),
+  selectedFaculty: localStorage.getItem("nh_selected_faculty") || "none",
+  enabledFacultySourceIds: new Set(JSON.parse(localStorage.getItem("nh_faculty_source_ids") || "[]")),
   drlValues: { c1: 16, c2: 25, c3: 15, c4: 20, c5: 5 },
   selectedSemFilter: "current",
 };
@@ -147,33 +149,110 @@ async function loadFeed(isPoll = false) {
     }
 
     $("crawlStatusText").textContent = `Tự động thu thập mỗi ${data.interval_hours || 2} giờ · Gần nhất: ${data.generated_at || ""}`;
-    $("statTotal").textContent = appState.articles.length;
-    $("statSources").textContent = appState.sources.length;
+    const visibleSrcs = appState.sources.filter(
+      (s) => DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id)) || appState.enabledFacultySourceIds.has(Number(s.id))
+    );
+    $("statTotal").textContent = getVisibleArticlesByFaculty(appState.articles).length;
+    $("statSources").textContent = visibleSrcs.length;
     $("statSaved").textContent = appState.savedUrls.size;
 
     const srcSel = $("filterSource");
     const curSrc = srcSel.value;
     srcSel.innerHTML = `<option value="all">Tất cả nguồn</option>` +
-      appState.sources.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
-    srcSel.value = curSrc;
+      visibleSrcs.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+    if (visibleSrcs.some((s) => String(s.id) === String(curSrc))) srcSel.value = curSrc;
+    else { srcSel.value = "all"; appState.filterSource = "all"; }
 
-    const cats = [...new Set(appState.articles.map((a) => a.category).filter(Boolean))].sort();
+    const visibleArticles = getVisibleArticlesByFaculty(appState.articles);
+    const cats = [...new Set(visibleArticles.map((a) => a.category).filter(Boolean))].sort();
     const catSel = $("filterCategory");
     const curCat = catSel.value;
     catSel.innerHTML = `<option value="all">Tất cả loại</option>` + cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
     if (cats.includes(curCat)) catSel.value = curCat;
 
     renderFeed();
+    renderSourcesTab();
   } catch (err) {
     $("articlesList").innerHTML = `<div class="card empty-box">Không tải được dữ liệu bảng tin: ${escapeHtml(err.message)}</div>`;
   }
 }
 
+const DEFAULT_SCHOOL_SOURCE_IDS = new Set([1, 3, 5, 8, 9]); // HCMUS chung, CTSV web, FB CTSV (OSA), Phòng Khảo thí web, FB Phòng Khảo thí
+
+const FACULTY_CHANNELS_CATALOG = {
+  fit: {
+    name: "Khoa Công nghệ thông tin (FIT)",
+    channels: [
+      { sourceId: 2, name: "Website Khoa CNTT (FIT - HCMUS)", url: "https://www.fit.hcmus.edu.vn/", type: "HTML", live: true },
+      { sourceId: 4, name: "Facebook - Khoa FIT (Kênh hoạt động)", url: "https://www.facebook.com/fit.hcmus.hoatdong", type: "Facebook RSS", live: true },
+      { sourceId: 6, name: "Facebook - Đoàn Khoa LCH CNTT", url: "https://www.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN", type: "Facebook RSS", live: true },
+    ],
+  },
+  mst: {
+    name: "Khoa Khoa học & Công nghệ Vật liệu (MST)",
+    channels: [
+      { sourceId: 7, name: "Website Khoa KH&CN Vật liệu (MST - HCMUS)", url: "https://mst.hcmus.edu.vn/", type: "HTML", live: true },
+      { sourceId: null, name: "Facebook - Khoa KH&CN Vật liệu (MST Faculty)", url: "https://www.facebook.com/MSTFaculty/", type: "Facebook", live: false },
+    ],
+  },
+  math: {
+    name: "Khoa Toán - Tin học",
+    channels: [
+      { sourceId: null, name: "Website Khoa Toán - Tin học", url: "https://math.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+    ],
+  },
+  phys: {
+    name: "Khoa Vật lý - Vật lý Kỹ thuật",
+    channels: [
+      { sourceId: null, name: "Website Khoa Vật lý - VLKT", url: "https://phys.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+    ],
+  },
+  chem: {
+    name: "Khoa Hóa học",
+    channels: [
+      { sourceId: null, name: "Website Khoa Hóa học", url: "https://chemistry.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+    ],
+  },
+  bio: {
+    name: "Khoa Sinh học - Công nghệ Sinh học",
+    channels: [
+      { sourceId: null, name: "Website Khoa Sinh học - CNSH", url: "https://fbb.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+    ],
+  },
+  fetel: {
+    name: "Khoa Điện tử - Viễn thông",
+    channels: [
+      { sourceId: null, name: "Website Khoa Điện tử - Viễn thông", url: "https://fetel.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+    ],
+  },
+  geo: {
+    name: "Khoa Địa chất",
+    channels: [
+      { sourceId: null, name: "Website Khoa Địa chất", url: "https://geology.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+    ],
+  },
+  env: {
+    name: "Khoa Môi trường",
+    channels: [
+      { sourceId: null, name: "Website Khoa Môi trường", url: "https://environment.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+    ],
+  },
+};
+
+function getVisibleArticlesByFaculty(list) {
+  return list.filter(
+    (a) =>
+      DEFAULT_SCHOOL_SOURCE_IDS.has(Number(a.source_id)) ||
+      appState.enabledFacultySourceIds.has(Number(a.source_id))
+  );
+}
+
 function getChannelFiltered(list) {
-  if (appState.filterChannel === "facebook") return list.filter(isFacebookArticle);
-  if (appState.filterChannel === "web") return list.filter((a) => !isFacebookArticle(a));
+  const scoped = getVisibleArticlesByFaculty(list);
+  if (appState.filterChannel === "facebook") return scoped.filter(isFacebookArticle);
+  if (appState.filterChannel === "web") return scoped.filter((a) => !isFacebookArticle(a));
   if (appState.filterChannel === "mail") return [];
-  return list;
+  return scoped;
 }
 
 function renderFeed() {
@@ -673,11 +752,117 @@ document.addEventListener("DOMContentLoaded", () => {
     renderDrlHistory();
   });
 
+  // ---------- Faculty Selection & Auto-Popup Channels ----------
+  let pendingFacultyKey = null;
+
+  function updateFacultySummaryUI() {
+    const sel = $("facultyQuickSelect");
+    if (sel) sel.value = appState.selectedFaculty || "none";
+    const editBtn = $("btnEditFacultyChannels");
+    if (editBtn) editBtn.classList.toggle("hidden", !appState.selectedFaculty || appState.selectedFaculty === "none");
+    const lbl = $("activeFacultySummary");
+    if (!lbl) return;
+    if (!appState.selectedFaculty || appState.selectedFaculty === "none") {
+      lbl.textContent = "Đang hiện: Mặc định toàn trường (HCMUS · Phòng CTSV · Phòng Khảo thí)";
+    } else {
+      const f = FACULTY_CHANNELS_CATALOG[appState.selectedFaculty];
+      const liveCnt = appState.enabledFacultySourceIds.size;
+      lbl.textContent = `Đang hiện: Toàn trường + ${f ? f.name : appState.selectedFaculty}${liveCnt ? ` (${liveCnt} kênh khoa)` : ""}`;
+    }
+  }
+
+  function openFacultyPopup(facKey) {
+    const fac = FACULTY_CHANNELS_CATALOG[facKey];
+    if (!fac) return;
+    pendingFacultyKey = facKey;
+    $("facultyPopupTitle").textContent = `Kênh thông báo chính — ${fac.name}`;
+    $("facultyChannelsChecklist").innerHTML = fac.channels
+      .map(
+        (ch, idx) => `
+        <label class="source-item" style="cursor:pointer;padding:12px 14px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;width:100%;">
+            <input type="checkbox" data-fac-ch-idx="${idx}" checked style="margin-top:4px;accent-color:var(--primary);" />
+            <div class="source-info">
+              <div class="source-title-row">
+                <span class="source-name">${escapeHtml(ch.name)}</span>
+                <span class="status-tag ${ch.live ? "on" : ""}">${ch.live ? "Có sẵn dữ liệu" : "Lưu vào nguồn cá nhân"}</span>
+                <span class="status-tag">${escapeHtml(ch.type)}</span>
+              </div>
+              <div class="source-url">${escapeHtml(ch.url)}</div>
+            </div>
+          </div>
+        </label>`
+      )
+      .join("");
+    $("facultyPopupModal").classList.remove("hidden");
+  }
+
+  $("facultyQuickSelect").addEventListener("change", (e) => {
+    const val = e.target.value;
+    if (val === "none") {
+      appState.selectedFaculty = "none";
+      appState.enabledFacultySourceIds = new Set();
+      localStorage.setItem("nh_selected_faculty", "none");
+      localStorage.setItem("nh_faculty_source_ids", "[]");
+      updateFacultySummaryUI();
+      renderSourcesTab();
+      loadFeed(false);
+      showToast("Đã chuyển về chế độ mặc định (chỉ HCMUS · CTSV · Phòng Khảo thí).");
+      return;
+    }
+    openFacultyPopup(val);
+  });
+
+  if ($("btnEditFacultyChannels")) {
+    $("btnEditFacultyChannels").addEventListener("click", () => {
+      if (appState.selectedFaculty && appState.selectedFaculty !== "none") {
+        openFacultyPopup(appState.selectedFaculty);
+      }
+    });
+  }
+
+  const closeFacPopup = () => {
+    $("facultyPopupModal").classList.add("hidden");
+    $("facultyQuickSelect").value = appState.selectedFaculty || "none";
+  };
+  $("btnCloseFacultyPopup").addEventListener("click", closeFacPopup);
+  $("btnCancelFacultyPopup").addEventListener("click", closeFacPopup);
+  $("facultyPopupModal").querySelector(".modal-backdrop").addEventListener("click", closeFacPopup);
+
+  $("btnConfirmFacultyChannels").addEventListener("click", () => {
+    const fac = FACULTY_CHANNELS_CATALOG[pendingFacultyKey];
+    if (!fac) return;
+    const checkedIdxs = [...$("facultyChannelsChecklist").querySelectorAll("input[data-fac-ch-idx]:checked")].map((el) => Number(el.dataset.facChIdx));
+    const newLiveIds = new Set();
+    checkedIdxs.forEach((idx) => {
+      const ch = fac.channels[idx];
+      if (!ch) return;
+      if (ch.sourceId) newLiveIds.add(ch.sourceId);
+      else if (!appState.customSources.some((s) => s.url === ch.url)) {
+        appState.customSources.push({ id: `cs-${Date.now()}-${idx}`, name: ch.name, url: ch.url, type: "auto", category: "Thông báo" });
+      }
+    });
+    appState.selectedFaculty = pendingFacultyKey;
+    appState.enabledFacultySourceIds = newLiveIds;
+    localStorage.setItem("nh_selected_faculty", appState.selectedFaculty);
+    localStorage.setItem("nh_faculty_source_ids", JSON.stringify([...newLiveIds]));
+    localStorage.setItem("nh_custom_sources", JSON.stringify(appState.customSources));
+    $("facultyPopupModal").classList.add("hidden");
+    updateFacultySummaryUI();
+    renderSourcesTab();
+    loadFeed(false);
+    scheduleCloudPush();
+    showToast(`Đã bật ${checkedIdxs.length} kênh thông báo chính của ${fac.name}!`);
+  });
+
+  updateFacultySummaryUI();
+
   loadFeed(false);
   setInterval(() => loadFeed(true), 5 * 60 * 1000); // Auto-poll every 5 min for live popups
 
   // ---------- Custom Faculty Sources Manager (GitHub Pages) ----------
   const FACULTY_PRESETS = {
+    mst: { name: "Khoa Khoa học & Công nghệ Vật liệu (MST - HCMUS)", url: "https://mst.hcmus.edu.vn/", type: "auto" },
     math: { name: "Khoa Toán - Tin học (HCMUS)", url: "https://math.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
     phys: { name: "Khoa Vật lý - VLKT (HCMUS)", url: "https://phys.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
     chem: { name: "Khoa Hóa học (HCMUS)", url: "https://chemistry.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
@@ -690,8 +875,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderSourcesTab() {
     const defBox = $("defaultSourcesList");
     if (defBox) {
-      defBox.innerHTML = appState.sources
-        .map((s) => `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div></div></div>`)
+      const visible = appState.sources.filter(
+        (s) => DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id)) || appState.enabledFacultySourceIds.has(Number(s.id))
+      );
+      defBox.innerHTML = visible
+        .map((s) => {
+          const isSchool = DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id));
+          const urlHtml = s.url
+            ? `<div class="source-url"><a href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:none;">${escapeHtml(s.url)}</a></div>`
+            : "";
+          return `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag ${isSchool ? "on" : ""}">${isSchool ? "Mặc định toàn trường" : "Kênh của Khoa"}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div>${urlHtml}</div></div>`;
+        })
         .join("");
     }
     const cusBox = $("customSourcesList");
@@ -706,11 +900,31 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   $("facultyPresetSelect").addEventListener("change", (e) => {
-    const p = FACULTY_PRESETS[e.target.value];
-    if (!p) return;
-    $("csName").value = p.name;
-    $("csUrl").value = p.url;
-    $("csType").value = p.type;
+    const val = e.target.value;
+    if (!val) return;
+    e.target.value = "";
+    openFacultyPopup(val);
+  });
+
+  const KNOWN_FB_RSS_MAP = {
+    "fit.hcmus.hoatdong": { name: "Facebook - Khoa FIT", rss: "https://rss.app/feeds/ZgteILmibZlNa0it.xml" },
+    "osa.hcmus": { name: "Facebook - Phòng CTSV (OSA)", rss: "https://rss.app/feeds/iDNeHFjdjiciwZf9.xml" },
+    "doankhoalienchihoi.cntt.khtn": { name: "Facebook - Đoàn Khoa LCH CNTT", rss: "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml" },
+  };
+
+  $("csUrl").addEventListener("change", () => {
+    const val = $("csUrl").value.trim();
+    const m = val.match(/^https?:\/\/(?:www\.|m\.)?(?:facebook|fb)\.com\/([A-Za-z0-9._\-]+)/i);
+    if (!m) return;
+    const handle = m[1].toLowerCase();
+    if (KNOWN_FB_RSS_MAP[handle]) {
+      $("csUrl").value = KNOWN_FB_RSS_MAP[handle].rss;
+      $("csType").value = "rss";
+      if (!$("csName").value.trim()) $("csName").value = KNOWN_FB_RSS_MAP[handle].name;
+      showToast(`Đã tự động chuyển link Facebook @${m[1]} sang RSS!`);
+    } else {
+      showToast(`Đã nhận diện Facebook @${m[1]} — cần dán link RSS hoặc cấu hình API chuyển đổi trên máy chủ.`);
+    }
   });
 
   $("customSourceForm").addEventListener("submit", (e) => {

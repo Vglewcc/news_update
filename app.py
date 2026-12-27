@@ -11,6 +11,7 @@ import ai_assistant
 import crawler
 import curriculum
 import db
+import fb_converter
 import notifier
 import security
 
@@ -656,7 +657,16 @@ def api_sources():
     if not name or not data.get("url"):
         return jsonify({"error": "Tên nguồn và URL là bắt buộc."}), 400
 
-    ok_url, url_or_err = security.validate_safe_url(data["url"], resolve_dns=True)
+    # Auto-convert raw Facebook Page URLs to RSS if pasted directly
+    raw_url = data["url"].strip()
+    if fb_converter.extract_facebook_handle(raw_url):
+        conv = fb_converter.resolve_facebook_to_rss(raw_url, base_host_url=request.host_url)
+        if not conv.get("ok"):
+            return jsonify({"error": conv.get("error", "Không thể chuyển link Facebook sang RSS.")}), 400
+        raw_url = conv["rss_url"]
+        data["source_type"] = "rss"
+
+    ok_url, url_or_err = security.validate_safe_url(raw_url, resolve_dns=True)
     if not ok_url:
         return jsonify({"error": url_or_err}), 400
 
@@ -690,7 +700,16 @@ def api_source_detail(source_id: int):
     if not name or not data.get("url"):
         return jsonify({"error": "Tên nguồn và URL là bắt buộc."}), 400
 
-    ok_url, url_or_err = security.validate_safe_url(data["url"], resolve_dns=True)
+    # Auto-convert raw Facebook Page URLs to RSS if pasted directly
+    raw_url = data["url"].strip()
+    if fb_converter.extract_facebook_handle(raw_url):
+        conv = fb_converter.resolve_facebook_to_rss(raw_url, base_host_url=request.host_url)
+        if not conv.get("ok"):
+            return jsonify({"error": conv.get("error", "Không thể chuyển link Facebook sang RSS.")}), 400
+        raw_url = conv["rss_url"]
+        data["source_type"] = "rss"
+
+    ok_url, url_or_err = security.validate_safe_url(raw_url, resolve_dns=True)
     if not ok_url:
         return jsonify({"error": url_or_err}), 400
 
@@ -716,6 +735,26 @@ def api_test_source(source_id: int):
         return jsonify({"ok": True, "count": len(items), "preview": items[:5]})
     except Exception as exc:
         return jsonify({"ok": False, "error": str(exc)[:200]}), 400
+
+
+@app.route("/api/sources/resolve-facebook", methods=["POST"])
+@login_required(require_csrf=True)
+def api_resolve_facebook():
+    data = request.get_json(silent=True) or {}
+    fb_url = (data.get("url") or "").strip()
+    res = fb_converter.resolve_facebook_to_rss(fb_url, base_host_url=request.host_url)
+    return jsonify(res), (200 if res.get("ok") else 400)
+
+
+@app.route("/api/rss/facebook/<page_handle>.xml", methods=["GET"])
+def api_facebook_graph_rss(page_handle: str):
+    try:
+        ok, xml_or_err = fb_converter.render_meta_graph_rss(page_handle)
+        if not ok:
+            return jsonify({"error": xml_or_err}), 400
+        return Response(xml_or_err, mimetype="application/rss+xml; charset=utf-8")
+    except Exception as exc:
+        return jsonify({"error": f"Lỗi Meta Graph API: {type(exc).__name__}"}), 502
 
 
 # ---------- Per-User Notifications & System Settings ----------

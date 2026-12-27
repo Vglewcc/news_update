@@ -35,6 +35,7 @@ SOURCES = [
         "url": "https://hcmus.edu.vn/wp-json/wp/v2/posts?per_page=20",
         "source_type": "json",
         "default_category": "Thông báo",
+        "scope": "school",
     },
     {
         "id": 2,
@@ -42,6 +43,8 @@ SOURCES = [
         "url": "https://www.fit.hcmus.edu.vn/",
         "source_type": "html",
         "default_category": "Cơ hội",
+        "scope": "faculty",
+        "faculty": "fit",
         "item_selector": "article",
         "title_selector": ".post-header h6 a",
         "link_selector": ".post-header h6 a",
@@ -54,6 +57,7 @@ SOURCES = [
         "url": "https://ctsv.hcmus.edu.vn/api/news?limit=20",
         "source_type": "json",
         "default_category": "Thông báo",
+        "scope": "school",
     },
     {
         "id": 4,
@@ -61,6 +65,8 @@ SOURCES = [
         "url": os.environ.get("FB_FIT_RSS_URL", "").strip() or "https://rss.app/feeds/ZgteILmibZlNa0it.xml",
         "source_type": "rss",
         "default_category": "Sự kiện",
+        "scope": "faculty",
+        "faculty": "fit",
     },
     {
         "id": 5,
@@ -68,6 +74,7 @@ SOURCES = [
         "url": os.environ.get("FB_CTSV_RSS_URL", "").strip() or "https://rss.app/feeds/iDNeHFjdjiciwZf9.xml",
         "source_type": "rss",
         "default_category": "Thông báo",
+        "scope": "school",
     },
     {
         "id": 6,
@@ -75,6 +82,35 @@ SOURCES = [
         "url": os.environ.get("FB_DOANKHOA_RSS_URL", "").strip() or "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml",
         "source_type": "rss",
         "default_category": "Sự kiện",
+        "scope": "faculty",
+        "faculty": "fit",
+    },
+    {
+        "id": 7,
+        "name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+        "url": "https://mst.hcmus.edu.vn/",
+        "source_type": "auto",
+        "default_category": "Thông báo",
+        "scope": "faculty",
+        "faculty": "mst",
+    },
+    {
+        "id": 8,
+        "name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+        "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao?format=feed&type=rss",
+        "display_url": "https://ktdbcl.hcmus.edu.vn/",
+        "source_type": "rss",
+        "default_category": "Thông báo",
+        "scope": "school",
+    },
+    {
+        "id": 9,
+        "name": "Facebook - Phòng Khảo thí & ĐBCL (KTĐBCL)",
+        "url": os.environ.get("FB_KTDBCL_RSS_URL", "").strip(),
+        "display_url": "https://www.facebook.com/ktdbcl.hcmus",
+        "source_type": "rss",
+        "default_category": "Thông báo",
+        "scope": "school",
     },
 ]
 
@@ -148,6 +184,19 @@ def build_static_site(notify: bool = True):
     source_statuses = []
 
     for src in SOURCES:
+        if not src.get("url"):
+            source_statuses.append(
+                {
+                    "id": src["id"],
+                    "name": src["name"],
+                    "url": src.get("display_url", ""),
+                    "type": "facebook",
+                    "scope": src.get("scope", "school"),
+                    "status": "Fanpage chính thức (chưa gắn RSS)",
+                }
+            )
+            print(f"[crawl] {src['name']}: skipped (awaiting FB RSS URL)")
+            continue
         try:
             items = crawler.crawl_source(src)
             added_here = 0
@@ -177,7 +226,9 @@ def build_static_site(notify: bool = True):
                 {
                     "id": src["id"],
                     "name": src["name"],
+                    "url": src.get("display_url") or src["url"],
                     "type": src["source_type"],
+                    "scope": src.get("scope", "school"),
                     "status": f"OK ({len(items)} tin, +{added_here} mới)",
                 }
             )
@@ -187,18 +238,20 @@ def build_static_site(notify: bool = True):
                 {
                     "id": src["id"],
                     "name": src["name"],
+                    "url": src.get("display_url") or src["url"],
                     "type": src["source_type"],
+                    "scope": src.get("scope", "school"),
                     "status": f"Lỗi: {str(exc)[:80]}",
                 }
             )
             print(f"[crawl ERROR] {src['name']}: {exc}")
 
-    # Sort newest first and keep latest 150 articles
+    # Sort newest first and keep latest 200 articles
     all_articles = sorted(
         existing_by_url.values(),
         key=lambda a: (a.get("published_at", ""), a.get("id", 0)),
         reverse=True,
-    )[:150]
+    )[:200]
 
     feed_payload = {
         "generated_at": now_str,
