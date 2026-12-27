@@ -1,50 +1,80 @@
 {
-  "generated_at": "2026-12-27 23:20:50",
-  "next_crawl_at": "2026-12-28 01:20:50",
+  "generated_at": "2026-12-27 23:41:29",
+  "next_crawl_at": "2026-12-28 01:41:29",
   "interval_hours": 2,
-  "added_last_run": 6,
+  "added_last_run": 25,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
+      "url": "https://hcmus.edu.vn/wp-json/wp/v2/posts?per_page=20",
       "type": "json",
+      "scope": "school",
       "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 2,
       "name": "Khoa CNTT (FIT - HCMUS)",
+      "url": "https://www.fit.hcmus.edu.vn/",
       "type": "html",
+      "scope": "faculty",
       "status": "OK (15 tin, +0 mới)"
     },
     {
       "id": 3,
       "name": "Phòng Công tác Sinh viên (CTSV)",
+      "url": "https://ctsv.hcmus.edu.vn/api/news?limit=20",
       "type": "json",
+      "scope": "school",
       "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 4,
       "name": "Facebook - Khoa FIT",
+      "url": "https://rss.app/feeds/ZgteILmibZlNa0it.xml",
       "type": "rss",
+      "scope": "faculty",
       "status": "OK (5 tin, +0 mới)"
     },
     {
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
+      "url": "https://rss.app/feeds/iDNeHFjdjiciwZf9.xml",
       "type": "rss",
+      "scope": "school",
       "status": "OK (5 tin, +0 mới)"
     },
     {
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
+      "url": "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml",
       "type": "rss",
-      "status": "OK (6 tin, +1 mới)"
+      "scope": "faculty",
+      "status": "OK (6 tin, +0 mới)"
     },
     {
       "id": 7,
       "name": "Khoa KH&CN Vật liệu (MST - HCMUS)",
+      "url": "https://mst.hcmus.edu.vn/",
       "type": "auto",
-      "status": "OK (5 tin, +5 mới)"
+      "scope": "faculty",
+      "status": "OK (5 tin, +0 mới)"
+    },
+    {
+      "id": 8,
+      "name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "url": "https://ktdbcl.hcmus.edu.vn/",
+      "type": "rss",
+      "scope": "school",
+      "status": "OK (25 tin, +25 mới)"
+    },
+    {
+      "id": 9,
+      "name": "Facebook - Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "url": "https://www.facebook.com/ktdbcl.hcmus",
+      "type": "facebook",
+      "scope": "school",
+      "status": "Fanpage chính thức (chưa gắn RSS)"
     }
   ],
   "articles": [
@@ -56,7 +86,7 @@
       "url": "https://mst.hcmus.edu.vn/thong-bao-xet-tuyen-chuong-trinh-dao-tao-trinh-do-thac-si-nam-2026-dot-2.html",
       "summary": "10/08/2026",
       "category": "Thông báo",
-      "published_at": "2026-12-27 23:21:01",
+      "published_at": "2026-12-27 23:41:40",
       "deadline_at": "",
       "created_at": "2026-12-27 23:20:50"
     },
@@ -68,7 +98,7 @@
       "url": "https://mst.hcmus.edu.vn/thong-bao-xet-tuyen-nghien-cuu-sinh-trong-nuoc-nam-2026-dot-2.html",
       "summary": "11/08/2026",
       "category": "Thông báo",
-      "published_at": "2026-12-27 23:21:01",
+      "published_at": "2026-12-27 23:41:40",
       "deadline_at": "",
       "created_at": "2026-12-27 23:20:50"
     },
@@ -80,7 +110,7 @@
       "url": "https://mst.hcmus.edu.vn/thong-bao-tuyen-thang-chuong-trinh-dao-tao-trinh-do-thac-si-nam-2026-dot-2.html",
       "summary": "10/08/2026",
       "category": "Thông báo",
-      "published_at": "2026-12-27 23:21:01",
+      "published_at": "2026-12-27 23:41:40",
       "deadline_at": "",
       "created_at": "2026-12-27 23:20:50"
     },
@@ -92,7 +122,7 @@
       "url": "https://mst.hcmus.edu.vn/chuong-trinh-dao-tao-cu-nhan-khoa-hoc-vat-lieu-tang-cuong-tieng-anh-vung-chuyen-mon-thao-ngoai-ngu.html",
       "summary": "",
       "category": "Thông báo",
-      "published_at": "2026-12-27 23:21:01",
+      "published_at": "2026-12-27 23:41:40",
       "deadline_at": "",
       "created_at": "2026-12-27 23:20:50"
     },
@@ -104,7 +134,7 @@
       "url": "https://mst.hcmus.edu.vn/nghien-cuu-khoa-hoc",
       "summary": "",
       "category": "Thông báo",
-      "published_at": "2026-12-27 23:21:01",
+      "published_at": "2026-12-27 23:41:40",
       "deadline_at": "",
       "created_at": "2026-12-27 23:20:50"
     },
@@ -925,6 +955,18 @@
       "created_at": "2026-12-27 20:02:26"
     },
     {
+      "id": 475637591,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo SV đánh giá môn học - GV HK1/2026-2027 (Chương trình đại trà Chính quy)",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/984-thong-bao-sv-danh-gia-mon-h-c-gv-hk1-2026-2027-chuong-trinh-d-i-tra-chinh-quy",
+      "summary": "02:23:35 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-11-30 02:53:22",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
       "id": 1255239131,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
@@ -959,6 +1001,294 @@
       "published_at": "2026-11-26 19:01:35",
       "deadline_at": "",
       "created_at": "2026-12-27 20:02:26"
+    },
+    {
+      "id": 3913325420,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo SV đánh giá môn học - GV HK1/2026-2027 (Chương trình đề án)",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/978-thong-bao-sv-danh-gia-mon-h-c-gv-hk1-2026-2027-chuong-trinh-d-an",
+      "summary": "04:29:36 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-11-17 04:32:05",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 2682595979,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "SẮP ĐẾN KỲ THI GIỮA KỲ – NHỮNG LƯU Ý DÀNH CHO SINH VIÊN",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/977-s-p-d-n-ky-thi-gi-a-ky-nh-ng-luu-y-danh-cho-sinh-vien",
+      "summary": "📢 Kỳ thi giữa học kỳ đang đến gần! Sinh viên lưu ý một số quy định quan trọng khi tham gia kỳ thi: ✅ Thời gian làm bài: Theo thời gian quy định của kỳ thi và đề thi. ✅ Quy định ra khỏi phòng thi: Sinh viên không được tự ý rời khỏi phòng thi trong thời gian…",
+      "category": "Thông báo",
+      "published_at": "2026-11-07 04:23:56",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 1560231371,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo thay đổi phòng thi HK1/26-27 CTDA tại NVC",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/976-thong-bao-thay-d-i-phong-thi-hk1-26-27-ctda-t-i-nvc",
+      "summary": "08:15:32 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-11-06 08:18:53",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 487408739,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo thu thập thông tin việc học việc làm của SVTN_đợt tháng 8,9,10 năm 2026",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/975-thong-bao-thu-th-p-thong-tin-vi-c-h-c-vi-c-lam-c-a-svtn-d-t-thang-8-9-10-nam-2026",
+      "summary": "04:22:16 query returned open=false",
+      "category": "Cơ hội",
+      "published_at": "2026-11-05 04:24:00",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 1392359841,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo sinh viên đánh giá khóa học đối với sinh viên năm cuối ĐHCQ khóa 2023",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/974-thong-bao-sinh-vien-danh-gia-khoa-h-c-d-i-v-i-sinh-vien-nam-cu-i-dhcq-khoa-2023",
+      "summary": "02:17:02 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-10-26 02:19:54",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 2791981820,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo khảo sát sự hài lòng của VC-NLD về môi trường làm việc tại trường năm 2026",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/969-thong-bao-kh-o-sat-s-hai-long-c-a-vc-nld-v-moi-tru-ng-lam-vi-c-t-i-tru-ng-nam-2026",
+      "summary": "07:16:05 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-10-13 07:21:16",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 2317387606,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK3/25-26 chương trình Chính quy",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/967-thong-bao-phuc-kh-o-hk3-25-26-chuong-trinh-chinh-quy",
+      "summary": "04:01:00 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-09-10 04:05:57",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 621908565,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK/25-26 chương trình đề án khoa CNTT",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/966-thong-bao-phuc-kh-o-hk-25-26-chuong-trinh-d-an-khoa-cntt",
+      "summary": "03:57:58 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-09-10 04:00:51",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 2302109762,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK3/25-26 chương trình đề án các Khoa",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/965-thong-bao-phuc-kh-o-hk3-25-26-chuong-trinh-d-an-cac-khoa",
+      "summary": "03:55:40 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-09-10 03:56:57",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 1450303150,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo thay đổi phòng thi HK3/25-26 tại NVC",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/964-thong-bao-thay-d-i-phong-thi-hk3-25-26-t-i-nvc",
+      "summary": "10:01:34 query returned open=false 10:04:03 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-08-11 10:03:47",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 182401600,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK2/25-26 hệ Chính quy",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/962-thong-bao-phuc-kh-o-hk2-25-26-h-chinh-quy",
+      "summary": "02:31:52 query returned open=false",
+      "category": "Thông báo",
+      "published_at": "2026-08-10 02:35:03",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 1326576030,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo thay đổi phòng thi HK2/25-26 tại Cơ sở NVC (Chương trình chính quy)",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/959-thong-bao-thay-d-i-phong-thi-hk2-25-26-t-i-co-s-nvc-chuong-trinh-chinh-quy",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-07-16 07:11:45",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 926374083,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK2/25-26 ngành CNTT hệ Từ xa (Đợt bổ sung)",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/957-thong-bao-phuc-kh-o-hk2-25-26-nganh-cntt-h-t-xa-d-t-b-sung",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-07-08 09:19:19",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 2969977615,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo thu thập thông tin việc học việc làm của SVTN đợt tháng 6 năm 2026",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/956-thong-bao-thu-th-p-thong-tin-vi-c-h-c-vi-c-lam-c-a-svtn-d-t-thang-6-nam-2026",
+      "summary": "",
+      "category": "Cơ hội",
+      "published_at": "2026-07-07 02:24:39",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 3032440714,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo SV đánh giá môn học - GV HK3/2025-2026 (Chương trình đề án)",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/955-thong-bao-sv-danh-gia-mon-h-c-gv-hk3-2025-2026-chuong-trinh-d-an",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-07-06 08:21:39",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 1458122013,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo thay đổi phòng thi HK2 HK3/25-26 tại Cơ sở NVC",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/954-thong-bao-thay-d-i-phong-thi-hk2-hk3-25-26-t-i-co-s-nvc",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-06-29 09:46:01",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 1171573981,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK2/25-26 ngành CNTT hệ Từ xa",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/953-thong-bao-phuc-kh-o-hk2-25-26-nganh-cntt-h-t-xa",
+      "summary": "Sinh viên xem trong file đính kèm. Sinh viên vui lòng theo dõi thông tin thường xuyên.",
+      "category": "Thông báo",
+      "published_at": "2026-06-29 06:44:39",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 1014873641,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo thu thập thông tin việc học việc làm của SVTN đợt 1 năm 2026",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/946-thong-bao-thu-th-p-thong-tin-vi-c-h-c-vi-c-lam-c-a-svtn-d-t-1-nam-2026",
+      "summary": "",
+      "category": "Cơ hội",
+      "published_at": "2026-05-27 09:41:07",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 4173114745,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK2/25-26 CT đề án các khoa",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/945-thong-bao-phuc-kh-o-hk1-25-26-ct-d-an-cac-khoa-2",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-05-21 08:05:14",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 686294029,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK2/25-26 CT đề án khoa CNTT",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/944-thong-bao-phuc-kh-o-hk2-25-26-ct-d-an-khoa-cntt",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-05-21 08:04:18",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 3084750802,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo SV đánh giá môn học - GV HK2/2025-2026 (Chương trình Chính quy)",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/943-thong-bao-sv-danh-gia-mon-h-c-gv-hk2-2025-2026-chuong-trinh-chinh-quy",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-05-14 04:22:09",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 4103329660,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo SV đánh giá môn học - GV HK2/2025-2026 (Chương trình đề án)",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/936-thong-bao-sv-danh-gia-mon-h-c-gv-hk2-2025-2026-chuong-trinh-d-an",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-03-24 09:01:13",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 180149095,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo thay đổi phòng thi giữa HK2/25-26 tại cơ sở NVC",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/935-thong-bao-thay-d-i-phong-thi-gi-a-hk2-25-26-t-i-co-s-nvc",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-03-13 10:06:10",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
+    },
+    {
+      "id": 1017651310,
+      "source_id": 8,
+      "source_name": "Phòng Khảo thí & ĐBCL (KTĐBCL)",
+      "title": "Thông báo phúc khảo HK1/25-26 hệ Chính quy",
+      "url": "https://ktdbcl.hcmus.edu.vn/index.php/thong-bao/933-thong-bao-phuc-kh-o-hk1-25-26-h-chinh-quy",
+      "summary": "",
+      "category": "Thông báo",
+      "published_at": "2026-03-02 08:59:47",
+      "deadline_at": "",
+      "created_at": "2026-12-27 23:41:29"
     }
   ]
 }

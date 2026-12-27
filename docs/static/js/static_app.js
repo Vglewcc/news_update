@@ -163,19 +163,21 @@ async function loadFeed(isPoll = false) {
     if (visibleSrcs.some((s) => String(s.id) === String(curSrc))) srcSel.value = curSrc;
     else { srcSel.value = "all"; appState.filterSource = "all"; }
 
-    const cats = [...new Set(appState.articles.map((a) => a.category).filter(Boolean))].sort();
+    const visibleArticles = getVisibleArticlesByFaculty(appState.articles);
+    const cats = [...new Set(visibleArticles.map((a) => a.category).filter(Boolean))].sort();
     const catSel = $("filterCategory");
     const curCat = catSel.value;
     catSel.innerHTML = `<option value="all">Tất cả loại</option>` + cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
     if (cats.includes(curCat)) catSel.value = curCat;
 
     renderFeed();
+    renderSourcesTab();
   } catch (err) {
     $("articlesList").innerHTML = `<div class="card empty-box">Không tải được dữ liệu bảng tin: ${escapeHtml(err.message)}</div>`;
   }
 }
 
-const DEFAULT_SCHOOL_SOURCE_IDS = new Set([1, 3, 5]); // HCMUS chung, CTSV web, FB CTSV (OSA)
+const DEFAULT_SCHOOL_SOURCE_IDS = new Set([1, 3, 5, 8, 9]); // HCMUS chung, CTSV web, FB CTSV (OSA), Phòng Khảo thí web, FB Phòng Khảo thí
 
 const FACULTY_CHANNELS_CATALOG = {
   fit: {
@@ -756,13 +758,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateFacultySummaryUI() {
     const sel = $("facultyQuickSelect");
     if (sel) sel.value = appState.selectedFaculty || "none";
+    const editBtn = $("btnEditFacultyChannels");
+    if (editBtn) editBtn.classList.toggle("hidden", !appState.selectedFaculty || appState.selectedFaculty === "none");
     const lbl = $("activeFacultySummary");
     if (!lbl) return;
     if (!appState.selectedFaculty || appState.selectedFaculty === "none") {
-      lbl.textContent = "Đang hiện: Mặc định toàn trường (HCMUS Thông tin chung · CTSV · FB CTSV)";
+      lbl.textContent = "Đang hiện: Mặc định toàn trường (HCMUS · Phòng CTSV · Phòng Khảo thí)";
     } else {
       const f = FACULTY_CHANNELS_CATALOG[appState.selectedFaculty];
-      lbl.textContent = `Đang hiện: Tin chung trường + ${f ? f.name : appState.selectedFaculty} (${appState.enabledFacultySourceIds.size} kênh khoa)`;
+      const liveCnt = appState.enabledFacultySourceIds.size;
+      lbl.textContent = `Đang hiện: Toàn trường + ${f ? f.name : appState.selectedFaculty}${liveCnt ? ` (${liveCnt} kênh khoa)` : ""}`;
     }
   }
 
@@ -800,12 +805,21 @@ document.addEventListener("DOMContentLoaded", () => {
       localStorage.setItem("nh_selected_faculty", "none");
       localStorage.setItem("nh_faculty_source_ids", "[]");
       updateFacultySummaryUI();
+      renderSourcesTab();
       loadFeed(false);
-      showToast("Đã chuyển về chế độ mặc định (chỉ tin chung HCMUS & CTSV).");
+      showToast("Đã chuyển về chế độ mặc định (chỉ HCMUS · CTSV · Phòng Khảo thí).");
       return;
     }
     openFacultyPopup(val);
   });
+
+  if ($("btnEditFacultyChannels")) {
+    $("btnEditFacultyChannels").addEventListener("click", () => {
+      if (appState.selectedFaculty && appState.selectedFaculty !== "none") {
+        openFacultyPopup(appState.selectedFaculty);
+      }
+    });
+  }
 
   const closeFacPopup = () => {
     $("facultyPopupModal").classList.add("hidden");
@@ -867,7 +881,10 @@ document.addEventListener("DOMContentLoaded", () => {
       defBox.innerHTML = visible
         .map((s) => {
           const isSchool = DEFAULT_SCHOOL_SOURCE_IDS.has(Number(s.id));
-          return `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag ${isSchool ? "on" : ""}">${isSchool ? "Mặc định toàn trường" : "Kênh của Khoa"}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div></div></div>`;
+          const urlHtml = s.url
+            ? `<div class="source-url"><a href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:none;">${escapeHtml(s.url)}</a></div>`
+            : "";
+          return `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag ${isSchool ? "on" : ""}">${isSchool ? "Mặc định toàn trường" : "Kênh của Khoa"}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div>${urlHtml}</div></div>`;
         })
         .join("");
     }
@@ -883,11 +900,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   $("facultyPresetSelect").addEventListener("change", (e) => {
-    const p = FACULTY_PRESETS[e.target.value];
-    if (!p) return;
-    $("csName").value = p.name;
-    $("csUrl").value = p.url;
-    $("csType").value = p.type;
+    const val = e.target.value;
+    if (!val) return;
+    e.target.value = "";
+    openFacultyPopup(val);
   });
 
   const KNOWN_FB_RSS_MAP = {
