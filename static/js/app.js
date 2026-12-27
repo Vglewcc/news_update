@@ -1148,6 +1148,29 @@ function bindEvents() {
   $("btnCancelSource").addEventListener("click", closeSourceForm);
   $("sourceForm").addEventListener("submit", handleSourceSubmit);
 
+  // Auto-convert pasted raw Facebook URL to RSS right inside the form
+  $("srcUrl").addEventListener("change", async () => {
+    const val = $("srcUrl").value.trim();
+    if (!/^https?:\/\/(www\.|m\.)?(facebook|fb)\.com\//i.test(val)) return;
+    if (!state.user) return;
+    try {
+      const res = await api("/api/sources/resolve-facebook", {
+        method: "POST",
+        body: JSON.stringify({ url: val }),
+      });
+      if (res.ok && res.rss_url) {
+        $("srcUrl").value = res.rss_url;
+        $("srcType").value = "rss";
+        if (!$("srcName").value.trim() && res.suggested_name) {
+          $("srcName").value = res.suggested_name;
+        }
+        showToast(res.message || "Đã tự động chuyển link Facebook sang RSS!");
+      }
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
   $("sourcesList").addEventListener("click", async (e) => {
     const testBtn = e.target.closest("[data-test-src]");
     if (testBtn) return testSourceCrawl(testBtn.dataset.testSrc);

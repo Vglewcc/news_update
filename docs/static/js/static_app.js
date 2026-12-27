@@ -714,6 +714,27 @@ document.addEventListener("DOMContentLoaded", () => {
     $("csType").value = p.type;
   });
 
+  const KNOWN_FB_RSS_MAP = {
+    "fit.hcmus.hoatdong": { name: "Facebook - Khoa FIT", rss: "https://rss.app/feeds/ZgteILmibZlNa0it.xml" },
+    "osa.hcmus": { name: "Facebook - Phòng CTSV (OSA)", rss: "https://rss.app/feeds/iDNeHFjdjiciwZf9.xml" },
+    "doankhoalienchihoi.cntt.khtn": { name: "Facebook - Đoàn Khoa LCH CNTT", rss: "https://rss.app/feeds/UxAS6aevf5nmFpVr.xml" },
+  };
+
+  $("csUrl").addEventListener("change", () => {
+    const val = $("csUrl").value.trim();
+    const m = val.match(/^https?:\/\/(?:www\.|m\.)?(?:facebook|fb)\.com\/([A-Za-z0-9._\-]+)/i);
+    if (!m) return;
+    const handle = m[1].toLowerCase();
+    if (KNOWN_FB_RSS_MAP[handle]) {
+      $("csUrl").value = KNOWN_FB_RSS_MAP[handle].rss;
+      $("csType").value = "rss";
+      if (!$("csName").value.trim()) $("csName").value = KNOWN_FB_RSS_MAP[handle].name;
+      showToast(`Đã tự động chuyển link Facebook @${m[1]} sang RSS!`);
+    } else {
+      showToast(`Đã nhận diện Facebook @${m[1]} — cần dán link RSS hoặc cấu hình API chuyển đổi trên máy chủ.`);
+    }
+  });
+
   $("customSourceForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = $("csName").value.trim(), url = $("csUrl").value.trim(), type = $("csType").value, category = $("csCategory").value.trim() || "Thông báo";
