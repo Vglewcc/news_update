@@ -230,8 +230,7 @@ function renderAuthUI() {
   $("settingsContent").classList.toggle("hidden", !loggedIn);
   $("btnSaveSettings").classList.toggle("hidden", !loggedIn);
   $("adminScheduleBox").classList.toggle("hidden", !(loggedIn && state.user.role === "admin"));
-  const isAdmin = loggedIn && state.user.role === "admin";
-  if ($("btnOpenAddSource")) $("btnOpenAddSource").classList.toggle("hidden", !isAdmin);
+  if ($("btnOpenAddSource")) $("btnOpenAddSource").classList.toggle("hidden", !loggedIn);
   if (state.sources && state.sources.length) renderSourcesList();
 }
 
@@ -629,8 +628,10 @@ function renderSourcesList() {
   }
 
   const isAdmin = Boolean(state.user && state.user.role === "admin");
+  const curUid = state.user ? state.user.id : null;
   container.innerHTML = state.sources
     .map((s) => {
+      const canManage = isAdmin || (curUid !== null && s.owner_user_id === curUid);
       const statusClass = s.last_error ? "err" : s.enabled ? "on" : "";
       const statusText = s.last_error ? "Lỗi" : s.enabled ? s.last_status || "Đang bật" : "Đang tắt";
       return `
@@ -649,13 +650,13 @@ function renderSourcesList() {
             </div>
           </div>
           ${
-            isAdmin
+            canManage
               ? `<div class="source-actions">
                    <button class="pill-btn soft-btn" data-test-src="${s.id}">Test crawl</button>
                    <button class="pill-btn outline-btn" data-edit-src="${s.id}">Sửa</button>
                    <button class="link-btn danger" data-del-src="${s.id}">Xóa</button>
                  </div>`
-              : `<span class="muted-text" style="font-size:12px;">Chỉ quản trị viên được chỉnh sửa</span>`
+              : `<span class="muted-text" style="font-size:12px;">Nguồn hệ thống (chỉ Admin sửa)</span>`
           }
         </div>
       `;

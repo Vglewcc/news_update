@@ -17,6 +17,7 @@ const appState = {
   studyProfile: JSON.parse(localStorage.getItem("nh_study_profile") || "null"),
   studyCourses: JSON.parse(localStorage.getItem("nh_study_courses") || "[]"),
   drlHistory: JSON.parse(localStorage.getItem("nh_drl_history") || "[]"),
+  customSources: JSON.parse(localStorage.getItem("nh_custom_sources") || "[]"),
   drlValues: { c1: 16, c2: 25, c3: 15, c4: 20, c5: 5 },
   selectedSemFilter: "current",
 };
@@ -675,6 +676,66 @@ document.addEventListener("DOMContentLoaded", () => {
   loadFeed(false);
   setInterval(() => loadFeed(true), 5 * 60 * 1000); // Auto-poll every 5 min for live popups
 
+  // ---------- Custom Faculty Sources Manager (GitHub Pages) ----------
+  const FACULTY_PRESETS = {
+    math: { name: "Khoa Toán - Tin học (HCMUS)", url: "https://math.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
+    phys: { name: "Khoa Vật lý - VLKT (HCMUS)", url: "https://phys.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
+    chem: { name: "Khoa Hóa học (HCMUS)", url: "https://chemistry.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
+    bio: { name: "Khoa Sinh học - CNSH (HCMUS)", url: "https://fbb.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
+    fetel: { name: "Khoa Điện tử - Viễn thông (HCMUS)", url: "https://fetel.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
+    geo: { name: "Khoa Địa chất (HCMUS)", url: "https://geology.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
+    env: { name: "Khoa Môi trường (HCMUS)", url: "https://environment.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "json" },
+  };
+
+  function renderSourcesTab() {
+    const defBox = $("defaultSourcesList");
+    if (defBox) {
+      defBox.innerHTML = appState.sources
+        .map((s) => `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag on">${escapeHtml(s.status || "Đang bật")}</span></div></div></div>`)
+        .join("");
+    }
+    const cusBox = $("customSourcesList");
+    if (!cusBox) return;
+    if (!appState.customSources.length) {
+      cusBox.innerHTML = `<div class="empty-mini">Chưa có nguồn cá nhân nào. Hãy chọn khoa của bạn ở trên để thêm!</div>`;
+      return;
+    }
+    cusBox.innerHTML = appState.customSources
+      .map((s, idx) => `<div class="source-item"><div class="source-info"><div class="source-title-row"><span class="source-name">${escapeHtml(s.name)}</span><span class="status-tag">${escapeHtml((s.type || "json").toUpperCase())}</span></div><div class="source-url">${escapeHtml(s.url)}</div></div><button class="link-btn danger" data-del-cs="${idx}">Xóa</button></div>`)
+      .join("");
+  }
+
+  $("facultyPresetSelect").addEventListener("change", (e) => {
+    const p = FACULTY_PRESETS[e.target.value];
+    if (!p) return;
+    $("csName").value = p.name;
+    $("csUrl").value = p.url;
+    $("csType").value = p.type;
+  });
+
+  $("customSourceForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("csName").value.trim(), url = $("csUrl").value.trim(), type = $("csType").value, category = $("csCategory").value.trim() || "Thông báo";
+    if (!/^https?:\/\//i.test(url)) return showToast("URL phải bắt đầu bằng http:// hoặc https://");
+    appState.customSources.push({ id: `cs-${Date.now()}`, name, url, type, category });
+    localStorage.setItem("nh_custom_sources", JSON.stringify(appState.customSources));
+    $("customSourceForm").reset();
+    renderSourcesTab();
+    scheduleCloudPush();
+    showToast(`Đã thêm nguồn "${name}" & đồng bộ tài khoản!`);
+  });
+
+  $("customSourcesList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-del-cs]");
+    if (!btn) return;
+    appState.customSources.splice(Number(btn.dataset.delCs), 1);
+    localStorage.setItem("nh_custom_sources", JSON.stringify(appState.customSources));
+    renderSourcesTab();
+    scheduleCloudPush();
+  });
+
+  document.querySelectorAll('[data-tab="sources"]').forEach((b) => b.addEventListener("click", renderSourcesTab));
+
   // ---------- Cloud Sync (Supabase Free Auth + RLS Postgres) ----------
   let sbMode = "login";
   let cloudSyncTimer = null;
@@ -696,6 +757,7 @@ document.addEventListener("DOMContentLoaded", () => {
         studyCourses: appState.studyCourses,
         drlHistory: appState.drlHistory,
         savedUrls: [...appState.savedUrls],
+        customSources: appState.customSources,
       });
     }, 600);
   }
@@ -723,6 +785,11 @@ document.addEventListener("DOMContentLoaded", () => {
       appState.savedUrls = new Set(remote.saved_urls);
       localStorage.setItem("nh_saved_urls", JSON.stringify(remote.saved_urls));
       $("statSaved").textContent = appState.savedUrls.size;
+    }
+    if (Array.isArray(remote.custom_sources)) {
+      appState.customSources = remote.custom_sources;
+      localStorage.setItem("nh_custom_sources", JSON.stringify(remote.custom_sources));
+      renderSourcesTab();
     }
     renderFeed();
     if (appState.studyData) { renderStudy(); renderDrl(); }

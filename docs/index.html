@@ -25,6 +25,7 @@
         <nav class="nav-tabs" aria-label="Điều hướng chính">
           <button class="nav-tab active" data-tab="feed">Bảng tin</button>
           <button class="nav-tab" data-tab="study">Học tập (CTĐT · GPA · ĐRL)</button>
+          <button class="nav-tab" data-tab="sources">Quản lý nguồn</button>
           <button class="nav-tab" data-tab="notify">Thông báo 24/7</button>
         </nav>
       </div>
@@ -252,7 +253,70 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: THÔNG BÁO 24/7 ==================== -->
+    <!-- ==================== TAB 3: QUẢN LÝ NGUỒN (THEO NGÀNH) ==================== -->
+    <section id="tab-sources" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1>Quản lý nguồn thông báo theo ngành / khoa</h1>
+          <p class="muted-text">Sinh viên các ngành khác nhau có thể tự thêm website khoa, WordPress API hoặc link RSS (Facebook) của khoa mình để theo dõi &amp; đồng bộ Cloud.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Thêm nguồn mới của khoa / ngành bạn</h2>
+        <div class="field mt-12">
+          <label for="facultyPresetSelect">Chọn nhanh các khoa của ĐH KHTN (HCMUS)</label>
+          <select id="facultyPresetSelect">
+            <option value="">-- Chọn nhanh 1 khoa để tự điền URL hoặc tự nhập bên dưới --</option>
+            <option value="math">Khoa Toán - Tin học (math.hcmus.edu.vn)</option>
+            <option value="phys">Khoa Vật lý - Vật lý Kỹ thuật (phys.hcmus.edu.vn)</option>
+            <option value="chem">Khoa Hóa học (chemistry.hcmus.edu.vn)</option>
+            <option value="bio">Khoa Sinh học - Công nghệ Sinh học (fbb.hcmus.edu.vn)</option>
+            <option value="fetel">Khoa Điện tử - Viễn thông (fetel.hcmus.edu.vn)</option>
+            <option value="geo">Khoa Địa chất (geology.hcmus.edu.vn)</option>
+            <option value="env">Khoa Môi trường (environment.hcmus.edu.vn)</option>
+          </select>
+        </div>
+        <form id="customSourceForm" class="form-grid mt-12">
+          <div class="field">
+            <label for="csName">Tên nguồn / Khoa *</label>
+            <input type="text" id="csName" required placeholder="VD: Khoa Toán - Tin học (HCMUS)" />
+          </div>
+          <div class="field">
+            <label for="csUrl">URL (RSS .xml hoặc WordPress wp-json) *</label>
+            <input type="url" id="csUrl" required placeholder="https://.../wp-json/wp/v2/posts hoặc https://rss.app/feeds/..." />
+          </div>
+          <div class="field">
+            <label for="csType">Định dạng</label>
+            <select id="csType">
+              <option value="json">WordPress JSON API</option>
+              <option value="rss">RSS / Atom (.xml)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="csCategory">Loại tin mặc định</label>
+            <input type="text" id="csCategory" value="Thông báo" />
+          </div>
+          <div class="form-actions full-col">
+            <button type="submit" class="pill-btn primary-btn">+ Thêm &amp; Crawl ngay</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card mt-12">
+        <h2>Nguồn cá nhân bạn đã thêm</h2>
+        <div id="customSourcesList" class="sources-list mt-12">
+          <div class="empty-mini">Chưa có nguồn cá nhân nào. Hãy chọn khoa của bạn ở trên để thêm!</div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2>6 nguồn mặc định của hệ thống (tự động cập nhật mỗi 2 giờ)</h2>
+        <div id="defaultSourcesList" class="sources-list mt-12"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: THÔNG BÁO 24/7 ==================== -->
     <section id="tab-notify" class="tab-panel">
       <div class="section-header">
         <div>

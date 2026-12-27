@@ -117,6 +117,7 @@ const SupabaseCloud = (() => {
         study_courses: payload.studyCourses || [],
         drl_history: payload.drlHistory || [],
         saved_urls: payload.savedUrls || [],
+        custom_sources: payload.customSources || [],
         updated_at: new Date().toISOString(),
       }),
     });

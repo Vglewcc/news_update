@@ -645,13 +645,11 @@ def api_sources():
     if request.method == "GET":
         return jsonify({"sources": db.list_sources()})
 
-    # POST requires admin + CSRF + SSRF URL validation
+    # POST requires login + CSRF + SSRF URL validation (students can add their own faculty sources)
     if not g.user:
         return jsonify({"error": "Vui lòng đăng nhập để thêm nguồn mới."}), 401
     if not _verify_csrf():
         return jsonify({"error": "CSRF token không hợp lệ."}), 403
-    if g.user.get("role") != "admin":
-        return jsonify({"error": "Chỉ quản trị viên mới có quyền thêm nguồn crawl."}), 403
 
     data = request.get_json(silent=True) or {}
     name = security.sanitize_header_value(data.get("name", ""), 120)
@@ -664,16 +662,25 @@ def api_sources():
 
     data["name"] = name
     data["url"] = url_or_err
+    owner_id = None if g.user.get("role") == "admin" else g.user["id"]
     try:
-        new_id = db.create_source(data)
+        new_id = db.create_source(data, owner_user_id=owner_id)
         return jsonify({"id": new_id, "source": db.get_source(new_id)}), 201
     except Exception:
         return jsonify({"error": "Không thể thêm nguồn (URL có thể đã tồn tại)."}), 400
 
 
 @app.route("/api/sources/<int:source_id>", methods=["PUT", "DELETE"])
-@admin_required
+@login_required(require_csrf=True)
 def api_source_detail(source_id: int):
+    src = db.get_source(source_id)
+    if not src:
+        return jsonify({"error": "Không tìm thấy nguồn."}), 404
+    is_admin = g.user.get("role") == "admin"
+    is_owner = src.get("owner_user_id") == g.user["id"]
+    if not (is_admin or is_owner):
+        return jsonify({"error": "Bạn chỉ có thể chỉnh sửa hoặc xóa nguồn do chính mình thêm."}), 403
+
     if request.method == "DELETE":
         db.delete_source(source_id)
         return jsonify({"deleted": True})
@@ -697,11 +704,13 @@ def api_source_detail(source_id: int):
 
 
 @app.route("/api/sources/<int:source_id>/test", methods=["POST"])
-@admin_required
+@login_required(require_csrf=True)
 def api_test_source(source_id: int):
     src = db.get_source(source_id)
     if not src:
         return jsonify({"error": "Không tìm thấy nguồn"}), 404
+    if g.user.get("role") != "admin" and src.get("owner_user_id") != g.user["id"]:
+        return jsonify({"error": "Bạn chỉ có thể test crawl nguồn do mình thêm."}), 403
     try:
         items = crawler.crawl_source(src)
         return jsonify({"ok": True, "count": len(items), "preview": items[:5]})

@@ -20,6 +20,7 @@ create table if not exists public.user_cloud_state (
   study_courses jsonb not null default '[]'::jsonb,
   drl_history jsonb not null default '[]'::jsonb,
   saved_urls jsonb not null default '[]'::jsonb,
+  custom_sources jsonb not null default '[]'::jsonb,
   notify_email text not null default '',
   notify_ntfy_topic text not null default '',
   updated_at timestamptz not null default now()

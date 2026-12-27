@@ -84,6 +84,7 @@ def init_db():
                 summary_selector TEXT DEFAULT '',
                 date_selector TEXT DEFAULT '',
                 enabled INTEGER NOT NULL DEFAULT 1,
+                owner_user_id INTEGER,
                 last_crawled_at TEXT,
                 last_status TEXT DEFAULT '',
                 last_error TEXT DEFAULT '',
@@ -186,11 +187,15 @@ def init_db():
             """
         )
 
-        # Safe migration for existing databases created before user_id was added to notifications
+        # Safe migration for existing databases
         cols = [r["name"] for r in conn.execute("PRAGMA table_info(notifications)").fetchall()]
         if "user_id" not in cols:
             conn.execute("ALTER TABLE notifications ADD COLUMN user_id INTEGER")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, is_read)")
+
+        src_cols = [r["name"] for r in conn.execute("PRAGMA table_info(sources)").fetchall()]
+        if "owner_user_id" not in src_cols:
+            conn.execute("ALTER TABLE sources ADD COLUMN owner_user_id INTEGER")
 
         default_settings = {
             "crawl_interval_hours": "2",
@@ -547,7 +552,7 @@ def get_source(source_id: int):
         return dict(row) if row else None
 
 
-def create_source(data: dict):
+def create_source(data: dict, owner_user_id=None):
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with get_db() as conn:
         cur = conn.execute(
@@ -555,8 +560,8 @@ def create_source(data: dict):
             INSERT INTO sources (
                 name, url, source_type, default_category,
                 item_selector, title_selector, link_selector,
-                summary_selector, date_selector, enabled, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                summary_selector, date_selector, enabled, owner_user_id, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 data["name"].strip(),
@@ -569,6 +574,7 @@ def create_source(data: dict):
                 data.get("summary_selector", "").strip(),
                 data.get("date_selector", "").strip(),
                 1 if data.get("enabled", True) else 0,
+                owner_user_id,
                 now_str,
             ),
         )

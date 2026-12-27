@@ -324,13 +324,20 @@ class NewsHubSecurityTest(unittest.TestCase):
         csrf_a = ra.get_json()["csrf_token"]
         csrf_b = rb.get_json()["csrf_token"]
 
-        # Non-admin user cannot create or delete crawl sources (403)
+        # Non-admin student CAN add their own faculty source (201)
         r_src = c_a.post(
             "/api/sources",
-            json={"name": "Unauthorized", "url": "https://example.com"},
+            json={"name": "Khoa Toán - Tin", "url": "https://math.hcmus.edu.vn/"},
             headers={"X-CSRF-Token": csrf_a},
         )
-        self.assertEqual(r_src.status_code, 403)
+        self.assertEqual(r_src.status_code, 201)
+        my_src_id = r_src.get_json()["id"]
+
+        # Student B CANNOT delete Student A's source or Admin's system source (403)
+        r_del_other = c_b.delete(f"/api/sources/{my_src_id}", headers={"X-CSRF-Token": csrf_b})
+        self.assertEqual(r_del_other.status_code, 403)
+        r_del_sys = c_a.delete("/api/sources/1", headers={"X-CSRF-Token": csrf_a})
+        self.assertEqual(r_del_sys.status_code, 403)
 
         # User A creates a course & DRL record
         rc = c_a.post(
