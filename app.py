@@ -30,6 +30,10 @@ scheduler = BackgroundScheduler(daemon=True)
 # ---------- Security Middleware & Decorators ----------
 
 def _client_ip() -> str:
+    if os.environ.get("TRUST_PROXY", "0") == "1":
+        xff = request.headers.get("X-Forwarded-For", "")
+        if xff:
+            return xff.split(",")[0].strip()[:64]
     return (request.remote_addr or "unknown")[:64]
 
 
@@ -625,7 +629,7 @@ def api_article_ics(article_id: int):
 # ---------- Crawl & Sources APIs ----------
 
 @app.route("/api/crawl", methods=["POST"])
-@login_required(require_csrf=True)
+@admin_required
 def api_crawl_now():
     allowed, retry = security.rate_limiter.check(f"crawl:{g.user['id']}", limit=6, window_seconds=120)
     if not allowed:
@@ -640,11 +644,13 @@ def api_sources():
     if request.method == "GET":
         return jsonify({"sources": db.list_sources()})
 
-    # POST requires login + CSRF + SSRF URL validation
+    # POST requires admin + CSRF + SSRF URL validation
     if not g.user:
         return jsonify({"error": "Vui lòng đăng nhập để thêm nguồn mới."}), 401
     if not _verify_csrf():
         return jsonify({"error": "CSRF token không hợp lệ."}), 403
+    if g.user.get("role") != "admin":
+        return jsonify({"error": "Chỉ quản trị viên mới có quyền thêm nguồn crawl."}), 403
 
     data = request.get_json(silent=True) or {}
     name = security.sanitize_header_value(data.get("name", ""), 120)
@@ -665,7 +671,7 @@ def api_sources():
 
 
 @app.route("/api/sources/<int:source_id>", methods=["PUT", "DELETE"])
-@login_required(require_csrf=True)
+@admin_required
 def api_source_detail(source_id: int):
     if request.method == "DELETE":
         db.delete_source(source_id)
@@ -690,7 +696,7 @@ def api_source_detail(source_id: int):
 
 
 @app.route("/api/sources/<int:source_id>/test", methods=["POST"])
-@login_required(require_csrf=True)
+@admin_required
 def api_test_source(source_id: int):
     src = db.get_source(source_id)
     if not src:

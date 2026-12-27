@@ -275,6 +275,12 @@ async function initStudy() {
   const sel = $("studyProgram");
   sel.innerHTML = curricula.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.total_credits} TC)</option>`).join("");
 
+  const elecSel = $("electiveQuickPick");
+  if (elecSel && appState.studyData.electives) {
+    elecSel.innerHTML = `<option value="">-- Chọn nhanh 1 môn tự chọn Phụ lục 1 --</option>` +
+      appState.studyData.electives.map((e, i) => `<option value="${i}">${escapeHtml(e.code)} · ${escapeHtml(e.name)} (${e.credits} TC)</option>`).join("");
+  }
+
   if (appState.studyProfile) {
     sel.value = appState.studyProfile.programId || "fit-ttnt-2026";
     $("studyClassCode").value = appState.studyProfile.classCode || "";
@@ -484,6 +490,57 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   $("btnOpenAddCourse").addEventListener("click", () => $("addCourseBox").classList.remove("hidden"));
   $("btnCancelAddCourse").addEventListener("click", () => $("addCourseBox").classList.add("hidden"));
+  $("electiveQuickPick").addEventListener("change", (e) => {
+    const idx = e.target.value;
+    if (idx === "" || !appState.studyData || !appState.studyData.electives) return;
+    const item = appState.studyData.electives[Number(idx)];
+    if (item) {
+      $("newCourseCode").value = item.code;
+      $("newCourseName").value = `${item.name} [TC]`;
+      $("newCourseCredits").value = String(item.credits);
+    }
+  });
+
+  // Export / Import JSON backup for GPA, DRL, and Saved Bookmarks
+  $("btnExportBackup").addEventListener("click", () => {
+    const backup = {
+      version: 1,
+      exported_at: new Date().toISOString(),
+      studyProfile: appState.studyProfile,
+      studyCourses: appState.studyCourses,
+      drlHistory: appState.drlHistory,
+      savedUrls: [...appState.savedUrls],
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `newshub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    showToast("Đã tải xuống file sao lưu GPA, ĐRL & Tin đã lưu!");
+  });
+
+  $("btnImportBackup").addEventListener("click", () => $("importBackupFile").click());
+  $("importBackupFile").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (parsed.studyProfile) { appState.studyProfile = parsed.studyProfile; localStorage.setItem("nh_study_profile", JSON.stringify(parsed.studyProfile)); }
+      if (Array.isArray(parsed.studyCourses)) { appState.studyCourses = parsed.studyCourses; localStorage.setItem("nh_study_courses", JSON.stringify(parsed.studyCourses)); }
+      if (Array.isArray(parsed.drlHistory)) { appState.drlHistory = parsed.drlHistory; localStorage.setItem("nh_drl_history", JSON.stringify(parsed.drlHistory)); }
+      if (Array.isArray(parsed.savedUrls)) { appState.savedUrls = new Set(parsed.savedUrls); localStorage.setItem("nh_saved_urls", JSON.stringify(parsed.savedUrls)); }
+      await initStudy();
+      renderFeed();
+      showToast("Đã khôi phục dữ liệu sao lưu thành công!");
+    } catch (_) {
+      showToast("File sao lưu không hợp lệ.");
+    }
+    e.target.value = "";
+  });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
   $("addCourseForm").addEventListener("submit", (e) => {
     e.preventDefault();
     appState.studyCourses.push({

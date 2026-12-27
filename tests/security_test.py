@@ -220,7 +220,7 @@ class NewsHubSecurityTest(unittest.TestCase):
 
     def test_08_ssrf_and_url_scheme_injection_blocked(self):
         c = self.app.test_client()
-        r = self._register(c, "ssrf_tester@outlook.com", "TesterPass123", "Tester")
+        r = self._login(c, "alice@outlook.com", "SecurePass123")
         csrf = r.get_json()["csrf_token"]
 
         bad_urls = [
@@ -315,6 +315,62 @@ class NewsHubSecurityTest(unittest.TestCase):
                 hit_429 = True
                 break
         self.assertTrue(hit_429, "Brute-force login attempts must trigger HTTP 429 rate limit")
+
+    def test_12_study_idor_ssrf_and_source_admin_lock(self):
+        c_a = self.app.test_client()
+        c_b = self.app.test_client()
+        ra = self._register(c_a, "study_a@outlook.com", "StudyPassA123", "Study A")
+        rb = self._register(c_b, "study_b@gmail.com", "StudyPassB123", "Study B")
+        csrf_a = ra.get_json()["csrf_token"]
+        csrf_b = rb.get_json()["csrf_token"]
+
+        # Non-admin user cannot create or delete crawl sources (403)
+        r_src = c_a.post(
+            "/api/sources",
+            json={"name": "Unauthorized", "url": "https://example.com"},
+            headers={"X-CSRF-Token": csrf_a},
+        )
+        self.assertEqual(r_src.status_code, 403)
+
+        # User A creates a course & DRL record
+        rc = c_a.post(
+            "/api/study/courses",
+            json={"semester": 1, "code": "CSC10013", "name": "Cơ sở lập trình AI", "credits": 4, "score": 9.5},
+            headers={"X-CSRF-Token": csrf_a},
+        )
+        self.assertEqual(rc.status_code, 201)
+        course_id_a = rc.get_json()["id"]
+
+        rd = c_a.post(
+            "/api/study/drl",
+            json={"term_name": "HK1 (2026-2027)", "c1": 20, "c2": 25, "c3": 18, "c4": 22, "c5": 8},
+            headers={"X-CSRF-Token": csrf_a},
+        )
+        self.assertEqual(rd.status_code, 200)
+        drl_id_a = rd.get_json()["drl"][0]["id"]
+
+        # User B tries to edit/delete User A's course (IDOR) -> must fail (404) & leave User A intact
+        r_idor_put = c_b.put(
+            f"/api/study/courses/{course_id_a}",
+            json={"score": 1.0},
+            headers={"X-CSRF-Token": csrf_b},
+        )
+        self.assertEqual(r_idor_put.status_code, 404)
+        c_b.delete(f"/api/study/courses/{course_id_a}", headers={"X-CSRF-Token": csrf_b})
+        c_b.delete(f"/api/study/drl/{drl_id_a}", headers={"X-CSRF-Token": csrf_b})
+
+        state_a = c_a.get("/api/study/state").get_json()
+        self.assertEqual(len(state_a["courses"]), 1)
+        self.assertEqual(state_a["courses"][0]["score"], 9.5)
+        self.assertEqual(len(state_a["drl"]), 1)
+
+        # SSRF on /api/study/import-url blocked
+        r_ssrf = c_a.post(
+            "/api/study/import-url",
+            json={"url": "http://127.0.0.1:5050/api/auth/me"},
+            headers={"X-CSRF-Token": csrf_a},
+        )
+        self.assertEqual(r_ssrf.status_code, 400)
 
 
 if __name__ == "__main__":

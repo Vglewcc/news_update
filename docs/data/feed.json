@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27 18:37:58",
-  "next_crawl_at": "2026-12-27 20:37:58",
+  "generated_at": "2026-12-27 19:35:17",
+  "next_crawl_at": "2026-12-27 21:35:17",
   "interval_hours": 2,
   "added_last_run": 70,
   "sources": [
@@ -43,7 +43,7 @@
   ],
   "articles": [
     {
-      "id": 8763650,
+      "id": 147061,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Thông báo nghỉ Tết Dương lịch năm 2027 đối với sinh viên trình độ đại học hệ chính quy",
@@ -52,10 +52,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-27 11:24:58",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5084328,
+      "id": 5314360,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Khoa Công nghệ thông tin tuyển dụng vị trí Chuyên viên",
@@ -64,10 +64,10 @@
       "category": "Cơ hội",
       "published_at": "2026-12-27 08:00:00",
       "deadline_at": "2027-01-15",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 609263,
+      "id": 9185312,
       "source_id": 6,
       "source_name": "Facebook - Đoàn Khoa LCH CNTT",
       "title": "🔐 [XUÂN TÌNH NGUYỆN 2027] - ĐÓNG ĐƠN ĐĂNG KÝ ĐỘI HÌNH XUÂN ĐONG ĐẦY! 🔐 “Xuân về nhuộm thắm trời xanh, Đong bao tia nắn...",
@@ -76,10 +76,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-26 20:44:36",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 8396148,
+      "id": 8566066,
       "source_id": 6,
       "source_name": "Facebook - Đoàn Khoa LCH CNTT",
       "title": "🌸 [XUÂN TÌNH NGUYỆN 2027] - MỞ ĐƠN ĐĂNG KÝ ĐỘI HÌNH XUÂN ĐONG ĐẦY 🌸 📲 Link đăng ký: https://bit.ly/XTN27_DangkyXuanDo...",
@@ -88,10 +88,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-26 20:00:10",
       "deadline_at": "2027-01-17",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5903644,
+      "id": 6463423,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "FIIS 2026: Từ nguyên liệu bản địa đến tài chính xanh, mở rộng cơ hội chuyển giao công nghệ",
@@ -100,10 +100,10 @@
       "category": "Cơ hội",
       "published_at": "2026-12-26 08:00:58",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 3722443,
+      "id": 4327819,
       "source_id": 6,
       "source_name": "Facebook - Đoàn Khoa LCH CNTT",
       "title": "❤️‍🔥 [XUÂN TÌNH NGUYỆN 2027] - RA MẮT ĐỘI HÌNH XUÂN ĐONG ĐẦY ❤️‍🔥 🧧 Tết là dịp để sum vầy, sẻ chia và đón chào những...",
@@ -112,10 +112,10 @@
       "category": "Cơ hội",
       "published_at": "2026-12-25 20:00:19",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9603154,
+      "id": 9003484,
       "source_id": 4,
       "source_name": "Facebook - Khoa FIT",
       "title": "🎓 Một hành trình khép lại, những chặng đường mới bắt đầu Có những ngày rồi sẽ trở thành ký ức mà chúng ta muốn cất giữ...",
@@ -124,10 +124,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-25 17:37:25",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5809895,
+      "id": 9790138,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Thông báo về việc tuyển dụng tại Thư viện",
@@ -136,10 +136,10 @@
       "category": "Cơ hội",
       "published_at": "2026-12-25 16:05:53",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5850891,
+      "id": 6446458,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "“LỊCH SỬ DỤNG PHÒNG HỌP (Tuần 28/12/2026 đến 03/01/2027)”",
@@ -147,11 +147,11 @@
       "summary": "Ngày Giờ Địa điểm Nội dung cuộc họp Đơn vị chuẩn bị Thành phần tham dự Thứ 2 28/12/2026 8:00 I.12 Bảo vệ luận văn thạc sĩ ngành Khoa học…",
       "category": "Thông báo",
       "published_at": "2026-12-25 13:55:35",
-      "deadline_at": "2027-01-03",
-      "created_at": "2026-12-27 18:37:58"
+      "deadline_at": "",
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1121873,
+      "id": 1061362,
       "source_id": 6,
       "source_name": "Facebook - Đoàn Khoa LCH CNTT",
       "title": "🌸 [XUÂN TÌNH NGUYỆN 2027] - SẴN SÀNG HÀNH TRANG, TỰ TIN ĐĂNG KÝ 🌸 🧧 Mỗi hành trình ý nghĩa đều bắt đầu từ những bước...",
@@ -160,10 +160,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-25 12:01:15",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5477683,
+      "id": 9427465,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "FIIS 2026: Trường Đại học Khoa học tự nhiên ký kết, thúc đẩy hợp tác nghiên cứu và chuyển giao công nghệ với doanh nghiệp",
@@ -172,10 +172,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-25 10:31:50",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 4476978,
+      "id": 7945957,
       "source_id": 6,
       "source_name": "Facebook - Đoàn Khoa LCH CNTT",
       "title": "🌸 [XUÂN TÌNH NGUYỆN 2027] - HOÀN TẤT ĐĂNG KÝ, TRỞ THÀNH MỘT MẢNH GHÉP CỦA XUÂN TÌNH NGUYỆN 🌸 🧧 Có những mùa Xuân khô...",
@@ -184,10 +184,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-24 20:00:38",
       "deadline_at": "2027-01-07",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 3726472,
+      "id": 6973756,
       "source_id": 5,
       "source_name": "Facebook - Phòng CTSV (OSA)",
       "title": "KHẢO SÁT NHU CẦU HỌC TIẾNG NGA CỦA NGƯỜI HỌC Trong khuôn khổ hợp tác với Đại học Quốc gia Saint Petersburg (Liên bang Ng...",
@@ -196,10 +196,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-24 15:00:13",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1736587,
+      "id": 3195058,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Đưa nghiên cứu ra thị trường: Không thể chỉ có công nghệ tốt, cần đúng bài toán và cơ chế hợp tác",
@@ -208,10 +208,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-24 08:00:29",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9219037,
+      "id": 5307179,
       "source_id": 5,
       "source_name": "Facebook - Phòng CTSV (OSA)",
       "title": "THÔNG BÁO V/v kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-...",
@@ -220,10 +220,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-23 20:40:13",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1015514,
+      "id": 2012610,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Mời báo giá Cung cấp hóa chất giảng dạy và thực hiện đề tài tốt nghiệp HK2,3 cho Khoa Hóa học năm học 2026-2027",
@@ -232,10 +232,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-23 17:54:14",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9749932,
+      "id": 3182588,
       "source_id": 5,
       "source_name": "Facebook - Phòng CTSV (OSA)",
       "title": "🎭 KHI LỊCH SỬ BƯỚC LÊN SÂN KHẤU – DẤU ẤN VỞ DIỄN “THÀNH THĂNG LONG THUỞ ẤY” Tối ngày 22/12/2026, tại Hội trường B, Trườ...",
@@ -244,10 +244,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-23 14:40:26",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9837130,
+      "id": 8118568,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "57 sản phẩm nghiên cứu được giới thiệu tại Không gian công nghệ FIIS 2026",
@@ -256,10 +256,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-23 10:31:43",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 341091,
+      "id": 9798215,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "[CQ] Đăng ký nguyện vọng hỗ trợ đề tài tốt nghiệp ( đợt bảo vệ 07 và 08/2027)",
@@ -268,10 +268,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-23 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1064105,
+      "id": 1731146,
       "source_id": 5,
       "source_name": "Facebook - Phòng CTSV (OSA)",
       "title": "🚀TRIỂN KHAI ĐĂNG KÝ THAM GIA CUỘC THI \"HỌC SINH, SINH VIÊN VỚI Ý TƯỞNG KHỞI NGHIỆP\" (SV_STARTUP) LẦN THỨ IX 🚀 📍 SV_ST...",
@@ -280,10 +280,10 @@
       "category": "Cơ hội",
       "published_at": "2026-12-22 19:30:02",
       "deadline_at": "2027-02-14",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2822517,
+      "id": 1906517,
       "source_id": 5,
       "source_name": "Facebook - Phòng CTSV (OSA)",
       "title": "Kính mời thầy, cô và các bạn sinh viên đến hưởng thức vở kịch THÀNH THĂNG LONG THUỞ ẤY ngay tại HỘI TRƯỜNG B (cơ sở Khu...",
@@ -292,10 +292,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-22 17:15:51",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 3387245,
+      "id": 2946482,
       "source_id": 4,
       "source_name": "Facebook - Khoa FIT",
       "title": "📢 THÔNG BÁO KẾT QUẢ XÉT DUYỆT HỌC BỔNG THEO NGHỊ ĐỊNH 179/2026/NĐ-CP NĂM HỌC 2026–2027 Trường Đại học Khoa học tự nhiên...",
@@ -303,11 +303,11 @@
       "summary": "📢 THÔNG BÁO KẾT QUẢ XÉT DUYỆT HỌC BỔNG THEO NGHỊ ĐỊNH 179/2026/NĐ-CP NĂM HỌC 2026–2027 Trường Đại học Khoa học tự nhiên, ĐHQG-HCM thông báo kết quả xét duyệt học bổng dành cho sinh viên các ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược…",
       "category": "Học bổng",
       "published_at": "2026-12-22 08:59:33",
-      "deadline_at": "2026-12-25",
-      "created_at": "2026-12-27 18:37:58"
+      "deadline_at": "",
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1325988,
+      "id": 8059204,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Sinh viên Trường Đại học Khoa học tự nhiên, ĐHQG-HCM đạt giải Khuyến khích Hội thi tìm hiểu pháp luật về phòng, chống ma túy",
@@ -316,10 +316,10 @@
       "category": "TIN TỨC SINH VIÊN",
       "published_at": "2026-12-22 08:56:43",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2592994,
+      "id": 330454,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo kết quả học bổng sinh viên các ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược năm học 2026-2027 theo Nghị định 179/2026/NĐ-CP",
@@ -328,10 +328,10 @@
       "category": "Học bổng",
       "published_at": "2026-12-21 13:52:27",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1461829,
+      "id": 4583871,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Thông báo kết quả học bổng sinh viên các ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược năm học 2026-2027 theo Nghị định 179/2026/NĐ-CP",
@@ -340,10 +340,10 @@
       "category": "Học bổng",
       "published_at": "2026-12-21 13:42:20",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 6043418,
+      "id": 9926638,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo làm bài thu hoạch Sinh hoạt công dân – sinh viên đầu năm, năm học 2026-2027 (Chuyên đề A)",
@@ -352,10 +352,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-21 11:28:33",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 398646,
+      "id": 1587143,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo về việc kết quả sinh viên vay vốn theo chương trình “ACB đồng hành cùng sinh viên ĐHQG-HCM” học kỳ 1 năm học 2026-2027",
@@ -364,10 +364,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-21 09:28:07",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 850380,
+      "id": 7279646,
       "source_id": 4,
       "source_name": "Facebook - Khoa FIT",
       "title": "KHẢO SÁT SINH VIÊN KHÔNG VỀ QUÊ ĐÓN TẾT NGUYÊN ĐÁN NĂM 2027 (Đón Tết xa nhà) ❤️ Nhằm chăm lo đời sống, động viên tin...",
@@ -376,10 +376,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-21 08:42:18",
       "deadline_at": "2027-01-10",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9218221,
+      "id": 6656221,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "V/v nộp báo cáo luận văn/đồ án tại thư viện và nộp hồ sơ xét tốt nghiệp đối với các HVCH đã bảo vệ đợt tháng 12/2026",
@@ -388,10 +388,22 @@
       "category": "Học vụ",
       "published_at": "2026-12-21 08:00:00",
       "deadline_at": "2026-12-28",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 8601718,
+      "id": 6532354,
+      "source_id": 2,
+      "source_name": "Khoa CNTT (FIT - HCMUS)",
+      "title": "Thời khóa biểu có phòng các lớp Học phần 1 Khóa 36/2026 - bắt đầu học 21/12/2026",
+      "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/thoi-khoa-bieu-co-phong-cac-lop-hoc-phan-1-khoa-36-2026-bat-dau-hoc-21-12-2026",
+      "summary": "Học viên xem thời khóa biểu có phòng các lớp Học phần 1 Khóa 36/2026 tại file đính kèm.",
+      "category": "Học vụ",
+      "published_at": "2026-12-21 08:00:00",
+      "deadline_at": "",
+      "created_at": "2026-12-27 19:35:17"
+    },
+    {
+      "id": 4244256,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "[CQ] Thông báo nộp báo cáo tiến độ thực hiện đề tài tốt nghiệp Khóa 2023- Đợt 1 (bảo vệ tháng 3/2027)",
@@ -400,22 +412,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-21 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2085676,
-      "source_id": 2,
-      "source_name": "Khoa CNTT (FIT - HCMUS)",
-      "title": "Thời khóa biểu có phòng các lớp Học phần 1 Khóa 36/2026 - bắt đầu học 21/12/2026",
-      "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/thoi-khoa-bieu-co-phong-cac-lop-hoc-phan-1-khoa-36-2026-bat-dau-hoc-21-12-2026",
-      "summary": "Học viên xem thời khóa biểu có phòng các lớp Học phần 1 Khóa 36/2026 tại file đính kèm.",
-      "category": "Học vụ",
-      "published_at": "2026-12-21 08:00:00",
-      "deadline_at": "2027-03-28",
-      "created_at": "2026-12-27 18:37:58"
-    },
-    {
-      "id": 2698551,
+      "id": 6153599,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Hướng dẫn đánh giá kết quả rèn luyện sinh viên",
@@ -424,10 +424,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-18 16:37:59",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5673580,
+      "id": 6197225,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "“LỊCH SỬ DỤNG PHÒNG HỌP (Tuần 21/12/2026 đến 27/12/2026)”",
@@ -435,11 +435,11 @@
       "summary": "Ngày Giờ Địa điểm Nội dung cuộc họp Đơn vị chuẩn bị Thành phần tham dự Thứ 2 21/12/2026 8:00 F.102 Hội nghị Ban Chấp hành Đảng bộ định kỳ…",
       "category": "Thông báo",
       "published_at": "2026-12-18 16:18:16",
-      "deadline_at": "2026-12-27",
-      "created_at": "2026-12-27 18:37:58"
+      "deadline_at": "",
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9522146,
+      "id": 2286425,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "8/8 sinh viên HCMUS đạt giải tại Olympic Tin học Sinh viên Việt Nam lần thứ 35",
@@ -448,10 +448,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-18 08:00:07",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 7272462,
+      "id": 6614383,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Sinh viên HCMUS ghi dấu ấn tại hai cuộc thi quốc tế về công nghệ thông tin",
@@ -460,10 +460,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-17 21:39:05",
       "deadline_at": "2026-12-18",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2027666,
+      "id": 4037388,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "NGHỊ ĐỊNH 442/2026/NĐ-CP QUY ĐỊNH CHỨC NĂNG, NHIỆM VỤ CỦA ĐẠI HỌC QUỐC GIA",
@@ -472,10 +472,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-16 10:15:39",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 6447164,
+      "id": 9523882,
       "source_id": 4,
       "source_name": "Facebook - Khoa FIT",
       "title": "Tổng kết Seminar học thuật Câu lạc bộ Nghiên cứu khoa học Tháng 12 năm 2026 https://www.fit.hcmus.edu.vn/…/tong-ket-semi...",
@@ -484,10 +484,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-15 19:02:30",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2393524,
+      "id": 8138740,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Trường Đại học Khoa học tự nhiên, ĐHQG-HCM ký kết Bản ghi nhớ hợp tác với Đại học Quốc gia Kyungpook",
@@ -496,10 +496,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-15 18:00:57",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9517927,
+      "id": 4856997,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "MỨC THU HỌC PHÍ CÁC CHƯƠNG TRÌNH NĂM HỌC 2026-2027",
@@ -508,10 +508,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-15 14:49:14",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2047779,
+      "id": 3925398,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Giáo sư Behzad Razavi tham quan Phòng thí nghiệm Thiết kế vi mạch nâng cao tại Trường ĐH Khoa học tự nhiên",
@@ -520,10 +520,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-15 14:04:30",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2477473,
+      "id": 9896376,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Tra cứu kết quả xét tốt nghiệp đợt 4 (tháng 12/2026)",
@@ -532,10 +532,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-15 11:29:56",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 4097564,
+      "id": 9865392,
       "source_id": 4,
       "source_name": "Facebook - Khoa FIT",
       "title": "🌸 HÀNH TRÌNH MÙA XUÂN 2027 – ĐƯA HỌC SINH, SINH VIÊN VỀ QUÊ ĐÓN TẾT ĐINH MÙI 🌸 Tết là để trở về. Năm nay, vẫn còn nhiề...",
@@ -544,10 +544,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-15 10:39:18",
       "deadline_at": "2026-12-17",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9633266,
+      "id": 9656325,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "[CQ] Thông báo nộp đơn đăng ký thực hiện đề tài tốt nghiệp Khóa 2023- Đợt 2 (bảo vệ tháng 7/2027)",
@@ -556,10 +556,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-15 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5662595,
+      "id": 4878719,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Tổng kết Seminar học thuật Câu lạc bộ Nghiên cứu khoa học Tháng 12 năm 2026",
@@ -568,10 +568,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-15 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9284297,
+      "id": 6002178,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Lễ trao Giải thưởng Lê Văn Thới năm 2026: Vinh danh thành tích nghiên cứu khoa học xuất sắc",
@@ -580,10 +580,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-14 16:59:35",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5490660,
+      "id": 5703555,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Nam sinh chinh phục hai ngành học, trở thành thủ khoa Ngôn ngữ Anh và cử nhân Giỏi Công nghệ thông tin",
@@ -592,10 +592,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-14 13:00:44",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1129109,
+      "id": 4784789,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo gia hạn thời gian đóng bảo hiểm y tế năm 2027 đối với sinh viên khóa 2025 trở về trước",
@@ -604,10 +604,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-14 11:24:49",
       "deadline_at": "2027-01-10",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 902041,
+      "id": 2635782,
       "source_id": 1,
       "source_name": "HCMUS - Thông tin chung",
       "title": "Luật Thực hiện dân chủ ở cơ sở 2026 (số 38/2026/QH16)",
@@ -616,10 +616,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-14 09:10:40",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1443312,
+      "id": 9223184,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Nhìn lại 2 ngày khám phá và thực hành Agentic AI Engineering",
@@ -628,10 +628,10 @@
       "category": "Cơ hội",
       "published_at": "2026-12-14 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1588193,
+      "id": 2125576,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Mời tham dự buổi bảo vệ đề tài tốt nghiệp thạc sĩ đợt tháng 12/2026",
@@ -640,10 +640,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-11 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 7262391,
+      "id": 8792621,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo kết quả dự kiến học bổng khuyến khích HK3/2025-2026 (Chương trình Đề án)",
@@ -652,10 +652,10 @@
       "category": "Học bổng",
       "published_at": "2026-12-10 11:18:58",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2992809,
+      "id": 6212352,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "CHƯƠNG TRÌNH HỌC BỔNG SAU ĐẠI HỌC NĂM 2026 DO TẬP ĐOÀN CT GROUP TÀI TRỢ",
@@ -664,10 +664,10 @@
       "category": "Học bổng",
       "published_at": "2026-12-10 07:56:30",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 8439884,
+      "id": 5962792,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Danh sách tham quan công ty DXC VIETNAM ngày 16/12",
@@ -676,10 +676,10 @@
       "category": "Cơ hội",
       "published_at": "2026-12-09 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 5880771,
+      "id": 6059185,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "TRẮC ẨN VỚI CHÍNH MÌNH: MẢNH ĐẤT LÀNH NUÔI DƯỠNG SỨC KHỎE TINH THẦN",
@@ -688,10 +688,10 @@
       "category": "BỘ PHẬN THAM VẤN TÂM LÝ",
       "published_at": "2026-12-08 11:37:27",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 9077716,
+      "id": 1089798,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo chương trình học bổng Sau Đại học do Ngân hàng LPBank tài trợ đợt 2 năm 2026",
@@ -700,10 +700,10 @@
       "category": "HỌC BỔNG TÀI TRỢ",
       "published_at": "2026-12-08 09:28:25",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2163465,
+      "id": 5836015,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo kết quả dự kiến cấp học bổng năm học 2025-2026 cho sinh viên các ngành khoa học cơ bản khó tuyển",
@@ -712,10 +712,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-08 08:06:45",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 8779478,
+      "id": 2216060,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo tổ chức Chương trình Workshop “Đủ nắng hoa sẽ nở”",
@@ -724,10 +724,10 @@
       "category": "Sự kiện",
       "published_at": "2026-12-08 07:52:20",
       "deadline_at": "2026-12-10",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1433084,
+      "id": 8047185,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo đăng ký cơ sở khám chữa bệnh bảo hiểm y tế năm 2027 (đối với sinh viên có nhu cầu thay đổi nơi KCB ban đầu)",
@@ -736,10 +736,10 @@
       "category": "Thông báo",
       "published_at": "2026-12-07 20:58:55",
       "deadline_at": "2026-12-12",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1007120,
+      "id": 8063849,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Chương trình Học bổng do Ngân hàng TMCP Phát triển Thành phố Hồ Chí Minh tài trợ năm 2026",
@@ -748,10 +748,10 @@
       "category": "Học bổng",
       "published_at": "2026-12-04 17:10:56",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 932693,
+      "id": 2476549,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "🌼 12 năm đồng hành cùng Vietnam Education Fund - Tiếp sức ước mơ sinh viên khoa Công nghệ thông tin",
@@ -760,22 +760,10 @@
       "category": "Cơ hội",
       "published_at": "2026-12-04 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 8140534,
-      "source_id": 2,
-      "source_name": "Khoa CNTT (FIT - HCMUS)",
-      "title": "Tổ chức khóa đào tạo ngắn hạn “Agentic AI Engineering for Software Systems” (Khóa rút gọn)",
-      "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/to-chuc-khoa-dao-tao-ngan-han-agentic-ai-engineering-for-software-systems-khoa-rut-gon",
-      "summary": "",
-      "category": "Cơ hội",
-      "published_at": "2026-12-03 08:00:00",
-      "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
-    },
-    {
-      "id": 6657618,
+      "id": 9228423,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Đăng ký tham tham công ty DXC VIETNAM ngày 16/12",
@@ -784,10 +772,22 @@
       "category": "Cơ hội",
       "published_at": "2026-12-03 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 4586651,
+      "id": 3496968,
+      "source_id": 2,
+      "source_name": "Khoa CNTT (FIT - HCMUS)",
+      "title": "Tổ chức khóa đào tạo ngắn hạn “Agentic AI Engineering for Software Systems” (Khóa rút gọn)",
+      "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/to-chuc-khoa-dao-tao-ngan-han-agentic-ai-engineering-for-software-systems-khoa-rut-gon",
+      "summary": "",
+      "category": "Cơ hội",
+      "published_at": "2026-12-03 08:00:00",
+      "deadline_at": "",
+      "created_at": "2026-12-27 19:35:17"
+    },
+    {
+      "id": 6190276,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo nhận hình Lễ Trao Bằng tốt nghiệp Cử nhân Khoa học Đợt 2 năm 2026 do Trường tổ chức ngày 21/11 và 26/11/2026",
@@ -796,10 +796,10 @@
       "category": "Học vụ",
       "published_at": "2026-12-02 17:10:27",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 6708757,
+      "id": 8384742,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Chương trình học bổng toàn phần cho học sinh, sinh viên có hoàn cảnh đặc biệt khó khăn, khuyết tật năm học 2026-2027",
@@ -808,10 +808,10 @@
       "category": "Học bổng",
       "published_at": "2026-12-01 16:03:25",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 2604078,
+      "id": 7903669,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Quy định về Học bổng Tinh hoa Khoa học",
@@ -820,10 +820,10 @@
       "category": "Học bổng",
       "published_at": "2026-12-01 11:29:41",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 4093276,
+      "id": 9319887,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Tổng kết Buổi giới thiệu Học bổng Thạc sỹ và Nghiên cứu sinh Fulbright năm học 2028-2029",
@@ -832,10 +832,10 @@
       "category": "Học bổng",
       "published_at": "2026-12-01 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 3275075,
+      "id": 4543267,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Chương trình Học bổng Báo Giác ngộ 2026",
@@ -844,10 +844,10 @@
       "category": "Học bổng",
       "published_at": "2026-11-30 14:00:39",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 1892490,
+      "id": 5950747,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "NGHỆ THUẬT NÓI “KHÔNG” VỚI NGƯỜI KHÁC ĐỂ BẢO VỆ SỨC KHỎE TINH THẦN CHO CHÍNH MÌNH",
@@ -856,10 +856,10 @@
       "category": "BỘ PHẬN THAM VẤN TÂM LÝ",
       "published_at": "2026-11-27 14:03:26",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 6828500,
+      "id": 7854506,
       "source_id": 2,
       "source_name": "Khoa CNTT (FIT - HCMUS)",
       "title": "Mời tham dự buổi bảo vệ LATS cấp CSĐT của NCS Hồ Thị Thanh Tuyến (14g00, 07/12/2026, Phòng F102)",
@@ -868,10 +868,10 @@
       "category": "Cơ hội",
       "published_at": "2026-11-27 08:00:00",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     },
     {
-      "id": 6836387,
+      "id": 2446381,
       "source_id": 3,
       "source_name": "Phòng Công tác Sinh viên (CTSV)",
       "title": "Thông báo phát thuốc tẩy giun cho người học đợt 2 năm 2026",
@@ -880,7 +880,7 @@
       "category": "Thông báo",
       "published_at": "2026-11-26 19:01:35",
       "deadline_at": "",
-      "created_at": "2026-12-27 18:37:58"
+      "created_at": "2026-12-27 19:35:17"
     }
   ]
 }

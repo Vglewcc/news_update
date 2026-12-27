@@ -209,9 +209,10 @@ def build_static_site(notify: bool = True):
     with open(feed_path, "w", encoding="utf-8") as f:
         json.dump(feed_payload, f, ensure_ascii=False, indent=2)
 
-    # Export K2026 curricula + DRL criteria for offline/GitHub Pages Study Workspace
+    # Export K2026 curricula + electives + DRL criteria for offline/GitHub Pages Study Workspace
     study_payload = {
         "curricula": curriculum.CURRICULA,
+        "electives": curriculum.ELECTIVES_CATALOG,
         "drl_criteria": curriculum.DRL_CRITERIA,
         "non_gpa_codes": sorted(list(curriculum.NON_GPA_CODES)),
     }

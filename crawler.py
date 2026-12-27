@@ -51,12 +51,34 @@ def detect_category(title: str, summary: str, default_category: str = "Thông b�
     return default_category or "Thông báo"
 
 
+NON_DEADLINE_TITLE_KEYWORDS = [
+    "lịch sử dụng phòng họp",
+    "thời khóa biểu",
+    "nghỉ tết",
+    "nghỉ lễ",
+    "tổng kết",
+    "đạt giải",
+    "kết quả học bổng",
+    "kết quả xét duyệt",
+    "kết quả sinh viên",
+]
+
+
 def extract_deadline(text: str) -> str:
     if not text:
         return ""
     lower = text.lower()
+    # Skip false-positive room schedules / timetables / results unless an explicit deadline phrase exists
+    is_non_deadline = any(k in lower[:220] for k in NON_DEADLINE_TITLE_KEYWORDS)
+    has_explicit_deadline_word = any(
+        w in lower for w in ("hạn nộp", "hạn chót", "hạn cuối", "hạn đăng ký", "deadline", "đóng đơn", "gia hạn")
+    )
+    if is_non_deadline and not has_explicit_deadline_word:
+        return ""
+
     now = datetime.now()
-    for pattern in DEADLINE_PATTERNS:
+    patterns = DEADLINE_PATTERNS[:1] if is_non_deadline else DEADLINE_PATTERNS
+    for pattern in patterns:
         m = re.search(pattern, lower)
         if m:
             day = int(m.group(1))

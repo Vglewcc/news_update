@@ -1456,6 +1456,238 @@
       }
     }
   },
+  "electives": [
+    {
+      "code": "CSC10102",
+      "name": "Kiến tập nghề nghiệp",
+      "credits": 2
+    },
+    {
+      "code": "CSC10103",
+      "name": "Khởi nghiệp",
+      "credits": 3
+    },
+    {
+      "code": "CSC10104",
+      "name": "Quy hoạch tuyến tính",
+      "credits": 4
+    },
+    {
+      "code": "CSC10105",
+      "name": "Nhập môn tư duy thuật toán",
+      "credits": 4
+    },
+    {
+      "code": "CSC10106",
+      "name": "Thuật toán tổ hợp và ứng dụng",
+      "credits": 4
+    },
+    {
+      "code": "CSC10107",
+      "name": "Thực tập thực tế",
+      "credits": 4
+    },
+    {
+      "code": "CSC10108",
+      "name": "Trực quan hóa dữ liệu",
+      "credits": 4
+    },
+    {
+      "code": "CSC10121",
+      "name": "Kỹ năng mềm",
+      "credits": 3
+    },
+    {
+      "code": "CSC11004",
+      "name": "Mạng máy tính nâng cao",
+      "credits": 4
+    },
+    {
+      "code": "CSC11006",
+      "name": "Nhập môn điện toán đám mây",
+      "credits": 4
+    },
+    {
+      "code": "CSC11007",
+      "name": "Nhập môn DevOps",
+      "credits": 4
+    },
+    {
+      "code": "CSC11008",
+      "name": "Nhập môn an toàn thông tin",
+      "credits": 4
+    },
+    {
+      "code": "CSC11115",
+      "name": "An ninh mạng",
+      "credits": 4
+    },
+    {
+      "code": "CSC11117",
+      "name": "Hệ điều hành Linux và ứng dụng",
+      "credits": 4
+    },
+    {
+      "code": "CSC11123",
+      "name": "An ninh trí tuệ nhân tạo",
+      "credits": 4
+    },
+    {
+      "code": "CSC11124",
+      "name": "Bảo mật ứng dụng web và di động",
+      "credits": 4
+    },
+    {
+      "code": "CSC12002",
+      "name": "Cơ sở dữ liệu nâng cao",
+      "credits": 4
+    },
+    {
+      "code": "CSC12004",
+      "name": "Phân tích thiết kế hệ thống thông tin",
+      "credits": 4
+    },
+    {
+      "code": "CSC12106",
+      "name": "Tương tác người - máy",
+      "credits": 4
+    },
+    {
+      "code": "CSC13003",
+      "name": "Kiểm thử phần mềm",
+      "credits": 4
+    },
+    {
+      "code": "CSC13006",
+      "name": "Quản lý dự án phần mềm",
+      "credits": 4
+    },
+    {
+      "code": "CSC13007",
+      "name": "Phát triển game",
+      "credits": 4
+    },
+    {
+      "code": "CSC13008",
+      "name": "Phát triển ứng dụng web",
+      "credits": 4
+    },
+    {
+      "code": "CSC13009",
+      "name": "Phát triển phần mềm cho thiết bị di động",
+      "credits": 4
+    },
+    {
+      "code": "CSC13010",
+      "name": "Thiết kế phần mềm",
+      "credits": 4
+    },
+    {
+      "code": "CSC13103",
+      "name": "Nhập môn hệ thống phân tán",
+      "credits": 4
+    },
+    {
+      "code": "CSC13106",
+      "name": "Kiến trúc phần mềm",
+      "credits": 4
+    },
+    {
+      "code": "CSC13124",
+      "name": "Phát triển hệ thống tác tử Trí tuệ nhân tạo",
+      "credits": 4
+    },
+    {
+      "code": "CSC14004",
+      "name": "Khai thác dữ liệu và ứng dụng",
+      "credits": 4
+    },
+    {
+      "code": "CSC14005",
+      "name": "Nhập môn học máy",
+      "credits": 4
+    },
+    {
+      "code": "CSC14118",
+      "name": "Nhập môn dữ liệu lớn",
+      "credits": 4
+    },
+    {
+      "code": "CSC14119",
+      "name": "Nhập môn khoa học dữ liệu",
+      "credits": 4
+    },
+    {
+      "code": "CSC14120",
+      "name": "Lập trình song song",
+      "credits": 4
+    },
+    {
+      "code": "CSC15003",
+      "name": "Mã hóa ứng dụng",
+      "credits": 4
+    },
+    {
+      "code": "CSC15005",
+      "name": "Nhập môn mã hóa - mật mã",
+      "credits": 4
+    },
+    {
+      "code": "CSC15006",
+      "name": "Nhập môn xử lý ngôn ngữ tự nhiên",
+      "credits": 4
+    },
+    {
+      "code": "CSC15010",
+      "name": "Blockchain và ứng dụng",
+      "credits": 4
+    },
+    {
+      "code": "CSC15109",
+      "name": "Nhập môn tính toán lượng tử",
+      "credits": 4
+    },
+    {
+      "code": "CSC16004",
+      "name": "Thị giác máy tính",
+      "credits": 4
+    },
+    {
+      "code": "CSC16114",
+      "name": "Học sâu trong thị giác máy tính",
+      "credits": 4
+    },
+    {
+      "code": "CSC16115",
+      "name": "Triển khai và vận hành hệ thống học máy (MLOps)",
+      "credits": 4
+    },
+    {
+      "code": "CSC17001",
+      "name": "Phân tích dữ liệu thông minh",
+      "credits": 4
+    },
+    {
+      "code": "CSC17101",
+      "name": "Hệ thống tư vấn",
+      "credits": 4
+    },
+    {
+      "code": "CSC18001",
+      "name": "Nhập môn học sâu",
+      "credits": 4
+    },
+    {
+      "code": "CSC18002",
+      "name": "Nhập môn Trí tuệ nhân tạo tạo sinh",
+      "credits": 4
+    },
+    {
+      "code": "CSC18106",
+      "name": "Mô hình ngôn ngữ lớn (LLM)",
+      "credits": 4
+    }
+  ],
   "drl_criteria": [
     {
       "key": "c1",

@@ -153,6 +153,9 @@
           </div>
           <div class="inline-actions mt-12">
             <button id="btnApplyStudySetup" class="pill-btn primary-btn">Nạp CTĐT &amp; Lưu</button>
+            <button id="btnExportBackup" class="pill-btn outline-btn">Xuất sao lưu (.json)</button>
+            <button id="btnImportBackup" class="pill-btn outline-btn">Nhập sao lưu</button>
+            <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden" />
           </div>
         </div>
 
@@ -185,6 +188,10 @@
         </div>
 
         <div id="addCourseBox" class="card hidden mt-12">
+          <div class="field" style="margin-bottom:12px;">
+            <label for="electiveQuickPick">Chọn nhanh môn Tự chọn Phụ lục 1 (K2026)</label>
+            <select id="electiveQuickPick"><option value="">-- Chọn nhanh 1 môn tự chọn hoặc tự nhập bên dưới --</option></select>
+          </div>
           <form id="addCourseForm" class="study-setup-grid">
             <div class="field"><label>Mã môn</label><input type="text" id="newCourseCode" placeholder="VD: CSC13008" /></div>
             <div class="field"><label>Tên môn *</label><input type="text" id="newCourseName" required placeholder="Tên môn học" /></div>
