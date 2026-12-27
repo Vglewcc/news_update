@@ -1,0 +1,18 @@
+{
+  "name": "NewsHub - Bảng tin & Học tập HCMUS",
+  "short_name": "NewsHub",
+  "description": "Bảng tin tự động HCMUS/FIT/CTSV và Không gian học tập K2026",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f9ff",
+  "theme_color": "#0284c7",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./static/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
