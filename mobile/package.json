@@ -1,0 +1,16 @@
+{
+  "name": "newshub-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NewsHub HCMUS Android App (Capacitor wrapper around docs/)",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

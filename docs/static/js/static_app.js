@@ -126,7 +126,18 @@ function downloadIcs(art) {
 // ---------- Feed ----------
 async function loadFeed(isPoll = false) {
   try {
-    const resp = await fetch(`./data/feed.json?t=${Date.now()}`);
+    // When running inside Capacitor Android APK, fetch live 2h feed from GitHub Pages with offline local fallback
+    let resp;
+    if (window.Capacitor) {
+      try {
+        resp = await fetch(`https://vglewcc.github.io/news_update/data/feed.json?t=${Date.now()}`);
+        if (!resp.ok) throw new Error("remote failed");
+      } catch (_) {
+        resp = await fetch(`./data/feed.json?t=${Date.now()}`);
+      }
+    } else {
+      resp = await fetch(`./data/feed.json?t=${Date.now()}`);
+    }
     const data = await resp.json();
     const prevSeen = appState.seenUrls;
     const hadPrev = prevSeen.size > 0;
@@ -607,11 +618,40 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
       const tab = el.dataset.tab || el.dataset.gotoTab;
-      document.querySelectorAll(".nav-tab[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".nav-tab[data-tab], .mobile-nav-btn[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tab}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
       if (tab === "study") initStudy();
+      if (tab === "sources") renderSourcesTab();
     });
   });
+
+  // Register Offline-first Service Worker & 1-Tap PWA Install Prompt
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+  if ($("btnInstallApp")) {
+    $("btnInstallApp").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") showToast("Đang cài đặt NewsHub lên màn hình chính!");
+        deferredInstallPrompt = null;
+      } else if ($("installAppModal")) {
+        $("installAppModal").classList.remove("hidden");
+      }
+    });
+  }
+  if ($("btnCloseInstallModal")) {
+    const closeInst = () => $("installAppModal").classList.add("hidden");
+    $("btnCloseInstallModal").addEventListener("click", closeInst);
+    $("installAppModal").querySelector(".modal-backdrop").addEventListener("click", closeInst);
+  }
 
   document.querySelectorAll(".channel-tab[data-channel]").forEach((b) => {
     b.addEventListener("click", () => {

@@ -1,0 +1,12 @@
+{
+  "appId": "vn.hcmus.newshub",
+  "appName": "NewsHub",
+  "webDir": "../docs",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#f3f9ff",
+    "allowMixedContent": false
+  }
+}

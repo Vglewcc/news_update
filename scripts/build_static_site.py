@@ -279,10 +279,10 @@ def build_static_site(notify: bool = True):
         os.path.join(BASE_DIR, "static", "css", "style.css"),
         os.path.join(DOCS_STATIC_DIR, "css", "style.css"),
     )
-    shutil.copy2(
-        os.path.join(BASE_DIR, "static", "icons", "icon.svg"),
-        os.path.join(DOCS_STATIC_DIR, "icons", "icon.svg"),
-    )
+    for icon_name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
+        src_icon = os.path.join(BASE_DIR, "static", "icons", icon_name)
+        if os.path.exists(src_icon):
+            shutil.copy2(src_icon, os.path.join(DOCS_STATIC_DIR, "icons", icon_name))
     shutil.copy2(
         os.path.join(BASE_DIR, "static", "js", "static_app.js"),
         os.path.join(DOCS_STATIC_DIR, "js", "static_app.js"),
@@ -295,19 +295,33 @@ def build_static_site(notify: bool = True):
     manifest = {
         "name": "NewsHub - Bảng tin & Học tập HCMUS",
         "short_name": "NewsHub",
-        "description": "Bảng tin tự động HCMUS/FIT/CTSV và Không gian học tập K2026",
+        "description": "Ứng dụng bảng tin tự động HCMUS và Không gian học tập K2026 (GPA · ĐRL · CTĐT)",
         "start_url": "./",
+        "scope": "./",
         "display": "standalone",
+        "orientation": "portrait-primary",
         "background_color": "#f3f9ff",
         "theme_color": "#0284c7",
         "lang": "vi",
         "icons": [
             {
+                "src": "./static/icons/icon-192.png",
+                "sizes": "192x192",
+                "type": "image/png",
+                "purpose": "any maskable",
+            },
+            {
+                "src": "./static/icons/icon-512.png",
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "any maskable",
+            },
+            {
                 "src": "./static/icons/icon.svg",
                 "sizes": "any",
                 "type": "image/svg+xml",
-                "purpose": "any maskable",
-            }
+                "purpose": "any",
+            },
         ],
     }
     with open(os.path.join(DOCS_DIR, "manifest.json"), "w", encoding="utf-8") as f:
