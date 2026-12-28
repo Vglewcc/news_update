@@ -35,6 +35,14 @@ window.HCMUSGame.Physics = (() => {
       if (dist < map.FOUNTAIN.r + 4) return true;
     }
 
+    // Iconic HCMUS Stone Monument Wall & Guard Booth (open roadway gap between inox gate & booth!)
+    if (map.MAIN_GATE) {
+      const gx = map.MAIN_GATE.x;
+      const gy = map.MAIN_GATE.y;
+      if (rectsOverlap(hx, hy, hw, hh, gx - 2, gy - 4, 192, 34)) return true; // Stone wall + inox fence
+      if (rectsOverlap(hx, hy, hw, hh, gx + 265, gy - 12, 36, 36)) return true; // Security guard booth
+    }
+
     // Solid props (tree trunks, benches, notice boards)
     for (const p of map.PROPS) {
       if (!p.solid) continue;
@@ -105,5 +113,27 @@ window.HCMUSGame.Physics = (() => {
     return map.grid[r][c];
   }
 
-  return { isPositionBlocked, moveWithCornerSlide, getTileAt };
+  function moveInsideRoom(room, entity, vx, vy, npcs) {
+    const Interiors = window.HCMUSGame.Interiors;
+    let moved = false;
+    if (vx !== 0) {
+      if (!Interiors.isInteriorBlocked(room, entity.x + vx, entity.y, npcs)) {
+        entity.x += vx; moved = true;
+      } else if (vy === 0) {
+        if (!Interiors.isInteriorBlocked(room, entity.x + vx, entity.y - 8, npcs)) { entity.y -= Math.min(Math.abs(vx), 1.6); moved = true; }
+        else if (!Interiors.isInteriorBlocked(room, entity.x + vx, entity.y + 8, npcs)) { entity.y += Math.min(Math.abs(vx), 1.6); moved = true; }
+      }
+    }
+    if (vy !== 0) {
+      if (!Interiors.isInteriorBlocked(room, entity.x, entity.y + vy, npcs)) {
+        entity.y += vy; moved = true;
+      } else if (vx === 0) {
+        if (!Interiors.isInteriorBlocked(room, entity.x - 8, entity.y + vy, npcs)) { entity.x -= Math.min(Math.abs(vy), 1.6); moved = true; }
+        else if (!Interiors.isInteriorBlocked(room, entity.x + 8, entity.y + vy, npcs)) { entity.x += Math.min(Math.abs(vy), 1.6); moved = true; }
+      }
+    }
+    return moved;
+  }
+
+  return { isPositionBlocked, moveWithCornerSlide, moveInsideRoom, getTileAt };
 })();

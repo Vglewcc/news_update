@@ -545,6 +545,95 @@ window.HCMUSGame.SpritesWorld = (() => {
     ctx.fillRect(cx + 4, cy - 6 + sp * 0.4, 3, 3);
   }
 
+  // Iconic HCMUS Linh Trung Terracotta Stone Gate Wall + Accordion Inox Gate + Guard Booth
+  // Directly modeled on the user's 3 Google Street View photos next to Nhà Điều Hành!
+  function drawHcmusMainGate(ctx, x, y, time = 0) {
+    // 1. Zebra Crosswalk on Đ. Số 5A leading straight up to Nhà Điều Hành
+    for (let i = 0; i < 6; i++) {
+      ctx.fillStyle = "rgba(248, 250, 252, 0.85)";
+      ctx.fillRect(x + 150 + i * 20, y + 36, 12, 26);
+    }
+
+    // 2. Terracotta Stone Monument Wall ("ĐHQG TP.HCM / TRƯỜNG ĐẠI HỌC / KHOA HỌC TỰ NHIÊN")
+    // Soft shadow behind monument
+    ctx.fillStyle = "rgba(15, 23, 42, 0.28)";
+    ctx.fillRect(x + 6, y + 32, 134, 14);
+    // Stone masonry base (đá hộc xám)
+    ctx.fillStyle = "#475569";
+    ctx.fillRect(x, y + 26, 134, 10);
+    for (let sx = x + 4; sx < x + 130; sx += 14) {
+      ctx.fillStyle = sx % 28 === 4 ? "#64748b" : "#94a3b8";
+      ctx.fillRect(sx, y + 28, 10, 6);
+    }
+    // Main terracotta/rose-sandstone wall slab
+    ctx.fillStyle = "#9a5b42";
+    ctx.fillRect(x - 2, y - 10, 138, 38);
+    ctx.fillStyle = "#c98566";
+    ctx.fillRect(x, y - 8, 134, 34);
+    ctx.fillStyle = "#de9e7e";
+    ctx.fillRect(x + 2, y - 6, 130, 5); // Top sunlight bevel
+    // Raised metallic 3-line inscription matching photo 1!
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "700 6.5px 'Be Vietnam Pro', sans-serif";
+    ctx.fillText("ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH", x + 67, y + 2);
+    ctx.font = "800 7.5px 'Be Vietnam Pro', sans-serif";
+    ctx.fillText("TRƯỜNG ĐẠI HỌC", x + 67, y + 11);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 10.5px 'Be Vietnam Pro', sans-serif";
+    ctx.fillText("KHOA HỌC TỰ NHIÊN", x + 68, y + 22.5);
+    ctx.fillStyle = "#334155";
+    ctx.fillText("KHOA HỌC TỰ NHIÊN", x + 67, y + 21.5);
+    ctx.textAlign = "left";
+    // Lush green hedge planter right at the bottom of the stone wall (like photo 3!)
+    for (let hx = x + 4; hx < x + 126; hx += 12) {
+      ctx.fillStyle = "#15803d";
+      ctx.beginPath(); ctx.arc(hx + 5, y + 34, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#22c55e";
+      ctx.beginPath(); ctx.arc(hx + 4, y + 32, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 3. Silver Accordion Stainless-Steel Gate (Cổng xếp inox kéo ngay cạnh tường đá!)
+    const gx = x + 136;
+    const gy = y + 8;
+    ctx.fillStyle = "rgba(15,23,42,0.2)";
+    ctx.fillRect(gx, gy + 18, 56, 5);
+    for (let ix = gx; ix < gx + 54; ix += 9) {
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(ix, gy, 2, 20);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(ix + 1, gy, 1, 20);
+      // X-cross lattice bars
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(ix + 1, gy + 3); ctx.lineTo(ix + 8, gy + 17);
+      ctx.moveTo(ix + 8, gy + 3); ctx.lineTo(ix + 1, gy + 17);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillRect(gx, gy, 54, 2);
+
+    // 4. White Security Guard Booth right beside the entrance (like Street View photos 2 & 3!)
+    const bx = x + 266;
+    const by = y - 14;
+    ctx.fillStyle = "rgba(15,23,42,0.24)";
+    ctx.fillRect(bx + 4, by + 34, 34, 8);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(bx - 1, by - 1, 36, 38);
+    ctx.fillStyle = "#0284c7"; // Blue roof overhang
+    ctx.fillRect(bx - 4, by - 4, 42, 10);
+    ctx.fillStyle = "#f8fafc"; // White booth walls
+    ctx.fillRect(bx, by + 6, 34, 30);
+    ctx.fillStyle = "#38bdf8"; // Glass window
+    ctx.fillRect(bx + 5, by + 10, 24, 12);
+    ctx.fillStyle = "#e0f2fe";
+    ctx.fillRect(bx + 7, by + 12, 8, 4);
+    const glint = 0.5 + 0.5 * Math.sin(time * 3);
+    ctx.fillStyle = `rgba(253, 224, 71, ${0.4 + glint * 0.4})`;
+    ctx.fillRect(bx + 15, by - 2, 4, 3);
+  }
+
   return {
     drawGrassTile,
     drawPaverTile,
@@ -561,5 +650,6 @@ window.HCMUSGame.SpritesWorld = (() => {
     drawNhaVanHoa,
     drawNhaXe,
     drawFountainPlaza,
+    drawHcmusMainGate,
   };
 })();

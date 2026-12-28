@@ -62,13 +62,20 @@ window.HCMUSGame.Renderer = (() => {
     ctx.fillText("Đ. WILLIAM SHAKESPEARE → ĐH QUỐC TẾ", 53.5 * T, 37.2 * T);
     ctx.fillText("← HƯỚNG ĐH KHXH&NV · BÁCH KHOA", 3.5 * T, 47.2 * T);
 
-    // 2. Fountain Plaza Layer (Between Tòa E & F)
+    // 2. Fountain Plaza Layer & Iconic HCMUS Stone Gate (next to Nhà Điều Hành!)
     if (world.FOUNTAIN) {
       SW.drawFountainPlaza(ctx, world.FOUNTAIN.cx, world.FOUNTAIN.cy, world.FOUNTAIN.r, time);
     }
 
-    // 3. True Y-Sorted Render Queue (Buildings, Props, NPCs, Player!)
+    // 3. True Y-Sorted Render Queue (Buildings, Main Gate, Props, NPCs, Player!)
     const drawList = [];
+
+    if (world.MAIN_GATE) {
+      drawList.push({
+        sortY: world.MAIN_GATE.y + 32,
+        draw: () => SW.drawHcmusMainGate(ctx, world.MAIN_GATE.x, world.MAIN_GATE.y, time),
+      });
+    }
 
     for (const b of world.BUILDINGS) {
       // Viewport cull buildings with generous margin
@@ -238,5 +245,23 @@ window.HCMUSGame.Renderer = (() => {
     mctx.stroke();
   }
 
-  return { renderWorld, renderMinimap };
+  function renderTransitionOverlay(ctx, viewW, viewH, transition) {
+    if (!transition || transition.alpha <= 0) return;
+    ctx.save();
+    if (transition.type === "iris") {
+      const maxR = Math.hypot(viewW / 2, viewH / 2);
+      const openR = Math.max(0, maxR * (1 - transition.alpha));
+      ctx.fillStyle = "#090d16";
+      ctx.beginPath();
+      ctx.rect(0, 0, viewW, viewH);
+      ctx.arc(viewW / 2, viewH / 2, openR, 0, Math.PI * 2, true);
+      ctx.fill("evenodd");
+    } else {
+      ctx.fillStyle = `rgba(9, 13, 22, ${transition.alpha})`;
+      ctx.fillRect(0, 0, viewW, viewH);
+    }
+    ctx.restore();
+  }
+
+  return { renderWorld, renderMinimap, renderTransitionOverlay };
 })();

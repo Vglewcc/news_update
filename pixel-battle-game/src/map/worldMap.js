@@ -165,6 +165,13 @@ window.HCMUSGame.WorldMap = (() => {
     info: "⛲ QUẢNG TRƯỜNG ĐÀI PHUN NƯỚC (GIỮA TÒA E & F) — Trái tim xanh mát của ĐH KHTN CS2. Bãi cỏ cao 4 góc công viên là nơi sinh sống của nhiều loài quái vật hệ Cỏ và Nước!",
   };
 
+  // Iconic HCMUS Terracotta Stone Gate + Inox Gate + Security Booth right beside/in front of Nhà Điều Hành!
+  const MAIN_GATE = {
+    x: 28.2 * TILE,
+    y: 32.4 * TILE,
+    info: "🏛️ CỔNG CHÍNH TRƯỜNG ĐH KHOA HỌC TỰ NHIÊN — ĐHQG-HCM (CƠ SỞ LINH TRUNG) · Số 35 Đ. Vào Đại Học Quốc Gia (Đường Số 5A). Ngay cạnh Nhà Điều Hành với bức tường đá đỏ chữ nổi, cổng xếp inox và chốt bảo vệ đặc trưng!",
+  };
+
   // Named Zones for Auto Sliding Zone Banner!
   const ZONES = [
     { id: "gym_plaza", name: "Quảng trường Nhà Thể Dục (Gym)", sub: "Đ. Số 2 · Đấu trường tranh Huy hiệu", x1: 20, y1: 0, x2: 46, y2: 9, tint: "outdoorWarm" },
@@ -267,8 +274,8 @@ window.HCMUSGame.WorldMap = (() => {
 
   return {
     TILE, COLS, ROWS, WIDTH, HEIGHT,
-    grid, BUILDINGS, FOUNTAIN, ZONES, PROPS, NPCS,
-    spawn: { x: 36.5 * TILE - 16, y: 33.2 * TILE, dir: "up" }, // Start right on the welcoming plaza facing Nhà Điều Hành!
+    grid, BUILDINGS, FOUNTAIN, MAIN_GATE, ZONES, PROPS, NPCS,
+    spawn: { x: 35.0 * TILE, y: 33.4 * TILE, dir: "up" }, // Start right by the iconic HCMUS Stone Gate facing Nhà Điều Hành!
     getZoneAt,
   };
 })();
