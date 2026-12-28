@@ -4182,7 +4182,7 @@
       "faculty": "Khoa Điện tử - Viễn thông - HCMUS",
       "faculty_key": "fetel",
       "total_credits": 136,
-      "official_url": "https://fetel.hcmus.edu.vn/",
+      "official_url": "https://fetel.hcmus.edu.vn/wp-content/uploads/2026/11/Chuong-trinh-dao-tao-Khoa-2026-TCTA.pdf",
       "class_prefixes": [
         "DTVT",
         "FETEL",
@@ -4369,11 +4369,11 @@
     },
     "fetel-tkvm-2026": {
       "id": "fetel-tkvm-2026",
-      "name": "Thiết kế Vi mạch (K2026 · 7520207)",
+      "name": "Thiết kế Vi mạch — 2025 (chưa cập nhật) · 7520207",
       "faculty": "Khoa Điện tử - Viễn thông - HCMUS",
       "faculty_key": "fetel",
       "total_credits": 136,
-      "official_url": "https://fetel.hcmus.edu.vn/",
+      "official_url": "https://fetel.hcmus.edu.vn/wp-content/uploads/2025/02/Chuong-trinh-dao-tao-TKVM-2024.pdf",
       "class_prefixes": [
         "TKVM",
         "IC",
@@ -4560,11 +4560,11 @@
     },
     "geo-diachat-2026": {
       "id": "geo-diachat-2026",
-      "name": "Địa chất học (K2026 · 7440201)",
+      "name": "Địa chất học — 2025 (chưa cập nhật) · 7440201",
       "faculty": "Khoa Địa chất - HCMUS",
       "faculty_key": "geo",
       "total_credits": 134,
-      "official_url": "https://geology.hcmus.edu.vn/",
+      "official_url": "https://drive.google.com/file/d/1_dgXRndEMqh3HuDFaOGy6wvywIEG91iK/view?usp=sharing",
       "class_prefixes": [
         "DCH",
         "GEO",
@@ -4751,11 +4751,11 @@
     },
     "geo-qltn-2026": {
       "id": "geo-qltn-2026",
-      "name": "Quản lý Tài nguyên & Môi trường (K2026 · 7850101)",
+      "name": "Kỹ thuật Địa chất — 2025 (chưa cập nhật) · 7520501",
       "faculty": "Khoa Địa chất - HCMUS",
       "faculty_key": "geo",
       "total_credits": 134,
-      "official_url": "https://geology.hcmus.edu.vn/",
+      "official_url": "https://drive.google.com/file/d/1OIuh2ePzSNyECNk0tyZiiC2xeXvRdD3v/view?usp=sharing",
       "class_prefixes": [
         "QLTN",
         "TNMT"
@@ -5127,7 +5127,7 @@
     },
     "env-cnktmt-2026": {
       "id": "env-cnktmt-2026",
-      "name": "Công nghệ Kỹ thuật Môi trường (K2026 · 7510406)",
+      "name": "Công nghệ Kỹ thuật Môi trường — 2025 (chưa cập nhật) · 7510406",
       "faculty": "Khoa Môi trường - HCMUS",
       "faculty_key": "env",
       "total_credits": 135,
@@ -5306,6 +5306,382 @@
             "code": "ENV10998",
             "name": "Khóa luận tốt nghiệp CNKT Môi trường [TC TN]",
             "credits": 10
+          }
+        ]
+      }
+    },
+    "fis-cngd-2025": {
+      "id": "fis-cngd-2025",
+      "name": "Công nghệ Giáo dục — 2025 (chưa cập nhật) · 7140103",
+      "faculty": "Khoa Khoa học Liên ngành - HCMUS",
+      "faculty_key": "fis",
+      "total_credits": 132,
+      "official_url": "https://drive.google.com/file/d/1oKDSMed2d6HJHHduLimwUQF1hQoNHuxj/view?usp=sharing",
+      "class_prefixes": [
+        "CNGD",
+        "FIS",
+        "EDTECH"
+      ],
+      "semesters": {
+        "1": [
+          {
+            "code": "ADD00031",
+            "name": "Anh văn 1 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00021",
+            "name": "Thể dục 1 (không tính GPA)",
+            "credits": 2
+          },
+          {
+            "code": "MTH00003",
+            "name": "Vi tích phân 1B [BB]",
+            "credits": 3
+          },
+          {
+            "code": "FIS00001",
+            "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)",
+            "credits": 3
+          }
+        ],
+        "2": [
+          {
+            "code": "ADD00032",
+            "name": "Anh văn 2 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00022",
+            "name": "Thể dục 2 (không tính GPA)",
+            "credits": 2
+          },
+          {
+            "code": "BAA00004",
+            "name": "Pháp luật đại cương [BB]",
+            "credits": 3
+          },
+          {
+            "code": "MTH00004",
+            "name": "Vi tích phân 2B [BB]",
+            "credits": 3
+          },
+          {
+            "code": "MTH00030",
+            "name": "Đại số tuyến tính B [BB]",
+            "credits": 3
+          }
+        ],
+        "3": [
+          {
+            "code": "ADD00033",
+            "name": "Anh văn 3 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00030",
+            "name": "Giáo dục quốc phòng - An ninh (không tính GPA)",
+            "credits": 4
+          },
+          {
+            "code": "MTH00044",
+            "name": "Xác suất thống kê [BB]",
+            "credits": 4
+          }
+        ],
+        "4": [
+          {
+            "code": "ADD00034",
+            "name": "Anh văn 4 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00101",
+            "name": "Triết học Mác - Lênin [BB]",
+            "credits": 3
+          },
+          {
+            "code": "BAA00005",
+            "name": "Kinh tế đại cương (hoặc Tâm lý / PPL sáng tạo) [TC]",
+            "credits": 2
+          }
+        ],
+        "5": [
+          {
+            "code": "BAA00102",
+            "name": "Kinh tế chính trị Mác - Lênin [BB]",
+            "credits": 2
+          }
+        ],
+        "6": [
+          {
+            "code": "BAA00103",
+            "name": "Chủ nghĩa xã hội khoa học [BB]",
+            "credits": 2
+          }
+        ],
+        "7": [
+          {
+            "code": "BAA00104",
+            "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+            "credits": 2
+          }
+        ],
+        "8": [
+          {
+            "code": "BAA00003",
+            "name": "Tư tưởng Hồ Chí Minh [BB]",
+            "credits": 2
+          }
+        ]
+      }
+    },
+    "phys-kthn-2025": {
+      "id": "phys-kthn-2025",
+      "name": "Kỹ thuật Hạt nhân — 2025 (chưa cập nhật) · 7520402",
+      "faculty": "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
+      "faculty_key": "phys",
+      "total_credits": 135,
+      "official_url": "https://drive.google.com/file/d/1kGo0AuPA5zElbJ0YE1iSFOz-p09RThv8/view",
+      "class_prefixes": [
+        "KTHN",
+        "NUC"
+      ],
+      "semesters": {
+        "1": [
+          {
+            "code": "ADD00031",
+            "name": "Anh văn 1 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00021",
+            "name": "Thể dục 1 (không tính GPA)",
+            "credits": 2
+          },
+          {
+            "code": "MTH00021",
+            "name": "Vi tích phân 1 [BB]",
+            "credits": 4
+          },
+          {
+            "code": "PHY00001",
+            "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)",
+            "credits": 3
+          }
+        ],
+        "2": [
+          {
+            "code": "ADD00032",
+            "name": "Anh văn 2 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00022",
+            "name": "Thể dục 2 (không tính GPA)",
+            "credits": 2
+          },
+          {
+            "code": "BAA00004",
+            "name": "Pháp luật đại cương [BB]",
+            "credits": 3
+          },
+          {
+            "code": "MTH00022",
+            "name": "Vi tích phân 2 [BB]",
+            "credits": 4
+          },
+          {
+            "code": "MTH00035",
+            "name": "Đại số tuyến tính [BB]",
+            "credits": 4
+          }
+        ],
+        "3": [
+          {
+            "code": "ADD00033",
+            "name": "Anh văn 3 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00030",
+            "name": "Giáo dục quốc phòng - An ninh (không tính GPA)",
+            "credits": 4
+          },
+          {
+            "code": "MTH00044",
+            "name": "Xác suất thống kê [BB]",
+            "credits": 4
+          }
+        ],
+        "4": [
+          {
+            "code": "ADD00034",
+            "name": "Anh văn 4 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00101",
+            "name": "Triết học Mác - Lênin [BB]",
+            "credits": 3
+          },
+          {
+            "code": "BAA00005",
+            "name": "Kinh tế đại cương (hoặc Tâm lý / PPL sáng tạo) [TC]",
+            "credits": 2
+          }
+        ],
+        "5": [
+          {
+            "code": "BAA00102",
+            "name": "Kinh tế chính trị Mác - Lênin [BB]",
+            "credits": 2
+          }
+        ],
+        "6": [
+          {
+            "code": "BAA00103",
+            "name": "Chủ nghĩa xã hội khoa học [BB]",
+            "credits": 2
+          }
+        ],
+        "7": [
+          {
+            "code": "BAA00104",
+            "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+            "credits": 2
+          }
+        ],
+        "8": [
+          {
+            "code": "BAA00003",
+            "name": "Tư tưởng Hồ Chí Minh [BB]",
+            "credits": 2
+          }
+        ]
+      }
+    },
+    "phys-cnlt-2025": {
+      "id": "phys-cnlt-2025",
+      "name": "Công nghệ Lượng tử — 2025 (chưa cập nhật)",
+      "faculty": "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
+      "faculty_key": "phys",
+      "total_credits": 135,
+      "official_url": "https://drive.google.com/file/d/1NwcKrz38uvuAwhVePL6eAVOEEsDpcFxa/view",
+      "class_prefixes": [
+        "CNLT",
+        "QUANTUM"
+      ],
+      "semesters": {
+        "1": [
+          {
+            "code": "ADD00031",
+            "name": "Anh văn 1 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00021",
+            "name": "Thể dục 1 (không tính GPA)",
+            "credits": 2
+          },
+          {
+            "code": "MTH00021",
+            "name": "Vi tích phân 1 [BB]",
+            "credits": 4
+          },
+          {
+            "code": "PHY00001",
+            "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)",
+            "credits": 3
+          }
+        ],
+        "2": [
+          {
+            "code": "ADD00032",
+            "name": "Anh văn 2 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00022",
+            "name": "Thể dục 2 (không tính GPA)",
+            "credits": 2
+          },
+          {
+            "code": "BAA00004",
+            "name": "Pháp luật đại cương [BB]",
+            "credits": 3
+          },
+          {
+            "code": "MTH00022",
+            "name": "Vi tích phân 2 [BB]",
+            "credits": 4
+          },
+          {
+            "code": "MTH00035",
+            "name": "Đại số tuyến tính [BB]",
+            "credits": 4
+          }
+        ],
+        "3": [
+          {
+            "code": "ADD00033",
+            "name": "Anh văn 3 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00030",
+            "name": "Giáo dục quốc phòng - An ninh (không tính GPA)",
+            "credits": 4
+          },
+          {
+            "code": "MTH00044",
+            "name": "Xác suất thống kê [BB]",
+            "credits": 4
+          }
+        ],
+        "4": [
+          {
+            "code": "ADD00034",
+            "name": "Anh văn 4 (không tính GPA)",
+            "credits": 3
+          },
+          {
+            "code": "BAA00101",
+            "name": "Triết học Mác - Lênin [BB]",
+            "credits": 3
+          },
+          {
+            "code": "BAA00005",
+            "name": "Kinh tế đại cương (hoặc Tâm lý / PPL sáng tạo) [TC]",
+            "credits": 2
+          }
+        ],
+        "5": [
+          {
+            "code": "BAA00102",
+            "name": "Kinh tế chính trị Mác - Lênin [BB]",
+            "credits": 2
+          }
+        ],
+        "6": [
+          {
+            "code": "BAA00103",
+            "name": "Chủ nghĩa xã hội khoa học [BB]",
+            "credits": 2
+          }
+        ],
+        "7": [
+          {
+            "code": "BAA00104",
+            "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+            "credits": 2
+          }
+        ],
+        "8": [
+          {
+            "code": "BAA00003",
+            "name": "Tư tưởng Hồ Chí Minh [BB]",
+            "credits": 2
           }
         ]
       }

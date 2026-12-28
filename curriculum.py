@@ -784,7 +784,7 @@ _ALL_FACULTIES_K2026 = [
         "Khoa Điện tử - Viễn thông - HCMUS",
         "fetel",
         136,
-        "https://fetel.hcmus.edu.vn/",
+        "https://fetel.hcmus.edu.vn/wp-content/uploads/2026/11/Chuong-trinh-dao-tao-Khoa-2026-TCTA.pdf",
         ["DTVT", "FETEL", "DTV"],
         {
             1: [{"code": "FET10001", "name": "Nhập môn Điện tử - Viễn thông [BB]", "credits": 3}, {"code": "FET10002", "name": "Lập trình C/C++ [BB]", "credits": 4}],
@@ -799,11 +799,11 @@ _ALL_FACULTIES_K2026 = [
     ),
     _make_k2026_program(
         "fetel-tkvm-2026",
-        "Thiết kế Vi mạch (K2026 · 7520207)",
+        "Thiết kế Vi mạch — 2025 (chưa cập nhật) · 7520207",
         "Khoa Điện tử - Viễn thông - HCMUS",
         "fetel",
         136,
-        "https://fetel.hcmus.edu.vn/",
+        "https://fetel.hcmus.edu.vn/wp-content/uploads/2025/02/Chuong-trinh-dao-tao-TKVM-2024.pdf",
         ["TKVM", "IC", "VLSI"],
         {
             1: [{"code": "FET10001", "name": "Nhập môn Thiết kế Vi mạch [BB]", "credits": 3}, {"code": "FET10002", "name": "Lập trình C/Python [BB]", "credits": 4}],
@@ -819,11 +819,11 @@ _ALL_FACULTIES_K2026 = [
     # Khoa Địa chất
     _make_k2026_program(
         "geo-diachat-2026",
-        "Địa chất học (K2026 · 7440201)",
+        "Địa chất học — 2025 (chưa cập nhật) · 7440201",
         "Khoa Địa chất - HCMUS",
         "geo",
         134,
-        "https://geology.hcmus.edu.vn/",
+        "https://drive.google.com/file/d/1_dgXRndEMqh3HuDFaOGy6wvywIEG91iK/view?usp=sharing",
         ["DCH", "GEO", "DIACHAT"],
         {
             1: [{"code": "GEO10001", "name": "Địa chất đại cương [BB]", "credits": 4}, {"code": "CHE00001", "name": "Hóa đại cương [BB]", "credits": 3}],
@@ -839,11 +839,11 @@ _ALL_FACULTIES_K2026 = [
     ),
     _make_k2026_program(
         "geo-qltn-2026",
-        "Quản lý Tài nguyên & Môi trường (K2026 · 7850101)",
+        "Kỹ thuật Địa chất — 2025 (chưa cập nhật) · 7520501",
         "Khoa Địa chất - HCMUS",
         "geo",
         134,
-        "https://geology.hcmus.edu.vn/",
+        "https://drive.google.com/file/d/1OIuh2ePzSNyECNk0tyZiiC2xeXvRdD3v/view?usp=sharing",
         ["QLTN", "TNMT"],
         {
             1: [{"code": "GEO10601", "name": "Nhập môn Quản lý Tài nguyên & Môi trường [BB]", "credits": 3}, {"code": "GEO10001", "name": "Khoa học Trái Đất [BB]", "credits": 3}],
@@ -880,7 +880,7 @@ _ALL_FACULTIES_K2026 = [
     ),
     _make_k2026_program(
         "env-cnktmt-2026",
-        "Công nghệ Kỹ thuật Môi trường (K2026 · 7510406)",
+        "Công nghệ Kỹ thuật Môi trường — 2025 (chưa cập nhật) · 7510406",
         "Khoa Môi trường - HCMUS",
         "env",
         135,
@@ -895,6 +895,45 @@ _ALL_FACULTIES_K2026 = [
             6: [{"code": "ENV10640", "name": "Sản xuất sạch hơn & Kinh tế tuần hoàn [TC]", "credits": 4}],
             7: [{"code": "ENV10650", "name": "Thực tập nhà máy xử lý môi trường [BB]", "credits": 4}],
             8: [{"code": "ENV10998", "name": "Khóa luận tốt nghiệp CNKT Môi trường [TC TN]", "credits": 10}],
+        },
+    ),
+    # Khoa Khoa học Liên ngành (FIS) — 2025 (chưa cập nhật)
+    _make_k2026_program(
+        "fis-cngd-2025",
+        "Công nghệ Giáo dục — 2025 (chưa cập nhật) · 7140103",
+        "Khoa Khoa học Liên ngành - HCMUS",
+        "fis",
+        132,
+        "https://drive.google.com/file/d/1oKDSMed2d6HJHHduLimwUQF1hQoNHuxj/view?usp=sharing",
+        ["CNGD", "FIS", "EDTECH"],
+        {
+            1: [{"code": "FIS00001", "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)", "credits": 3}],
+        },
+        include_math_core=False,
+    ),
+    # Các ngành Vật lý chưa có bản 2026 — 2025 (chưa cập nhật)
+    _make_k2026_program(
+        "phys-kthn-2025",
+        "Kỹ thuật Hạt nhân — 2025 (chưa cập nhật) · 7520402",
+        "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
+        "phys",
+        135,
+        "https://drive.google.com/file/d/1kGo0AuPA5zElbJ0YE1iSFOz-p09RThv8/view",
+        ["KTHN", "NUC"],
+        {
+            1: [{"code": "PHY00001", "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)", "credits": 3}],
+        },
+    ),
+    _make_k2026_program(
+        "phys-cnlt-2025",
+        "Công nghệ Lượng tử — 2025 (chưa cập nhật)",
+        "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
+        "phys",
+        135,
+        "https://drive.google.com/file/d/1NwcKrz38uvuAwhVePL6eAVOEEsDpcFxa/view",
+        ["CNLT", "QUANTUM"],
+        {
+            1: [{"code": "PHY00001", "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)", "credits": 3}],
         },
     ),
 ]

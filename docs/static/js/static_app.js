@@ -198,14 +198,14 @@ const FACULTY_CHANNELS_CATALOG = {
   math: {
     name: "Khoa Toán - Tin học",
     channels: [
-      { sourceId: null, name: "Website Khoa Toán - Tin học (math.hcmus.edu.vn)", url: "https://math.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Toán - Tin học (www.math.hcmus.edu.vn)", url: "https://www.math.hcmus.edu.vn/", type: "HTML", live: false },
       { sourceId: null, name: "Facebook - Khoa Toán - Tin học", url: "https://www.facebook.com/khoatoantinhoc", type: "Facebook", live: false },
     ],
   },
   phys: {
     name: "Khoa Vật lý - Vật lý Kỹ thuật",
     channels: [
-      { sourceId: null, name: "Website Khoa Vật lý - VLKT (phys.hcmus.edu.vn)", url: "https://phys.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Vật lý - VLKT (phys.hcmus.edu.vn/vi)", url: "https://phys.hcmus.edu.vn/vi", type: "HTML", live: false },
       { sourceId: null, name: "Facebook - Khoa Vật lý - VLKT", url: "https://www.facebook.com/Khoavatly.HCMUS", type: "Facebook", live: false },
     ],
   },
@@ -239,8 +239,14 @@ const FACULTY_CHANNELS_CATALOG = {
   env: {
     name: "Khoa Môi trường",
     channels: [
-      { sourceId: null, name: "Website Khoa Môi trường (environment.hcmus.edu.vn)", url: "https://environment.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=15", type: "WP-JSON", live: false },
+      { sourceId: null, name: "Website Khoa Môi trường (environment.hcmus.edu.vn)", url: "https://environment.hcmus.edu.vn/", type: "HTML", live: false },
       { sourceId: null, name: "Facebook - Khoa Môi trường HCMUS", url: "https://www.facebook.com/khoamoitruongKHTN/", type: "Facebook", live: false },
+    ],
+  },
+  fis: {
+    name: "Khoa Khoa học Liên ngành (FIS)",
+    channels: [
+      { sourceId: null, name: "Website Khoa Khoa học Liên ngành (fis.hcmus.edu.vn)", url: "https://fis.hcmus.edu.vn/", type: "HTML", live: false },
     ],
   },
 };
