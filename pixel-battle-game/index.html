@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HCMUS Pixel Battle · Sinh viên KHTN vs Boss ĐRL &amp; GPA</title>
+  <title>HCMUS Pixel Battle · ĐH Khoa Học Tự Nhiên Cơ Sở 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -15,29 +15,59 @@
     <header class="console-header">
       <div class="console-brand">
         <span class="power-led"></span>
-        <span class="brand-title">HCMUS BOY COLOR</span>
+        <span class="brand-title">HCMUS ADVANCE · CS2</span>
       </div>
       <div class="quick-bar">
-        <button id="btnModeOverworld" class="mini-key" title="Đi dạo sân trường HCMUS">Sân trường</button>
-        <button id="btnModeBoss1" class="mini-key" title="Vào thẳng trận Boss 1: Quái vật ĐRL (Thép)">Boss 1: ĐRL</button>
-        <button id="btnModeBoss2" class="mini-key" title="Vào thẳng trận Boss 2: Quái vật Môn học (Ma/Bóng tối)">Boss 2: GPA</button>
+        <button id="btnToggleMap" class="mini-key map-btn" title="Mở Bản đồ Cơ sở 2 (Phím B)">🗺️ Bản đồ CS2</button>
+        <button id="btnModeOverworld" class="mini-key" title="Quay về sân trường">Sân trường</button>
+        <button id="btnModeBoss1" class="mini-key" title="Đấu nhanh Boss 1: Quái vật ĐRL">Boss 1: ĐRL</button>
+        <button id="btnModeBoss2" class="mini-key" title="Đấu nhanh Boss 2: Quái vật Môn học">Boss 2: GPA</button>
         <button id="btnAudioToggle" class="mini-key audio-on" title="Bật/Tắt nhạc 8-bit (Phím M)">🔊 8-BIT</button>
       </div>
     </header>
 
-    <!-- Main CRT Pixel Screen Bezel -->
+    <!-- Main Screen Bezel -->
     <main class="screen-bezel">
       <div class="screen-stage" id="screenStage">
-        <!-- Pixel Canvas (Overworld + Battle Arena + FX) -->
-        <canvas id="gameCanvas" width="480" height="320"></canvas>
+        <!-- Main 60 FPS Pixel Canvas (540x360 crisp viewport) -->
+        <canvas id="gameCanvas" width="540" height="360"></canvas>
 
-        <!-- Battle HUD Overlays (Hidden during Overworld) -->
+        <!-- Overworld HUD (Quest Tracker, Live Mini-Map, Space Prompt, Touch D-Pad) -->
+        <div id="overworldUi" class="overworld-ui">
+          <div class="ow-top-row">
+            <div class="quest-pill" id="questPill">
+              <span class="quest-dot"></span>
+              <span id="questText">Nhiệm vụ: Khám phá trường &amp; tới cổng Nhà Điều Hành nộp ĐRL</span>
+            </div>
+            <!-- Mini-map Preview Box -->
+            <div class="minimap-card" id="minimapCard" title="Bấm để phóng to Bản đồ Cơ sở 2">
+              <canvas id="minimapCanvas" width="128" height="88"></canvas>
+              <span class="minimap-label">BẢN ĐỒ CS2 [B]</span>
+            </div>
+          </div>
+
+          <div class="ow-bottom-row">
+            <div class="dpad">
+              <button class="dpad-btn up" data-dir="up" aria-label="Lên">▲</button>
+              <button class="dpad-btn left" data-dir="left" aria-label="Trái">◀</button>
+              <button class="dpad-btn center" id="btnOwInteract" title="Tương tác (SPACE)">A</button>
+              <button class="dpad-btn right" data-dir="right" aria-label="Phải">▶</button>
+              <button class="dpad-btn down" data-dir="down" aria-label="Xuống">▼</button>
+            </div>
+            <div class="ow-right-hints">
+              <div id="interactHint" class="interact-pill hidden">Bấm <b>SPACE</b> để xem thông tin</div>
+              <button id="btnOpenMapQuick" class="cta-pixel-btn">🗺️ XEM BẢN ĐỒ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Battle HUD Overlays -->
         <div id="battleHud" class="battle-hud hidden">
-          <!-- Enemy Status Panel (Top Left) -->
+          <!-- Enemy Status Box -->
           <div class="hud-box enemy-box" id="enemyHudBox">
             <div class="hud-row">
               <span id="enemyName" class="hud-name">DRL-METAGOLEM</span>
-              <span id="enemyLv" class="hud-lv">Lv.50</span>
+              <span id="enemyLv" class="hud-lv">LV.50</span>
             </div>
             <div class="hud-badges" id="enemyTypes">
               <span class="type-pill steel">THÉP</span>
@@ -50,11 +80,11 @@
             </div>
             <div class="hud-subrow">
               <span id="enemyStatusText" class="status-tags"></span>
-              <span id="enemyHpNum" class="hp-num">180/180</span>
+              <span id="enemyHpNum" class="hp-num">200/200</span>
             </div>
           </div>
 
-          <!-- Player Status Panel (Bottom Right above dialogue) -->
+          <!-- Player Status Box -->
           <div class="hud-box player-box" id="playerHudBox">
             <div class="hud-row">
               <span id="playerName" class="hud-name">SV HCMUS</span>
@@ -78,37 +108,48 @@
           </div>
         </div>
 
-        <!-- Cinematic Flash / Mega Evolve / Incursion Banner Overlay -->
+        <!-- Cinematic Overlay (Mega Evolution / Incursion / Urgent Late Bell) -->
         <div id="cinematicOverlay" class="cinematic-overlay hidden">
           <div id="cinematicText" class="cinematic-text"></div>
         </div>
 
-        <!-- Overworld Floating Hint & Touch D-Pad -->
-        <div id="overworldUi" class="overworld-ui">
-          <div class="ow-banner" id="owBanner">
-            Đi lên cổng trường HCMUS (WASD / Phím mũi tên) để chạm trán Boss ĐRL!
-          </div>
-          <div class="ow-controls">
-            <div class="dpad">
-              <button class="dpad-btn up" data-dir="up">▲</button>
-              <button class="dpad-btn left" data-dir="left">◀</button>
-              <button class="dpad-btn center" id="btnOwInteract">A</button>
-              <button class="dpad-btn right" data-dir="right">▶</button>
-              <button class="dpad-btn down" data-dir="down">▼</button>
+        <!-- Full Interactive Campus 2 Map Modal -->
+        <div id="campusMapModal" class="map-modal hidden">
+          <div class="map-modal-card">
+            <div class="map-modal-head">
+              <div>
+                <h3>🗺️ BẢN ĐỒ ĐH KHOA HỌC TỰ NHIÊN — CƠ SỞ 2 (LINH TRUNG)</h3>
+                <p>Khu đô thị ĐHQG-HCM · P. Đông Hòa / Linh Trung, TP. Thủ Đức</p>
+              </div>
+              <button id="btnCloseMapModal" class="mini-key">Đóng [B]</button>
             </div>
-            <button id="btnStartBattleQuick" class="cta-pixel-btn">⚔️ VÀO TRẬN NGAY</button>
+            <canvas id="fullMapCanvas" width="460" height="250"></canvas>
+            <div class="map-legend">
+              <span><i class="dot dot-you"></i> Vị trí của bạn</span>
+              <span><i class="dot dot-goal"></i> Mục tiêu nhiệm vụ</span>
+              <span><i class="dot dot-ndh"></i> Nhà Điều Hành (Boss 1: ĐRL)</span>
+              <span><i class="dot dot-f"></i> Tòa F (Toán Rời Rạc · Boss 2: GPA)</span>
+              <span><i class="dot dot-park"></i> Hồ Đài Phun Nước · Tòa B/C/D/E · Căng tin</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Classic Pokémon Bottom Dialogue & Action Deck -->
+      <!-- Bottom Classic RPG Dialogue & Command Deck -->
       <section class="battle-deck" id="battleDeck">
         <div class="dialogue-box" id="dialogueBox">
-          <p id="dialogueText">Chào mừng Tân Sinh viên HCMUS! Hãy bước lên cổng trường 227 Nguyễn Văn Cừ hoặc bấm "VÀO TRẬN NGAY" để khiêu chiến Boss Điểm Rèn Luyện!</p>
+          <p id="dialogueText">Chào mừng đến Trường ĐH Khoa học Tự nhiên (Cơ sở 2)! Dùng phím mũi tên / WASD để đi lại, bấm SPACE trước cổng trường, tòa nhà hoặc NPC để xem thông tin.</p>
           <span id="dialogueCursor" class="blink-arrow hidden">▼</span>
         </div>
 
-        <!-- 2x2 Command Menu -->
+        <!-- Overworld Quick Info Panel -->
+        <div class="action-panel ow-side-panel" id="owSidePanel">
+          <button id="btnSideInspect" class="cmd-btn radar full-span">🔍 SPACE · Xem địa danh / Nói chuyện</button>
+          <button id="btnSideMap" class="cmd-btn bag">🗺️ Bản đồ CS2</button>
+          <button id="btnSideSprintHint" class="cmd-btn run">🏃 Giữ Shift chạy nhanh</button>
+        </div>
+
+        <!-- Battle 2x2 Main Menu -->
         <div class="action-panel hidden" id="mainMenuPanel">
           <button class="cmd-btn fight" data-cmd="fight">⚔️ CHIẾN ĐẤU</button>
           <button class="cmd-btn bag" data-cmd="bag">🎒 TÚI ĐỒ</button>
@@ -124,15 +165,15 @@
 
         <!-- End-of-Battle Menu -->
         <div class="action-panel hidden" id="endPanel">
-          <button id="btnNextOrRetry" class="cmd-btn fight full-span">▶ TIẾP TỤC</button>
-          <button id="btnBackOverworld" class="cmd-btn run full-span">🗺️ VỀ SÂN TRƯỜNG</button>
+          <button id="btnNextOrRetry" class="cmd-btn fight full-span">▶ TIẾP TỤC HÀNH TRÌNH</button>
+          <button id="btnBackOverworld" class="cmd-btn run full-span">🗺️ QUAY VỀ SÂN TRƯỜNG</button>
         </div>
       </section>
     </main>
 
     <footer class="console-footer">
-      <span>🎮 <b>Boss 1:</b> Quái vật ĐRL (Hệ Thép → Mega Evolve giới hạn ĐRL + <i>Information Incursion</i>)</span>
-      <span>👻 <b>Boss 2:</b> Quái vật Môn học (Hệ Ma &amp; Bóng tối · GPA Reaper)</span>
+      <span>⌨️ <b>Di chuyển:</b> WASD / Mũi tên · <b>Tương tác:</b> SPACE · <b>Bản đồ CS2:</b> B · <b>Nhạc:</b> M</span>
+      <span>🎓 <b>Cốt truyện:</b> Cổng trường → Nhà Điều Hành (Boss ĐRL) → Trễ Toán Rời Rạc chạy tới Tòa F (Boss GPA)</span>
     </footer>
   </div>
 
