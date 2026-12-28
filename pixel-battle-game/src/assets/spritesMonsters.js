@@ -13,7 +13,8 @@ window.HCMUSGame.SpritesMonsters = (() => {
 
   function drawMonster(ctx, speciesId, cx, cy, scale = 3.0, time = 0, opts = {}) {
     const MD = window.HCMUSGame.MonsterData;
-    const sp = MD.SPECIES[speciesId] || MD.SPECIES.bytefox;
+    const resolved = speciesId === "bytefox" ? "fitbot" : speciesId;
+    const sp = MD.SPECIES[resolved] || MD.SPECIES.fitbot;
     const C = sp.colors;
     const isBack = Boolean(opts.isBack);
     const isMega = Boolean(opts.isMega);
@@ -35,7 +36,134 @@ window.HCMUSGame.SpritesMonsters = (() => {
 
     const shape = sp.shape;
 
-    if (shape === "fox") {
+    if (shape === "fitbot") {
+      // EXACT OFFICIAL FIT@HCMUS ROBOT MASCOT (Steel / Electric)
+      // White rounded teardrop plush/metallic body, cute round side nub-arms,
+      // jet-black teardrop visor with happy cyan LED eyes (^ ^) & smile, and "fit@hcmus" blue badge!
+      const armBob = Math.sin(time * 6) * 0.7;
+
+      // Subtle electric-cyan aura sparks around metal-electric bot
+      if (Math.floor(time * 6) % 2 === 0) {
+        px(ctx, ox, oy, s, 2.5, 6, 1.4, 1.4, "#38bdf8");
+        px(ctx, ox, oy, s, 28, 8, 1.4, 1.4, "#fde047");
+      }
+
+      // Cute top tiny white nub / dome peak
+      px(ctx, ox, oy, s, 14, 1, 4, 3, "#0f172a");
+      px(ctx, ox, oy, s, 14.8, 1.8, 2.4, 2, "#ffffff");
+
+      // Left & Right round chubby white stubby arms/ears o( ... )o
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(ox + 5.2 * s, oy + (14.5 + armBob) * s, 3.7 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ox + 26.8 * s, oy + (14.5 - armBob) * s, 3.7 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath(); ctx.arc(ox + 5.2 * s, oy + (14.5 + armBob) * s, 2.9 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ox + 26.8 * s, oy + (14.5 - armBob) * s, 2.9 * s, 0, Math.PI * 2); ctx.fill();
+      // Soft arm bottom shading
+      ctx.fillStyle = "#cbd5e1";
+      ctx.beginPath(); ctx.arc(ox + 5.2 * s, oy + (15.4 + armBob) * s, 2.1 * s, 0.1 * Math.PI, 0.9 * Math.PI); ctx.fill();
+      ctx.beginPath(); ctx.arc(ox + 26.8 * s, oy + (15.4 - armBob) * s, 2.1 * s, 0.1 * Math.PI, 0.9 * Math.PI); ctx.fill();
+
+      // Main Teardrop / Egg-Shaped White Robot Body (exact silhouette from photo!)
+      const drawTeardrop = (pad, fillCol) => {
+        ctx.fillStyle = fillCol;
+        ctx.beginPath();
+        ctx.moveTo(ox + 16 * s, oy + (3.2 - pad) * s);
+        ctx.bezierCurveTo(
+          ox + (22.5 + pad) * s, oy + (4.5 - pad * 0.4) * s,
+          ox + (27.4 + pad) * s, oy + (13.5) * s,
+          ox + (26.2 + pad) * s, oy + (21.2 + pad * 0.4) * s
+        );
+        ctx.bezierCurveTo(
+          ox + (25.0 + pad) * s, oy + (26.8 + pad) * s,
+          ox + (21.0) * s, oy + (28.5 + pad) * s,
+          ox + 16 * s, oy + (28.5 + pad) * s
+        );
+        ctx.bezierCurveTo(
+          ox + (11.0) * s, oy + (28.5 + pad) * s,
+          ox + (7.0 - pad) * s, oy + (26.8 + pad) * s,
+          ox + (5.8 - pad) * s, oy + (21.2 + pad * 0.4) * s
+        );
+        ctx.bezierCurveTo(
+          ox + (4.6 - pad) * s, oy + (13.5) * s,
+          ox + (9.5 - pad) * s, oy + (4.5 - pad * 0.4) * s,
+          ox + 16 * s, oy + (3.2 - pad) * s
+        );
+        ctx.closePath();
+        ctx.fill();
+      };
+
+      drawTeardrop(0.95, "#0f172a"); // Crisp dark outline
+      drawTeardrop(0, "#f8fafc");    // Pure white body
+
+      // Subtle cool-silver plush/metallic shading at bottom curve
+      ctx.fillStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.beginPath();
+      ctx.ellipse(ox + 16 * s, oy + 25.4 * s, 8.6 * s, 2.7 * s, 0, 0, Math.PI);
+      ctx.fill();
+
+      // Glossy top-left highlight sheen
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.ellipse(ox + 12.2 * s, oy + 8.5 * s, 2.2 * s, 3.8 * s, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!isBack) {
+        // Jet-Black Glossy Teardrop Visor Face Screen
+        ctx.fillStyle = "#090d16";
+        ctx.beginPath();
+        ctx.moveTo(ox + 16 * s, oy + 6.4 * s);
+        ctx.bezierCurveTo(ox + 20.4 * s, oy + 7.2 * s, ox + 23.6 * s, oy + 12.6 * s, ox + 22.8 * s, oy + 16.8 * s);
+        ctx.bezierCurveTo(ox + 22.2 * s, oy + 19.6 * s, ox + 19.4 * s, oy + 20.2 * s, ox + 16 * s, oy + 20.2 * s);
+        ctx.bezierCurveTo(ox + 12.6 * s, oy + 20.2 * s, ox + 9.8 * s, oy + 19.6 * s, ox + 9.2 * s, oy + 16.8 * s);
+        ctx.bezierCurveTo(ox + 8.4 * s, oy + 12.6 * s, ox + 11.6 * s, oy + 7.2 * s, ox + 16 * s, oy + 6.4 * s);
+        ctx.closePath();
+        ctx.fill();
+
+        // Happy Sky-Blue LED Crescent Eyes (^   ^) exactly like the plush!
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = Math.max(1.5, 1.35 * s);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(ox + 13.0 * s, oy + 14.3 * s, 2.0 * s, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(ox + 19.0 * s, oy + 14.3 * s, 2.0 * s, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+
+        // Happy Sky-Blue LED Smile (‿) right below eyes
+        ctx.strokeStyle = "#60a5fa";
+        ctx.lineWidth = Math.max(1.5, 1.3 * s);
+        ctx.beginPath();
+        ctx.arc(ox + 16.0 * s, oy + 15.6 * s, 1.85 * s, Math.PI * 0.15, Math.PI * 0.85);
+        ctx.stroke();
+
+        // Crisp Royal-Blue "fit@hcmus" text on white lower belly!
+        if (s >= 1.9) {
+          ctx.fillStyle = "#1d4ed8";
+          ctx.font = `800 ${Math.max(7, Math.round(3.3 * s))}px 'Be Vietnam Pro', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText("fit@hcmus", ox + 16 * s, oy + 24.4 * s);
+          ctx.textAlign = "left";
+        } else {
+          // Compact blue wordmark pixels at tiny thumbnail sizes
+          px(ctx, ox, oy, s, 10.5, 22.8, 11, 1.5, "#1d4ed8");
+          px(ctx, ox, oy, s, 13.5, 22.4, 2, 2.2, "#38bdf8");
+        }
+      } else {
+        // Back/3-4 metallic shell view for Battle!
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = Math.max(1.5, 0.9 * s);
+        ctx.beginPath();
+        ctx.arc(ox + 16 * s, oy + 15.5 * s, 5.5 * s, 0, Math.PI * 2);
+        ctx.stroke();
+        // Glowing Electric Blue Power Core on back
+        ctx.fillStyle = "#0ea5e9";
+        ctx.beginPath(); ctx.arc(ox + 16 * s, oy + 15.5 * s, 3.0 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath(); ctx.arc(ox + 15.4 * s, oy + 14.8 * s, 1.2 * s, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (shape === "fox") {
       // Multi-layered Fire/Psychic Fox (Bytefox / Prismyx)
       const tailWag = Math.sin(time * 7) * 1.4;
       // Glowing Elemental Tail (fluffy multi-layer)

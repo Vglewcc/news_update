@@ -10,7 +10,7 @@ window.HCMUSGame.MonsterData = (() => {
     water:    { name: "Nước",      color: "#0ea5e9", bg: "#0369a1" },
     grass:    { name: "Cỏ",        color: "#22c55e", bg: "#15803d" },
     electric: { name: "Điện",      color: "#eab308", bg: "#a16207" },
-    steel:    { name: "Thép",      color: "#94a3b8", bg: "#475569" },
+    steel:    { name: "Kim loại",  color: "#94a3b8", bg: "#475569" },
     psychic:  { name: "Tâm linh",  color: "#ec4899", bg: "#9d174d" },
     fighting: { name: "Giác đấu",  color: "#f97316", bg: "#9a3412" },
     ghost:    { name: "Ma",        color: "#a855f7", bg: "#581c87" },
@@ -44,7 +44,8 @@ window.HCMUSGame.MonsterData = (() => {
   // Move Library (Elemental VFX + Secondary Effects)
   const MOVES = {
     tackle:        { name: "Húc Vai",            type: "normal",   power: 35, acc: 98, pp: 25, fx: "normal" },
-    quick_code:    { name: "Xung Nhịp Code",     type: "electric", power: 45, acc: 96, pp: 20, fx: "electric" },
+    quick_code:    { name: "Xung Nhịp Code",     type: "electric", power: 48, acc: 96, pp: 20, fx: "electric" },
+    fit_pulse:     { name: "Xung Hợp Kim FIT",   type: "steel",    power: 56, acc: 95, pp: 15, fx: "steel" },
     ember_compile: { name: "Biên Dịch Lửa",      type: "fire",     power: 52, acc: 95, pp: 15, fx: "fire" },
     neural_burst:  { name: "Bùng Nổ Neural",     type: "fire",     power: 72, acc: 90, pp: 10, fx: "fire" },
     laser_beam:    { name: "Tia Quang Tử",       type: "electric", power: 60, acc: 94, pp: 12, fx: "electric" },
@@ -79,20 +80,56 @@ window.HCMUSGame.MonsterData = (() => {
     shadow_curve:  { name: "Shadow Bell Curve",         type: "dark",  power: 55, acc: 95, pp: 12, fx: "ghost" },
     phantom_2359:  { name: "Phantom Deadline 23:59",    type: "ghost", power: 52, acc: 98, pp: 12, fx: "ghost", status: "cursed" },
     retake_curse:  { name: "Retake Curse (Học Lại)",    type: "ghost", power: 56, acc: 95, pp: 10, fx: "ghost", drain: 0.5 },
+    // ===== CHIÊU THỨC CHÍNH CHỦ CỦA SINH VIÊN HCMUS ĐẤU 2 BOSS (CHUẨN QUY CHẾ 1962/HD-KHTN) =====
+    sv_icpc: {
+      name: "Coding ICPC (+10 ĐRL)",
+      shortTag: "Mục 2.2/2.3 · +10 ĐRL",
+      type: "electric", power: 68, acc: 96, pp: 12, fx: "electric",
+      healFlat: 10, critHealFlat: 20,
+      ruleNote: "Mục 2.2/2.3: Thi học thuật / ĐHQG-HCM +10 ĐRL (Chí mạng giải Quốc tế Mục 5.1: +20 ĐRL!)",
+    },
+    sv_xtn: {
+      name: "Xuân Tình Nguyện (+10 ĐRL)",
+      shortTag: "Mục 4.3 · +10 ĐRL",
+      type: "fire", power: 56, acc: 98, pp: 12, fx: "fire",
+      healFlat: 10, clearStatus: true,
+      ruleNote: "Mục 4.3: Chiến dịch tình nguyện thực tế ≥ 03 ngày (+10 ĐRL/HĐ) & xóa Lú Quy Chế!",
+    },
+    sv_hien_mau: {
+      name: "Hiến Máu Tình Nguyện (+5 ĐRL)",
+      shortTag: "Mục 4.2 · +5 ĐRL · Khiên",
+      type: "water", power: 36, acc: 100, pp: 10, fx: "water",
+      healFlat: 5, shield: true, clearStatus: true, unlockCap: 15,
+      ruleNote: "Mục 4.2: Hiến máu có GCN (+5 ĐRL/lần), bật Khiên Minh Chứng giảm 72% sát thương & chặn Incursion!",
+    },
+    sv_sv_khoe: {
+      name: "Thể Thao SV Khỏe (+5~8 ĐRL)",
+      shortTag: "Mục 3.2 · +5~8 ĐRL",
+      type: "fighting", power: 64, acc: 95, pp: 12, fx: "fighting",
+      healFlat: 5, bonusHealFlat: 8,
+      ruleNote: "Mục 3.2/3.3: Thể thao Sinh viên khỏe (+5 ĐRL; đạt giải +8 ĐRL) — ×2 SIÊU HIỆU QUẢ hệ Kim loại & Bóng tối!",
+    },
+    sv_toan_roi_rac: {
+      name: "Giải Toán Rời Rạc (MTH00045)",
+      shortTag: "Mục 2.1 · +6 GPA",
+      type: "psychic", power: 72, acc: 96, pp: 12, fx: "psychic",
+      healFlat: 6,
+      ruleNote: "Mục 2.1: Thái độ học tập nghiêm túc — tung đòn Tâm linh sắc bén phá lớp giáp GPA-PHANTOM!",
+    },
   };
 
-  // 16 Distinct Species (10 Faculty Starters + 4 Wild Ecosystem Monsters + 2 Special Bosses / Gym Ace)
+  // 16 Distinct Species (10 Faculty Starters + 4 Wild Ecosystem Monsters + 2 Special Bosses)
   const SPECIES = {
     // ===== 10 STARTERS — MỖI KHOA HCMUS 1 LINH THÚ ĐẶC TRƯNG =====
-    bytefox: {
-      id: "bytefox", dexNo: 1, name: "Hỏa Cáo FIT (Bytefox)",
+    fitbot: {
+      id: "fitbot", dexNo: 1, name: "FIT-BOT (fit@hcmus)",
       facultyKey: "fit", facultyName: "Khoa Công nghệ Thông tin (FIT)",
-      isStarter: true, types: ["fire", "electric"],
-      base: { hp: 56, atk: 64, def: 48, spd: 68 },
-      moves: ["tackle", "ember_compile", "quick_code", "newshub_radar"],
-      desc: "Linh thú đại diện Khoa CNTT — đuôi bốc lửa nhị phân, tốc độ biên dịch và phản xạ cực nhanh!",
-      colors: { main: "#f97316", shade: "#c2410c", light: "#fed7aa", accent: "#38bdf8", eye: "#fef08a" },
-      shape: "fox",
+      isStarter: true, types: ["steel", "electric"],
+      base: { hp: 60, atk: 65, def: 62, spd: 66 },
+      moves: ["tackle", "quick_code", "fit_pulse", "newshub_radar"],
+      desc: "Linh vật robot biểu tượng fit@hcmus của Khoa CNTT — vỏ trắng hình giọt nước, mặt kính đen mắt LED xanh dương cười tươi, mang hệ Kim loại & Điện siêu bền!",
+      colors: { main: "#f8fafc", shade: "#cbd5e1", light: "#ffffff", accent: "#38bdf8", eye: "#38bdf8" },
+      shape: "fitbot",
     },
     florabio: {
       id: "florabio", dexNo: 2, name: "Mầm Cú Sinh Học (Florabio)",
@@ -243,7 +280,8 @@ window.HCMUSGame.MonsterData = (() => {
   };
 
   function createInstance(speciesId, level = 5) {
-    const sp = SPECIES[speciesId] || SPECIES.bytefox;
+    const resolvedId = speciesId === "bytefox" ? "fitbot" : speciesId;
+    const sp = SPECIES[resolvedId] || SPECIES.fitbot;
     const maxHp = Math.floor((sp.base.hp * 2 * level) / 50) + level + 22;
     const atk = Math.floor((sp.base.atk * 2 * level) / 50) + 10;
     const def = Math.floor((sp.base.def * 2 * level) / 50) + 10;
@@ -266,7 +304,35 @@ window.HCMUSGame.MonsterData = (() => {
     };
   }
 
+  // Create Direct Student Fighter Instance for Boss 1 (DRL) & Boss 2 (GPA)!
+  function createStudentFighter(mode = "drl", facultyKey = "fit") {
+    const isDrl = mode === "drl";
+    const moveIds = isDrl
+      ? ["sv_icpc", "sv_xtn", "sv_hien_mau", "sv_sv_khoe"]
+      : ["sv_icpc", "sv_toan_roi_rac", "sv_sv_khoe", "sv_xtn"];
+    return {
+      uid: `student_${mode}`,
+      speciesId: "student_hcmus",
+      isStudent: true,
+      facultyKey,
+      name: isDrl ? "SINH VIÊN HCMUS (Bảng ĐRL)" : "SINH VIÊN HCMUS (Bảng GPA)",
+      level: 10,
+      xp: 0,
+      nextXp: 999,
+      hp: 100,
+      maxHp: 100,
+      hpCap: 100,
+      atk: 54,
+      def: 46,
+      spd: 58,
+      types: ["normal"],
+      status: null,
+      shield: false,
+      moves: moveIds.map((mid) => ({ id: mid, ...MOVES[mid], curPp: MOVES[mid].pp })),
+    };
+  }
+
   const STARTER_LIST = Object.values(SPECIES).filter((s) => s.isStarter);
 
-  return { TYPES, CHART, MOVES, SPECIES, STARTER_LIST, getEffectiveness, createInstance };
+  return { TYPES, CHART, MOVES, SPECIES, STARTER_LIST, getEffectiveness, createInstance, createStudentFighter };
 })();

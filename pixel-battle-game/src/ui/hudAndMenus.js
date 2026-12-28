@@ -15,7 +15,7 @@ window.HCMUSGame.UI = (() => {
   const BS = window.HCMUSGame.BattleSystem;
 
   let zoneHideTimer = null;
-  let selectedStarterId = "bytefox";
+  let selectedStarterId = "fitbot";
   let starterAnimFrame = null;
   let onStarterPickedCb = null;
 

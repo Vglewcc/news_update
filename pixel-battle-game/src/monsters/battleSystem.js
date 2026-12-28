@@ -13,6 +13,7 @@ window.HCMUSGame.BattleSystem = (() => {
   const $ = (id) => document.getElementById(id);
   const MD = window.HCMUSGame.MonsterData;
   const SM = window.HCMUSGame.SpritesMonsters;
+  const SC = window.HCMUSGame.SpritesChars;
   const Audio = window.HCMUSGame.AudioManager;
 
   const SHOP_ITEMS = [
@@ -36,7 +37,7 @@ window.HCMUSGame.BattleSystem = (() => {
   }
 
   function getActivePlayerMon() {
-    return b.gameState.party[b.playerIdx];
+    return b.studentMode ? b.studentFighter : b.gameState.party[b.playerIdx];
   }
 
   function getActiveEnemyMon() {
@@ -104,15 +105,22 @@ window.HCMUSGame.BattleSystem = (() => {
     $("bEnemyHpText").textContent = `${Math.max(0, Math.ceil(em.hp))}/${em.maxHp}`;
 
     $("bPlayerName").textContent = pm.name;
-    $("bPlayerLv").textContent = `Lv.${pm.level}`;
+    $("bPlayerLv").textContent = b.studentMode ? (b.studentType === "drl" ? "ĐRL 2026" : "GPA 4.0") : `Lv.${pm.level}`;
     const statusLabel =
       pm.status === "confused" ? "🌀 Lú Quy Chế"
       : pm.status === "stunned" ? "⚡ Choáng Tin"
       : pm.status === "cursed" ? "👻 Ám Deadline"
       : "";
-    $("bPlayerStatus").textContent = (pm.shield ? "🛡️ Radar " : "") + statusLabel;
+    $("bPlayerStatus").textContent = (pm.shield ? (b.studentMode ? "🛡️ Khiên Minh Chứng " : "🛡️ Radar ") : "") + statusLabel;
     const capNote = pm.hpCap < pm.maxHp ? ` (Trần ${pm.hpCap})` : "";
-    $("bPlayerHpText").textContent = `${Math.max(0, Math.ceil(pm.hp))}/${pm.maxHp}${capNote}`;
+    if (b.studentMode && b.studentType === "drl") {
+      $("bPlayerHpText").textContent = `ĐRL: ${Math.max(0, Math.ceil(pm.hp))}/${pm.maxHp}đ${capNote}`;
+    } else if (b.studentMode && b.studentType === "gpa") {
+      const gpaVal = Math.max(0, (pm.hp / 25)).toFixed(2);
+      $("bPlayerHpText").textContent = `GPA ${gpaVal}/4.00 (${Math.max(0, Math.ceil(pm.hp))}%)`;
+    } else {
+      $("bPlayerHpText").textContent = `${Math.max(0, Math.ceil(pm.hp))}/${pm.maxHp}${capNote}`;
+    }
 
     // Enemy party pokeball indicators (for trainers/gym)
     const dots = b.enemyParty
@@ -148,6 +156,13 @@ window.HCMUSGame.BattleSystem = (() => {
       $("bMenuRoot").classList.remove("hidden");
       $("bBtnRun").disabled = !b.isWild && !b.allowRetreat;
       $("bBtnRun").textContent = b.isWild ? "🏃 Chạy trốn" : "🏳️ Rút lui";
+      if (b.studentMode) {
+        $("bBtnParty").textContent = b.assistCd > 0 ? `🤖 Hỗ trợ (chờ ${b.assistCd} lượt)` : "🤖 Gọi Linh thú Phụ";
+        $("bBtnParty").disabled = b.assistCd > 0 || b.gameState.party.length === 0;
+      } else {
+        $("bBtnParty").textContent = "🐾 Đội hình";
+        $("bBtnParty").disabled = false;
+      }
     } else if (mode === "moves") {
       renderMoveButtons();
       $("bMenuMoves").classList.remove("hidden");
@@ -176,11 +191,11 @@ window.HCMUSGame.BattleSystem = (() => {
           : eff < 1 ? `<span class="mv-eff weak">×${eff}</span>`
           : "";
         return `
-          <button class="b-move-btn" data-mv-idx="${i}" ${mv.curPp <= 0 ? "disabled" : ""} style="border-color:${ti.color}">
+          <button class="b-move-btn" data-mv-idx="${i}" title="${mv.ruleNote || ""}" ${mv.curPp <= 0 ? "disabled" : ""} style="border-color:${ti.color}">
             <div class="b-mv-top"><b>${mv.name}</b>${effBadge}</div>
             <div class="b-mv-bot">
               <span class="el-mini" style="background:${ti.bg}">${ti.name}</span>
-              <span>${mv.power > 0 ? `PWR ${mv.power}` : "HỖ TRỢ"} · PP ${mv.curPp}/${mv.pp}</span>
+              <span>${mv.shortTag || (mv.power > 0 ? `PWR ${mv.power}` : "HỖ TRỢ")} · PP ${mv.curPp}/${mv.pp}</span>
             </div>
           </button>`;
       })
@@ -211,6 +226,16 @@ window.HCMUSGame.BattleSystem = (() => {
   function renderPartyButtons(forced) {
     const grid = $("bPartyGrid");
     $("bBtnPartyBack").classList.toggle("hidden", forced);
+    if (b.studentMode) {
+      grid.innerHTML = b.gameState.party
+        .map((m, i) => `
+          <button class="b-party-btn" data-party-idx="${i}">
+            <div><b>🤖 Gọi Hỗ trợ: ${m.name}</b> <small>Lv.${m.level} · Đòn combo nhân vật phụ!</small></div>
+            <span>⚡ Tung chiêu!</span>
+          </button>`)
+        .join("");
+      return;
+    }
     grid.innerHTML = b.gameState.party
       .map((m, i) => {
         const active = i === b.playerIdx;
@@ -351,32 +376,69 @@ window.HCMUSGame.BattleSystem = (() => {
     const stab = atkMon.types.includes(move.type) ? 1.15 : 1.0;
     const rand = 0.88 + Math.random() * 0.16;
     const megaMult = atkMon.isMega ? 1.25 : 1.0;
-    let dmg = Math.max(3, Math.round((((2 * atkMon.level) / 5 + 2) * move.power * (atkMon.atk / Math.max(10, defMon.def)) / 18 + 3) * stab * eff * rand * megaMult));
+    const isIcpcCrit = Boolean(move.critHealFlat && Math.random() < 0.28);
+    const critMult = isIcpcCrit ? 1.45 : 1.0;
+    let dmg = Math.max(3, Math.round((((2 * atkMon.level) / 5 + 2) * move.power * (atkMon.atk / Math.max(10, defMon.def)) / 18 + 3) * stab * eff * rand * megaMult * critMult));
 
     // Special Boss Ultimate: INFORMATION INCURSION!
     if (move.id === "information_incursion") {
-      dmg = Math.round(defMon.maxHp * 0.85);
+      dmg = Math.round(defMon.maxHp * 0.9);
     }
 
     if (defMon.shield) {
       defMon.shield = false;
-      dmg = Math.max(2, Math.round(dmg * 0.3));
+      dmg = Math.max(2, Math.round(dmg * 0.28));
     }
 
     defMon.hp = Math.max(0, defMon.hp - dmg);
-    if (isPlayer) { b.enemyHitFlash = 0.28; b.shake = eff >= 1.5 ? 0.38 : 0.2; }
+    if (isPlayer) { b.enemyHitFlash = 0.28; b.shake = eff >= 1.5 || isIcpcCrit ? 0.38 : 0.2; }
     else { b.playerHitFlash = 0.28; b.shake = move.id === "information_incursion" ? 0.65 : 0.24; }
 
-    if (eff >= 1.5) Audio.sfx.superEffective();
+    if (eff >= 1.5 || isIcpcCrit) Audio.sfx.superEffective();
     else if (eff < 1) Audio.sfx.notEffective();
     else Audio.sfx.hit();
 
     syncHud();
     await sleep(360);
 
-    if (eff >= 1.5) await say(`🔥 SIÊU HIỆU QUẢ! Gây ${dmg} sát thương!`, 780);
+    if (isIcpcCrit) await say(`🏆 CHÍ MẠNG! Đạt giải ICPC Quốc tế (Mục 5.1)! Gây ${dmg} sát thương cực mạnh!`, 900);
+    else if (eff >= 1.5) await say(`🔥 SIÊU HIỆU QUẢ! Gây ${dmg} sát thương!`, 780);
     else if (eff < 1) await say(`🛡️ Không hiệu quả lắm... Chỉ gây ${dmg} sát thương.`, 750);
     else await say(`💥 Gây ${dmg} sát thương!`, 650);
+
+    // Official HCMUS Student Move Bonuses (+ĐRL, Shield, Clear Status, Cap Restore!)
+    if (isPlayer && atkMon.isStudent && atkMon.hp > 0) {
+      if (move.clearStatus && atkMon.status) {
+        atkMon.status = null;
+      }
+      if (move.unlockCap && atkMon.hpCap < atkMon.maxHp) {
+        atkMon.hpCap = Math.min(atkMon.maxHp, atkMon.hpCap + move.unlockCap);
+      }
+      let bonusPts = move.healFlat || 0;
+      let bonusReason = "";
+      if (isIcpcCrit && move.critHealFlat) {
+        bonusPts = move.critHealFlat;
+        bonusReason = " (Mục 5.1: Giải Quốc tế)";
+      } else if (move.bonusHealFlat && Math.random() < 0.45) {
+        bonusPts = move.bonusHealFlat;
+        bonusReason = " (Đạt giải Mục 3.2!)";
+      }
+      if (bonusPts > 0) {
+        const before = atkMon.hp;
+        atkMon.hp = Math.min(atkMon.hpCap, atkMon.hp + bonusPts);
+        const gained = atkMon.hp - before;
+        const unit = b.studentType === "drl" ? "ĐRL" : "HP";
+        Audio.sfx.healJingle();
+        syncHud();
+        await say(`📋 Quy chế 1962/HD-KHTN: Cộng +${bonusPts} ${unit}${bonusReason}! ${gained < bonusPts ? `(Đụng trần ${atkMon.hpCap})` : ""}`, 900);
+      }
+      if (move.shield) {
+        atkMon.shield = true;
+        Audio.sfx.uiConfirm();
+        syncHud();
+        await say("🛡️ Đã nộp Giấy chứng nhận cho Phòng CTSV — dựng Khiên Minh Chứng chặn 72% sát thương đòn tiếp theo!", 950);
+      }
+    }
 
     // Secondary Move Effects
     if (defMon.hp > 0) {
@@ -415,7 +477,7 @@ window.HCMUSGame.BattleSystem = (() => {
       Audio.sfx.megaEvolve();
       syncHud();
       await say("🚨 CẢNH BÁO! DRL-METAGOLEM kích hoạt TIẾN HÓA MEGA → [MEGA DRL-TITAN X]!", 1200);
-      await say("🔒 Bổ sung Quy chế ĐRL Mục 6 Mới: Khóa cứng trần máu hồi phục tối đa & mở khóa tuyệt chiêu [INFORMATION INCURSION]!", 1350);
+      await say("🔒 Quy chế ĐRL 1962/HD-KHTN siết chặt giới hạn điểm tối đa từng mục: Khóa trần ĐRL của bạn xuống 72/100 & mở khóa [INFORMATION INCURSION]!", 1400);
     }
   }
 
@@ -438,7 +500,7 @@ window.HCMUSGame.BattleSystem = (() => {
         em.incursionUsed = true;
         Audio.sfx.incursionCharge();
         b.shake = 0.35;
-        await say("☢️ MEGA DRL-TITAN X đang tích tụ hàng nghìn thông báo hỗn loạn cho [INFORMATION INCURSION]! Hãy dùng Radar phòng thủ ngay!", 1350);
+        await say("☢️ MEGA DRL-TITAN X đang tích tụ hàng nghìn thông báo hỗn loạn cho [INFORMATION INCURSION]! Hãy dùng [Hiến Máu Tình Nguyện] dựng Khiên Minh Chứng ngay!", 1400);
         return;
       }
     }
@@ -466,15 +528,25 @@ window.HCMUSGame.BattleSystem = (() => {
       await say(`💥 ${em.isMega ? "MEGA DRL-TITAN X" : em.name} đã gục ngã!`, 900);
 
       // Grant XP & check Level Up!
-      const xpGain = Math.round(em.level * (b.isBoss ? 28 : b.isWild ? 12 : 18));
-      pm.xp += xpGain;
-      syncHud();
-      await say(`✨ ${pm.name} nhận được +${xpGain} XP!`, 800);
-      const lvlLogs = levelUpCheck(pm);
-      if (lvlLogs.length) {
-        Audio.sfx.levelUp();
+      if (b.studentMode) {
+        if (b.gameState.party.length) {
+          b.gameState.party.forEach((pMon) => {
+            pMon.xp += 65;
+            levelUpCheck(pMon);
+          });
+          await say("✨ Các Linh thú đồng hành trong đội cũng nhận được +65 XP cổ vũ!", 850);
+        }
+      } else {
+        const xpGain = Math.round(em.level * (b.isBoss ? 28 : b.isWild ? 12 : 18));
+        pm.xp += xpGain;
         syncHud();
-        for (const msg of lvlLogs) await say(msg, 1100);
+        await say(`✨ ${pm.name} nhận được +${xpGain} XP!`, 800);
+        const lvlLogs = levelUpCheck(pm);
+        if (lvlLogs.length) {
+          Audio.sfx.levelUp();
+          syncHud();
+          for (const msg of lvlLogs) await say(msg, 1100);
+        }
       }
 
       // Check if enemy trainer has another monster!
@@ -502,7 +574,14 @@ window.HCMUSGame.BattleSystem = (() => {
 
     if (pm.hp <= 0) {
       b.playerFaint = 1.0;
-      await say(`💫 ${pm.name} đã kiệt sức!`, 900);
+      await say(b.studentMode ? `💫 ${b.studentType === "drl" ? "Điểm Rèn Luyện đã tụt về 0!" : "Áp lực Môn học đã khiến bạn kiệt sức!"}` : `💫 ${pm.name} đã kiệt sức!`, 950);
+      if (b.studentMode) {
+        Audio.stopBgm();
+        Audio.sfx.defeat();
+        await say("🏥 Bạn được đưa về Trung tâm Hồi phục Nhà Văn Hóa Sinh Viên lấy lại tinh thần!", 1400);
+        finishBattle({ outcome: "lose", caught: false });
+        return "ended";
+      }
       const aliveIdx = b.gameState.party.findIndex((m) => m.hp > 0);
       if (aliveIdx === -1) {
         Audio.stopBgm();
@@ -546,6 +625,7 @@ window.HCMUSGame.BattleSystem = (() => {
       if (st2 !== "continue") { b.busy = false; return; }
     }
 
+    if (b.assistCd > 0) b.assistCd -= 1;
     b.busy = false;
     showMenu("root");
   }
@@ -675,6 +755,39 @@ window.HCMUSGame.BattleSystem = (() => {
 
   async function onSwapParty(newIdx) {
     if (!b || b.busy) return;
+    if (b.studentMode) {
+      // Summon Partner Monster as Sidekick Support Assist!
+      const ally = b.gameState.party[newIdx];
+      const em = getActiveEnemyMon();
+      if (!ally || !em) return;
+      b.busy = true;
+      showMenu("busy");
+      b.assistCd = 2;
+      b.assistSprite = { speciesId: ally.speciesId, t: 0 };
+      Audio.sfx.uiConfirm();
+      await say(`🤖 Nhân vật phụ [${ally.name}] (Lv.${ally.level}) nhảy vào hỗ trợ Sinh viên HCMUS!`, 650);
+      const atkMove = ally.moves.find((m) => m.power > 0) || ally.moves[0];
+      spawnVfx(atkMove.fx || atkMove.type, "enemy");
+      await sleep(280);
+      const eff = MD.getEffectiveness(atkMove.type, em.types);
+      const dmg = Math.max(12, Math.round((22 + ally.level * 2.5) * eff));
+      em.hp = Math.max(0, em.hp - dmg);
+      b.enemyHitFlash = 0.28;
+      b.shake = 0.26;
+      if (eff >= 1.5) Audio.sfx.superEffective();
+      else Audio.sfx.hit();
+      syncHud();
+      await say(`⚡ [${ally.name}] tung đòn hỗ trợ [${atkMove.name}] gây ${dmg} sát thương rồi lùi về hậu tuyến!`, 950);
+      b.assistSprite = null;
+      const st1 = await handleFaintChecks();
+      if (st1 !== "continue") { b.busy = false; return; }
+      await enemyTurn();
+      const st2 = await handleFaintChecks();
+      if (st2 === "continue") { b.busy = false; showMenu("root"); }
+      else b.busy = false;
+      return;
+    }
+
     const wasForced = b.menuMode === "force_swap";
     b.busy = true;
     showMenu("busy");
@@ -691,6 +804,7 @@ window.HCMUSGame.BattleSystem = (() => {
       const st = await handleFaintChecks();
       if (st !== "continue") { b.busy = false; return; }
     }
+    if (b.assistCd > 0) b.assistCd -= 1;
     b.busy = false;
     showMenu("root");
   }
@@ -806,16 +920,22 @@ window.HCMUSGame.BattleSystem = (() => {
       ctx.restore();
     }
 
-    // 4. Draw Player Monster (Back / 3-4 Pose)
+    // 4. Draw Player Sprite: Direct HCMUS Student (for 2 Bosses) OR Partner Monster (for Wild/Gym)
     if (pm) {
       const px = 155 + Math.sin(b.playerLunge * Math.PI) * 38;
       const py = 194 - Math.sin(b.playerLunge * Math.PI) * 16 + b.playerFaint * 58;
       ctx.save();
       if (b.playerFaint > 0) ctx.globalAlpha = Math.max(0, 1 - b.playerFaint);
-      SM.drawMonster(ctx, pm.speciesId, px, py, 3.4, b.time, {
-        isBack: true,
-        hitFlash: b.playerHitFlash > 0,
-      });
+      if (pm.isStudent) {
+        SC.drawStudentBattleBack(ctx, px, py, 3.5, b.time, {
+          hitFlash: b.playerHitFlash > 0,
+        });
+      } else {
+        SM.drawMonster(ctx, pm.speciesId, px, py, 3.4, b.time, {
+          isBack: true,
+          hitFlash: b.playerHitFlash > 0,
+        });
+      }
       if (pm.shield) {
         ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
         ctx.lineWidth = 3;
@@ -824,6 +944,14 @@ window.HCMUSGame.BattleSystem = (() => {
         ctx.stroke();
       }
       ctx.restore();
+    }
+
+    // Optional Sidekick Assist Monster Jump-in during Student Boss Battle!
+    if (b.assistSprite) {
+      b.assistSprite.t += dt;
+      const ax = 248 + Math.sin(b.assistSprite.t * 10) * 14;
+      const ay = 188 - Math.abs(Math.sin(b.assistSprite.t * 8)) * 18;
+      SM.drawMonster(ctx, b.assistSprite.speciesId, ax, ay, 2.6, b.time, { isBack: false });
     }
 
     // 5. Render Pokéball Capture Arc / Shake / Star Burst!
@@ -928,21 +1056,41 @@ window.HCMUSGame.BattleSystem = (() => {
 
   // ---------- Start / End Battle Lifecycle ----------
   async function start(opts) {
-    const { gameState, enemyParty, title, arena = "park", isWild = true, isBoss = false, allowRetreat = false, rewardCoins = 0, introText, onEnd } = opts;
+    const {
+      gameState, enemyParty, title, arena = "park",
+      isWild = true, isBoss = false, allowRetreat = false, rewardCoins = 0,
+      playerMode = "monster", studentType = "drl",
+      introText, onEnd,
+    } = opts;
 
-    const firstAlive = gameState.party.findIndex((m) => m.hp > 0);
-    if (firstAlive === -1) return;
+    const studentMode = playerMode === "student";
+    let firstAlive = 0;
+    let studentFighter = null;
+
+    if (studentMode) {
+      studentFighter = MD.createStudentFighter(studentType, gameState.chosenFaculty || "fit");
+    } else {
+      firstAlive = gameState.party.findIndex((m) => m.hp > 0);
+      if (firstAlive === -1) return;
+      gameState.party.forEach(ensureRuntimeFields);
+    }
 
     enemyParty.forEach((em) => {
       ensureRuntimeFields(em);
       if (!gameState.dexSeen.includes(em.speciesId)) gameState.dexSeen.push(em.speciesId);
     });
-    gameState.party.forEach(ensureRuntimeFields);
+
+    const initPlayerMon = studentMode ? studentFighter : gameState.party[firstAlive];
 
     b = {
       active: true,
       busy: true,
       gameState,
+      studentMode,
+      studentType,
+      studentFighter,
+      assistCd: 0,
+      assistSprite: null,
       playerIdx: firstAlive,
       enemyParty,
       enemyIdx: 0,
@@ -966,9 +1114,9 @@ window.HCMUSGame.BattleSystem = (() => {
       enemyHiddenByBall: false,
       ballAnim: null,
       vfxList: [],
-      dispPlayerHp: gameState.party[firstAlive].hp,
+      dispPlayerHp: initPlayerMon.hp,
       dispEnemyHp: enemyParty[0].hp,
-      dispPlayerXp: gameState.party[firstAlive].xp,
+      dispPlayerXp: initPlayerMon.xp,
     };
 
     $("battleOverlay").classList.remove("hidden");
@@ -984,6 +1132,7 @@ window.HCMUSGame.BattleSystem = (() => {
     const em = enemyParty[0];
     await say(introText || (isWild ? `🌿 Một [${em.name}] hoang dã (Lv.${em.level}) bất ngờ nhảy ra từ bãi cỏ cao!` : `⚔️ ${title} tung ra [${em.name}] (Lv.${em.level})!`), 1050);
     if (!b || !b.active) return;
+    if (b.assistCd > 0) b.assistCd -= 1;
     b.busy = false;
     showMenu("root");
   }

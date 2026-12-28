@@ -43,7 +43,7 @@
       const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
       if (raw && raw.quests && Array.isArray(raw.party)) {
         const base = Quests.createInitialState();
-        return {
+        const merged = {
           ...base,
           ...raw,
           bag: { ...base.bag, ...(raw.bag || {}) },
@@ -51,6 +51,13 @@
           pcBox: Array.isArray(raw.pcBox) ? raw.pcBox : [],
           defeatedTrainers: Array.isArray(raw.defeatedTrainers) ? raw.defeatedTrainers : [],
         };
+        // Auto-migrate legacy bytefox -> official Steel/Electric FIT-BOT (fit@hcmus)!
+        if (merged.starterId === "bytefox") merged.starterId = "fitbot";
+        merged.dexSeen = merged.dexSeen.map((id) => (id === "bytefox" ? "fitbot" : id));
+        merged.dexCaught = merged.dexCaught.map((id) => (id === "bytefox" ? "fitbot" : id));
+        merged.party = merged.party.map((m) => (m.speciesId === "bytefox" ? MD.createInstance("fitbot", m.level || 5) : m));
+        merged.pcBox = merged.pcBox.map((m) => (m.speciesId === "bytefox" ? MD.createInstance("fitbot", m.level || 5) : m));
+        return merged;
       }
     } catch (_) {}
     return Quests.createInitialState();
@@ -237,8 +244,9 @@
   }
 
   function launchBattleWithWipe(battleOpts) {
-    if (!gameState.party.length || !gameState.party.some((m) => m.hp > 0)) {
-      Dialogue.start([{ speaker: "Thông báo", role: "player", text: "Bạn cần vào Nhà Điều Hành gặp Giáo Sư nhận Linh thú Khởi đầu trước khi chiến đấu!" }]);
+    const isStudentBattle = battleOpts.playerMode === "student";
+    if (!isStudentBattle && (!gameState.party.length || !gameState.party.some((m) => m.hp > 0))) {
+      Dialogue.start([{ speaker: "Thông báo", role: "player", text: "Bạn cần vào Nhà Điều Hành gặp Giáo Sư nhận Linh thú Khởi đầu trước khi chiến đấu hoang dã hoặc đấu Gym!" }]);
       return;
     }
     keys.clear();
@@ -318,19 +326,23 @@
   }
 
   function startBossDrlBattle() {
-    const bossLv = Math.max(7, (gameState.party[0]?.level || 5) + 1);
-    const boss = MD.createInstance("drl_metagolem", bossLv);
+    const boss = MD.createInstance("drl_metagolem", 10);
+    boss.maxHp = 135;
+    boss.hp = 135;
+    boss.hpCap = 135;
     launchBattleWithWipe({
       enemyParty: [boss],
-      title: "🚨 BOSS 1: QUÁI VẬT ĐIỂM RÈN LUYỆN (HỆ THÉP)",
+      title: "🚨 BOSS 1: QUÁI VẬT ĐIỂM RÈN LUYỆN (SINH VIÊN TRỰC TIẾP ĐẤU!)",
       arena: "boss_drl",
       isWild: false,
       isBoss: true,
       allowRetreat: true,
+      playerMode: "student",
+      studentType: "drl",
       rewardCoins: 800,
-      introText: "🚨 DRL-METAGOLEM nhảy xổ ra ngay cổng Nhà Điều Hành! Hãy cảnh giác Quy chế Mục 6 & chiêu INFORMATION INCURSION!",
+      introText: "🚨 DRL-METAGOLEM nhảy xổ ra ngay Cổng Nhà Điều Hành! Chính bạn — Sinh viên áo trắng HCMUS — trực tiếp xuất chiêu ICPC (+10), Xuân Tình Nguyện (+10), Hiến Máu (+5) & Sinh Viên Khỏe (+5~8) theo Quy chế 1962/HD-KHTN!",
       onEnd: (res) => {
-        ambushCooldown = 4;
+        ambushCooldown = 5;
         if (res.outcome === "win") {
           const firstClear = !gameState.bossDrlDefeated;
           gameState.bossDrlDefeated = true;
@@ -342,14 +354,14 @@
               speaker: "Chiến thắng Boss ĐRL!",
               role: "player",
               text: firstClear
-                ? "🔥 BẠN ĐÃ ĐÁNH BẠI MEGA DRL-TITAN X! Bảng Điểm Rèn Luyện đã được giải cứu an toàn (+800 Xu Campus)!"
+                ? "🔥 BẠN ĐÃ ĐÁNH BẠI MEGA DRL-TITAN X! Bảng Điểm Rèn Luyện 1962/HD-KHTN đã được giải cứu an toàn (+800 Xu Campus)!"
                 : "🔥 Bạn lại một lần nữa hạ gục MEGA DRL-TITAN X (+800 Xu Campus)!",
             },
             {
               speaker: "⚠️ THÔNG BÁO KHẨN TỪ NEWS HUB!",
               role: "prof",
               voiceType: "prof",
-              text: "⏰ ÔI KHÔNG! ĐÃ TRỄ GIỜ HỌC MÔN TOÁN RỜI RẠC (MTH00045) TẠI TÒA F RỒI! Hãy chạy ngay lên Tòa F (phía Đông Công viên Đài phun nước) — cẩn thận Quái vật Môn học đang phục kích trên đường!",
+              text: "⏰ ÔI KHÔNG! ĐÃ TRỄ GIỜ HỌC MÔN TOÁN RỜI RẠC (MTH00045) TẠI TÒA F RỒI! Hãy chạy ngay lên Tòa F (phía Đông Công viên Đài phun nước) — cẩn thận Boss Quái vật Môn học đang phục kích trên đường!",
             },
           ]);
         }
@@ -358,19 +370,23 @@
   }
 
   function startBossGpaBattle() {
-    const bossLv = Math.max(8, (gameState.party[0]?.level || 5) + 2);
-    const boss = MD.createInstance("gpa_phantom", bossLv);
+    const boss = MD.createInstance("gpa_phantom", 10);
+    boss.maxHp = 140;
+    boss.hp = 140;
+    boss.hpCap = 140;
     launchBattleWithWipe({
       enemyParty: [boss],
-      title: "👻 BOSS 2: QUÁI VẬT ĐIỂM MÔN HỌC (MA / BÓNG TỐI)",
+      title: "👻 BOSS 2: QUÁI VẬT MÔN HỌC (SINH VIÊN TRỰC TIẾP ĐẤU!)",
       arena: "boss_gpa",
       isWild: false,
       isBoss: true,
       allowRetreat: true,
+      playerMode: "student",
+      studentType: "gpa",
       rewardCoins: 1200,
-      introText: "👻 Một luồng bóng tối ập xuống lối lên Tòa F! GPA-PHANTOM REAPER vung lưỡi hái Tích phân & Deadline 23:59 chặn đường bạn!",
+      introText: "👻 Màn sương tím ập xuống lối chạy tới Tòa F! GPA-PHANTOM REAPER vung lưỡi hái Toán Rời Rạc & Deadline 23:59 — Chính Sinh viên HCMUS trực tiếp chiến đấu bảo vệ GPA 4.00!",
       onEnd: (res) => {
-        ambushCooldown = 4;
+        ambushCooldown = 5;
         if (res.outcome === "win") {
           gameState.bossGpaDefeated = true;
           if (!gameState.dexSeen.includes("gpa_phantom")) gameState.dexSeen.push("gpa_phantom");
@@ -382,7 +398,7 @@
               speaker: "🏆 HOÀN THÀNH ĐẠI CHIẾN KHTN!",
               role: "prof",
               voiceType: "prof",
-              text: "🎉 PHI THƯỜNG! Bạn đã đánh bại cả MEGA DRL-TITAN X lẫn GPA-PHANTOM REAPER, giành danh hiệu [Chiến Thần KHTN] + 1.200 Xu! Giờ bạn có thể tự do khám phá trường, săn đủ 16/16 Monsterdex [X] hoặc tái đấu bất kỳ Boss nào!",
+              text: "🎉 PHI THƯỜNG! Chính bạn đã tự mình hạ gục cả MEGA DRL-TITAN X lẫn GPA-PHANTOM REAPER, giành danh hiệu [Chiến Thần KHTN] + 1.200 Xu! Giờ bạn có thể tự do khám phá trường & sưu tầm 16/16 Monsterdex [X]!",
             },
           ]);
         }
@@ -735,12 +751,12 @@
               if (n.id === "nurse_nvh") return talkToNurse();
               if (n.id === "shop_nvh") return talkToShop();
               if (n.id === "gym_leader" || n.id === "gym_trainer_1" || n.id === "gym_trainer_2") return talkToGymNpc(n);
-              if (n.id === "prof_math_in" && gameState.party.length) {
+              if (n.id === "prof_math_in") {
                 Dialogue.start(
                   [{ speaker: n.name, role: "prof", voiceType: "prof", text: n.talk }],
                   {
                     choices: [
-                      { label: "👻 Thách đấu Boss 2: Quái vật Môn học (GPA-PHANTOM REAPER)!", onSelect: startBossGpaBattle },
+                      { label: "👻 Đối đầu Boss 2: GPA-PHANTOM REAPER (Sinh viên trực tiếp đấu!)", onSelect: startBossGpaBattle },
                       { label: "📚 Dạ em đã rõ thưa Thầy!", onSelect: () => {} },
                     ],
                   }
@@ -814,18 +830,18 @@
             else n.dir = dy > 0 ? "down" : "up";
             n.pauseTimer = 3.5;
 
-            if (n.id === "assist_ndh" && gameState.party.length) {
+            if (n.id === "assist_ndh") {
               Dialogue.start(
                 [{
                   speaker: n.name,
                   role: n.role,
-                  text: "Cổng Nhà Điều Hành đang có sóng năng lượng lạ từ Quái vật Điểm Rèn Luyện (Hệ Thép)! Bạn có muốn kích hoạt trận chiến Boss ngay không?",
+                  text: "Cổng Nhà Điều Hành là nơi Boss Quái vật Điểm Rèn Luyện xuất hiện (chính Sinh viên áo trắng HCMUS trực tiếp ra trận dùng ICPC, Xuân Tình Nguyện, Hiến Máu, Sinh Viên Khỏe!). Còn bên trong Nhà Điều Hành có Giáo Sư chọn Linh thú Khoa (FIT-BOT hệ Kim loại/Điện...) làm bạn đồng hành hỗ trợ!",
                 }],
                 {
                   choices: [
-                    { label: "🚨 Thách đấu Boss 1: DRL-METAGOLEM (Mega Evolve!)", onSelect: startBossDrlBattle },
-                    { label: "👻 Thách đấu Boss 2: GPA-PHANTOM REAPER (Ma/Bóng tối)", onSelect: startBossGpaBattle },
-                    { label: "👋 Để mình khám phá trường thêm", onSelect: () => {} },
+                    { label: "🚨 Đối đầu Boss 1: DRL-METAGOLEM (Sinh viên trực tiếp đấu!)", onSelect: startBossDrlBattle },
+                    { label: "👻 Đối đầu Boss 2: GPA-PHANTOM REAPER (Sinh viên trực tiếp đấu!)", onSelect: startBossGpaBattle },
+                    { label: "🏛️ Để mình vào Nhà Điều Hành gặp Giáo Sư trước", onSelect: () => {} },
                   ],
                 }
               );
@@ -992,31 +1008,41 @@
                 }
               }
 
-              // Story Boss 1 Ambush at Cổng Nhà Điều Hành after beating Gym!
-              if (ambushCooldown <= 0 && gameState.gymDefeated && !gameState.bossDrlDefeated && gameState.party.some((m) => m.hp > 0)) {
+              // Story Boss 1 Ambush right at Cổng Nhà Điều Hành (once Starter picked & Boss 1 not yet beaten!)
+              if (ambushCooldown <= 0 && gameState.starterId && !gameState.bossDrlDefeated) {
                 const ndh = World.BUILDINGS.find((b) => b.id === "ndh");
-                if (ndh && Math.hypot(player.x + 16 - ndh.door.x, player.y + 16 - (ndh.door.y + 28)) < 46) {
-                  ambushCooldown = 6;
+                if (ndh && Math.hypot(player.x + 16 - ndh.door.x, player.y + 16 - (ndh.door.y + 42)) < 42) {
+                  ambushCooldown = 8;
                   player.bubble = "!";
                   player.bubbleTimer = 1.2;
                   Dialogue.start(
-                    [{ speaker: "🚨 QUÁI VẬT ĐRL XUẤT HIỆN!", role: "boss_drl", text: "CLANG!! Một cỗ máy hệ Thép khổng lồ nhảy vọt xuống ngay trước Cổng Nhà Điều Hành — DRL-METAGOLEM chặn lối vào!" }],
-                    { onDone: startBossDrlBattle }
+                    [{ speaker: "🚨 QUÁI VẬT ĐRL NHẢY RA TẠI NHÀ ĐIỀU HÀNH!", role: "boss_drl", text: "CLANG!! Một cỗ máy hệ Kim loại khổng lồ nhảy xổ ra ngay trước Cổng Nhà Điều Hành — DRL-METAGOLEM! Chính bạn phải trực tiếp đối đầu bảo vệ Bảng Điểm Rèn Luyện!" }],
+                    {
+                      choices: [
+                        { label: "⚔️ Sẵn sàng! Sinh viên HCMUS trực tiếp chiến đấu!", onSelect: startBossDrlBattle },
+                        { label: "🏃 Lùi lại chuẩn bị thêm", onSelect: () => {} },
+                      ],
+                    }
                   );
                   return;
                 }
               }
 
               // Story Boss 2 Ambush on the way to Tòa F after beating Boss 1!
-              if (ambushCooldown <= 0 && gameState.bossDrlDefeated && !gameState.bossGpaDefeated && gameState.party.some((m) => m.hp > 0)) {
+              if (ambushCooldown <= 0 && gameState.bossDrlDefeated && !gameState.bossGpaDefeated) {
                 const toaF = World.BUILDINGS.find((b) => b.id === "toa_f");
                 if (toaF && Math.hypot(player.x + 16 - toaF.door.x, player.y + 16 - (toaF.door.y + 30)) < 68) {
-                  ambushCooldown = 6;
+                  ambushCooldown = 8;
                   player.bubble = "!";
                   player.bubbleTimer = 1.2;
                   Dialogue.start(
-                    [{ speaker: "👻 PHỤC KÍCH TRƯỚC TÒA F!", role: "boss_gpa", text: "Màn sương tím lạnh lẽo bao phủ đường tới Tòa F! GPA-PHANTOM REAPER hiện hình ngay khi bạn đang chạy trễ giờ Toán Rời Rạc!" }],
-                    { onDone: startBossGpaBattle }
+                    [{ speaker: "👻 PHỤC KÍCH TRƯỚC TÒA F!", role: "boss_gpa", text: "Màn sương tím lạnh lẽo bao phủ đường chạy tới Tòa F! GPA-PHANTOM REAPER hiện hình ngay khi bạn đang trễ giờ Toán Rời Rạc!" }],
+                    {
+                      choices: [
+                        { label: "⚔️ Đối đầu ngay! Bảo vệ điểm Toán Rời Rạc!", onSelect: startBossGpaBattle },
+                        { label: "🏃 Chạy vòng qua chuẩn bị thêm", onSelect: () => {} },
+                      ],
+                    }
                   );
                   return;
                 }

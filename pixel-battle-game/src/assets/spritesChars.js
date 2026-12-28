@@ -180,5 +180,70 @@ window.HCMUSGame.SpritesChars = (() => {
     ctx.textAlign = "left";
   }
 
-  return { drawCharacter, drawPortrait, drawBubble, OUTFITS };
+  // Large Battle Back-Sprite of the HCMUS Student (White Polo + Dark Navy Raglan Shoulders + Blue Crest!)
+  // Used when the Student DIRECTLY fights Boss 1 (DRL-METAGOLEM) & Boss 2 (GPA-PHANTOM REAPER)!
+  function drawStudentBattleBack(ctx, cx, cy, scale = 3.4, time = 0, opts = {}) {
+    const s = scale;
+    const bob = Math.sin(time * 4.5) * 1.1;
+    const ox = cx - 16 * s + (opts.shakeX || 0);
+    const oy = cy - 16 * s + bob * s + (opts.shakeY || 0);
+
+    // Drop shadow
+    ctx.fillStyle = "rgba(15, 23, 42, 0.32)";
+    ctx.beginPath();
+    ctx.ellipse(cx + (opts.shakeX || 0), cy + 13 * s, 11 * s, 3.2 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (opts.hitFlash) {
+      ctx.save();
+      ctx.filter = "brightness(3.5)";
+    }
+
+    const r = (x, y, w, h, c) => {
+      ctx.fillStyle = c;
+      ctx.fillRect(Math.round(ox + x * s), Math.round(oy + y * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)));
+    };
+
+    // Dark navy jeans / pants lower stance
+    r(10, 23, 5, 5, "#0f172a"); r(17, 23, 5, 5, "#0f172a");
+    r(11, 24, 3.5, 4, "#1e293b"); r(17.5, 24, 3.5, 4, "#1e293b");
+
+    // Torso — Official HCMUS White Raglan Polo Shirt!
+    r(7, 11, 18, 13, "#0f172a");
+    r(8, 12, 16, 11, "#f8fafc");  // Pure crisp white body
+    r(8, 20, 16, 3, "#e2e8f0");   // Soft shadow fold
+
+    // Iconic Dark Navy Raglan Shoulders & Sleeves (exact match to user's uploaded HCMUS shirt!)
+    r(5, 11.5, 5.5, 8.5, "#0f172a"); r(6, 12.2, 4, 6.8, "#0f2557");
+    r(21.5, 11.5, 5.5, 8.5, "#0f172a"); r(22, 12.2, 4, 6.8, "#0f2557");
+    // White sleeve cuff trim
+    r(6, 18.2, 4, 1, "#f8fafc");
+    r(22, 18.2, 4, 1, "#f8fafc");
+    // White collar with navy stripe
+    r(11, 10.4, 10, 2.2, "#ffffff");
+    r(11.5, 11.8, 9, 0.7, "#1e3a8a");
+
+    // Stylish student backpack strap / subtle back HCMUS stripe
+    r(10, 13.5, 1.5, 9, "#334155");
+    r(20.5, 13.5, 1.5, 9, "#334155");
+    r(12.5, 14.5, 7, 1.2, "#1d4ed8"); // Back emblem line
+    r(13.5, 16.5, 5, 0.9, "#60a5fa");
+
+    // Right arm raised holding glowing Student ID / Laptop Code Tablet!
+    r(25, 10, 4.5, 5.5, "#0f172a");
+    r(25.6, 10.6, 3.3, 4.2, "#38bdf8");
+    r(26.2, 11.3, 2.1, 1, "#fef08a");
+
+    // Head & Hair (3/4 back-side confident profile!)
+    r(9.5, 2.5, 13, 9.2, "#0f172a");
+    r(10.3, 3.2, 11.4, 7.8, "#1e293b"); // Crisp dark hair
+    r(11.2, 4.2, 4.5, 1.8, "#334155");  // Hair highlight
+    // Side ear & neck skin
+    r(12, 10, 8, 1.6, "#f5cba7");
+    r(21, 6.5, 1.8, 2.6, "#f5cba7");
+
+    if (opts.hitFlash) ctx.restore();
+  }
+
+  return { drawCharacter, drawPortrait, drawBubble, drawStudentBattleBack, OUTFITS };
 })();
