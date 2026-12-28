@@ -1171,19 +1171,12 @@ document.addEventListener("DOMContentLoaded", () => {
   $("addCourseForm").addEventListener("submit", scheduleCloudPush);
 
   $("btnCloudAuth").addEventListener("click", () => {
-    const cfg = SupabaseCloud.getConfig();
-    if (cfg) { $("sbUrl").value = cfg.url; $("sbAnonKey").value = cfg.anonKey; }
-    else { $("sbConfigDetails").open = true; }
     $("sbAuthErr").textContent = "";
     $("cloudModal").classList.remove("hidden");
   });
   $("btnCloseCloudModal").addEventListener("click", () => $("cloudModal").classList.add("hidden"));
   $("cloudModal").querySelector(".modal-backdrop").addEventListener("click", () => $("cloudModal").classList.add("hidden"));
 
-  $("btnSaveSbConfig").addEventListener("click", () => {
-    const cfg = SupabaseCloud.setConfig($("sbUrl").value, $("sbAnonKey").value);
-    showToast(cfg ? "Đã lưu kết nối Supabase!" : "Đã xóa cấu hình Supabase.");
-  });
   $("sbTabLogin").addEventListener("click", () => {
     sbMode = "login";
     $("sbTabLogin").classList.add("active"); $("sbTabSignup").classList.remove("active");
