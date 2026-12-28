@@ -113,7 +113,9 @@ window.HCMUSGame.BattleSystem = (() => {
       : pm.status === "cursed" ? "👻 Ám Deadline"
       : "";
     const chainBadge = em.isMega && b.studentMode && b.newsHubTurns <= 0 ? "⛓️ Xích trói " : "";
-    const nhBadge = b.newsHubTurns > 0 ? `📱 NewsHub (${b.newsHubTurns}) ` : "";
+    const nhBadge = b.newsHubTurns > 0
+      ? `📱 NewsHub (${b.newsHubTurns}) `
+      : (b.studentMode && b.gameState.hasNewsHub ? "📱 Trang bị NewsHub " : "");
     $("bPlayerStatus").textContent = chainBadge + nhBadge + (pm.shield ? (b.studentMode ? "🛡️ Khiên Minh Chứng " : "🛡️ Radar ") : "") + statusLabel;
     const capNote = pm.hpCap < pm.maxHp ? ` (Trần ${pm.hpCap})` : "";
     if (b.studentMode && b.studentType === "drl") {
@@ -163,17 +165,22 @@ window.HCMUSGame.BattleSystem = (() => {
       $("bBtnRun").textContent = chained ? "⛓️ Bị xích trói!" : b.isWild ? "🏃 Chạy trốn" : "🏳️ Rút lui";
       const nhBtn = $("bBtnNewsHub");
       if (b.studentMode) {
-        nhBtn.classList.remove("hidden");
-        nhBtn.classList.toggle("nh-active", b.newsHubTurns > 0);
-        if (b.newsHubTurns > 0) {
-          nhBtn.textContent = `📱 NewsHub (Đang bật · ${b.newsHubTurns} lượt)`;
-          nhBtn.disabled = true;
-        } else if (b.newsHubCd > 0) {
-          nhBtn.textContent = `📱 NewsHub (chờ ${b.newsHubCd} lượt)`;
-          nhBtn.disabled = true;
+        if (b.gameState.hasNewsHub) {
+          nhBtn.classList.remove("hidden");
+          nhBtn.classList.toggle("nh-active", b.newsHubTurns > 0);
+          if (b.newsHubTurns > 0) {
+            nhBtn.textContent = `📱 NewsHub (Đang bật · ${b.newsHubTurns} lượt)`;
+            nhBtn.disabled = true;
+          } else if (b.newsHubCd > 0) {
+            nhBtn.textContent = `📱 NewsHub (chờ ${b.newsHubCd} lượt)`;
+            nhBtn.disabled = true;
+          } else {
+            nhBtn.textContent = "📱 NewsHub";
+            nhBtn.disabled = false;
+          }
         } else {
-          nhBtn.textContent = "📱 NewsHub";
-          nhBtn.disabled = false;
+          // First fight before Mentor equips NewsHub onto Student -> hidden!
+          nhBtn.classList.add("hidden");
         }
         $("bBtnParty").textContent = b.assistCd > 0 ? `🤖 Hỗ trợ (chờ ${b.assistCd} lượt)` : "🤖 Gọi Linh thú Phụ";
         $("bBtnParty").disabled = b.assistCd > 0 || b.gameState.party.length === 0;
@@ -550,7 +557,7 @@ window.HCMUSGame.BattleSystem = (() => {
         if (pm.hp > pm.hpCap) pm.hp = pm.hpCap;
       }
       syncHud();
-      await say("☢️ MEGA CODEX ĐRL-X đã hợp thể toàn bộ báo cáo, bài sinh hoạt & lịch thi thành Quả cầu Khủng hoảng Thông tin (-5 · -10 · -15) và chuẩn bị ném tới ở lượt sau!", 1500);
+      await say("☢️ MEGA CODEX ĐRL-X đã trói chặt bạn bằng xiềng xích và hợp thể 2 Quả cầu Khủng hoảng Thông tin (-5 · -10 · -15) chuẩn bị tung đòn ở lượt sau!", 1500);
       return true;
     }
     return false;
@@ -570,22 +577,22 @@ window.HCMUSGame.BattleSystem = (() => {
       if (em.incursionReady) {
         em.incursionReady = false;
         if (b.newsHubTurns > 0) {
-          // CUTSCENE 2B: NEWSHUB CATCHES ALL INFO & REFLECTS STRAIGHT BACK INTO BOSS!
-          await say("📱 Sinh viên nâng [NewsHub] lên đón đầu Quả cầu Khủng hoảng Thông tin!", 750);
+          // CUTSCENE 2B: NEWSHUB CATCHES BOTH ORBS & REFLECTS STRAIGHT BACK INTO BOSS!
+          await say("📱 Sinh viên nâng [NewsHub] lên đón đầu cả 2 Quả cầu Khủng hoảng Thông tin!", 750);
           await runCutscene(CS.playNewsHubReflect);
           const reflectDmg = 115;
           em.hp = Math.max(0, em.hp - reflectDmg);
           pm.hpCap = pm.maxHp;
           pm.hp = Math.min(pm.maxHp, pm.hp + 15);
           syncHud();
-          await say(`⚡ ĐÒN PHẢN NEWSHUB TUYỆT ĐỈNH! Toàn bộ thông báo, báo cáo & điểm trừ đã được gom trọn và dội ngược thẳng vào MEGA CODEX ĐRL-X gây ${reflectDmg} sát thương cực đại!`, 1450);
+          await say(`⚡ ĐÒN PHẢN NEWSHUB TUYỆT ĐỈNH! Cả 2 Quả cầu Thông tin & điểm trừ đã được gom trọn và dội ngược thẳng vào MEGA CODEX ĐRL-X gây ${reflectDmg} sát thương cực đại!`, 1450);
         } else {
-          // CUTSCENE 2A: NO NEWSHUB -> BOSS HURLS ORB -> STUDENT COLLAPSES AT 0 ĐRL!
-          await say("☢️ MEGA CODEX ĐRL-X tung Quả cầu Khủng hoảng Thông tin (-5 · -10 · -15) thẳng về phía bạn!", 800);
+          // CUTSCENE 2A: NO NEWSHUB -> TWIN PLANETARY ORBS COLLISION + 0 ĐRL!
+          await say("☢️ MEGA CODEX ĐRL-X phóng thích cả 2 Quả cầu Khủng hoảng Thông tin hóa khổng lồ như hai hành tinh ép chặt vào bạn!", 850);
           await runCutscene(CS.playIncursionDefeat);
           pm.hp = 0;
+          b.incursionDefeated = true;
           syncHud();
-          await say("💥 Quả cầu báo cáo, bài sinh hoạt & hàng loạt điểm trừ -5, -10, -15 đã thổi bay toàn bộ Điểm Rèn Luyện! Bạn gục ngã giữa biển thông báo hỗn loạn...", 1500);
         }
         return;
       }
@@ -593,7 +600,7 @@ window.HCMUSGame.BattleSystem = (() => {
         em.incursionReady = true;
         Audio.sfx.incursionCharge();
         b.shake = 0.42;
-        await say("☢️ MEGA CODEX ĐRL-X tiếp tục gom hàng trăm báo cáo & điểm trừ (-5 · -10 · -15) tạo Quả cầu Khủng hoảng Thông tin mới!", 1400);
+        await say("☢️ MEGA CODEX ĐRL-X tiếp tục gom hàng trăm báo cáo & điểm trừ (-5 · -10 · -15) tạo 2 Quả cầu Khủng hoảng Thông tin mới!", 1400);
         return;
       }
     }
@@ -623,7 +630,7 @@ window.HCMUSGame.BattleSystem = (() => {
   }
 
   async function onActivateNewsHub() {
-    if (!b || b.busy || !b.studentMode || b.newsHubTurns > 0 || b.newsHubCd > 0) return;
+    if (!b || b.busy || !b.studentMode || !b.gameState.hasNewsHub || b.newsHubTurns > 0 || b.newsHubCd > 0) return;
     b.busy = true;
     showMenu("busy");
     const pm = getActivePlayerMon();
@@ -704,11 +711,16 @@ window.HCMUSGame.BattleSystem = (() => {
 
     if (pm.hp <= 0) {
       b.playerFaint = 1.0;
+      if (b.studentMode && b.incursionDefeated) {
+        // Seamless cinematic handoff straight from "0 ĐRL" pitch-black cutscene -> HCMUS Mentor RPG Chatbox!
+        Audio.stopBgm();
+        finishBattle({ outcome: "lose", caught: false, fromIncursion: true });
+        return "ended";
+      }
       await say(b.studentMode ? `💫 ${b.studentType === "drl" ? "Điểm Rèn Luyện đã tụt về 0!" : "Áp lực Môn học đã khiến bạn kiệt sức!"}` : `💫 ${pm.name} đã kiệt sức!`, 950);
       if (b.studentMode) {
         Audio.stopBgm();
         Audio.sfx.defeat();
-        await say("🏥 Bạn được đưa về Trung tâm Hồi phục Nhà Văn Hóa Sinh Viên lấy lại tinh thần!", 1400);
         finishBattle({ outcome: "lose", caught: false });
         return "ended";
       }
@@ -1054,9 +1066,10 @@ window.HCMUSGame.BattleSystem = (() => {
       if (em.isMega) {
         CS.drawBossOrbitNumbers(ctx, ex, ey, b.time);
       }
-      // Hovering Giant -5 / -10 / -15 Incursion Orb looming above MEGA CODEX ĐRL-X while player chooses!
+      // TWO Hovering Giant -5 / -10 / -15 Incursion Orbs flanking MEGA CODEX ĐRL-X while player chooses!
       if (em.isMega && em.incursionReady) {
-        CS.drawGiantOrb(ctx, ex - 64, ey - 32, 23, b.time, false);
+        CS.drawGiantOrb(ctx, ex - 76, ey - 28, 20, b.time, false, 0);
+        CS.drawGiantOrb(ctx, ex + 74, ey - 28, 20, b.time, false, 2.5);
       }
       ctx.restore();
     }
@@ -1068,8 +1081,11 @@ window.HCMUSGame.BattleSystem = (() => {
       ctx.save();
       if (b.playerFaint > 0) ctx.globalAlpha = Math.max(0, 1 - b.playerFaint);
       if (pm.isStudent) {
+        const isChained = Boolean(em && em.isMega && b.newsHubTurns <= 0 && b.playerFaint === 0);
         SC.drawStudentBattleBack(ctx, px, py, 3.8, b.time, {
           hitFlash: b.playerHitFlash > 0,
+          chained: isChained,
+          hasNewsHub: Boolean(b.gameState.hasNewsHub),
         });
       } else {
         SM.drawMonster(ctx, pm.speciesId, px, py, 3.65, b.time, {
@@ -1252,6 +1268,7 @@ window.HCMUSGame.BattleSystem = (() => {
       newsHubTurns: 0,
       newsHubCd: 0,
       inCutscene: false,
+      incursionDefeated: false,
       playerIdx: firstAlive,
       enemyParty,
       enemyIdx: 0,

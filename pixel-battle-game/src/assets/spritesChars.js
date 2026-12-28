@@ -76,6 +76,11 @@ window.HCMUSGame.SpritesChars = (() => {
       shirt: "#6b1b29", shirtSh: "#4c101b", shoulder: "#6b1b29", collar: "#e2e8f0",
       pants: "#1e293b", shoe: "#0f172a", style: "maroon_polo", hairLong: true, tired: true, eye: "#475569",
     },
+    mentor: {
+      hair: "#18181b", hairHi: "#3f3f46", skin: "#fbd4b4", skinSh: "#e4ad84",
+      shirt: "#f8fafc", shirtSh: "#cbd5e1", shoulder: "#0f2557", collar: "#ffffff",
+      pants: "#1e293b", shoe: "#0f172a", style: "raglan", spiky: true, eye: "#1e3a8a",
+    },
   };
 
   function makeGrid(size) {
@@ -89,6 +94,7 @@ window.HCMUSGame.SpritesChars = (() => {
 
   const owBuf = makeGrid(32);
   const trBuf = makeGrid(72);
+  const chBuf = makeGrid(72);
   const ptBuf = makeGrid(64);
 
   function createRaster(size) {
@@ -440,62 +446,101 @@ window.HCMUSGame.SpritesChars = (() => {
 
   // ========================================================================
   // 3. CRISP 72x72 GEN 5 PIXEL-ART BATTLE TRAINER: SINH VIÊN HCMUS ÁO TRẮNG!
+  //    - Supports opts.hasNewsHub (holds glowing cyan NewsHub device when equipped)
+  //    - Supports opts.chained (visibly strained, hunched, trembling, sweating in discomfort!)
   // ========================================================================
   function drawStudentBattleBack(ctx, cx, cy, scale = 3.5, time = 0, opts = {}) {
     const px = createRaster(72);
+    const chained = Boolean(opts.chained);
+    const hasNewsHub = Boolean(opts.hasNewsHub);
+    const hunch = chained ? 3 : 0;
 
     // Dark Navy Jeans Lower Stance
     px.rect(20, 53, 12, 15, "#1e293b", "#0f172a");
     px.rect(36, 53, 12, 15, "#1e293b", "#0f172a");
 
-    // Outstretched Right Commanding Arm (Dark Navy Raglan Sleeve + White Cuff + NewsHub Tablet!)
-    px.poly([[45, 29], [61, 23], [63, 32], [47, 40]], "#0f2557", "#09183b");
-    px.line(58, 24, 60, 32, "#ffffff", 2);
-    px.ell(63, 27, 4, 3.5, "#fbd4b4", "#e4ad84");
-    // Glowing NewsHub / fit@hcmus Code Tablet!
-    px.rect(57, 11, 11, 13, "#0f172a");
-    px.rect(58, 12, 9, 11, "#0284c7", "#38bdf8");
-    px.rect(59, 14, 6, 2, "#fef08a");
-    px.rect(59, 18, 5, 1, "#ffffff");
-    px.rect(59, 20, 7, 1, "#bae6fd");
+    // Right Arm: Pinned painfully inward when chained, OR commanding outstretched (with NewsHub if equipped)!
+    if (chained) {
+      px.poly([[45, 31 + hunch], [54, 37 + hunch], [52, 48 + hunch], [44, 44 + hunch]], "#0f2557", "#09183b");
+      px.line(48, 45 + hunch, 52, 47 + hunch, "#ffffff", 2);
+      px.ell(49, 49 + hunch, 3.5, 3.5, "#fbd4b4", "#e4ad84");
+    } else {
+      px.poly([[45, 29], [61, 23], [63, 32], [47, 40]], "#0f2557", "#09183b");
+      px.line(58, 24, 60, 32, "#ffffff", 2);
+      px.ell(63, 27, 4, 3.5, "#fbd4b4", "#e4ad84");
+      if (hasNewsHub) {
+        // Equipped Glowing NewsHub Smartphone/Tablet!
+        px.rect(57, 10, 11, 14, "#0f172a");
+        px.rect(58, 11, 9, 12, "#0284c7", "#38bdf8");
+        px.rect(59, 13, 7, 2, "#fef08a");
+        px.rect(59, 17, 5, 1, "#ffffff");
+        px.rect(59, 19, 7, 1, "#bae6fd");
+        px.rect(59, 21, 4, 1, "#4ade80");
+      }
+    }
 
-    // Official HCMUS White Raglan Polo Torso (with subtle pixel dither shading!)
-    px.poly([[18, 27], [49, 27], [48, 55], [19, 55]], "#f8fafc", "#cbd5e1");
+    // Official HCMUS White Raglan Polo Torso (hunched slightly under chains)
+    px.poly([[18, 27 + hunch], [49, 27 + hunch], [48, 55], [19, 55]], "#f8fafc", "#cbd5e1");
 
     // Left Dark Navy Raglan Shoulder & Sleeve + White Cuff + Hand
-    px.poly([[24, 26], [11, 31], [9, 46], [20, 47], [22, 36]], "#0f2557", "#09183b");
-    px.line(10, 44, 19, 45, "#ffffff", 2);
-    px.ell(14, 49, 4, 3.5, "#fbd4b4", "#e4ad84");
+    if (chained) {
+      px.poly([[23, 28 + hunch], [14, 34 + hunch], [15, 47 + hunch], [23, 46 + hunch]], "#0f2557", "#09183b");
+      px.line(15, 45 + hunch, 21, 46 + hunch, "#ffffff", 2);
+      px.ell(19, 49 + hunch, 3.5, 3.5, "#fbd4b4", "#e4ad84");
+    } else {
+      px.poly([[24, 26], [11, 31], [9, 46], [20, 47], [22, 36]], "#0f2557", "#09183b");
+      px.line(10, 44, 19, 45, "#ffffff", 2);
+      px.ell(14, 49, 4, 3.5, "#fbd4b4", "#e4ad84");
+    }
 
     // Crisp White Polo Collar w/ Navy Stripe
-    px.rect(25, 23, 19, 6, "#ffffff", "#e2e8f0");
-    px.line(27, 27, 42, 27, "#1e3a8a", 1);
+    px.rect(25, 23 + hunch, 19, 6, "#ffffff", "#e2e8f0");
+    px.line(27, 27 + hunch, 42, 27 + hunch, "#1e3a8a", 1);
 
     // Navy Campus Backpack + Pocket + Cute Pixel FIT-BOT Keychain!
-    px.rect(21, 30, 23, 22, "#1e3a8a", "#172554");
-    px.rect(24, 40, 17, 9, "#1d4ed8", "#1e40af");
-    px.line(26, 42, 39, 42, "#93c5fd", 1);
-    // Tiny FIT-BOT keychain!
-    px.ell(44, 46, 3, 3.5, "#ffffff", "#cbd5e1");
-    px.rect(43, 45, 2, 2, "#090d16");
-    px.set(43, 45, "#38bdf8");
+    px.rect(21, 30 + hunch, 23, 22 - Math.min(2, hunch), "#1e3a8a", "#172554");
+    px.rect(24, 40 + hunch, 17, 8, "#1d4ed8", "#1e40af");
+    px.line(26, 42 + hunch, 39, 42 + hunch, "#93c5fd", 1);
+    px.ell(44, 46 + hunch, 3, 3.5, "#ffffff", "#cbd5e1");
+    px.rect(43, 45 + hunch, 2, 2, "#090d16");
+    px.set(43, 45 + hunch, "#38bdf8");
 
-    // Neck, Sculpted 3/4 Face Profile, Ear & Layered Pixel Anime Hair!
-    px.rect(29, 19, 10, 6, "#e4ad84");
-    px.ell(35, 16, 12, 11, "#fbd4b4", "#e4ad84");
-    px.ell(44, 17, 3, 3.5, "#fbd4b4");
+    // Neck, Sculpted 3/4 Face Profile, Ear & Layered Pixel Hair (bowed/tense when chained!)
+    px.rect(29, 19 + hunch, 10, 6, "#e4ad84");
+    px.ell(35, 16 + hunch, 12, 11, "#fbd4b4", "#e4ad84");
+    px.ell(44, 17 + hunch, 3, 3.5, "#fbd4b4");
+    if (chained) {
+      // Visible strained/distressed eye squint & sweat drops on 3/4 face edge!
+      px.line(43, 15 + hunch, 46, 16 + hunch, INK, 1);
+      px.line(43, 18 + hunch, 46, 17 + hunch, INK, 1);
+      // Cold sweat drops flying off temple!
+      const swOff = Math.floor(time * 8) % 3;
+      px.rect(48, 12 + hunch + swOff, 3, 5, "#38bdf8");
+      px.set(49, 13 + hunch + swOff, "#ffffff");
+      px.rect(17, 15 + hunch + (2 - swOff), 3, 4, "#38bdf8");
+      // Pulsing red strain/discomfort veins above shoulders!
+      if (Math.floor(time * 6) % 2 === 0) {
+        px.line(15, 22 + hunch, 19, 25 + hunch, "#ef4444", 1);
+        px.line(19, 22 + hunch, 15, 25 + hunch, "#ef4444", 1);
+        px.line(50, 22 + hunch, 54, 25 + hunch, "#ef4444", 1);
+        px.line(54, 22 + hunch, 50, 25 + hunch, "#ef4444", 1);
+      }
+    }
     px.poly([
-      [21, 18], [21, 9], [28, 4], [39, 4], [47, 9], [48, 17],
-      [43, 15], [40, 22], [33, 24], [25, 23]
+      [21, 18 + hunch], [21, 9 + hunch], [28, 4 + hunch], [39, 4 + hunch], [47, 9 + hunch], [48, 17 + hunch],
+      [43, 15 + hunch], [40, 22 + hunch], [33, 24 + hunch], [25, 23 + hunch]
     ], "#1e293b", "#0f172a");
-    px.line(27, 8, 39, 8, "#475569", 2);
-    px.line(29, 11, 36, 11, "#334155", 1);
+    px.line(27, 8 + hunch, 39, 8 + hunch, "#475569", 2);
+    px.line(29, 11 + hunch, 36, 11 + hunch, "#334155", 1);
 
     px.flush(trBuf, INK);
 
     const drawSize = Math.round(scale * 36);
-    const bob = Math.round(Math.sin(time * 4.2) * scale * 1.1);
-    const dx = Math.round(cx - drawSize / 2 + (opts.shakeX || 0));
+    // Struggling rapid micro-tremor when chained vs calm breathing bob!
+    const strainX = chained ? Math.round(Math.sin(time * 32) * scale * 0.65) : 0;
+    const strainY = chained ? Math.round(Math.cos(time * 24) * scale * 0.4) : 0;
+    const bob = chained ? strainY : Math.round(Math.sin(time * 4.2) * scale * 1.1);
+    const dx = Math.round(cx - drawSize / 2 + (opts.shakeX || 0) + strainX);
     const dy = Math.round(cy - drawSize / 2 + bob + (opts.shakeY || 0));
 
     ctx.fillStyle = "rgba(15, 23, 42, 0.34)";
@@ -507,6 +552,112 @@ window.HCMUSGame.SpritesChars = (() => {
     ctx.imageSmoothingEnabled = false;
     if (opts.hitFlash) ctx.filter = "brightness(3.2)";
     ctx.drawImage(trBuf.cv, dx, dy, drawSize, drawSize);
+    ctx.restore();
+  }
+
+  // ========================================================================
+  // 4. FRONT-FACING CHAINED STRUGGLING STUDENT (72x72 PIXEL ART FOR CUTSCENE!)
+  //    - Close-up front view showing clear discomfort: furrowed brows, squinted
+  //      strained eyes, gritted teeth, dripping sweat & heavy iron chains pinning torso!
+  // ========================================================================
+  function drawStudentChainedFront(ctx, cx, cy, scale = 3.5, time = 0, opts = {}) {
+    const px = createRaster(72);
+    const struggle = Math.sin(time * 26) > 0 ? 1 : 0;
+    const sw = Math.floor(time * 7) % 4;
+
+    // Legs (Navy jeans)
+    px.rect(24, 52, 9, 17, "#1e293b", "#0f172a");
+    px.rect(39, 52, 9, 17, "#1e293b", "#0f172a");
+
+    // Torso: Official HCMUS White Polo w/ Dark Navy Raglan Shoulders & Pinned Arms!
+    px.rect(22, 31, 28, 22, "#f8fafc", "#cbd5e1");
+    // Navy Raglan shoulders & arms pinned tight against torso by chains
+    px.poly([[16, 33], [23, 30], [23, 47], [15, 45]], "#0f2557", "#09183b");
+    px.poly([[56, 33], [49, 30], [49, 47], [57, 45]], "#0f2557", "#09183b");
+    px.line(16, 44, 22, 45, "#ffffff", 1);
+    px.line(50, 45, 56, 44, "#ffffff", 1);
+    // Clenched trembling fists pinned at sides
+    px.ell(19, 48, 3, 3, "#fbd4b4", "#e4ad84");
+    px.ell(53, 48, 3, 3, "#fbd4b4", "#e4ad84");
+    // White Polo Collar w/ Navy Stripe + 2-Button Navy Placket + Blue HCMUS Crest!
+    px.rect(27, 28, 18, 5, "#ffffff", "#e2e8f0");
+    px.line(28, 32, 44, 32, "#1e3a8a", 1);
+    px.rect(34, 32, 4, 8, "#0f2557");
+    px.set(36, 34, "#ffffff"); px.set(36, 37, "#ffffff");
+    px.ell(43, 37, 2.5, 2.5, "#2563eb", "#1d4ed8", "#ffffff");
+
+    // Heavy Iron Chains Wrapped Tightly Across Chest & Arms + Crimson Padlock!
+    for (let row = 0; row < 3; row++) {
+      const cyRow = 36 + row * 6;
+      for (let bx = 16; bx <= 52; bx += 6) {
+        px.rect(bx, cyRow, 5, 4, "#475569", "#334155");
+        px.rect(bx + 1, cyRow, 3, 1, "#cbd5e1");
+        if (bx === 34) px.rect(bx + 1, cyRow + 1, 3, 2, "#ef4444");
+      }
+    }
+    // Giant Crimson-Iron Padlock dead center on chest
+    px.rect(31, 41, 10, 9, "#64748b", "#334155");
+    px.rect(33, 43, 6, 5, "#dc2626");
+    px.rect(35, 44, 2, 3, "#0b1120");
+    px.set(36, 44, "#fde047");
+
+    // Neck, Ears & Front-Facing Head
+    px.rect(31, 24, 10, 6, "#e4ad84");
+    px.ell(23, 19, 2.5, 3.5, "#fbd4b4", "#e4ad84");
+    px.ell(49, 19, 2.5, 3.5, "#fbd4b4", "#e4ad84");
+    px.ell(36, 18, 12, 11.5, "#fbd4b4", "#e4ad84");
+
+    // Layered Dark Pixel Hair & Tousled Bangs
+    px.ell(36, 11, 13.5, 8.5, "#1e293b", "#0f172a", "#475569");
+    px.poly([[23, 14], [25, 19], [29, 14], [33, 17], [36, 13], [40, 17], [43, 14], [47, 19], [49, 14], [48, 8], [24, 8]], "#1e293b");
+    px.line(29, 7, 41, 7, "#475569", 1);
+
+    // DISTRESSED / UNCOMFORTABLE FACIAL EXPRESSION:
+    // Tightly furrowed angry/pained eyebrows angled downward!
+    px.line(27, 15, 33, 17, INK, 2);
+    px.line(45, 15, 39, 17, INK, 2);
+    // Strained squinted "> <" / tense wide-eyed discomfort!
+    if (opts.terrified) {
+      // Wide shocked eyes staring up at the 2 colliding planetary orbs!
+      px.rect(28, 18, 5, 4, "#ffffff");
+      px.rect(30, 19, 2, 2, INK);
+      px.rect(39, 18, 5, 4, "#ffffff");
+      px.rect(40, 19, 2, 2, INK);
+    } else {
+      // Tightly clenched pained squinting eyes!
+      px.line(28, 18, 33, 19, INK, 1);
+      px.line(33, 19, 28, 21, INK, 1);
+      px.line(44, 18, 39, 19, INK, 1);
+      px.line(39, 19, 44, 21, INK, 1);
+    }
+    // Tense gritted teeth grimace!
+    px.rect(31, 23, 10, 4, INK);
+    px.rect(32, 24, 8, 2, "#ffffff");
+    px.line(34, 24, 34, 25, "#94a3b8", 1);
+    px.line(36, 24, 36, 25, "#94a3b8", 1);
+    px.line(38, 24, 38, 25, "#94a3b8", 1);
+
+    // Cold Sweat Drops on forehead & cheek!
+    px.rect(44, 13 + (sw % 2), 2, 4, "#38bdf8");
+    px.set(44, 14 + (sw % 2), "#ffffff");
+    px.rect(26, 20 + ((sw + 1) % 2), 2, 3, "#38bdf8");
+    // Red strain tension marks pulsing beside head/shoulders!
+    if (struggle) {
+      px.line(18, 12, 21, 15, "#ef4444", 1); px.line(21, 12, 18, 15, "#ef4444", 1);
+      px.line(51, 12, 54, 15, "#ef4444", 1); px.line(54, 12, 51, 15, "#ef4444", 1);
+    }
+
+    px.flush(chBuf, INK);
+
+    const drawSize = Math.round(scale * 36);
+    const tremorX = Math.round(Math.sin(time * 34) * Math.min(3.5, scale * 0.7));
+    const tremorY = Math.round(Math.cos(time * 27) * Math.min(2.2, scale * 0.4));
+    const dx = Math.round(cx - drawSize / 2 + tremorX);
+    const dy = Math.round(cy - drawSize / 2 + tremorY);
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(chBuf.cv, dx, dy, drawSize, drawSize);
     ctx.restore();
   }
 
@@ -536,5 +687,5 @@ window.HCMUSGame.SpritesChars = (() => {
     ctx.textAlign = "left";
   }
 
-  return { drawCharacter, drawPortrait, drawBubble, drawStudentBattleBack, OUTFITS };
+  return { drawCharacter, drawPortrait, drawBubble, drawStudentBattleBack, drawStudentChainedFront, OUTFITS };
 })();

@@ -1,13 +1,15 @@
 /* ==========================================================================
    HCMUS RPG — Pixel-Art Boss Cutscene Engine (60 FPS on #battleCanvas)
    1. playMegaOrbCharge  : Final Exam Week erupts -> Reports, SHCD & Deadlines
-      fly everywhere -> Fuse into a colossal dark-crimson Orb orbited by
-      glowing red -5, -10, -15 numbers!
-   2. playIncursionDefeat: Without NewsHub -> Boss hurls the giant Orb ->
-      Crimson explosion rains -5/-10/-15 -> Student collapses at 0 ĐRL!
-   3. playNewsHubReflect : With NewsHub -> Student raises NewsHub -> Catches
-      every scattered notice -> Flips -5/-10/-15 into +5/+10/+15 ✓ ->
-      Blasts purified giant Orb straight back into MEGA CODEX ĐRL-X!
+      fly everywhere -> Giant Iron Chains bind struggling Student -> Fuse into
+      TWO colossal dark-crimson Information Orbs (-5, -10, -15)!
+   2. playIncursionDefeat: Synced 27s cinema with assets/incursion_end.mp3 (0:33->1:00)!
+      Front close-up of chained struggling Student -> Continuous dramatic ZOOM-OUT
+      revealing TWO PLANET-SIZED Information Orbs colliding with tiny Student trapped
+      in the middle -> Colossal explosion ("NỔ BÙM") -> Pitch-black darkness -> "0 ĐRL"!
+   3. playNewsHubReflect : With equipped NewsHub -> Shatters iron chains ->
+      Catches & purifies BOTH giant Orbs (-5/-10/-15 -> +5/+10/+15 ✓) ->
+      Fuses & blasts straight back into MEGA CODEX ĐRL-X!
    ========================================================================== */
 window.HCMUSGame = window.HCMUSGame || {};
 
@@ -52,13 +54,13 @@ window.HCMUSGame.BattleCutscenes = (() => {
       const p = i / Math.max(1, links);
       const sag = Math.sin(p * Math.PI) * 14 * (1 - progress * 0.45);
       const lx = bossX + dx * p;
-      const ly = bossY + dy * p + sag + Math.sin(t * 9 + i) * 1.2;
+      const ly = bossY + dy * p + sag + Math.sin(t * 14 + i) * 1.4;
       drawHeavyChainLink(ctx, lx, ly, ang + (i % 2 ? 0.14 : -0.14), i % 3 === 0);
     }
 
     // Once chain reaches Student, wrap 3 thick heavy iron coils tightly around Student + Giant Crimson Padlock!
     if (progress >= 0.88) {
-      const wrapShake = Math.sin(t * 14) * 1.1;
+      const wrapShake = Math.sin(t * 28) * 1.8;
       for (let row = -1; row <= 1; row++) {
         for (let k = -2; k <= 2; k++) {
           const cx = stuX + k * 15 + wrapShake;
@@ -67,13 +69,12 @@ window.HCMUSGame.BattleCutscenes = (() => {
         }
       }
       // Giant Spiked Crimson-Iron Padlock sealing Student's torso!
-      const px = Math.round(stuX + 12), py = Math.round(stuY + 8);
+      const px = Math.round(stuX + 12 + wrapShake), py = Math.round(stuY + 8);
       ctx.fillStyle = "#0b1120"; ctx.fillRect(px - 13, py - 11, 26, 22);
       ctx.fillStyle = "#64748b"; ctx.fillRect(px - 11, py - 9, 22, 18);
       ctx.fillStyle = "#ef4444"; ctx.fillRect(px - 8, py - 6, 16, 12);
       ctx.fillStyle = "#0b1120"; ctx.fillRect(px - 2, py - 3, 4, 6);
       ctx.fillStyle = "#fde047"; ctx.fillRect(px - 1, py - 2, 2, 3);
-      // Shackle top
       ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(px, py - 11, 7, Math.PI, 0); ctx.stroke();
     }
@@ -119,7 +120,6 @@ window.HCMUSGame.BattleCutscenes = (() => {
     ctx.font = "800 14px 'JetBrains Mono', monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    // Pixel glow shadow
     ctx.shadowColor = purified ? "#22d3ee" : "#ef4444";
     ctx.shadowBlur = 12;
     ctx.fillStyle = "#0b1120";
@@ -133,21 +133,20 @@ window.HCMUSGame.BattleCutscenes = (() => {
     ctx.restore();
   }
 
-  // Helper: Draw the Colossal Pulsing Pixel-Art Incursion Orb (Red Chaos OR Cyan Purified!)
-  function drawGiantOrb(ctx, cx, cy, r, t, purified = false) {
+  // Helper: Draw a Pulsing Pixel-Art Incursion Orb (Red Chaos OR Cyan Purified!)
+  function drawGiantOrb(ctx, cx, cy, r, t, purified = false, phaseOff = 0) {
     if (r <= 1) return;
-    const pulse = Math.sin(t * 14) * 3;
+    const pulse = Math.sin(t * 14 + phaseOff) * Math.min(3, r * 0.08);
     const rr = Math.max(4, r + pulse);
 
-    // Outer pixelated aura rings
     ctx.save();
     ctx.fillStyle = purified ? "rgba(34, 211, 238, 0.24)" : "rgba(239, 68, 68, 0.26)";
     ctx.beginPath(); ctx.arc(cx, cy, rr * 1.42, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = purified ? "rgba(74, 222, 128, 0.28)" : "rgba(168, 85, 247, 0.32)";
     ctx.beginPath(); ctx.arc(cx, cy, rr * 1.18, 0, Math.PI * 2); ctx.fill();
 
-    // Stepped pixel-style core sphere
-    const step = 3;
+    // Adaptive pixel block size so both small & huge orbs stay crisp pixel art at 60 FPS!
+    const step = Math.max(3, Math.floor(rr / 11));
     for (let dy = -rr; dy <= rr; dy += step) {
       for (let dx = -rr; dx <= rr; dx += step) {
         const d = Math.hypot(dx, dy) / rr;
@@ -167,7 +166,7 @@ window.HCMUSGame.BattleCutscenes = (() => {
     ctx.strokeStyle = purified ? "#bae6fd" : "#fde047";
     ctx.lineWidth = 2;
     for (let i = 0; i < 4; i++) {
-      const a = t * 5 + (i * Math.PI) / 2;
+      const a = t * 5 + phaseOff + (i * Math.PI) / 2;
       const x1 = cx + Math.cos(a) * rr * 0.9;
       const y1 = cy + Math.sin(a) * rr * 0.9;
       const x2 = cx + Math.cos(a + 0.35) * rr * 1.32;
@@ -180,51 +179,90 @@ window.HCMUSGame.BattleCutscenes = (() => {
     }
 
     // Orbiting glowing -5 / -10 / -15 (or +5 / +10 / +15) floating numbers!
-    const count = PENALTY_NUMS.length;
+    const count = rr > 28 ? 6 : 4;
     for (let i = 0; i < count; i++) {
-      const a = t * (purified ? 3.8 : 2.3) + (i * Math.PI * 2) / count;
-      const ox = cx + Math.cos(a) * (rr + 24);
-      const oy = cy + Math.sin(a) * (rr * 0.65 + 16);
+      const a = t * (purified ? 3.8 : 2.3) + phaseOff + (i * Math.PI * 2) / count;
+      const ox = cx + Math.cos(a) * (rr + 18);
+      const oy = cy + Math.sin(a) * (rr * 0.68 + 14);
       const txt = purified ? PENALTY_NUMS[i].replace("-", "+") : PENALTY_NUMS[i];
-      drawGlowingNumber(ctx, ox, oy, txt, purified, 0.95 + Math.sin(t * 7 + i) * 0.14);
+      drawGlowingNumber(ctx, ox, oy, txt, purified, (rr > 28 ? 0.95 : 0.78) + Math.sin(t * 7 + i) * 0.12);
     }
     ctx.restore();
   }
 
-  // Helper: Draw Collapsed / Exhausted Student on the ground for Defeat Cutscene
-  function drawStudentCollapsed(ctx, cx, cy) {
+  // Helper: Draw a COLOSSAL PLANET-SIZED Pixel-Art Information Orb (for Zoom-Out Collision!)
+  function drawPlanetaryOrb(ctx, cx, cy, r, t, variant = 0) {
+    if (r <= 4) return;
     ctx.save();
-    ctx.translate(Math.round(cx), Math.round(cy));
-    // Scattered exam papers around fallen student
-    drawPixelPaper(ctx, -46, 18, -0.35, "ĐRL 0", false);
-    drawPixelPaper(ctx, 44, 22, 0.4, "SHCD", false);
-    drawPixelPaper(ctx, -20, 32, 0.15, "BÁO CÁO", false);
 
-    // Shadow
-    ctx.fillStyle = "rgba(15, 23, 42, 0.45)";
-    ctx.beginPath(); ctx.ellipse(0, 22, 42, 12, 0, 0, Math.PI * 2); ctx.fill();
+    // Massive glowing crimson-violet planetary atmosphere corona
+    const atm = ctx.createRadialGradient(cx, cy, r * 0.75, cx, cy, r * 1.32);
+    atm.addColorStop(0, variant === 0 ? "rgba(239, 68, 68, 0.55)" : "rgba(192, 38, 211, 0.55)");
+    atm.addColorStop(0.55, "rgba(153, 27, 27, 0.25)");
+    atm.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = atm;
+    ctx.beginPath(); ctx.arc(cx, cy, r * 1.32, 0, Math.PI * 2); ctx.fill();
 
-    // Collapsed pixel student body (kneeling/slumped on floor wearing HCMUS white-navy raglan polo)
-    const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
-    // Dark outline base
-    r(-34, -4, 68, 28, "#0b1120");
-    // Navy pants kneeling
-    r(-30, 8, 26, 14, "#1e293b");
-    // Slumped White HCMUS Raglan Polo torso
-    r(-12, -2, 34, 20, "#f8fafc");
-    r(-12, 12, 34, 6, "#cbd5e1");
-    // Navy Raglan shoulder/arm collapsed forward
-    r(12, 0, 18, 12, "#0f2557");
-    r(26, 6, 8, 6, "#fbd4b4");
-    // Navy backpack tilted on back
-    r(-18, -10, 22, 16, "#1e3a8a");
-    // Head bowed down in exhaustion
-    r(14, -14, 18, 16, "#0b1120");
-    r(16, -12, 14, 12, "#1e293b");
-    r(24, -4, 6, 5, "#fbd4b4");
-    // Dizzy pixel spiral stars above head
-    ctx.fillStyle = "#fde047";
-    ctx.fillRect(28, -22, 4, 4); ctx.fillRect(36, -18, 4, 4); ctx.fillRect(20, -24, 3, 3);
+    // Stepped chunky pixel-art planetary sphere w/ swirling glowing storm bands & magma cracks!
+    const step = Math.max(5, Math.floor(r / 17));
+    const spin = t * (variant === 0 ? 1.15 : -1.25);
+    const lightDirX = variant === 0 ? 0.38 : -0.38; // Lit toward the colliding center!
+
+    for (let dy = -r; dy <= r; dy += step) {
+      for (let dx = -r; dx <= r; dx += step) {
+        const nx = dx / r, ny = dy / r;
+        const d2 = nx * nx + ny * ny;
+        if (d2 > 1.0) continue;
+        const d = Math.sqrt(d2);
+        let col;
+        if (d > 0.92) {
+          col = "#0b1120"; // Thick planetary pixel rim
+        } else {
+          // Swirling storm band pattern across planetary surface
+          const band = Math.sin(ny * 7.5 + Math.cos(nx * 4 + spin) * 1.8 + variant * 2.1);
+          const hot = nx * lightDirX + (1 - d) * 0.55;
+          if (band > 0.62 && hot > 0.22) col = "#fef08a";
+          else if (hot > 0.34 || band > 0.35) col = variant === 0 ? "#ef4444" : "#e11d48";
+          else if (hot > 0.08 || band > -0.2) col = variant === 0 ? "#991b1b" : "#7e22ce";
+          else if (d < 0.85) col = variant === 0 ? "#450a0a" : "#3b0764";
+          else col = "#1c0519";
+        }
+        ctx.fillStyle = col;
+        ctx.fillRect(Math.round(cx + dx), Math.round(cy + dy), step, step);
+      }
+    }
+
+    // Orbiting deadly asteroid belt of flying Reports & huge glowing -5 / -10 / -15 / -25 numbers!
+    const ringCount = 6;
+    for (let i = 0; i < ringCount; i++) {
+      const a = t * (variant === 0 ? 1.65 : -1.75) + (i * Math.PI * 2) / ringCount;
+      const rx = cx + Math.cos(a) * (r * 0.96 + 16);
+      const ry = cy + Math.sin(a) * (r * 0.78 + 10);
+      if (i % 2 === 0) {
+        drawPixelPaper(ctx, rx, ry, a + t * 2, PAPER_TAGS[(i + variant * 3) % PAPER_TAGS.length], false);
+      }
+      const nx = cx + Math.cos(a + 0.55) * (r * 0.88 + 20);
+      const ny = cy + Math.sin(a + 0.55) * (r * 0.72 + 12);
+      const numTxt = BOSS_ORBIT_NUMS[(i + variant * 2) % BOSS_ORBIT_NUMS.length];
+      drawGlowingNumber(ctx, nx, ny, numTxt, false, Math.min(1.45, 0.8 + r / 180));
+    }
+
+    // Crackling planetary rim arcs pointing inward toward the collision!
+    ctx.strokeStyle = "#fde047";
+    ctx.lineWidth = 2.5;
+    for (let i = 0; i < 4; i++) {
+      const baseA = (variant === 0 ? 0 : Math.PI) + (i - 1.5) * 0.38 + Math.sin(t * 7 + i) * 0.1;
+      const x1 = cx + Math.cos(baseA) * r * 0.86;
+      const y1 = cy + Math.sin(baseA) * r * 0.86;
+      const x2 = cx + Math.cos(baseA) * r * 1.18;
+      const y2 = cy + Math.sin(baseA) * r * 1.18;
+      ctx.beginPath();
+      ctx.moveTo(Math.round(x1), Math.round(y1));
+      ctx.lineTo(Math.round((x1 + x2) / 2 + Math.sin(t * 28 + i) * 8), Math.round((y1 + y2) / 2 + Math.cos(t * 24 + i) * 8));
+      ctx.lineTo(Math.round(x2), Math.round(y2));
+      ctx.stroke();
+    }
+
     ctx.restore();
   }
 
@@ -244,23 +282,22 @@ window.HCMUSGame.BattleCutscenes = (() => {
   }
 
   // ========================================================================
-  // CUTSCENE 1: MEGA EVOLUTION — KÌ THI KẾT THÚC HỌC PHẦN & QUẢ CẦU -5/-10/-15!
+  // CUTSCENE 1: MEGA EVOLUTION — KÌ THI KẾT THÚC HỌC PHẦN & 2 QUẢ CẦU -5/-10/-15!
   // ========================================================================
   function playMegaOrbCharge(canvas, onDone) {
     const ctx = canvas.getContext("2d");
     const W = 600, H = 280;
-    const papers = Array.from({ length: 22 }, (_, i) => ({
+    const papers = Array.from({ length: 24 }, (_, i) => ({
       tag: PAPER_TAGS[i % PAPER_TAGS.length],
-      ang: (i / 22) * Math.PI * 2,
+      ang: (i / 24) * Math.PI * 2,
       rad: 260 + (i % 4) * 35,
       rot: (i * 0.7) % 6,
       spin: (i % 2 ? 1 : -1) * (3 + (i % 3)),
-      vx: (Math.random() - 0.5) * 180,
-      vy: (Math.random() - 0.5) * 140,
+      orbIdx: i % 2, // Half coalesce into Left Orb, half into Right Orb!
     }));
 
     const startTs = performance.now();
-    const DUR = 6.8; // 6.8s full dramatic cutscene incl. binding chains!
+    const DUR = 7.0;
     let sfxStage = 0;
 
     function frame(now) {
@@ -272,15 +309,14 @@ window.HCMUSGame.BattleCutscenes = (() => {
 
       if (sfxStage === 0) { sfxStage = 1; Audio.sfx.megaEvolve(); }
       if (sfxStage === 1 && t > 1.8) { sfxStage = 2; Audio.sfx.incursionCharge(); }
-      if (sfxStage === 2 && t > 3.9) { sfxStage = 3; Audio.sfx.steelVfx(); }
+      if (sfxStage === 2 && t > 3.7) { sfxStage = 3; Audio.sfx.steelVfx(); }
       if (sfxStage === 3 && t > 5.0) { sfxStage = 4; Audio.sfx.incursionCharge(); }
 
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       ctx.scale(canvas.width / W, canvas.height / H);
 
-      // Stormy Crimson-Violet Final Exam Backdrop
-      const shake = (t < 1.5 || (t > 3.9 && t < 4.7) || t > 5.2) ? (Math.random() - 0.5) * 8 : 0;
+      const shake = (t < 1.5 || (t > 3.7 && t < 4.7) || t > 5.2) ? (Math.random() - 0.5) * 8 : 0;
       ctx.translate(shake, shake * 0.6);
       const bg = ctx.createLinearGradient(0, 0, 0, H);
       bg.addColorStop(0, "#1c0519");
@@ -318,9 +354,9 @@ window.HCMUSGame.BattleCutscenes = (() => {
         ctx.fillText("📅 BÙNG NỔ KÌ THI KẾT THÚC HỌC PHẦN!", 300, 54);
         ctx.textAlign = "left";
         drawCinemaBanner(ctx, "🚨 GRIMOIRE ĐRL-1962 HÓA QUÁI THƯ DỮ TỢN → MEGA CODEX ĐRL-X!", "#ec4899");
-      } else if (t < 3.8) {
+      } else if (t < 3.7) {
         // ACT 2: REPORTS, SHCD, SURVEYS & DEADLINES EXPLODE EVERYWHERE!
-        const p = (t - 1.8) / 2.0;
+        const p = (t - 1.8) / 1.9;
         SM.drawMonster(ctx, "drl_metagolem", 300, 172, 3.6, t, { isMega: true });
         drawBossOrbitNumbers(ctx, 300, 172, t);
         papers.forEach((pp, i) => {
@@ -335,28 +371,34 @@ window.HCMUSGame.BattleCutscenes = (() => {
         drawCinemaBanner(ctx, "📄 BÁO CÁO · BÀI SINH HOẠT · KHẢO SÁT · LỊCH THI BÙNG NỔ BAY TỨ TUNG!", "#f59e0b");
       } else if (t < 5.0) {
         // ACT 3: GIANT IRON BINDING CHAINS SHOOT OUT FROM MEGA BOSS & WRAP TIGHTLY AROUND STUDENT!
-        const p = Math.min(1, (t - 3.8) / 0.85);
-        SM.drawMonster(ctx, "drl_metagolem", 445, 110, 3.8, t, { isMega: true });
-        drawBossOrbitNumbers(ctx, 445, 110, t);
-        SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, { hitFlash: p > 0.85 && p < 0.98 });
+        const p = Math.min(1, (t - 3.7) / 0.85);
+        SM.drawMonster(ctx, "drl_metagolem", 445, 114, 3.8, t, { isMega: true });
+        drawBossOrbitNumbers(ctx, 445, 114, t);
+        SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, { chained: p > 0.78, hitFlash: p > 0.82 && p < 0.96 });
         drawBindingChains(ctx, 430, 145, 155, 194, t, p);
         drawCinemaBanner(ctx, "⛓️ XIỀNG XÍCH QUY CHẾ KHỔNG LỒ LAO RA TRÓI CHẶT SINH VIÊN!", "#ef4444");
       } else {
-        // ACT 4: ALL PAPERS FUSE INTO THE COLOSSAL -5 / -10 / -15 ORB WHILE STUDENT IS CHAINED!
-        const p = Math.min(1, (t - 5.0) / 1.7);
-        SM.drawMonster(ctx, "drl_metagolem", 445, 126, 3.6, t, { isMega: true });
-        drawBossOrbitNumbers(ctx, 445, 126, t);
-        SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, {});
-        drawBindingChains(ctx, 430, 155, 155, 194, t, 1.0);
+        // ACT 4: PAPERS COALESCE INTO TWO COLOSSAL -5 / -10 / -15 INFORMATION ORBS FLANKING MEGA BOSS!
+        const p = Math.min(1, (t - 5.0) / 1.9);
+        SM.drawMonster(ctx, "drl_metagolem", 445, 134, 3.55, t, { isMega: true });
+        drawBossOrbitNumbers(ctx, 445, 134, t);
+        SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, { chained: true });
+        drawBindingChains(ctx, 430, 158, 155, 194, t, 1.0);
+        const orb1X = 338, orb1Y = 82;
+        const orb2X = 528, orb2Y = 82;
         if (p < 0.65) {
           const pull = 1 - p / 0.65;
           papers.forEach((pp) => {
             const ang = pp.ang + t * 5.2;
-            drawPixelPaper(ctx, 360 + Math.cos(ang) * (200 * pull + 10), 86 + Math.sin(ang) * (95 * pull + 10), ang, pp.tag, false);
+            const tx = pp.orbIdx === 0 ? orb1X : orb2X;
+            const ty = pp.orbIdx === 0 ? orb1Y : orb2Y;
+            drawPixelPaper(ctx, tx + Math.cos(ang) * (170 * pull + 10), ty + Math.sin(ang) * (82 * pull + 10), ang, pp.tag, false);
           });
         }
-        drawGiantOrb(ctx, 355, 86, 16 + Math.min(1, p * 1.25) * 34, t, false);
-        drawCinemaBanner(ctx, "☢️ HỢP THỂ QUẢ CẦU KHỦNG HOẢNG THÔNG TIN (-5 · -10 · -15 ĐRL)!", "#ef4444");
+        const orbRad = 13 + Math.min(1, p * 1.25) * 26;
+        drawGiantOrb(ctx, orb1X, orb1Y, orbRad, t, false, 0);
+        drawGiantOrb(ctx, orb2X, orb2Y, orbRad, t, false, 2.4);
+        drawCinemaBanner(ctx, "☢️ HỢP THỂ 2 QUẢ CẦU KHỦNG HOẢNG THÔNG TIN KHỔNG LỒ (-5 · -10 · -15)!", "#ef4444");
       }
 
       ctx.restore();
@@ -367,77 +409,325 @@ window.HCMUSGame.BattleCutscenes = (() => {
   }
 
   // ========================================================================
-  // CUTSCENE 2A: NO NEWSHUB -> BOSS HURLS ORB -> STUDENT COLLAPSES AT 0 ĐRL!
+  // CUTSCENE 2A: NO NEWSHUB — 27s CINEMA SYNCED TO assets/incursion_end.mp3 (0:33->1:00)!
+  //   Shot 1 (0.0 -> 4.6s) : Front close-up of chained Student visibly struggling
+  //   Shot 2 (4.6 -> 16.6s): Continuous dramatic ZOOM-OUT -> TWO PLANET-SIZED Information
+  //                          Orbs colliding toward each other with tiny Student in the middle!
+  //   Shot 3 (16.6 -> 20.4s): COLOSSAL EXPLOSION ("NỔ BÙM")!
+  //   Shot 4 (20.4 -> 27.0s): Pitch-black darkness descends -> Stark glowing "0 ĐRL" appears!
   // ========================================================================
   function playIncursionDefeat(canvas, onDone) {
     const ctx = canvas.getContext("2d");
     const W = 600, H = 280;
     const startTs = performance.now();
-    const DUR = 4.8;
+    const DUR = 27.0; // Exact match to trimmed 0:33 -> 1:00 MP3 clip!
+    let finished = false;
     let blasted = false;
 
+    // Play the user's trimmed 0:33 -> 1:00 dramatic track!
+    Audio.playCutsceneTrack("./assets/incursion_end.mp3");
+
+    // Pre-generate cosmic crimson ash / stars for zoom-out space
+    const stars = Array.from({ length: 48 }, (_, i) => ({
+      x: (i * 97 + 23) % W,
+      y: (i * 53 + 17) % H,
+      s: (i % 3 === 0) ? 3 : 2,
+      col: i % 4 === 0 ? "#ef4444" : i % 3 === 0 ? "#c084fc" : "#94a3b8",
+    }));
+
+    function finishCutscene() {
+      if (finished) return;
+      finished = true;
+      window.removeEventListener("keydown", onSkipKey);
+      canvas.removeEventListener("click", onSkipClick);
+      Audio.stopCutsceneTrack();
+      if (onDone) onDone();
+    }
+
+    function onSkipKey(e) {
+      const t = (performance.now() - startTs) / 1000;
+      if (t < 2.2) return;
+      const k = e.key.toLowerCase();
+      if (k === " " || k === "enter" || k === "escape") {
+        e.preventDefault();
+        finishCutscene();
+      }
+    }
+    function onSkipClick() {
+      const t = (performance.now() - startTs) / 1000;
+      if (t >= 2.2) finishCutscene();
+    }
+    window.addEventListener("keydown", onSkipKey);
+    canvas.addEventListener("click", onSkipClick);
+
     function frame(now) {
+      if (finished) return;
       const t = (now - startTs) / 1000;
       if (t >= DUR) {
-        if (onDone) onDone();
+        finishCutscene();
         return;
       }
 
-      if (!blasted && t > 1.5) { blasted = true; Audio.sfx.incursionBlast(); }
+      if (!blasted && t >= 16.6) {
+        blasted = true;
+        Audio.sfx.incursionBlast();
+      }
 
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       ctx.scale(canvas.width / W, canvas.height / H);
 
-      const shake = (t > 1.5 && t < 3.0) ? (Math.random() - 0.5) * 18 : 0;
-      ctx.translate(shake, shake * 0.7);
+      // Screen shake escalates approaching planetary collision & peaks on impact!
+      let shakeAmp = 0;
+      if (t < 4.6) shakeAmp = 1.6;
+      else if (t < 16.6) {
+        const zp = (t - 4.6) / 12.0;
+        shakeAmp = zp > 0.55 ? (zp - 0.55) * 18 : 1.0;
+      } else if (t < 20.4) {
+        shakeAmp = Math.max(0, 24 * (1 - (t - 16.6) / 3.8));
+      }
+      const sx = shakeAmp > 0 ? (Math.random() - 0.5) * shakeAmp : 0;
+      const sy = shakeAmp > 0 ? (Math.random() - 0.5) * shakeAmp * 0.7 : 0;
+      ctx.translate(sx, sy);
 
-      // Dark crimson arena backdrop
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, "#240310"); bg.addColorStop(1, "#090d16");
-      ctx.fillStyle = bg;
-      ctx.fillRect(-20, -20, W + 40, H + 40);
+      if (t < 4.6) {
+        // ====================================================================
+        // SHOT 1 (0.0s -> 4.6s): FRONT CLOSE-UP OF CHAINED STRUGGLING STUDENT!
+        // ====================================================================
+        const bg = ctx.createRadialGradient(300, 145, 25, 300, 145, 320);
+        bg.addColorStop(0, "#3b0724");
+        bg.addColorStop(0.65, "#1a0410");
+        bg.addColorStop(1, "#05070d");
+        ctx.fillStyle = bg;
+        ctx.fillRect(-24, -24, W + 48, H + 48);
 
-      // Platforms
-      ctx.fillStyle = "#334155";
-      ctx.beginPath(); ctx.ellipse(445, 132, 92, 22, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(155, 232, 112, 26, 0, 0, Math.PI * 2); ctx.fill();
+        // Ominous dual red/purple edge glow encroaching from left & right!
+        const edgePulse = 0.25 + 0.2 * Math.sin(t * 5) + (t / 4.6) * 0.32;
+        const leftGlow = ctx.createLinearGradient(0, 0, 145, 0);
+        leftGlow.addColorStop(0, `rgba(239, 68, 68, ${edgePulse})`);
+        leftGlow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = leftGlow; ctx.fillRect(0, 0, 145, H);
+        const rightGlow = ctx.createLinearGradient(W, 0, W - 145, 0);
+        rightGlow.addColorStop(0, `rgba(192, 38, 211, ${edgePulse})`);
+        rightGlow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = rightGlow; ctx.fillRect(W - 145, 0, 145, H);
 
-      SM.drawMonster(ctx, "drl_metagolem", 445, 98, 3.85, t, { isMega: true });
-      drawBossOrbitNumbers(ctx, 445, 98, t);
+        // Heavy background anchor chains stretching off-frame
+        drawBindingChains(ctx, -30, 60, 300, 165, t, 0.82);
+        drawBindingChains(ctx, 630, 60, 300, 165, t, 0.82);
 
-      if (t < 1.55) {
-        // Boss hurls the colossal glowing -5 / -10 / -15 Orb while Student is trapped in heavy chains!
-        const p = t / 1.55;
-        const ox = 430 + (155 - 430) * (p * p);
-        const oy = 68 + (185 - 68) * (p * p);
-        SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, { hitFlash: p > 0.85 });
-        drawBindingChains(ctx, 430, 132, 155, 194, t, 1.0);
-        drawGiantOrb(ctx, ox, oy, 38 + p * 12, t, false);
-        drawCinemaBanner(ctx, "☢️ BỊ XIỀNG XÍCH TRÓI CHẶT! QUẢ CẦU KHỦNG HOẢNG THÔNG TIN LAO THẲNG TỚI!", "#ef4444");
-      } else if (t < 2.9) {
-        // Colossal Crimson Explosion + Raining glowing red -5 / -10 / -15!
-        const p = (t - 1.55) / 1.35;
-        const rad = 30 + p * 220;
-        ctx.fillStyle = `rgba(239, 68, 68, ${Math.max(0, 0.85 - p * 0.6)})`;
-        ctx.beginPath(); ctx.arc(155, 190, rad, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(254, 240, 138, ${Math.max(0, 0.9 - p * 1.1)})`;
-        ctx.beginPath(); ctx.arc(155, 190, rad * 0.5, 0, Math.PI * 2); ctx.fill();
+        // Close-up Front View of Chained Student Grimacing & Struggling!
+        SC.drawStudentChainedFront(ctx, 300, 158, 6.2, t, { terrified: t > 2.9 });
 
-        for (let i = 0; i < 12; i++) {
-          const nx = 60 + ((i * 47) % 480);
-          const ny = 40 + ((p * 240 + i * 33) % 210);
-          drawGlowingNumber(ctx, nx, ny, PENALTY_NUMS[i % PENALTY_NUMS.length], false, 1.15);
+        // Floating red penalty whispers crossing close-up
+        for (let i = 0; i < 4; i++) {
+          const fx = (i % 2 === 0 ? 70 : 530) + Math.sin(t * 2.5 + i) * 18;
+          const fy = 68 + i * 42 + Math.cos(t * 3 + i) * 10;
+          drawGlowingNumber(ctx, fx, fy, PENALTY_NUMS[i], false, 1.1);
         }
-        drawCinemaBanner(ctx, "💥 -5 · -10 · -15 · -25 ĐRL! TOÀN BỘ ĐIỂM RÈN LUYỆN BỊ THỔI BAY!", "#dc2626");
+
+        drawCinemaBanner(
+          ctx,
+          t < 2.8
+            ? "⛓️ BỊ XIỀNG XÍCH QUY CHẾ TRÓI CHẶT! SINH VIÊN VÙNG VẪY TRONG KHÓ CHỊU..."
+            : "😨 ÁNH ĐỎ RỰC BÙNG LÊN TỪ HAI PHÍA — KHÔNG THỂ THOÁT RA ĐƯỢC!",
+          "#ef4444"
+        );
+      } else if (t < 16.6) {
+        // ====================================================================
+        // SHOT 2 (4.6s -> 16.6s): DRAMATIC ZOOM-OUT — TWO PLANET-SIZED ORBS
+        // COLLIDING WITH TINY CHAINED STUDENT TRAPPED IN THE MIDDLE!
+        // ====================================================================
+        const zp = (t - 4.6) / 12.0; // 0.0 -> 1.0
+        // Smooth ease curve so student shrinks dramatically & planets loom terrifyingly large!
+        const easeZoom = 1 - Math.pow(1 - zp, 2.1);
+
+        // Deep cosmic dark-crimson void
+        const bg = ctx.createRadialGradient(300, 145, 10, 300, 145, 360);
+        bg.addColorStop(0, "#1c0412");
+        bg.addColorStop(0.6, "#09040e");
+        bg.addColorStop(1, "#020308");
+        ctx.fillStyle = bg;
+        ctx.fillRect(-24, -24, W + 48, H + 48);
+
+        // Pixel cosmic stars & drifting ash
+        stars.forEach((st, idx) => {
+          ctx.fillStyle = st.col;
+          ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(t * 2 + idx));
+          ctx.fillRect(st.x, st.y, st.s, st.s);
+        });
+        ctx.globalAlpha = 1;
+
+        // Tiny Chained Student shrinking helplessly at dead center (300, 146)!
+        const stuScale = Math.max(0.88, 6.2 * Math.pow(1 - easeZoom * 0.85, 1.55));
+        // Subtle spotlight halo so the tiny student stays clearly readable right between the 2 planets!
+        ctx.fillStyle = "rgba(248, 250, 252, 0.09)";
+        ctx.beginPath(); ctx.arc(300, 146, 18 + stuScale * 8, 0, Math.PI * 2); ctx.fill();
+        SC.drawStudentChainedFront(ctx, 300, 146, stuScale, t, { terrified: true });
+
+        // TWO COLOSSAL PLANET-SIZED INFORMATION ORBS rushing inward from Left & Right!
+        const planetR = 46 + Math.pow(zp, 0.85) * 144; // Grows from 46px -> 190px (PLANET-SIZED!)
+        const startDist = 355;
+        const endDist = planetR - 6; // Edges slam directly together at x = 300 right on the student!
+        const curDist = startDist + (endDist - startDist) * Math.pow(zp, 1.12);
+        const leftPlanetX = 300 - curDist;
+        const rightPlanetX = 300 + curDist;
+
+        drawPlanetaryOrb(ctx, leftPlanetX, 146, planetR, t, 0);
+        drawPlanetaryOrb(ctx, rightPlanetX, 146, planetR, t, 1);
+
+        // Fierce crackling lightning arcs jumping between the two colliding planets across the tiny student!
+        if (zp > 0.42) {
+          const arcInt = (zp - 0.42) / 0.58;
+          ctx.strokeStyle = arcInt > 0.7 ? "#ffffff" : "#fde047";
+          ctx.lineWidth = 2 + arcInt * 2;
+          for (let i = 0; i < 3; i++) {
+            const lx1 = Math.max(20, leftPlanetX + planetR * 0.85);
+            const lx2 = Math.min(580, rightPlanetX - planetR * 0.85);
+            const ly = 132 + i * 14 + Math.sin(t * 22 + i) * 8;
+            ctx.beginPath();
+            ctx.moveTo(lx1, ly);
+            ctx.lineTo(300 + Math.sin(t * 35 + i) * 14, 146 + (i - 1) * 10);
+            ctx.lineTo(lx2, ly);
+            ctx.stroke();
+          }
+        }
+
+        // Approaching blinding pre-impact crimson glare at final 1.2s
+        if (zp > 0.88) {
+          const glare = (zp - 0.88) / 0.12;
+          ctx.fillStyle = `rgba(254, 240, 138, ${glare * 0.45})`;
+          ctx.fillRect(-20, -20, W + 40, H + 40);
+        }
+
+        drawCinemaBanner(
+          ctx,
+          zp < 0.48
+            ? "🪐 HAI QUẢ CẦU THÔNG TIN HÓA KHỔNG LỒ NHƯ HAI HÀNH TINH ĐANG LAO VÀO NHAU!"
+            : "⚠️ BẠN QUÁ NHỎ BÉ Ở CHÍNH GIỮA — HAI HÀNH TINH THÔNG BÁO & ĐIỂM TRỪ SẮP VA CHẠM!",
+          "#dc2626"
+        );
+      } else if (t < 20.4) {
+        // ====================================================================
+        // SHOT 3 (16.6s -> 20.4s): "NỔ BÙM!!" COLOSSAL PLANETARY COLLISION!
+        // ====================================================================
+        const ep = (t - 16.6) / 3.8; // 0.0 -> 1.0
+        ctx.fillStyle = "#090208";
+        ctx.fillRect(-30, -30, W + 60, H + 60);
+
+        // Expanding colossal crimson-orange-gold pixel shockwaves!
+        const rad1 = 35 + Math.pow(ep, 0.55) * 440;
+        const rad2 = 20 + Math.pow(ep, 0.65) * 320;
+        ctx.fillStyle = `rgba(185, 28, 28, ${Math.max(0, 0.95 - ep * 0.85)})`;
+        ctx.beginPath(); ctx.arc(300, 146, rad1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(249, 115, 22, ${Math.max(0, 0.95 - ep * 0.95)})`;
+        ctx.beginPath(); ctx.arc(300, 146, rad2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(254, 240, 138, ${Math.max(0, 1.0 - ep * 1.3)})`;
+        ctx.beginPath(); ctx.arc(300, 146, rad2 * 0.52, 0, Math.PI * 2); ctx.fill();
+
+        // Blazing white flash at initial detonation!
+        if (ep < 0.22) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${1 - ep / 0.22})`;
+          ctx.fillRect(-30, -30, W + 60, H + 60);
+        }
+
+        // Shockwave debris: burning papers & giant glowing -5 / -10 / -15 / -25 blasting outward!
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2 + 0.2;
+          const dist = 30 + ep * (220 + (i % 3) * 70);
+          const bx = 300 + Math.cos(a) * dist;
+          const by = 146 + Math.sin(a) * dist * 0.72;
+          if (i % 2 === 0) drawPixelPaper(ctx, bx, by, a + ep * 8, PAPER_TAGS[i % PAPER_TAGS.length], false);
+          drawGlowingNumber(ctx, bx + 12, by - 10, BOSS_ORBIT_NUMS[i % BOSS_ORBIT_NUMS.length], false, 1.25 - ep * 0.3);
+        }
+
+        // Expanding pixel shockwave ring outline
+        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, 0.9 - ep)})`;
+        ctx.lineWidth = 6 * (1 - ep * 0.6);
+        ctx.beginPath(); ctx.arc(300, 146, rad1 * 0.82, 0, Math.PI * 2); ctx.stroke();
+
+        // Darkness already starts creeping in smoothly near the end of Shot 3
+        if (ep > 0.7) {
+          const darkIn = (ep - 0.7) / 0.3;
+          ctx.fillStyle = `rgba(0, 0, 0, ${darkIn * 0.85})`;
+          ctx.fillRect(-30, -30, W + 60, H + 60);
+        }
+
+        if (ep < 0.82) {
+          drawCinemaBanner(ctx, "💥 NỔ BÙM!! HAI HÀNH TINH THÔNG TIN VA CHẠM — QUÉT SẠCH ĐIỂM RÈN LUYỆN!", "#dc2626");
+        }
       } else {
-        // Student collapses defeated amidst scattered papers & 0 ĐRL!
-        drawStudentCollapsed(ctx, 165, 206);
-        for (let i = 0; i < 6; i++) {
-          const ny = 150 - ((t - 2.9) * 28 + i * 16) % 70;
-          drawGlowingNumber(ctx, 110 + i * 24, ny, PENALTY_NUMS[i % PENALTY_NUMS.length], false, 0.9);
+        // ====================================================================
+        // SHOT 4 (20.4s -> 27.0s): PITCH-BLACK DARKNESS DESCENDS -> "0 ĐRL"!
+        // ====================================================================
+        const dp = (t - 20.4) / 6.6; // 0.0 -> 1.0
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(-30, -30, W + 60, H + 60);
+
+        // Residual dying red ember fade-out during first 1.3s of darkness
+        if (dp < 0.22) {
+          const ember = 1 - dp / 0.22;
+          const g = ctx.createRadialGradient(300, 146, 5, 300, 146, 210);
+          g.addColorStop(0, `rgba(153, 27, 27, ${ember * 0.4})`);
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
         }
-        drawCinemaBanner(ctx, "💀 ĐIỂM RÈN LUYỆN TỤT VỀ 0/100... SINH VIÊN GỤC NGÃ TRONG BIỂN THÔNG BÁO!", "#991b1b");
+
+        // Stark glowing crimson-white "0 ĐRL" slowly materializes out of total darkness!
+        if (dp > 0.16) {
+          const fadeIn = Math.min(1, (dp - 0.16) / 0.28);
+          const fadeOut = dp > 0.86 ? Math.max(0, 1 - (dp - 0.86) / 0.14) : 1;
+          const alpha = fadeIn * fadeOut;
+          const pulse = 1 + Math.sin(t * 4.2) * 0.03;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(300, 134);
+          ctx.scale(pulse, pulse);
+
+          // Eerie crimson radial glow behind "0 ĐRL"
+          const halo = ctx.createRadialGradient(0, 0, 10, 0, 0, 155);
+          halo.addColorStop(0, "rgba(220, 38, 38, 0.32)");
+          halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = halo;
+          ctx.fillRect(-170, -100, 340, 200);
+
+          // Giant crisp glowing "0 ĐRL"
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = "800 66px 'Silkscreen', 'JetBrains Mono', monospace";
+          ctx.shadowColor = "#ef4444";
+          ctx.shadowBlur = 24;
+          ctx.fillStyle = "#7f1d1d";
+          ctx.fillText("0 ĐRL", 4, 4);
+          ctx.fillStyle = "#ef4444";
+          ctx.fillText("0 ĐRL", 0, 0);
+          ctx.shadowBlur = 8;
+          ctx.fillStyle = "#fecaca";
+          ctx.fillText("0 ĐRL", -1, -1);
+
+          // Stark minimal subtitle below
+          ctx.shadowBlur = 0;
+          ctx.font = "700 12px 'Be Vietnam Pro', sans-serif";
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText("ĐIỂM RÈN LUYỆN HỌC KỲ · 0 / 100", 0, 52);
+          ctx.restore();
+        }
+      }
+
+      // Discreet bottom-right skip hint after 2.2s
+      if (t >= 2.2 && t < 26.2) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+        ctx.fillRect(462, 256, 132, 20);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(462, 256, 132, 20);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 9.5px 'Be Vietnam Pro', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("[SPACE / Click · Bỏ qua]", 528, 269);
+        ctx.textAlign = "left";
       }
 
       ctx.restore();
@@ -448,13 +738,14 @@ window.HCMUSGame.BattleCutscenes = (() => {
   }
 
   // ========================================================================
-  // CUTSCENE 2B: WITH NEWSHUB -> CATCH ALL INFO -> REFLECT STRAIGHT AT BOSS!
+  // CUTSCENE 2B: WITH EQUIPPED NEWSHUB -> SHATTER CHAINS -> CATCH & PURIFY
+  // BOTH GIANT ORBS -> BLAST COMBINED SUPER ORB STRAIGHT BACK AT BOSS!
   // ========================================================================
   function playNewsHubReflect(canvas, onDone) {
     const ctx = canvas.getContext("2d");
     const W = 600, H = 280;
     const startTs = performance.now();
-    const DUR = 5.6;
+    const DUR = 5.8;
     let sfxStep = 0;
 
     function frame(now) {
@@ -464,15 +755,15 @@ window.HCMUSGame.BattleCutscenes = (() => {
         return;
       }
 
-      if (sfxStep === 0 && t > 0.9) { sfxStep = 1; Audio.sfx.steelVfx(); Audio.sfx.electricVfx(); }
-      if (sfxStep === 1 && t > 2.6) { sfxStep = 2; Audio.sfx.superEffective(); }
-      if (sfxStep === 2 && t > 3.7) { sfxStep = 3; Audio.sfx.incursionBlast(); }
+      if (sfxStep === 0 && t > 1.0) { sfxStep = 1; Audio.sfx.steelVfx(); Audio.sfx.electricVfx(); }
+      if (sfxStep === 1 && t > 2.9) { sfxStep = 2; Audio.sfx.superEffective(); }
+      if (sfxStep === 2 && t > 3.9) { sfxStep = 3; Audio.sfx.incursionBlast(); }
 
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       ctx.scale(canvas.width / W, canvas.height / H);
 
-      const shake = (t > 3.65 && t < 4.9) ? (Math.random() - 0.5) * 18 : 0;
+      const shake = (t > 3.85 && t < 5.0) ? (Math.random() - 0.5) * 18 : 0;
       ctx.translate(shake, shake * 0.7);
 
       const bg = ctx.createLinearGradient(0, 0, 0, H);
@@ -486,67 +777,78 @@ window.HCMUSGame.BattleCutscenes = (() => {
       ctx.beginPath(); ctx.ellipse(445, 132, 92, 22, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(155, 232, 112, 26, 0, 0, Math.PI * 2); ctx.fill();
 
-      SM.drawMonster(ctx, "drl_metagolem", 445, 98, 3.85, t, { isMega: true, hitFlash: t > 3.7 && t < 4.5 });
-      if (t < 3.8) drawBossOrbitNumbers(ctx, 445, 98, t);
-      SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, {});
+      SM.drawMonster(ctx, "drl_metagolem", 445, 98, 3.85, t, { isMega: true, hitFlash: t > 3.9 && t < 4.7 });
+      if (t < 4.0) drawBossOrbitNumbers(ctx, 445, 98, t);
+      SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, { chained: t < 1.15, hasNewsHub: true });
 
-      if (t < 1.1) {
-        // ACT 1: Student still bound in giant chains as chaotic Orb flies in!
-        const p = t / 1.1;
+      if (t < 1.15) {
+        // ACT 1: BOTH colossal crimson orbs rush toward the chained struggling Student!
+        const p = t / 1.15;
         drawBindingChains(ctx, 430, 132, 155, 194, t, 1.0);
-        const ox = 430 + (230 - 430) * p;
-        const oy = 70 + (158 - 70) * p;
-        drawGiantOrb(ctx, ox, oy, 38, t, false);
-        drawCinemaBanner(ctx, "☢️ QUẢ CẦU THÔNG BÁO HỖN LOẠN ĐANG LAO THẲNG TỚI!", "#ef4444");
-      } else if (t < 2.8) {
-        // ACT 2: NEWSHUB SHATTERS THE GIANT CHAINS INTO FLYING SHARDS & CATCHES ALL INFO!
-        const p = (t - 1.1) / 1.7;
+        const o1x = 345 + (210 - 345) * p, o1y = 74 + (134 - 74) * p;
+        const o2x = 530 + (265 - 530) * p, o2y = 74 + (176 - 74) * p;
+        drawGiantOrb(ctx, o1x, o1y, 30, t, false, 0);
+        drawGiantOrb(ctx, o2x, o2y, 30, t, false, 2.2);
+        drawCinemaBanner(ctx, "☢️ CẢ HAI QUẢ CẦU THÔNG TIN HỖN LOẠN ĐANG LAO THẲNG TỚI!", "#ef4444");
+      } else if (t < 3.0) {
+        // ACT 2: NEWSHUB SHATTERS IRON CHAINS & CATCHES/PURIFIES BOTH ORBS SIMULTANEOUSLY!
+        const p = (t - 1.15) / 1.85;
         if (p < 0.45) {
-          // Shattering iron chain shards flying outward!
-          for (let i = 0; i < 10; i++) {
-            const a = (i / 10) * Math.PI * 2 + 0.3;
-            drawHeavyChainLink(ctx, 155 + Math.cos(a) * p * 260, 190 + Math.sin(a) * p * 180, a + p * 8, false);
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2 + 0.3;
+            drawHeavyChainLink(ctx, 155 + Math.cos(a) * p * 270, 190 + Math.sin(a) * p * 180, a + p * 8, false);
           }
         }
         // Expanding Cyan NewsHub Radar Dome
         ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(215, 162, 34 + p * 54, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(225, 156, 36 + p * 56, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = "rgba(34, 211, 238, 0.16)";
-        ctx.beginPath(); ctx.arc(215, 162, 34 + p * 54, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(225, 156, 36 + p * 56, 0, Math.PI * 2); ctx.fill();
 
-        const purified = p > 0.45;
-        drawGiantOrb(ctx, 235, 152, 36 + Math.sin(p * Math.PI) * 8, t, purified);
+        const purified = p > 0.42;
+        // Both orbs spiral inward & merge into one blazing Cyan Super-Orb!
+        const merge = Math.max(0, (p - 0.35) / 0.65);
+        const sep = 36 * (1 - merge);
+        if (merge < 0.92) {
+          drawGiantOrb(ctx, 235 - sep, 152 - sep * 0.55, 29, t, purified, 0);
+          drawGiantOrb(ctx, 235 + sep, 152 + sep * 0.55, 29, t, purified, 2.2);
+        } else {
+          drawGiantOrb(ctx, 235, 152, 42, t, true, 0);
+        }
         for (let i = 0; i < 6; i++) {
           const a = t * 4.5 + (i * Math.PI) / 3;
-          const dist = 76 * (1 - p * 0.45);
+          const dist = 78 * (1 - p * 0.45);
           drawPixelPaper(ctx, 235 + Math.cos(a) * dist, 152 + Math.sin(a) * dist * 0.65, a, PAPER_TAGS[i], purified);
         }
-        drawCinemaBanner(ctx, purified
-          ? "📱 PHÁ TAN XIỀNG XÍCH! NEWSHUB GOM TRỌN 100% THÔNG BÁO TRƯỜNG · KHOA · MAIL ✓"
-          : "📱 SINH VIÊN KÍCH HOẠT NEWSHUB! SÓNG RADAR ĐẬP TAN XIỀNG XÍCH TRÓI BUỘC!", "#22d3ee");
-      } else if (t < 3.7) {
-        // ACT 3: STUDENT REFLECTS THE PURIFIED GIANT CYAN ORB STRAIGHT BACK AT THE BOSS!
-        const p = (t - 2.8) / 0.9;
+        drawCinemaBanner(
+          ctx,
+          purified
+            ? "📱 PHÁ TAN XIỀNG XÍCH! NEWSHUB HỢP NHẤT & THANH TẨY CẢ 2 QUẢ CẦU THÔNG TIN ✓"
+            : "📱 KÍCH HOẠT NEWSHUB TRÊN NGƯỜI! ĐẬP TAN XIỀNG XÍCH & BẮT TRỌN 2 QUẢ CẦU!",
+          "#22d3ee"
+        );
+      } else if (t < 3.9) {
+        // ACT 3: STUDENT REFLECTS THE FUSED PURIFIED CYAN SUPER-ORB STRAIGHT BACK AT BOSS!
+        const p = (t - 3.0) / 0.9;
         const ox = 235 + (445 - 235) * p;
         const oy = 152 + (98 - 152) * p;
-        // Blazing cyan energy beam trail behind the reflected orb
-        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 18;
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 20;
         ctx.beginPath(); ctx.moveTo(195, 168); ctx.lineTo(ox, oy); ctx.stroke();
-        ctx.strokeStyle = "#ecfeff"; ctx.lineWidth = 7;
+        ctx.strokeStyle = "#ecfeff"; ctx.lineWidth = 8;
         ctx.beginPath(); ctx.moveTo(195, 168); ctx.lineTo(ox, oy); ctx.stroke();
-        drawGiantOrb(ctx, ox, oy, 40, t, true);
-        drawCinemaBanner(ctx, "⚡ PHẢN ĐÒN NEWSHUB! DỘI NGƯỢC TOÀN BỘ QUẢ CẦU THÔNG TIN THẲNG VÀO BOSS!", "#38bdf8");
+        drawGiantOrb(ctx, ox, oy, 44, t, true, 0);
+        drawCinemaBanner(ctx, "⚡ PHẢN ĐÒN NEWSHUB! DỘI NGƯỢC SIÊU CẦU THÔNG TIN THẲNG VÀO BOSS!", "#38bdf8");
       } else {
         // ACT 4: MASSIVE CYAN-GOLD EXPLOSION SHATTERING MEGA CODEX ĐRL-X!
-        const p = (t - 3.7) / 1.9;
-        const rad = 28 + Math.min(1, p * 1.4) * 180;
+        const p = (t - 3.9) / 1.9;
+        const rad = 28 + Math.min(1, p * 1.4) * 185;
         ctx.fillStyle = `rgba(34, 211, 238, ${Math.max(0, 0.85 - p * 0.7)})`;
         ctx.beginPath(); ctx.arc(445, 98, rad, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = `rgba(254, 240, 138, ${Math.max(0, 0.9 - p * 1.0)})`;
         ctx.beginPath(); ctx.arc(445, 98, rad * 0.52, 0, Math.PI * 2); ctx.fill();
         for (let i = 0; i < 8; i++) {
           const a = i * 0.8 + p * 2.5;
-          drawGlowingNumber(ctx, 445 + Math.cos(a) * (30 + p * 120), 98 + Math.sin(a) * (20 + p * 80), "+10", true, 1.1);
+          drawGlowingNumber(ctx, 445 + Math.cos(a) * (30 + p * 120), 98 + Math.sin(a) * (20 + p * 80), "+10", true, 1.15);
         }
         drawCinemaBanner(ctx, "💥 TRỰC DIỆN! MEGA CODEX ĐRL-X CHỊU PHẢN SÁT THƯƠNG CỰC LỚN TỪ NEWSHUB!", "#4ade80");
       }

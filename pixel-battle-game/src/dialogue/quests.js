@@ -61,6 +61,7 @@ window.HCMUSGame.Quests = (() => {
       gymDefeated: false,
       bossDrlDefeated: false,
       bossGpaDefeated: false,
+      hasNewsHub: false,
       quests: {
         q1_starter: "active",   // active | ready | done
         q2_park: "locked",

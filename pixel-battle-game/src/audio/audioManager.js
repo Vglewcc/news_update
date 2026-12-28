@@ -23,6 +23,7 @@ window.HCMUSGame.AudioManager = (() => {
     bgmStep: 0,
     externalTracks: {}, // Hook for optional real .mp3/.ogg files
     activeHtmlAudio: null,
+    cutsceneAudio: null,
   };
 
   function ensureContext() {
@@ -52,6 +53,9 @@ window.HCMUSGame.AudioManager = (() => {
     sfxBus.gain.setTargetAtTime(state.sfxVol, now, 0.03);
     if (state.activeHtmlAudio) {
       state.activeHtmlAudio.volume = state.muted ? 0 : state.masterVol * state.bgmVol;
+    }
+    if (state.cutsceneAudio) {
+      state.cutsceneAudio.volume = state.muted ? 0 : Math.min(1, state.masterVol * 0.92);
     }
   }
 
@@ -301,10 +305,38 @@ window.HCMUSGame.AudioManager = (() => {
     },
   };
 
+  function stopCutsceneTrack() {
+    if (state.cutsceneAudio) {
+      try {
+        state.cutsceneAudio.pause();
+        state.cutsceneAudio.currentTime = 0;
+      } catch (_) {}
+      state.cutsceneAudio = null;
+    }
+  }
+
+  function playCutsceneTrack(url) {
+    stopBgmImmediate();
+    stopCutsceneTrack();
+    state.currentTrack = null;
+    try {
+      const audio = new Audio(url);
+      audio.loop = false;
+      audio.volume = state.muted ? 0 : Math.min(1, state.masterVol * 0.92);
+      audio.play().catch(() => {});
+      state.cutsceneAudio = audio;
+      return audio;
+    } catch (_) {
+      return null;
+    }
+  }
+
   return {
     ensureContext,
     crossfadeBgm,
     stopBgm: stopBgmImmediate,
+    playCutsceneTrack,
+    stopCutsceneTrack,
     registerExternalAudio: (name, url) => { state.externalTracks[name] = url; },
     setVolumes: ({ master, bgm, sfx: sfxV }) => {
       if (typeof master === "number") state.masterVol = Math.max(0, Math.min(1, master));

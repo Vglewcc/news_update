@@ -50,6 +50,7 @@
           quests: { ...base.quests, ...(raw.quests || {}) },
           pcBox: Array.isArray(raw.pcBox) ? raw.pcBox : [],
           defeatedTrainers: Array.isArray(raw.defeatedTrainers) ? raw.defeatedTrainers : [],
+          hasNewsHub: raw.hasNewsHub !== undefined ? Boolean(raw.hasNewsHub) : false,
         };
         // Auto-migrate legacy bytefox -> official Steel/Electric FIT-BOT (fit@hcmus)!
         if (merged.starterId === "bytefox") merged.starterId = "fitbot";
@@ -243,6 +244,83 @@
     Dialogue.start([{ speaker: "Cô Y Tá Campus", role: "nurse", text: "💚 Đừng lo lắng! Cô đã hồi phục 100% HP & PP cho toàn bộ đội hình của bạn tại Nhà Văn Hóa Sinh Viên rồi. Hãy nâng cấp thêm ở Công viên E–F hoặc ghé Căn-tin mua thêm vật phẩm nhé!" }]);
   }
 
+  // ---------- Post-Defeat HCMUS Mentor RPG Chatbox Sequence (3-4 Pages -> Equip NewsHub & Rematch!) ----------
+  function startMentorNewsHubSequence(bossId) {
+    healEntireParty();
+    persistSave();
+    Audio.crossfadeBgm("lab");
+    UI.openMentorStage();
+
+    const firstUnlock = !gameState.hasNewsHub;
+    const isDrl = bossId !== "gpa_phantom";
+    const pages = firstUnlock
+      ? [
+          {
+            speaker: "Tiền bối ĐH KHTN · HCMUS",
+            role: "mentor",
+            voiceType: "npc",
+            text: "Này, đứng dậy đi! Hồi mới vào Tự Nhiên, mình cũng từng bị cuốn Cổ Thư Quy Chế trói chặt rồi lãnh trọn cú '0 ĐRL' đau điếng y hệt bạn vậy...",
+          },
+          {
+            speaker: "Tiền bối ĐH KHTN · HCMUS",
+            role: "mentor",
+            voiceType: "npc",
+            text: "Thông báo học vụ, bài thu hoạch SHCD, lịch thi hay các hoạt động cộng ĐRL cứ rải rác khắp Web trường, CTSV, Khảo thí, Fanpage Khoa rồi cả Email — tự canh bằng tay không bao giờ kịp đâu!",
+          },
+          {
+            speaker: "Tiền bối ĐH KHTN · HCMUS",
+            role: "mentor",
+            voiceType: "npc",
+            text: "Vì thế tụi mình tạo ra NewsHub HCMUS: tự động gom hết thông báo Trường · Khoa · Facebook · Mail về một nơi, lọc hạn chót bật pop-up nhắc sớm, kèm luôn CTĐT 10 Khoa và công cụ tính GPA/ĐRL!",
+          },
+          {
+            speaker: "Tiền bối ĐH KHTN · HCMUS",
+            role: "mentor",
+            voiceType: "npc",
+            text: "Mình vừa cài sẵn 📱 NewsHub lên điện thoại cho bạn rồi! Giờ bạn đã trang bị NewsHub trên người — hãy hồi phục sức lực và dùng 📱 NewsHub để phá xích, dội ngược cả 2 Quả cầu Thông tin vào Boss nhé!",
+          },
+        ]
+      : [
+          {
+            speaker: "Tiền bối ĐH KHTN · HCMUS",
+            role: "mentor",
+            voiceType: "npc",
+            text: "Đừng nản chí! Bạn đã cài sẵn 📱 NewsHub trên người rồi — chỉ cần bật 📱 NewsHub đúng lúc MEGA CODEX ĐRL-X gom 2 Quả cầu Thông tin là sẽ phá tan xiềng xích ngay!",
+          },
+          {
+            speaker: "Tiền bối ĐH KHTN · HCMUS",
+            role: "mentor",
+            voiceType: "npc",
+            text: "Mình đã hỗ trợ bạn hồi phục đầy đủ thể lực rồi. Bạn muốn tái đấu ngay bây giờ không?",
+          },
+        ];
+
+    const equipAndProceed = (fn) => {
+      const newlyEquipped = !gameState.hasNewsHub;
+      gameState.hasNewsHub = true;
+      healEntireParty();
+      persistSave();
+      UI.closeMentorStage();
+      if (newlyEquipped) Audio.sfx.levelUp();
+      fn();
+    };
+
+    Dialogue.start(pages, {
+      choices: [
+        {
+          label: firstUnlock
+            ? (isDrl ? "📱 Hồi phục & Trang bị NewsHub — Tái đấu Boss ĐRL ngay!" : "📱 Hồi phục & Trang bị NewsHub — Tái đấu Boss GPA ngay!")
+            : (isDrl ? "⚔️ Hồi phục & Tái đấu Boss ĐRL ngay! (Có NewsHub)" : "⚔️ Hồi phục & Tái đấu Boss GPA ngay!"),
+          onSelect: () => equipAndProceed(() => (isDrl ? startBossDrlBattle() : startBossGpaBattle())),
+        },
+        {
+          label: "🏥 Trang bị NewsHub & Về Nhà Văn Hóa SV nghỉ ngơi trước",
+          onSelect: () => equipAndProceed(() => handleBattleDefeatRecovery()),
+        },
+      ],
+    });
+  }
+
   function launchBattleWithWipe(battleOpts) {
     const isStudentBattle = battleOpts.playerMode === "student";
     if (!isStudentBattle && (!gameState.party.length || !gameState.party.some((m) => m.hp > 0))) {
@@ -260,10 +338,7 @@
           persistSave();
           if (res.outcome === "lose") {
             if (res.bossId === "drl_metagolem" || res.bossId === "gpa_phantom") {
-              healEntireParty();
-              persistSave();
-              restoreBgmAfterBattle();
-              UI.openNewsHubGuide();
+              startMentorNewsHubSequence(res.bossId);
               return;
             }
             handleBattleDefeatRecovery();
@@ -921,13 +996,12 @@
       !document.getElementById("questModal").classList.contains("hidden") ||
       !document.getElementById("shopModal").classList.contains("hidden") ||
       !document.getElementById("partyModal").classList.contains("hidden") ||
-      !document.getElementById("dexModal").classList.contains("hidden") ||
-      !document.getElementById("newshubGuideModal").classList.contains("hidden")
+      !document.getElementById("dexModal").classList.contains("hidden")
     );
   }
 
   function closeAllModals() {
-    ["campusMapModal", "audioModal", "questModal", "shopModal", "partyModal", "dexModal", "newshubGuideModal"].forEach((id) =>
+    ["campusMapModal", "audioModal", "questModal", "shopModal", "partyModal", "dexModal"].forEach((id) =>
       document.getElementById(id).classList.add("hidden")
     );
     UI.closeStarterPicker();
@@ -1181,6 +1255,7 @@
   document.getElementById("btnOwInteract").addEventListener("click", handleInteract);
   document.getElementById("btnSideInspect").addEventListener("click", handleInteract);
   document.getElementById("dialogueBox").addEventListener("click", () => { if (Dialogue.isOpen()) Dialogue.advance(); });
+  document.getElementById("mentorStageOverlay").addEventListener("click", () => { if (Dialogue.isOpen()) Dialogue.advance(); });
   document.getElementById("btnToggleMinimap").addEventListener("click", () => { if (!activeRoom) UI.toggleMinimap(); });
   document.getElementById("btnToggleFullMap").addEventListener("click", () => { if (!activeRoom) UI.toggleFullMap(); });
   document.getElementById("minimapCard").addEventListener("click", () => { if (!activeRoom) UI.toggleFullMap(); });
@@ -1190,8 +1265,6 @@
   UI.bindAllControls(() => gameState, {
     onSave: persistSave,
     onReset: resetSaveAndReload,
-    onRematchBossDrl: startBossDrlBattle,
-    onRecoverAtCenter: handleBattleDefeatRecovery,
   });
 
   // Boot!
