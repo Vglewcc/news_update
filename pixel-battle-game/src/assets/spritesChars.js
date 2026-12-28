@@ -81,6 +81,11 @@ window.HCMUSGame.SpritesChars = (() => {
       shirt: "#f8fafc", shirtSh: "#cbd5e1", shoulder: "#0f2557", collar: "#ffffff",
       pants: "#1e293b", shoe: "#0f172a", style: "raglan", spiky: true, eye: "#1e3a8a",
     },
+    girl_maroon: {
+      hair: "#181521", hairHi: "#38334c", skin: "#fbdccb", skinSh: "#d8999d",
+      shirt: "#6d1324", shirtSh: "#4a0c19", shoulder: "#6d1324", collar: "#ffffff",
+      pants: "#1c2238", shoe: "#f8fafc", style: "maroon_polo", hairLong: true, whiteCuff: true, eye: "#292635",
+    },
   };
 
   function makeGrid(size) {
@@ -112,6 +117,8 @@ window.HCMUSGame.SpritesChars = (() => {
   }
   const IMG_PLAYER_PORTRAIT = preloadImg("./assets/student_hcmus.png", "player");
   const IMG_MENTOR_PORTRAIT = preloadImg("./assets/newshub_mentor.png", "mentor");
+  const IMG_GIRL_PORTRAIT = preloadImg("./assets/girl_hcmus_maroon.png", "girl_maroon");
+  const IMG_MENTOR_GIRL_PORTRAIT = preloadImg("./assets/mentor_girl_maroon.png", "mentor_girl");
 
   function createRaster(size) {
     const cells = new Array(size * size).fill(null);
@@ -268,6 +275,13 @@ window.HCMUSGame.SpritesChars = (() => {
         if (o.style === "raglan") {
           px.rect(15, 16 + by, 2, 3, "#0f2557");
           px.rect(18, 17 + by, 2, 2, "#2563eb");
+        } else if (o.style === "maroon_polo") {
+          px.rect(15, 16 + by, 2, 3, "#4a0c19");
+          px.rect(18, 17 + by, 2, 2, "#ffffff");
+          if (o.whiteCuff) {
+            px.rect(7, 20 + by + Math.round(rf * 0.5), 3, 1, "#ffffff");
+            px.rect(22, 20 + by + Math.round(lf * 0.5), 3, 1, "#ffffff");
+          }
         }
         if (o.coat) {
           px.rect(14, 16 + by, 4, 7, "#bae6fd");
@@ -367,15 +381,18 @@ window.HCMUSGame.SpritesChars = (() => {
     ctx.clearRect(0, 0, W, H);
     ctx.imageSmoothingEnabled = false;
 
-    if (role === "player" || role === "mentor") {
-      const img = role === "mentor" ? IMG_MENTOR_PORTRAIT : IMG_PLAYER_PORTRAIT;
+    if (role === "player" || role === "mentor" || role === "girl_maroon" || role === "mentor_girl" || role === "maroon") {
+      const img =
+        role === "mentor" ? IMG_MENTOR_PORTRAIT
+        : role === "mentor_girl" ? IMG_MENTOR_GIRL_PORTRAIT
+        : (role === "girl_maroon" || role === "maroon") ? IMG_GIRL_PORTRAIT
+        : IMG_PLAYER_PORTRAIT;
       if (img && img.complete && img.naturalWidth > 0) {
         const g = ctx.createLinearGradient(0, 0, 0, H);
-        g.addColorStop(0, role === "mentor" ? "#1e3a8a" : "#2e2742");
+        g.addColorStop(0, (role === "girl_maroon" || role === "mentor_girl" || role === "maroon") ? "#5b1024" : role === "mentor" ? "#1e3a8a" : "#2e2742");
         g.addColorStop(1, "#0f172a");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
-        // Crop crisp upper bust (head + HCMUS polo collar/crest!)
         const srcW = img.naturalWidth;
         const srcH = Math.min(img.naturalHeight, Math.round(srcW * 1.02));
         ctx.drawImage(img, 0, 0, srcW, srcH, 0, 2, W, H);
@@ -487,21 +504,35 @@ window.HCMUSGame.SpritesChars = (() => {
     const px = createRaster(72);
     const chained = Boolean(opts.chained);
     const hasNewsHub = Boolean(opts.hasNewsHub);
+    const isGirl = opts.gender === "female";
     const hunch = chained ? 3 : 0;
 
-    // Dark Navy Jeans Lower Stance
-    px.rect(20, 53, 12, 15, "#1e293b", "#0f172a");
-    px.rect(36, 53, 12, 15, "#1e293b", "#0f172a");
+    const shirtMain = isGirl ? "#6d1324" : "#f8fafc";
+    const shirtShade = isGirl ? "#4a0c19" : "#cbd5e1";
+    const sleeveMain = isGirl ? "#6d1324" : "#0f2557";
+    const sleeveShade = isGirl ? "#4a0c19" : "#09183b";
+    const collarStripe = isGirl ? "#6d1324" : "#1e3a8a";
+
+    // Dark Navy Jeans / Pleated Skirt Lower Stance
+    if (isGirl) {
+      px.poly([[18, 53], [50, 53], [53, 68], [15, 68]], "#1c2238", "#151421");
+      px.line(26, 54, 24, 67, "#374366", 1);
+      px.line(35, 54, 35, 67, "#374366", 1);
+      px.line(44, 54, 46, 67, "#374366", 1);
+    } else {
+      px.rect(20, 53, 12, 15, "#1e293b", "#0f172a");
+      px.rect(36, 53, 12, 15, "#1e293b", "#0f172a");
+    }
 
     // Right Arm: Pinned painfully inward when chained, OR commanding outstretched (with NewsHub if equipped)!
     if (chained) {
-      px.poly([[45, 31 + hunch], [54, 37 + hunch], [52, 48 + hunch], [44, 44 + hunch]], "#0f2557", "#09183b");
+      px.poly([[45, 31 + hunch], [54, 37 + hunch], [52, 48 + hunch], [44, 44 + hunch]], sleeveMain, sleeveShade);
       px.line(48, 45 + hunch, 52, 47 + hunch, "#ffffff", 2);
-      px.ell(49, 49 + hunch, 3.5, 3.5, "#fbd4b4", "#e4ad84");
+      px.ell(49, 49 + hunch, 3.5, 3.5, "#fbdccb", "#d8999d");
     } else {
-      px.poly([[45, 29], [61, 23], [63, 32], [47, 40]], "#0f2557", "#09183b");
+      px.poly([[45, 29], [61, 23], [63, 32], [47, 40]], sleeveMain, sleeveShade);
       px.line(58, 24, 60, 32, "#ffffff", 2);
-      px.ell(63, 27, 4, 3.5, "#fbd4b4", "#e4ad84");
+      px.ell(63, 27, 4, 3.5, "#fbdccb", "#d8999d");
       if (hasNewsHub) {
         // Equipped Glowing NewsHub Smartphone/Tablet!
         px.rect(57, 10, 11, 14, "#0f172a");
@@ -513,46 +544,43 @@ window.HCMUSGame.SpritesChars = (() => {
       }
     }
 
-    // Official HCMUS White Raglan Polo Torso (hunched slightly under chains)
-    px.poly([[18, 27 + hunch], [49, 27 + hunch], [48, 55], [19, 55]], "#f8fafc", "#cbd5e1");
+    // Official HCMUS Polo Torso (White Raglan OR Red Maroon Polo!)
+    px.poly([[18, 27 + hunch], [49, 27 + hunch], [48, 55], [19, 55]], shirtMain, shirtShade);
 
-    // Left Dark Navy Raglan Shoulder & Sleeve + White Cuff + Hand
+    // Left Shoulder & Sleeve + White Cuff + Hand
     if (chained) {
-      px.poly([[23, 28 + hunch], [14, 34 + hunch], [15, 47 + hunch], [23, 46 + hunch]], "#0f2557", "#09183b");
+      px.poly([[23, 28 + hunch], [14, 34 + hunch], [15, 47 + hunch], [23, 46 + hunch]], sleeveMain, sleeveShade);
       px.line(15, 45 + hunch, 21, 46 + hunch, "#ffffff", 2);
-      px.ell(19, 49 + hunch, 3.5, 3.5, "#fbd4b4", "#e4ad84");
+      px.ell(19, 49 + hunch, 3.5, 3.5, "#fbdccb", "#d8999d");
     } else {
-      px.poly([[24, 26], [11, 31], [9, 46], [20, 47], [22, 36]], "#0f2557", "#09183b");
+      px.poly([[24, 26], [11, 31], [9, 46], [20, 47], [22, 36]], sleeveMain, sleeveShade);
       px.line(10, 44, 19, 45, "#ffffff", 2);
-      px.ell(14, 49, 4, 3.5, "#fbd4b4", "#e4ad84");
+      px.ell(14, 49, 4, 3.5, "#fbdccb", "#d8999d");
     }
 
-    // Crisp White Polo Collar w/ Navy Stripe
+    // Crisp White Polo Collar w/ Trim
     px.rect(25, 23 + hunch, 19, 6, "#ffffff", "#e2e8f0");
-    px.line(27, 27 + hunch, 42, 27 + hunch, "#1e3a8a", 1);
+    px.line(27, 27 + hunch, 42, 27 + hunch, collarStripe, 1);
 
     // Navy Campus Backpack + Pocket + Cute Pixel FIT-BOT Keychain!
-    px.rect(21, 30 + hunch, 23, 22 - Math.min(2, hunch), "#1e3a8a", "#172554");
-    px.rect(24, 40 + hunch, 17, 8, "#1d4ed8", "#1e40af");
-    px.line(26, 42 + hunch, 39, 42 + hunch, "#93c5fd", 1);
+    px.rect(21, 30 + hunch, 23, 22 - Math.min(2, hunch), isGirl ? "#292635" : "#1e3a8a", isGirl ? "#181521" : "#172554");
+    px.rect(24, 40 + hunch, 17, 8, isGirl ? "#38334c" : "#1d4ed8", isGirl ? "#201c2a" : "#1e40af");
+    px.line(26, 42 + hunch, 39, 42 + hunch, isGirl ? "#f43f5e" : "#93c5fd", 1);
     px.ell(44, 46 + hunch, 3, 3.5, "#ffffff", "#cbd5e1");
     px.rect(43, 45 + hunch, 2, 2, "#090d16");
     px.set(43, 45 + hunch, "#38bdf8");
 
-    // Neck, Sculpted 3/4 Face Profile, Ear & Layered Pixel Hair (bowed/tense when chained!)
-    px.rect(29, 19 + hunch, 10, 6, "#e4ad84");
-    px.ell(35, 16 + hunch, 12, 11, "#fbd4b4", "#e4ad84");
-    px.ell(44, 17 + hunch, 3, 3.5, "#fbd4b4");
+    // Neck, Sculpted 3/4 Face Profile, Ear & Layered Pixel Hair (long flowing hair for female!)
+    px.rect(29, 19 + hunch, 10, 6, "#d8999d");
+    px.ell(35, 16 + hunch, 12, 11, "#fbdccb", "#d8999d");
+    px.ell(44, 17 + hunch, 3, 3.5, "#fbdccb");
     if (chained) {
-      // Visible strained/distressed eye squint & sweat drops on 3/4 face edge!
       px.line(43, 15 + hunch, 46, 16 + hunch, INK, 1);
       px.line(43, 18 + hunch, 46, 17 + hunch, INK, 1);
-      // Cold sweat drops flying off temple!
       const swOff = Math.floor(time * 8) % 3;
       px.rect(48, 12 + hunch + swOff, 3, 5, "#38bdf8");
       px.set(49, 13 + hunch + swOff, "#ffffff");
       px.rect(17, 15 + hunch + (2 - swOff), 3, 4, "#38bdf8");
-      // Pulsing red strain/discomfort veins above shoulders!
       if (Math.floor(time * 6) % 2 === 0) {
         px.line(15, 22 + hunch, 19, 25 + hunch, "#ef4444", 1);
         px.line(19, 22 + hunch, 15, 25 + hunch, "#ef4444", 1);
@@ -560,12 +588,24 @@ window.HCMUSGame.SpritesChars = (() => {
         px.line(54, 22 + hunch, 50, 25 + hunch, "#ef4444", 1);
       }
     }
-    px.poly([
-      [21, 18 + hunch], [21, 9 + hunch], [28, 4 + hunch], [39, 4 + hunch], [47, 9 + hunch], [48, 17 + hunch],
-      [43, 15 + hunch], [40, 22 + hunch], [33, 24 + hunch], [25, 23 + hunch]
-    ], "#1e293b", "#0f172a");
-    px.line(27, 8 + hunch, 39, 8 + hunch, "#475569", 2);
-    px.line(29, 11 + hunch, 36, 11 + hunch, "#334155", 1);
+    if (isGirl) {
+      // Long flowing dark indigo hair over shoulders + cute ruby clip!
+      px.poly([
+        [19, 35 + hunch], [20, 12 + hunch], [27, 4 + hunch], [40, 4 + hunch], [48, 11 + hunch],
+        [49, 22 + hunch], [46, 36 + hunch], [39, 34 + hunch], [34, 38 + hunch], [26, 36 + hunch]
+      ], "#201c2a", "#181521");
+      px.line(25, 9 + hunch, 39, 9 + hunch, "#38334c", 2);
+      px.line(23, 22 + hunch, 23, 33 + hunch, "#38334c", 1);
+      px.line(44, 20 + hunch, 44, 32 + hunch, "#38334c", 1);
+      px.line(39, 13 + hunch, 43, 13 + hunch, "#f43f5e", 1);
+    } else {
+      px.poly([
+        [21, 18 + hunch], [21, 9 + hunch], [28, 4 + hunch], [39, 4 + hunch], [47, 9 + hunch], [48, 17 + hunch],
+        [43, 15 + hunch], [40, 22 + hunch], [33, 24 + hunch], [25, 23 + hunch]
+      ], "#201c2a", "#181521");
+      px.line(27, 8 + hunch, 39, 8 + hunch, "#38334c", 2);
+      px.line(29, 11 + hunch, 36, 11 + hunch, "#4f495d", 1);
+    }
 
     px.flush(trBuf, INK);
 

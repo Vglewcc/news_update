@@ -98,7 +98,9 @@ window.HCMUSGame.BattleSystem = (() => {
       b.dispPlayerXp = pm.xp;
     }
 
-    $("bEnemyName").textContent = em.isMega ? "MEGA CODEX ĐRL-X" : em.name;
+    $("bEnemyName").textContent = em.isMega
+      ? (em.speciesId === "gpa_phantom" ? "MEGA GPA-OMEGA REAPER" : "MEGA CODEX ĐRL-X")
+      : em.name;
     $("bEnemyLv").textContent = `Lv.${em.level}`;
     $("bEnemyTypes").innerHTML = em.types
       .map((t) => `<span class="el-mini" style="background:${MD.TYPES[t].bg}">${MD.TYPES[t].name}</span>`)
@@ -112,7 +114,7 @@ window.HCMUSGame.BattleSystem = (() => {
       : pm.status === "stunned" ? "⚡ Choáng Tin"
       : pm.status === "cursed" ? "👻 Ám Deadline"
       : "";
-    const chainBadge = em.isMega && b.studentMode && b.newsHubTurns <= 0 ? "⛓️ Xích trói " : "";
+    const chainBadge = em.isMega && em.speciesId === "drl_metagolem" && b.studentMode && b.newsHubTurns <= 0 ? "⛓️ Xích trói " : "";
     const nhBadge = b.newsHubTurns > 0
       ? `📱 NewsHub (${b.newsHubTurns}) `
       : (b.studentMode && b.gameState.hasNewsHub ? "📱 Trang bị NewsHub " : "");
@@ -160,7 +162,7 @@ window.HCMUSGame.BattleSystem = (() => {
     if (mode === "root") {
       $("bMenuRoot").classList.remove("hidden");
       const em = getActiveEnemyMon();
-      const chained = Boolean(b.studentMode && em && em.isMega && b.newsHubTurns <= 0);
+      const chained = Boolean(b.studentMode && em && em.isMega && em.speciesId === "drl_metagolem" && b.newsHubTurns <= 0);
       $("bBtnRun").disabled = chained || (!b.isWild && !b.allowRetreat);
       $("bBtnRun").textContent = chained ? "⛓️ Bị xích trói!" : b.isWild ? "🏃 Chạy trốn" : "🏳️ Rút lui";
       const nhBtn = $("bBtnNewsHub");
@@ -313,6 +315,36 @@ window.HCMUSGame.BattleSystem = (() => {
         const ang = (i / 22) * Math.PI * 2;
         fx.parts.push({ x: tx + Math.cos(ang) * 42, y: ty + Math.sin(ang) * 32, vx: -Math.cos(ang) * 75, vy: -Math.sin(ang) * 55, r: 4 + Math.random() * 4, c: i % 2 ? "#a855f7" : "#22d3ee" });
       }
+    } else if (fxType === "pointer_laser") {
+      Audio.sfx.electricVfx();
+      Audio.sfx.steelVfx();
+      fx.dur = 0.72;
+      fx.sx = targetSide === "player" ? 445 : 155;
+      fx.sy = targetSide === "player" ? 96 : 196;
+      for (let i = 0; i < 18; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        fx.parts.push({ x: tx, y: ty, vx: Math.cos(ang) * (50 + Math.random() * 110), vy: Math.sin(ang) * (50 + Math.random() * 100), r: 3.5, c: i % 2 ? "#fde047" : "#ef4444" });
+      }
+    } else if (fxType === "hasse_triangle") {
+      Audio.sfx.ghostVfx();
+      fx.dur = 0.92;
+      fx.blasted = false;
+      for (let i = 0; i < 24; i++) {
+        const ang = (i / 24) * Math.PI * 2;
+        fx.parts.push({ x: tx, y: ty, vx: Math.cos(ang) * (65 + Math.random() * 95), vy: Math.sin(ang) * (55 + Math.random() * 85), r: 4, c: i % 2 ? "#c084fc" : "#fde047" });
+      }
+    } else if (fxType === "recursion_loop") {
+      Audio.sfx.ghostVfx();
+      fx.dur = 0.72;
+      for (let i = 0; i < 16; i++) {
+        fx.parts.push({ ang: (i / 16) * Math.PI * 2, rad: 56, r: 4, c: i % 2 ? "#22d3ee" : "#a855f7" });
+      }
+    } else if (fxType === "integral_wave") {
+      Audio.sfx.ghostVfx();
+      fx.dur = 0.68;
+      for (let i = 0; i < 16; i++) {
+        fx.parts.push({ x: tx + (Math.random() - 0.5) * 65, y: ty - 38 + Math.random() * 76, vx: -50 + Math.random() * 100, vy: 45 + Math.random() * 65, r: 4, c: i % 2 ? "#a855f7" : "#ec4899" });
+      }
     } else if (fxType === "psychic") {
       Audio.sfx.ghostVfx();
       fx.dur = 0.6;
@@ -362,7 +394,10 @@ window.HCMUSGame.BattleSystem = (() => {
     }
 
     if (move.curPp !== undefined) move.curPp = Math.max(0, move.curPp - 1);
-    await say(`${isPlayer ? "▶" : "◀"} ${atkMon.isMega ? "MEGA CODEX ĐRL-X" : atkMon.name} tung chiêu [${move.name}]!`, 480);
+    const atkName = atkMon.isMega
+      ? (atkMon.speciesId === "gpa_phantom" ? "MEGA GPA-OMEGA REAPER" : "MEGA CODEX ĐRL-X")
+      : atkMon.name;
+    await say(`${isPlayer ? "▶" : "◀"} ${atkName} tung chiêu [${move.name}]!`, 480);
 
     // Attack Lunge!
     if (isPlayer) b.playerLunge = 1.0;
@@ -431,7 +466,17 @@ window.HCMUSGame.BattleSystem = (() => {
       }
     }
 
-    defMon.hp = Math.max(0, defMon.hp - dmg);
+    // Boss 2 (GPA-PHANTOM REAPER) clings to near-death once so the Fake-Out Mega Cutscene ALWAYS triggers!
+    if (isPlayer && defMon.speciesId === "gpa_phantom" && !defMon.gpaMegaTriggered) {
+      const nextHp = defMon.hp - dmg;
+      if (nextHp <= 12) {
+        defMon.hp = 12;
+      } else {
+        defMon.hp = nextHp;
+      }
+    } else {
+      defMon.hp = Math.max(0, defMon.hp - dmg);
+    }
     if (isPlayer) { b.enemyHitFlash = 0.28; b.shake = eff >= 1.5 || isIcpcCrit ? 0.38 : 0.2; }
     else { b.playerHitFlash = 0.28; b.shake = move.id === "information_incursion" ? 0.72 : 0.28; }
 
@@ -530,17 +575,45 @@ window.HCMUSGame.BattleSystem = (() => {
     return new Promise((resolve) => {
       b.inCutscene = true;
       $("battleOverlay").classList.add("in-cutscene");
+      const gender = (b.gameState && b.gameState.playerGender) || "male";
       playFn($("battleCanvas"), () => {
         b.inCutscene = false;
         $("battleOverlay").classList.remove("in-cutscene");
         resolve();
-      });
+      }, { gender });
     });
   }
 
-  // ---------- Boss 1 Mystic Book Mega Evolution Cutscene & Incursion Branching ----------
+  // ---------- Boss 1 (DRL) & Boss 2 (GPA) Mega Cutscene & Branching ----------
   async function checkBossMegaPhase() {
     const em = getActiveEnemyMon();
+    const pm = getActivePlayerMon();
+
+    // BOSS 2: FAKE-OUT NEAR-DEATH MEGA EVOLUTION -> HỘI TỤ SÁT THƯƠNG!
+    if (em.speciesId === "gpa_phantom" && !em.gpaMegaTriggered && em.hp > 0 && em.hp <= Math.max(24, Math.round(em.maxHp * 0.2))) {
+      em.gpaMegaTriggered = true;
+      em.isMega = true;
+      em.name = "MEGA GPA-OMEGA REAPER";
+      if (b.gameState.hasNewsHub) {
+        // EQUIPPED NEWSHUB: Credit-Synthesis Shield blocks Hội Tụ Sát Thương & claims 4.00 GPA!
+        await say("✨ GPA-PHANTOM REAPER gần cạn máu sắp gục ngã! Bạn bước tới chuẩn bị lấy 4.00 GPA về...", 950);
+        await runCutscene(CS.playGpaNewsHubVictory);
+        em.hp = 0;
+        pm.hp = pm.maxHp;
+        syncHud();
+        await say("🏆 Tấm khiên NewsHub đã kịp thời tổng hợp tín chỉ & đề cương môn học chắn đứng [Hội Tụ Sát Thương], kết liễu MEGA GPA-OMEGA REAPER và mang về GPA 4.00 / 4.00!", 1500);
+      } else {
+        // NO NEWSHUB: Boss fakes collapse -> pierces through Student -> 1.0/4.0 -> Teleport to Phòng Thi Lại!
+        await say("✨ GPA-PHANTOM REAPER gần cạn máu sắp gục ngã! Bạn bước tới chuẩn bị lấy 4.00 GPA về...", 950);
+        await runCutscene(CS.playGpaMegaBetrayalDefeat);
+        pm.hp = 0;
+        b.gpaTeleportRetake = true;
+        syncHud();
+      }
+      return true;
+    }
+
+    // BOSS 1: FINAL EXAM WEEK MEGA EVOLUTION -> 2 INFORMATION ORBS + BINDING CHAINS!
     if (em.speciesId === "drl_metagolem" && !em.isMega && em.hp > 0 && em.hp <= em.maxHp * 0.62) {
       await say("📅 ĐỘT NGỘT BÙNG NỔ TUẦN LỄ THI KẾT THÚC HỌC PHẦN! Cuốn Cổ Thư bắt đầu phát sáng dữ dội...", 950);
       await runCutscene(CS.playMegaOrbCharge);
@@ -569,10 +642,10 @@ window.HCMUSGame.BattleSystem = (() => {
     if (!em || em.hp <= 0 || !pm || pm.hp <= 0) return;
 
     const justEvolved = await checkBossMegaPhase();
-    if (justEvolved) return; // Give player 1 tense decision turn while the giant -5/-10/-15 orb looms above!
+    if (justEvolved) return; // Boss 1 gives 1 tense turn; Boss 2 resolves directly in Mega Cutscene!
 
     // Boss 1 Mega Incursion — Branching Pixel-Art Cutscenes!
-    if (em.isMega) {
+    if (em.isMega && em.speciesId === "drl_metagolem") {
       em.megaTurnCount = (em.megaTurnCount || 0) + 1;
       if (em.incursionReady) {
         em.incursionReady = false;
@@ -711,10 +784,9 @@ window.HCMUSGame.BattleSystem = (() => {
 
     if (pm.hp <= 0) {
       b.playerFaint = 1.0;
-      if (b.studentMode && b.incursionDefeated) {
-        // Seamless cinematic handoff straight from "0 ĐRL" pitch-black cutscene -> HCMUS Mentor RPG Chatbox!
+      if (b.studentMode && (b.incursionDefeated || b.gpaTeleportRetake)) {
         Audio.stopBgm();
-        finishBattle({ outcome: "lose", caught: false, fromIncursion: true });
+        finishBattle({ outcome: "lose", caught: false, fromIncursion: b.incursionDefeated, teleportRetake: b.gpaTeleportRetake });
         return "ended";
       }
       await say(b.studentMode ? `💫 ${b.studentType === "drl" ? "Điểm Rèn Luyện đã tụt về 0!" : "Áp lực Môn học đã khiến bạn kiệt sức!"}` : `💫 ${pm.name} đã kiệt sức!`, 950);
@@ -913,7 +985,8 @@ window.HCMUSGame.BattleSystem = (() => {
       await sleep(280);
       const eff = MD.getEffectiveness(atkMove.type, em.types);
       const dmg = Math.max(12, Math.round((22 + ally.level * 2.5) * eff));
-      em.hp = Math.max(0, em.hp - dmg);
+      if (em.speciesId === "gpa_phantom" && !em.gpaMegaTriggered && em.hp - dmg <= 12) em.hp = 12;
+      else em.hp = Math.max(0, em.hp - dmg);
       b.enemyHitFlash = 0.28;
       b.shake = 0.26;
       if (eff >= 1.5) Audio.sfx.superEffective();
@@ -1062,12 +1135,12 @@ window.HCMUSGame.BattleSystem = (() => {
         isMega: Boolean(em.isMega),
         hitFlash: b.enemyHitFlash > 0,
       });
-      // Continuous Glowing Penalty Numbers (-5, -10, -15, -25) orbiting Mega Boss body!
-      if (em.isMega) {
+      // Continuous Glowing Penalty Numbers (-5, -10, -15, -25) orbiting Mega Boss 1 body!
+      if (em.isMega && em.speciesId === "drl_metagolem") {
         CS.drawBossOrbitNumbers(ctx, ex, ey, b.time);
       }
       // TWO Hovering Giant -5 / -10 / -15 Incursion Orbs flanking MEGA CODEX ĐRL-X while player chooses!
-      if (em.isMega && em.incursionReady) {
+      if (em.isMega && em.speciesId === "drl_metagolem" && em.incursionReady) {
         CS.drawGiantOrb(ctx, ex - 76, ey - 28, 20, b.time, false, 0);
         CS.drawGiantOrb(ctx, ex + 74, ey - 28, 20, b.time, false, 2.5);
       }
@@ -1081,11 +1154,12 @@ window.HCMUSGame.BattleSystem = (() => {
       ctx.save();
       if (b.playerFaint > 0) ctx.globalAlpha = Math.max(0, 1 - b.playerFaint);
       if (pm.isStudent) {
-        const isChained = Boolean(em && em.isMega && b.newsHubTurns <= 0 && b.playerFaint === 0);
+        const isChained = Boolean(em && em.isMega && em.speciesId === "drl_metagolem" && b.newsHubTurns <= 0 && b.playerFaint === 0);
         SC.drawStudentBattleBack(ctx, px, py, 3.8, b.time, {
           hitFlash: b.playerHitFlash > 0,
           chained: isChained,
           hasNewsHub: Boolean(b.gameState.hasNewsHub),
+          gender: b.gameState.playerGender || "male",
         });
       } else {
         SM.drawMonster(ctx, pm.speciesId, px, py, 3.65, b.time, {
@@ -1113,8 +1187,8 @@ window.HCMUSGame.BattleSystem = (() => {
         ctx.ellipse(px, py + 4, 54, 46, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
-      // Giant Heavy Iron Binding Chains from Mega Boss wrapping Student tightly!
-      if (b.studentMode && em && em.isMega && b.newsHubTurns <= 0 && b.playerFaint === 0) {
+      // Giant Heavy Iron Binding Chains from Mega Boss 1 wrapping Student tightly!
+      if (b.studentMode && em && em.isMega && em.speciesId === "drl_metagolem" && b.newsHubTurns <= 0 && b.playerFaint === 0) {
         CS.drawBindingChains(ctx, 430, 134, px, py, b.time, 1.0);
       }
       ctx.restore();
@@ -1174,7 +1248,97 @@ window.HCMUSGame.BattleSystem = (() => {
       const p = fx.t / fx.dur;
       if (p >= 1) { b.vfxList.splice(i, 1); continue; }
 
-      if (fx.type === "psychic") {
+      if (fx.type === "pointer_laser") {
+        // CON TRỎ TỐI THƯỢNG (Advanced Pointers): Blazing Laser Beam from Boss -> Player + Hex Pointer Tags!
+        const reach = Math.min(1, p * 3.2);
+        const ex2 = fx.sx + (fx.tx - fx.sx) * reach;
+        const ey2 = fx.sy + (fx.ty - fx.sy) * reach;
+        const bw = Math.max(3, (1 - p * 0.65) * 20);
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "rgba(239, 68, 68, 0.55)"; ctx.lineWidth = bw * 1.9;
+        ctx.beginPath(); ctx.moveTo(fx.sx, fx.sy); ctx.lineTo(ex2, ey2); ctx.stroke();
+        ctx.strokeStyle = "#e879f9"; ctx.lineWidth = bw;
+        ctx.beginPath(); ctx.moveTo(fx.sx, fx.sy); ctx.lineTo(ex2, ey2); ctx.stroke();
+        ctx.strokeStyle = "#fef08a"; ctx.lineWidth = bw * 0.45;
+        ctx.beginPath(); ctx.moveTo(fx.sx, fx.sy); ctx.lineTo(ex2, ey2); ctx.stroke();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(fx.sx, fx.sy); ctx.lineTo(ex2, ey2); ctx.stroke();
+        // Pointer labels flying along laser beam
+        ctx.fillStyle = "#fef08a"; ctx.font = "800 9px 'JetBrains Mono', monospace";
+        ctx.fillText("**ptr -> 0xNULL", (fx.sx + ex2) / 2 - 28, (fx.sy + ey2) / 2 - 12);
+        if (reach >= 0.95) {
+          fx.parts.forEach((pt) => {
+            ctx.fillStyle = pt.c;
+            ctx.fillRect(pt.x + pt.vx * (fx.t - 0.18), pt.y + pt.vy * (fx.t - 0.18), pt.r, pt.r);
+          });
+        }
+        ctx.restore();
+      } else if (fx.type === "hasse_triangle") {
+        // SƠ ĐỒ HASSE (Toán Rời Rạc): Draws Glowing Hasse Triangle around Student -> Tightens -> EXPLODES!
+        ctx.save();
+        if (p < 0.64) {
+          const dp = p / 0.64;
+          const rad = 66 - dp * 14;
+          const v0 = [fx.tx, fx.ty - rad * 1.02];
+          const v1 = [fx.tx - rad * 0.95, fx.ty + rad * 0.68];
+          const v2 = [fx.tx + rad * 0.95, fx.ty + rad * 0.68];
+          const midL = [(v0[0] + v1[0]) / 2, (v0[1] + v1[1]) / 2];
+          const midR = [(v0[0] + v2[0]) / 2, (v0[1] + v2[1]) / 2];
+
+          // Glowing violet-gold Hasse Triangle edges + inner lattice crossbar
+          ctx.fillStyle = `rgba(168, 85, 247, ${0.14 + dp * 0.22})`;
+          ctx.beginPath(); ctx.moveTo(v0[0], v0[1]); ctx.lineTo(v1[0], v1[1]); ctx.lineTo(v2[0], v2[1]); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = dp > 0.72 ? "#fef08a" : "#c084fc";
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          // Internal Hasse partial-order edges
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(midL[0], midL[1]); ctx.lineTo(midR[0], midR[1]); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(v0[0], v0[1]); ctx.lineTo(fx.tx, fx.ty + rad * 0.68); ctx.stroke();
+          // Glowing Hasse Vertex Nodes!
+          [v0, v1, v2, midL, midR, [fx.tx, fx.ty + rad * 0.68]].forEach(([vx, vy]) => {
+            ctx.fillStyle = "#0b1120"; ctx.beginPath(); ctx.arc(vx, vy, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(vx, vy, 4, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = "#fef08a"; ctx.font = "800 9px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+          ctx.fillText("HASSE (A, ≤)", fx.tx, v0[1] - 9);
+        } else {
+          // TRIANGLE DETONATION EXPLOSION!
+          if (!fx.blasted) { fx.blasted = true; Audio.sfx.incursionBlast(0.6); b.shake = 0.42; }
+          const ep = (p - 0.64) / 0.36;
+          ctx.fillStyle = `rgba(192, 38, 211, ${Math.max(0, 0.85 - ep * 0.8)})`;
+          ctx.beginPath(); ctx.arc(fx.tx, fx.ty, 18 + ep * 96, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(254, 240, 138, ${Math.max(0, 0.95 - ep * 1.1)})`;
+          ctx.beginPath(); ctx.arc(fx.tx, fx.ty, 12 + ep * 54, 0, Math.PI * 2); ctx.fill();
+          fx.parts.forEach((pt) => {
+            ctx.fillStyle = pt.c;
+            ctx.fillRect(pt.x + pt.vx * ep * 0.6, pt.y + pt.vy * ep * 0.6, pt.r, pt.r);
+          });
+        }
+        ctx.restore();
+      } else if (fx.type === "recursion_loop") {
+        ctx.save();
+        for (let r = 1; r <= 3; r++) {
+          ctx.strokeStyle = r % 2 ? "#22d3ee" : "#a855f7";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(fx.tx, fx.ty, (18 * r) * (1 - p * 0.45), p * 8 + r, p * 8 + r + Math.PI * 1.45);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#bae6fd"; ctx.font = "800 9.5px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+        ctx.fillText("while(1) f(n-1)", fx.tx, fx.ty - 38);
+        ctx.restore();
+      } else if (fx.type === "integral_wave") {
+        ctx.save();
+        ctx.fillStyle = `rgba(168, 85, 247, ${0.85 - p * 0.7})`;
+        ctx.font = "800 28px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+        ctx.fillText("∫∞ dx", fx.tx, fx.ty - 12 + p * 22);
+        fx.parts.forEach((pt) => {
+          ctx.fillStyle = pt.c; ctx.fillRect(pt.x + pt.vx * fx.t, pt.y + pt.vy * fx.t, pt.r, pt.r);
+        });
+        ctx.restore();
+      } else if (fx.type === "psychic") {
         ctx.strokeStyle = `rgba(236,72,153,${1 - p})`;
         ctx.lineWidth = 4;
         ctx.beginPath(); ctx.arc(fx.tx, fx.ty, 14 + p * 68, 0, Math.PI * 2); ctx.stroke();
@@ -1269,6 +1433,7 @@ window.HCMUSGame.BattleSystem = (() => {
       newsHubCd: 0,
       inCutscene: false,
       incursionDefeated: false,
+      gpaTeleportRetake: false,
       playerIdx: firstAlive,
       enemyParty,
       enemyIdx: 0,

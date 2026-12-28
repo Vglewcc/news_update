@@ -83,6 +83,32 @@ window.HCMUSGame.MonsterData = (() => {
     shadow_curve:  { name: "Shadow Bell Curve",         type: "dark",  power: 55, acc: 95, pp: 12, fx: "ghost" },
     phantom_2359:  { name: "Phantom Deadline 23:59",    type: "ghost", power: 52, acc: 98, pp: 12, fx: "ghost", status: "cursed" },
     retake_curse:  { name: "Retake Curse (Học Lại)",    type: "ghost", power: 56, acc: 95, pp: 10, fx: "ghost", drain: 0.5 },
+    // Boss 2 (GPA-PHANTOM REAPER) — Official HCMUS Course-Themed Signature Moves!
+    gpa_adv_pointers: {
+      name: "Con Trỏ Tối Thượng (Advanced Pointers)",
+      type: "electric", power: 50, acc: 96, pp: 14, fx: "pointer_laser",
+      shortTag: "Lập trình C++ · Laser",
+    },
+    gpa_hasse_diagram: {
+      name: "Sơ Đồ Hasse (Toán Rời Rạc)",
+      type: "psychic", power: 48, acc: 96, pp: 14, fx: "hasse_triangle",
+      shortTag: "Tam giác Hasse · Nổ",
+    },
+    gpa_stack_overflow: {
+      name: "Đệ Quy Vô Hạn (Stack Overflow)",
+      type: "ghost", power: 44, acc: 95, pp: 12, fx: "recursion_loop", status: "cursed",
+      shortTag: "CTDL · Ám Deadline",
+    },
+    gpa_integral_abyss: {
+      name: "Tích Phân Suy Rộng (∫∞ Giải Tích)",
+      type: "dark", power: 46, acc: 95, pp: 12, fx: "integral_wave", drain: 0.4,
+      shortTag: "Giải tích · Hút GPA",
+    },
+    gpa_convergent_strike: {
+      name: "Hội Tụ Sát Thương (∑ aₙ → L)",
+      type: "dark", power: 99, acc: 100, pp: 5, fx: "pointer_laser",
+      shortTag: "MEGA · Dãy số hội tụ",
+    },
     // ===== CHIÊU THỨC CHÍNH CHỦ CỦA SINH VIÊN HCMUS ĐẤU 2 BOSS (CHUẨN QUY CHẾ 1962/HD-KHTN) =====
     sv_icpc: {
       name: "Coding ICPC (+10 ĐRL)",
@@ -274,9 +300,9 @@ window.HCMUSGame.MonsterData = (() => {
     },
     gpa_phantom: {
       id: "gpa_phantom", dexNo: 16, name: "GPA-PHANTOM REAPER (Boss Môn Học)",
-      types: ["ghost", "dark"], base: { hp: 96, atk: 74, def: 64, spd: 68 },
-      moves: ["shadow_curve", "phantom_2359", "retake_curse"],
-      desc: "Thực thể Hệ Ma & Bóng tối đại diện cho nỗi ám ảnh Điểm Môn Học & Deadline 23:59!",
+      types: ["ghost", "dark"], base: { hp: 96, atk: 72, def: 62, spd: 66 },
+      moves: ["gpa_adv_pointers", "gpa_hasse_diagram", "gpa_stack_overflow", "gpa_integral_abyss"],
+      desc: "Thực thể Hệ Ma & Bóng tối của các môn học kinh điển (Advanced Pointers, Sơ đồ Hasse, Đệ quy, Tích phân suy rộng)! Khi gần gục sẽ giả vờ ngã rồi hóa MEGA tung [Hội Tụ Sát Thương] kéo GPA xuống 1.0/4.0!",
       colors: { main: "#6b21a8", shade: "#2e1065", light: "#c084fc", accent: "#22d3ee", eye: "#fde047" },
       shape: "boss_ghost",
     },

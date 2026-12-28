@@ -304,6 +304,65 @@ window.HCMUSGame.Interiors = (() => {
         },
       ],
     },
+
+    // 6. PHÒNG THI LẠI — NƠI BOSS MÔN HỌC DỊCH CHUYỂN SINH VIÊN KHI BỊ HỘI TỤ SÁT THƯƠNG (GPA 1.0/4.0!)
+    retake_room: {
+      id: "retake_room",
+      name: "Phòng Thi Lại · Cải Thiện GPA",
+      sub: "Khu Thi Bổ Túc · Toán Rời Rạc · Con Trỏ C++ · Giải Tích",
+      bgm: "lab",
+      tint: "interiorLab",
+      cols: 16,
+      rows: 13,
+      floorStyle: "retake_hall",
+      wallTopColor: "#cbd5e1",
+      wallTrimColor: "#7f1d1d",
+      exitMat: { c: 7, r: 11, w: 2 },
+      spawn: { x: 7.5 * T, y: 8.6 * T, dir: "up" },
+      solids: [
+        // Proctor Desk at Front
+        { x: 6.0 * T, y: 3.1 * T, w: 4.0 * T, h: 1.1 * T, kind: "desk_blue", label: "GIÁM THỊ" },
+        // Retake Exam Desk Rows
+        { x: 1.8 * T, y: 5.5 * T, w: 4.5 * T, h: 1.0 * T, kind: "wood_desk_row" },
+        { x: 9.7 * T, y: 5.5 * T, w: 4.5 * T, h: 1.0 * T, kind: "wood_desk_row" },
+        { x: 1.8 * T, y: 7.7 * T, w: 4.5 * T, h: 1.0 * T, kind: "wood_desk_row" },
+        { x: 9.7 * T, y: 7.7 * T, w: 4.5 * T, h: 1.0 * T, kind: "wood_desk_row" },
+        { x: 1.4 * T, y: 2.0 * T, w: 2.8 * T, h: 1.1 * T, kind: "bookshelf", info: "📋 DANH SÁCH PHÒNG THI LẠI: Sinh viên GPA 1.0/4.0 bị triệu hồi bởi [MEGA GPA-OMEGA REAPER] do dính chiêu Hội Tụ Sát Thương mà chưa có Khiên NewsHub tổng hợp tín chỉ & đề cương!" },
+      ],
+      interactables: [],
+      npcs: [
+        {
+          id: "proctor_retake",
+          name: "Giám Thị Phòng Thi Lại",
+          role: "prof",
+          x: 7.5 * T, y: 2.2 * T, dir: "down",
+          voiceType: "prof",
+          talk: "Nghiêm túc làm bài! Em vừa bị Boss Môn Học tung [Hội Tụ Sát Thương] kéo tụt xuống GPA 1.0/4.0 và dịch chuyển thẳng vào Phòng Thi Lại đấy! Nói chuyện với Chị Tiền Bối Áo Đỏ cạnh cửa để lấy lại phong độ nhé!",
+        },
+        {
+          id: "mentor_girl_retake",
+          name: "Chị Tiền Bối HCMUS (Áo Polo Đỏ)",
+          role: "girl_maroon",
+          x: 10.6 * T, y: 9.4 * T, dir: "left",
+          bubble: "!",
+          talk: "Ôi bạn vừa bị Boss Môn Học đá vào Phòng Thi Lại hả? Để mình bật NewsHub tổng hợp tín chỉ & đề cương môn học rồi đưa bạn ra tái đấu lấy 4.00 GPA nhé!",
+        },
+        {
+          id: "tired_retake_1",
+          name: "Sinh viên Rớt Con Trỏ C++",
+          role: "tired_white",
+          x: 3.2 * T, y: 6.4 * T, dir: "up", bubble: "...",
+          talk: "Mình vừa bị tia Laser Con Trỏ Tối Thượng (Advanced Pointers) bắn xuyên qua rồi... Segmentation Fault bay luôn GPA...",
+        },
+        {
+          id: "tired_retake_2",
+          name: "Sinh viên Ám Ảnh Sơ Đồ Hasse",
+          role: "tired_navy",
+          x: 11.4 * T, y: 6.4 * T, dir: "up", bubble: "...",
+          talk: "Tam giác Sơ đồ Hasse với Dãy số Hội tụ của Boss Môn Học ghê quá... Lần này phải có tấm khiên NewsHub tổng hợp tín chỉ mới đỡ nổi...",
+        },
+      ],
+    },
   };
 
   // Render any Interior Room with rich 2.5D lighting, floorboards/tiles, furniture & exit mat!
@@ -343,6 +402,9 @@ window.HCMUSGame.Interiors = (() => {
           ctx.fillRect(x, y, T, T);
         } else if (room.floorStyle === "toa_a") {
           ctx.fillStyle = (c + r) % 2 === 0 ? "#fefce8" : "#f7f2d4";
+          ctx.fillRect(x, y, T, T);
+        } else if (room.floorStyle === "retake_hall") {
+          ctx.fillStyle = (c + r) % 2 === 0 ? "#e2e8f0" : "#cbd5e1";
           ctx.fillRect(x, y, T, T);
         } else {
           // Modern Lab Grid Tiles
@@ -396,17 +458,23 @@ window.HCMUSGame.Interiors = (() => {
       ctx.fill();
     }
 
-    // Chalkboard on North Wall of Lecture Hall (Tòa E / Tòa A!)
-    if (room.id === "toa_e" || room.id === "toa_a") {
-      const bx = room.id === "toa_e" ? 4.5 * T : 6.2 * T;
-      const bw = room.id === "toa_e" ? 9 * T : 6.5 * T;
-      ctx.fillStyle = "#78350f";
+    // Chalkboard on North Wall of Lecture Hall (Tòa E / Tòa A / Phòng Thi Lại!)
+    if (room.id === "toa_e" || room.id === "toa_a" || room.id === "retake_room") {
+      const bx = room.id === "toa_e" ? 4.5 * T : room.id === "retake_room" ? 4.4 * T : 6.2 * T;
+      const bw = room.id === "toa_e" ? 9 * T : room.id === "retake_room" ? 7.6 * T : 6.5 * T;
+      ctx.fillStyle = room.id === "retake_room" ? "#450a0a" : "#78350f";
       ctx.fillRect(bx - 4, 14, bw + 8, 42);
-      ctx.fillStyle = "#14532d";
+      ctx.fillStyle = room.id === "retake_room" ? "#1e1b4b" : "#14532d";
       ctx.fillRect(bx, 18, bw, 34);
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.font = "700 10px 'Be Vietnam Pro', sans-serif";
-      ctx.fillText(room.id === "toa_e" ? "TOÁN RỜI RẠC (MTH00045)  ·  P ⇒ Q  ·  G = (V, E)" : "LỚP HỌC TÒA A · ĐH KHTN CS2", bx + 12, 38);
+      ctx.fillStyle = room.id === "retake_room" ? "#fca5a5" : "rgba(255,255,255,0.85)";
+      ctx.font = "800 9.5px 'Be Vietnam Pro', sans-serif";
+      const txt =
+        room.id === "toa_e"
+          ? "TOÁN RỜI RẠC (MTH00045)  ·  P ⇒ Q  ·  G = (V, E)"
+          : room.id === "retake_room"
+            ? "🚨 PHÒNG THI LẠI · GPA 1.0/4.0 · CẢI THIỆN HỌC PHẦN"
+            : "LỚP HỌC TÒA A · ĐH KHTN CS2";
+      ctx.fillText(txt, bx + 10, 38);
     }
 
     // 3. Red Exit Welcome Mat (Thảm đỏ cửa ra!)
@@ -456,7 +524,7 @@ window.HCMUSGame.Interiors = (() => {
     drawList.push({
       sortY: player.y + 26,
       draw: () => {
-        SC.drawCharacter(ctx, player.x, player.y, T, "player", player.dir, player.animTime, player.moving, player.sprinting);
+        SC.drawCharacter(ctx, player.x, player.y, T, player.role || "player", player.dir, player.animTime, player.moving, player.sprinting);
         if (player.bubble && player.bubbleTimer > 0) SC.drawBubble(ctx, player.x + 16, player.y, player.bubble, time);
       },
     });

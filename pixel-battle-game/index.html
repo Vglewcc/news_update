@@ -19,6 +19,7 @@
         <span class="phase-pill">FULL RPG</span>
       </div>
       <div class="quick-bar">
+        <button id="btnToggleGender" class="mini-key gender-btn" title="Đổi nhân vật Nam (Áo Trắng) / Nữ (Áo Polo Đỏ)">👤 Nam · Trắng</button>
         <button id="btnPartyModal" class="mini-key party-btn" title="Đội hình & Túi đồ (Phím T)">🎒 Đội hình [T]</button>
         <button id="btnDexModal" class="mini-key dex-btn" title="Từ điển Quái vật 16 loài (Phím X)">📖 Dex [X]</button>
         <button id="btnQuestLog" class="mini-key quest-btn" title="Nhật ký Nhiệm vụ (Phím Q / Tab)">📜 Nhiệm vụ [Q]</button>
@@ -245,7 +246,7 @@
           <div class="mentor-figure-wrap">
             <img id="nhMentorImg" src="./assets/newshub_mentor.png" alt="Tiền bối HCMUS giới thiệu NewsHub" />
           </div>
-          <div class="mentor-stage-tag">🎓 TIỀN BỐI ĐH KHTN · HCMUS · NEWSHUB</div>
+          <div id="mentorStageTag" class="mentor-stage-tag">🎓 TIỀN BỐI ĐH KHTN · HCMUS · NEWSHUB</div>
         </div>
 
         <!-- Audio & Save System Modal [P] -->
@@ -268,6 +269,7 @@
               <input id="volSfx" type="range" min="0" max="100" value="80" />
             </div>
             <div class="save-actions">
+              <button id="btnToggleNewsHubTest" class="cmd-btn">📱 NewsHub: Chưa trang bị</button>
               <button id="btnManualSave" class="cmd-btn">💾 Lưu Game Ngay</button>
               <button id="btnResetSave" class="cmd-btn danger-btn">🗑️ Chơi Mới (Xóa Save)</button>
             </div>

@@ -347,57 +347,72 @@ window.HCMUSGame.SpritesMonsters = (() => {
   }
 
   // ========================================================================
-  // 16. BOSS 2: GPA-PHANTOM REAPER (72x72 Crisp Pixel Grim Reaper Boss!)
+  // 16. BOSS 2: GPA-PHANTOM REAPER -> MEGA GPA-OMEGA REAPER (72x72 Pixel Boss!)
   // ========================================================================
-  function drawBossGpa(px, t) {
-    const hov = Math.round(Math.sin(t * 4.5) * 2);
-    const w = Math.round(Math.sin(t * 6) * 2);
+  function drawBossGpa(px, t, isMega = false) {
+    const hov = Math.round(Math.sin(t * (isMega ? 7.0 : 4.5)) * 2);
+    const w = Math.round(Math.sin(t * (isMega ? 9 : 6)) * 2);
 
-    // Floating Ghostly Wisps
-    for (let i = 0; i < 4; i++) {
-      const a = t * 2.4 + (i * Math.PI) / 2;
-      px.ell(36 + Math.cos(a) * 30, 32 + Math.sin(a) * 20, 2, 2, i % 2 ? "#22d3ee" : "#c084fc");
+    if (isMega) {
+      // Blazing Crimson-Violet Mathematical Energy Wings behind MEGA GPA-OMEGA REAPER!
+      px.poly([[23, 28], [4, 10 + hov], [8, 30], [3, 44 - hov], [18, 48]], "#991b1b", "#450a0a");
+      px.poly([[22, 30], [9, 18 + hov], [13, 36], [19, 44]], "#ef4444", "#dc2626");
+      px.poly([[49, 28], [68, 10 - hov], [64, 30], [69, 44 + hov], [54, 48]], "#991b1b", "#450a0a");
+      px.poly([[50, 30], [63, 18 - hov], [59, 36], [53, 44]], "#ef4444", "#dc2626");
+      // Second Left Spectral Scythe (Twin Scythes in Mega Form!)
+      px.line(12, 12 - hov, 19, 64 - hov, "#dc2626", 2);
+      px.poly([[11, 11 - hov], [32, 4 - hov], [46, 13 - hov], [35, 14 - hov], [21, 14 - hov], [13, 18 - hov]], "#ef4444", "#991b1b");
+      px.poly([[15, 11 - hov], [32, 7 - hov], [41, 12 - hov], [22, 12 - hov]], "#fef08a");
+    }
+
+    // Floating Ghostly Wisps / Convergent Series Runes
+    for (let i = 0; i < (isMega ? 6 : 4); i++) {
+      const a = t * (isMega ? 3.8 : 2.4) + (i * Math.PI * 2) / (isMega ? 6 : 4);
+      px.ell(36 + Math.cos(a) * 31, 32 + Math.sin(a) * 22, 2, 2, isMega ? (i % 2 ? "#ef4444" : "#fde047") : (i % 2 ? "#22d3ee" : "#c084fc"));
     }
 
     // MASSIVE ORNATE INTEGRAL SCYTHE (∫) HELD BY RIGHT CLAW!
-    px.line(60, 11 + hov, 53, 64 + hov, "#7e22ce", 2);
-    px.line(60, 11 + hov, 53, 64 + hov, "#c084fc", 1);
-    // Razor Curved Spectral Cyan Scythe Blade
-    px.poly([[61, 10 + hov], [40, 4 + hov], [24, 13 + hov], [34, 14 + hov], [50, 14 + hov], [59, 18 + hov]], "#06b6d4", "#1d4ed8");
-    px.poly([[56, 11 + hov], [39, 7 + hov], [29, 12 + hov], [49, 12 + hov]], "#e0f2fe");
+    px.line(60, 11 + hov, 53, 64 + hov, isMega ? "#dc2626" : "#7e22ce", 2);
+    px.line(60, 11 + hov, 53, 64 + hov, isMega ? "#fde047" : "#c084fc", 1);
+    px.poly([[61, 10 + hov], [40, 4 + hov], [24, 13 + hov], [34, 14 + hov], [50, 14 + hov], [59, 18 + hov]], isMega ? "#ef4444" : "#06b6d4", isMega ? "#7f1d1d" : "#1d4ed8");
+    px.poly([[56, 11 + hov], [39, 7 + hov], [29, 12 + hov], [49, 12 + hov]], isMega ? "#fef08a" : "#e0f2fe");
 
     // Tattered Floating Phantom Cloak with Dithered Shadow Folds
     px.poly([
       [21, 22], [49, 22], [55, 50],
       [48 + w, 66], [42, 56], [35 - w, 67], [28, 57], [21 + w, 66], [16, 50]
-    ], "#4c1d95", "#2e1065");
-    px.poly([[26, 26], [44, 26], [47, 50], [35, 57], [23, 50]], "#1e1b4b", "#090414");
+    ], isMega ? "#3b0764" : "#4c1d95", isMega ? "#1a032b" : "#2e1065");
+    px.poly([[26, 26], [44, 26], [47, 50], [35, 57], [23, 50]], isMega ? "#0f0318" : "#1e1b4b", "#090414");
 
-    // Glowing Skeletal Bone Ribs & Crimson "F" Seal on Chest!
-    px.line(27, 32, 43, 32, "#e9d5ff", 2);
-    px.line(28, 36, 42, 36, "#c4b5fd", 1);
-    px.ell(35, 44, 7, 7, "#090414");
-    px.ell(35, 44, 6, 6, "#7f1d1d", "#450a0a");
-    drawPixelText(px, "F", 34, 42, "#fef08a");
+    // Glowing Skeletal Bone Ribs & Crimson "F" / "∑" Seal on Chest!
+    px.line(27, 32, 43, 32, isMega ? "#fca5a5" : "#e9d5ff", 2);
+    px.line(28, 36, 42, 36, isMega ? "#f87171" : "#c4b5fd", 1);
+    px.ell(35, 44, isMega ? 8 : 7, isMega ? 8 : 7, "#090414");
+    px.ell(35, 44, isMega ? 7 : 6, isMega ? 7 : 6, isMega ? "#dc2626" : "#7f1d1d", "#450a0a");
+    drawPixelText(px, "F", 34, 42, isMega ? "#ffffff" : "#fef08a");
 
     // Detached Clawed Spectral Hands
-    // Right hand gripping Scythe
-    px.poly([[51, 31 + hov], [62, 29 + hov], [63, 36 + hov], [53, 37 + hov]], "#c084fc", "#7e22ce");
-    // Left hand levitating Cursed 23:59 Deadline Hourglass!
-    px.poly([[18, 33 - hov], [8, 32 - hov], [7, 39 - hov], [17, 39 - hov]], "#c084fc", "#7e22ce");
-    px.poly([[6, 19 - hov], [16, 19 - hov], [11, 26 - hov], [16, 33 - hov], [6, 33 - hov], [11, 26 - hov]], "#facc15", "#b45309");
-    px.rect(9, 21 - hov, 4, 3, "#ef4444"); // Red deadline sand
+    px.poly([[51, 31 + hov], [62, 29 + hov], [63, 36 + hov], [53, 37 + hov]], isMega ? "#f87171" : "#c084fc", isMega ? "#991b1b" : "#7e22ce");
+    px.poly([[18, 33 - hov], [8, 32 - hov], [7, 39 - hov], [17, 39 - hov]], isMega ? "#f87171" : "#c084fc", isMega ? "#991b1b" : "#7e22ce");
+    if (!isMega) {
+      px.poly([[6, 19 - hov], [16, 19 - hov], [11, 26 - hov], [16, 33 - hov], [6, 33 - hov], [11, 26 - hov]], "#facc15", "#b45309");
+      px.rect(9, 21 - hov, 4, 3, "#ef4444");
+    }
 
-    // Horned Reaper Hood & Pitch-Black Abyssal Face
-    px.poly([[23, 15], [15, 4], [29, 11]], "#6b21a8", "#3b0764");
-    px.poly([[47, 15], [55, 4], [41, 11]], "#6b21a8", "#3b0764");
-    px.poly([[20, 17], [35, 7], [50, 17], [48, 29], [35, 32], [22, 29]], "#581c87", "#3b0764");
+    // Horned Reaper Hood & Pitch-Black Abyssal Face (+ Jagged Golden-Crimson Mega Crown!)
+    px.poly([[23, 15], [13, 2], [29, 11]], isMega ? "#dc2626" : "#6b21a8", isMega ? "#7f1d1d" : "#3b0764");
+    px.poly([[47, 15], [57, 2], [41, 11]], isMega ? "#dc2626" : "#6b21a8", isMega ? "#7f1d1d" : "#3b0764");
+    if (isMega) {
+      px.poly([[29, 10], [32, 2], [35, 8], [38, 2], [41, 10]], "#facc15", "#b45309");
+    }
+    px.poly([[20, 17], [35, 7], [50, 17], [48, 29], [35, 32], [22, 29]], isMega ? "#450a0a" : "#581c87", "#2e0527");
     px.ell(35, 22, 10, 8, "#020617");
-    // Fierce Slitted Golden Eyes & Spectral Jagged Grin
-    px.poly([[27, 19], [33, 21], [28, 23]], "#fde047");
-    px.poly([[43, 19], [37, 21], [42, 23]], "#fde047");
-    px.line(29, 26, 32, 27, "#22d3ee"); px.line(32, 27, 35, 25, "#22d3ee");
-    px.line(35, 25, 38, 27, "#22d3ee"); px.line(38, 27, 41, 26, "#22d3ee");
+    // Fierce Blazing Eyes & Spectral Jagged Grin
+    px.poly([[27, 19], [33, 21], [28, 23]], isMega ? "#ef4444" : "#fde047");
+    px.poly([[43, 19], [37, 21], [42, 23]], isMega ? "#ef4444" : "#fde047");
+    if (isMega) { px.set(29, 21, "#fef08a"); px.set(41, 21, "#fef08a"); }
+    px.line(29, 26, 32, 27, isMega ? "#fde047" : "#22d3ee"); px.line(32, 27, 35, 25, isMega ? "#fde047" : "#22d3ee");
+    px.line(35, 25, 38, 27, isMega ? "#fde047" : "#22d3ee"); px.line(38, 27, 41, 26, isMega ? "#fde047" : "#22d3ee");
   }
 
   // ========================================================================
@@ -757,7 +772,7 @@ window.HCMUSGame.SpritesMonsters = (() => {
       case "sparkrat":      drawSparkrat(px, time, isBack); break;
       case "gearbug":       drawGearbug(px, time, isBack); break;
       case "drl_metagolem": drawBossBook(px, time, isMega); break;
-      case "gpa_phantom":   drawBossGpa(px, time); break;
+      case "gpa_phantom":   drawBossGpa(px, time, isMega); break;
       default:              drawFitbot(px, time, isBack); break;
     }
     px.flushToBuffer(INK);

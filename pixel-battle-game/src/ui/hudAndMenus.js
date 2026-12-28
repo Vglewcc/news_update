@@ -57,6 +57,16 @@ window.HCMUSGame.UI = (() => {
       : "Chưa có Linh thú Khởi đầu";
     $("hudBagSummary").textContent = `💰 ${gs.coins} Xu · 🔴 ${gs.bag.campus_ball + gs.bag.super_ball} Bóng · 🏆 ${gs.badges.length} Huy hiệu · 📖 ${gs.dexCaught.length}/16`;
     $("questStripText").textContent = Quests.getActiveObjective(gs);
+    const gBtn = $("btnToggleGender");
+    if (gBtn) {
+      const isGirl = gs.playerGender === "female";
+      gBtn.textContent = isGirl ? "👩 Nữ · Polo Đỏ" : "👤 Nam · Trắng";
+      gBtn.classList.toggle("is-male", !isGirl);
+    }
+    const nhBtn = $("btnToggleNewsHubTest");
+    if (nhBtn) {
+      nhBtn.textContent = gs.hasNewsHub ? "📱 NewsHub: Đang trang bị (Tắt để test)" : "📱 NewsHub: Chưa trang bị (Bật để test)";
+    }
   }
 
   // ---------- 10-FACULTY STARTER PICKER MODAL ----------
@@ -321,9 +331,17 @@ window.HCMUSGame.UI = (() => {
     return !m.classList.contains("hidden");
   }
 
-  function openMentorStage() {
+  function openMentorStage(variant = "male") {
     const ov = $("mentorStageOverlay");
     const st = $("screenStage");
+    const img = $("nhMentorImg");
+    const tag = $("mentorStageTag");
+    if (img) img.src = variant === "girl" ? "./assets/mentor_girl_maroon.png" : "./assets/newshub_mentor.png";
+    if (tag) {
+      tag.textContent = variant === "girl"
+        ? "🎓 CHỊ TIỀN BỐI ĐH KHTN · ÁO POLO ĐỎ · NEWSHUB"
+        : "🎓 TIỀN BỐI ĐH KHTN · HCMUS · NEWSHUB";
+    }
     if (ov) ov.classList.remove("hidden");
     if (st) st.classList.add("mentor-active");
     Audio.sfx.zoneChime();
@@ -375,6 +393,19 @@ window.HCMUSGame.UI = (() => {
     $("btnDexModal").addEventListener("click", () => toggleDexModal(getGameState()));
     $("btnCloseDexModal").addEventListener("click", () => toggleDexModal(getGameState()));
     $("btnCloseShopModal").addEventListener("click", closeShopModal);
+    $("btnToggleGender").addEventListener("click", () => {
+      Audio.sfx.uiConfirm();
+      if (hooks.onToggleGender) hooks.onToggleGender();
+    });
+    $("btnToggleNewsHubTest").addEventListener("click", () => {
+      const gs = getGameState();
+      gs.hasNewsHub = !gs.hasNewsHub;
+      Audio.sfx.uiConfirm();
+      if (hooks.onSave) hooks.onSave();
+      $("saveStatusMsg").textContent = gs.hasNewsHub
+        ? "📱 Đã BẬT trang bị NewsHub trên người (sẽ phá xích Boss 1 & dựng Khiên Tín chỉ chặn Hội Tụ Sát Thương Boss 2)!"
+        : "🔒 Đã TẮT NewsHub trên người (lượt đánh Boss 1/Boss 2 tiếp theo sẽ chạy cutscene chưa có NewsHub)!";
+    });
 
     // Manual Save & Reset Save buttons inside Settings [P]
     $("btnManualSave").addEventListener("click", () => {

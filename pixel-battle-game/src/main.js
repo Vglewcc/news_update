@@ -51,6 +51,7 @@
           pcBox: Array.isArray(raw.pcBox) ? raw.pcBox : [],
           defeatedTrainers: Array.isArray(raw.defeatedTrainers) ? raw.defeatedTrainers : [],
           hasNewsHub: raw.hasNewsHub !== undefined ? Boolean(raw.hasNewsHub) : false,
+          playerGender: raw.playerGender === "female" ? "female" : "male",
         };
         // Auto-migrate legacy bytefox -> official Steel/Electric FIT-BOT (fit@hcmus)!
         if (merged.starterId === "bytefox") merged.starterId = "fitbot";
@@ -81,6 +82,7 @@
 
   const player = {
     id: "player",
+    role: gameState.playerGender === "female" ? "girl_maroon" : "player",
     x: World.spawn.x,
     y: World.spawn.y,
     dir: World.spawn.dir,
@@ -244,54 +246,95 @@
     Dialogue.start([{ speaker: "Cô Y Tá Campus", role: "nurse", text: "💚 Đừng lo lắng! Cô đã hồi phục 100% HP & PP cho toàn bộ đội hình của bạn tại Nhà Văn Hóa Sinh Viên rồi. Hãy nâng cấp thêm ở Công viên E–F hoặc ghé Căn-tin mua thêm vật phẩm nhé!" }]);
   }
 
-  // ---------- Post-Defeat HCMUS Mentor RPG Chatbox Sequence (3-4 Pages -> Equip NewsHub & Rematch!) ----------
+  function togglePlayerGender() {
+    gameState.playerGender = gameState.playerGender === "female" ? "male" : "female";
+    player.role = gameState.playerGender === "female" ? "girl_maroon" : "player";
+    SC.drawPortrait(document.getElementById("portraitCanvas").getContext("2d"), player.role);
+    persistSave();
+    UI.setPassiveHint(
+      gameState.playerGender === "female"
+        ? "👩 Đã đổi sang Nữ Sinh Viên HCMUS mặc Áo Polo Đỏ Đô (áp dụng cho cả Campus, Trận đấu & Cutscene)!"
+        : "👤 Đã đổi sang Nam Sinh Viên HCMUS mặc Áo Polo Trắng phối vai Xanh Navy!"
+    );
+  }
+
+  // ---------- Teleport to PHÒNG THI LẠI (when Boss 2 Mega pierces w/ Hội Tụ Sát Thương!) ----------
+  function teleportToRetakeRoom() {
+    healEntireParty();
+    const retakeRoom = Interiors.ROOMS.retake_room;
+    const toaF = World.BUILDINGS.find((b) => b.id === "toa_f") || World.BUILDINGS.find((b) => b.id === "toa_e");
+    if (toaF && toaF.door) outdoorReturn = { x: toaF.door.x - 16, y: toaF.door.y + 8, dir: "down" };
+    activeRoom = retakeRoom;
+    player.x = retakeRoom.spawn.x;
+    player.y = retakeRoom.spawn.y;
+    player.dir = "up";
+    warpCooldown = 0.6;
+    document.getElementById("minimapCard").classList.add("hidden");
+    Camera.snap(player.x + 16, player.y + 16, VIEW_W, VIEW_H, retakeRoom.cols * World.TILE, retakeRoom.rows * World.TILE);
+    UI.showZoneBanner(retakeRoom.name, retakeRoom.sub);
+    persistSave();
+    // Chị Tiền Bối HCMUS (Áo Polo Đỏ Đô!) steps up in RPG Chatbox to introduce & equip NewsHub!
+    startMentorNewsHubSequence("gpa_phantom");
+  }
+
+  // ---------- Post-Defeat HCMUS Mentor RPG Chatbox Sequence (Male Áo Trắng / Female Áo Polo Đỏ!) ----------
   function startMentorNewsHubSequence(bossId) {
     healEntireParty();
     persistSave();
     Audio.crossfadeBgm("lab");
-    UI.openMentorStage();
+    const isDrl = bossId !== "gpa_phantom";
+    const mentorVariant = isDrl ? "male" : "girl";
+    const mentorSpeaker = isDrl ? "Tiền bối ĐH KHTN · HCMUS" : "Chị Tiền Bối HCMUS (Áo Polo Đỏ)";
+    const mentorRole = isDrl ? "mentor" : "mentor_girl";
+    UI.openMentorStage(mentorVariant);
 
     const firstUnlock = !gameState.hasNewsHub;
-    const isDrl = bossId !== "gpa_phantom";
-    const pages = firstUnlock
-      ? [
-          {
-            speaker: "Tiền bối ĐH KHTN · HCMUS",
-            role: "mentor",
-            voiceType: "npc",
-            text: "Này, đứng dậy đi! Hồi mới vào Tự Nhiên, mình cũng từng bị cuốn Cổ Thư Quy Chế trói chặt rồi lãnh trọn cú '0 ĐRL' đau điếng y hệt bạn vậy...",
-          },
-          {
-            speaker: "Tiền bối ĐH KHTN · HCMUS",
-            role: "mentor",
-            voiceType: "npc",
-            text: "Thông báo học vụ, bài thu hoạch SHCD, lịch thi hay các hoạt động cộng ĐRL cứ rải rác khắp Web trường, CTSV, Khảo thí, Fanpage Khoa rồi cả Email — tự canh bằng tay không bao giờ kịp đâu!",
-          },
-          {
-            speaker: "Tiền bối ĐH KHTN · HCMUS",
-            role: "mentor",
-            voiceType: "npc",
-            text: "Vì thế tụi mình tạo ra NewsHub HCMUS: tự động gom hết thông báo Trường · Khoa · Facebook · Mail về một nơi, lọc hạn chót bật pop-up nhắc sớm, kèm luôn CTĐT 10 Khoa và công cụ tính GPA/ĐRL!",
-          },
-          {
-            speaker: "Tiền bối ĐH KHTN · HCMUS",
-            role: "mentor",
-            voiceType: "npc",
-            text: "Mình vừa cài sẵn 📱 NewsHub lên điện thoại cho bạn rồi! Giờ bạn đã trang bị NewsHub trên người — hãy hồi phục sức lực và dùng 📱 NewsHub để phá xích, dội ngược cả 2 Quả cầu Thông tin vào Boss nhé!",
-          },
-        ]
+    const pages = isDrl
+      ? (firstUnlock
+        ? [
+            {
+              speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+              text: "Này, đứng dậy đi! Hồi mới vào Tự Nhiên, mình cũng từng bị cuốn Cổ Thư Quy Chế trói chặt rồi lãnh trọn cú '0 ĐRL' đau điếng y hệt bạn vậy...",
+            },
+            {
+              speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+              text: "Thông báo học vụ, bài thu hoạch SHCD, lịch thi hay các hoạt động cộng ĐRL cứ rải rác khắp Web trường, CTSV, Khảo thí, Fanpage Khoa rồi cả Email — tự canh bằng tay không bao giờ kịp đâu!",
+            },
+            {
+              speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+              text: "Vì thế tụi mình tạo ra NewsHub HCMUS: tự động gom hết thông báo Trường · Khoa · Facebook · Mail về một nơi, lọc hạn chót bật pop-up nhắc sớm, kèm luôn CTĐT 10 Khoa và công cụ tính GPA/ĐRL!",
+            },
+            {
+              speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+              text: "Mình vừa cài sẵn 📱 NewsHub lên điện thoại cho bạn rồi! Giờ bạn đã trang bị NewsHub trên người — hãy hồi phục sức lực và dùng 📱 NewsHub để phá xích, dội ngược cả 2 Quả cầu Thông tin vào Boss nhé!",
+            },
+          ]
+        : [
+            {
+              speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+              text: "Đừng nản chí! Bạn đã cài sẵn 📱 NewsHub trên người rồi — chỉ cần bật 📱 NewsHub đúng lúc MEGA CODEX ĐRL-X gom 2 Quả cầu Thông tin là sẽ phá tan xiềng xích ngay!",
+            },
+            {
+              speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+              text: "Mình đã hỗ trợ bạn hồi phục đầy đủ thể lực rồi. Bạn muốn tái đấu ngay bây giờ không?",
+            },
+          ])
       : [
           {
-            speaker: "Tiền bối ĐH KHTN · HCMUS",
-            role: "mentor",
-            voiceType: "npc",
-            text: "Đừng nản chí! Bạn đã cài sẵn 📱 NewsHub trên người rồi — chỉ cần bật 📱 NewsHub đúng lúc MEGA CODEX ĐRL-X gom 2 Quả cầu Thông tin là sẽ phá tan xiềng xích ngay!",
+            speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+            text: "Trời ơi, bạn vừa bị Boss Môn Học giả vờ gục rồi bắn chiêu [Hội Tụ Sát Thương] kéo xuống GPA 1.0/4.0 và dịch chuyển thẳng vô Phòng Thi Lại luôn kìa!",
           },
           {
-            speaker: "Tiền bối ĐH KHTN · HCMUS",
-            role: "mentor",
-            voiceType: "npc",
-            text: "Mình đã hỗ trợ bạn hồi phục đầy đủ thể lực rồi. Bạn muốn tái đấu ngay bây giờ không?",
+            speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+            text: "Con Trỏ Tối Thượng (Advanced Pointers), Sơ đồ Hasse Toán Rời Rạc, Đệ quy hay Tích phân suy rộng... nếu không nắm rõ chương trình đào tạo, số tín chỉ và đề cương môn học thì rất dễ dính bẫy lật kèo đó!",
+          },
+          {
+            speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+            text: "Trong NewsHub HCMUS có hẳn Không gian Học tập tổng hợp đủ CTĐT 10 Khoa, tín chỉ từng học kỳ, công cụ tính GPA và tự động nhắc lịch thi từ Phòng Khảo thí!",
+          },
+          {
+            speaker: mentorSpeaker, role: mentorRole, voiceType: "npc",
+            text: "Chị đã cài sẵn 📱 NewsHub lên máy cho bạn rồi! Lần tái đấu này, tấm khiên NewsHub sẽ kịp thời tổng hợp tín chỉ & nội dung môn học chắn đứng [Hội Tụ Sát Thương] để kết liễu Boss lấy GPA 4.00 về!",
           },
         ];
 
@@ -308,14 +351,16 @@
     Dialogue.start(pages, {
       choices: [
         {
-          label: firstUnlock
-            ? (isDrl ? "📱 Hồi phục & Trang bị NewsHub — Tái đấu Boss ĐRL ngay!" : "📱 Hồi phục & Trang bị NewsHub — Tái đấu Boss GPA ngay!")
-            : (isDrl ? "⚔️ Hồi phục & Tái đấu Boss ĐRL ngay! (Có NewsHub)" : "⚔️ Hồi phục & Tái đấu Boss GPA ngay!"),
+          label: isDrl
+            ? (firstUnlock ? "📱 Hồi phục & Trang bị NewsHub — Tái đấu Boss ĐRL ngay!" : "⚔️ Hồi phục & Tái đấu Boss ĐRL ngay! (Có NewsHub)")
+            : "📱 Hồi phục & Trang bị NewsHub — Tái đấu Boss Môn Học lấy 4.00 GPA!",
           onSelect: () => equipAndProceed(() => (isDrl ? startBossDrlBattle() : startBossGpaBattle())),
         },
         {
-          label: "🏥 Trang bị NewsHub & Về Nhà Văn Hóa SV nghỉ ngơi trước",
-          onSelect: () => equipAndProceed(() => handleBattleDefeatRecovery()),
+          label: isDrl
+            ? "🏥 Trang bị NewsHub & Về Nhà Văn Hóa SV nghỉ ngơi trước"
+            : "📚 Trang bị NewsHub & Ở lại tham quan Phòng Thi Lại trước",
+          onSelect: () => equipAndProceed(() => (isDrl ? handleBattleDefeatRecovery() : restoreBgmAfterBattle())),
         },
       ],
     });
@@ -324,7 +369,7 @@
   function launchBattleWithWipe(battleOpts) {
     const isStudentBattle = battleOpts.playerMode === "student";
     if (!isStudentBattle && (!gameState.party.length || !gameState.party.some((m) => m.hp > 0))) {
-      Dialogue.start([{ speaker: "Thông báo", role: "player", text: "Bạn cần vào Nhà Điều Hành gặp Giáo Sư nhận Linh thú Khởi đầu trước khi chiến đấu hoang dã hoặc đấu Gym!" }]);
+      Dialogue.start([{ speaker: "Thông báo", role: player.role, text: "Bạn cần vào Nhà Điều Hành gặp Giáo Sư nhận Linh thú Khởi đầu trước khi chiến đấu hoang dã hoặc đấu Gym!" }]);
       return;
     }
     keys.clear();
@@ -337,6 +382,10 @@
         onEnd: (res) => {
           persistSave();
           if (res.outcome === "lose") {
+            if (res.teleportRetake) {
+              teleportToRetakeRoom();
+              return;
+            }
             if (res.bossId === "drl_metagolem" || res.bossId === "gpa_phantom") {
               startMentorNewsHubSequence(res.bossId);
               return;
@@ -835,6 +884,21 @@
               if (n.id === "nurse_nvh") return talkToNurse();
               if (n.id === "shop_nvh") return talkToShop();
               if (n.id === "gym_leader" || n.id === "gym_trainer_1" || n.id === "gym_trainer_2") return talkToGymNpc(n);
+              if (n.id === "mentor_girl_retake") {
+                Dialogue.start(
+                  [{ speaker: n.name, role: "mentor_girl", voiceType: "npc", text: n.talk }],
+                  {
+                    choices: [
+                      {
+                        label: "📱 Trang bị NewsHub & Tái đấu Boss Môn Học ngay!",
+                        onSelect: () => { gameState.hasNewsHub = true; persistSave(); startBossGpaBattle(); },
+                      },
+                      { label: "🚪 Để mình đi ra cửa Phòng Thi Lại trước", onSelect: () => {} },
+                    ],
+                  }
+                );
+                return;
+              }
               if (n.id === "prof_math_in") {
                 Dialogue.start(
                   [{ speaker: n.name, role: "prof", voiceType: "prof", text: n.talk }],
@@ -1265,10 +1329,11 @@
   UI.bindAllControls(() => gameState, {
     onSave: persistSave,
     onReset: resetSaveAndReload,
+    onToggleGender: togglePlayerGender,
   });
 
   // Boot!
-  SC.drawPortrait(document.getElementById("portraitCanvas").getContext("2d"), "player");
+  SC.drawPortrait(document.getElementById("portraitCanvas").getContext("2d"), player.role);
   UI.syncTrainerHud(gameState);
   syncDynamicNpcIcons();
   const initW = activeRoom ? activeRoom.cols * World.TILE : World.WIDTH;

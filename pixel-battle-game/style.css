@@ -900,6 +900,16 @@ body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   pointer-events: none;
 }
+.mini-key.gender-btn {
+  background: linear-gradient(180deg, #7f1d1d, #4c0519);
+  border-color: #fda4af;
+  color: #ffe4e6;
+}
+.mini-key.gender-btn.is-male {
+  background: linear-gradient(180deg, #1e3a8a, #0f172a);
+  border-color: #7dd3fc;
+  color: #e0f2fe;
+}
 @media (max-width: 680px) {
   .mentor-figure-wrap { transform: translateX(0); height: 86%; }
 }

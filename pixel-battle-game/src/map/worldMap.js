@@ -241,10 +241,15 @@ window.HCMUSGame.WorldMap = (() => {
       talk: "Công viên Đài phun nước giữa Tòa E và Tòa F mát lắm! Bãi cỏ cao 4 góc vườn có rất nhiều quái vật hệ Cỏ và Nước đấy.",
     },
     {
-      id: "sv_chem_maroon", name: "Sinh viên Khoa Hóa học", role: "maroon",
+      id: "sv_chem_maroon", name: "Nữ Sinh Khoa Hóa (Áo Polo Đỏ)", role: "girl_maroon",
       x: 12.2 * TILE, y: 18.2 * TILE, dir: "down",
       patrol: [{ x: 12.2 * TILE, y: 18.2 * TILE }, { x: 18.5 * TILE, y: 18.2 * TILE }],
-      talk: "Mình vừa mượn sách ở Thư viện Tòa C xong! Bạn nhớ nhấn M để bật/tắt Minimap hoặc nhấn B xem toàn bộ sơ đồ trường nhé.",
+      talk: "Mình mới đặt áo Polo Đỏ Đô U-Sci Hub của trường nè! Mà bạn nhớ nhấn M bật/tắt Minimap hoặc nút [👤 Nam/Nữ] trên thanh trên cùng nếu muốn đổi sang nhân vật nữ mặc áo Polo Đỏ nhé!",
+    },
+    {
+      id: "sv_girl_ndh", name: "Nữ Sinh HCMUS · Áo Polo Đỏ", role: "girl_maroon",
+      x: 36.8 * TILE, y: 31.9 * TILE, dir: "left",
+      talk: "Chào bạn! Mình mặc áo Polo Đỏ cổ trắng chính hãng HCMUS nè! Cẩn thận khi đi lên Tòa F gặp Boss Môn Học nhé — nghe đồn nó có tia Laser Con Trỏ Tối Thượng, Sơ đồ Hasse với chiêu Hội Tụ Sát Thương đáng sợ lắm!",
     },
     {
       id: "sv_nvh", name: "Sinh viên Tình Nguyện", role: "player",

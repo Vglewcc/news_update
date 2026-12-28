@@ -120,7 +120,7 @@ window.HCMUSGame.Renderer = (() => {
     drawList.push({
       sortY: player.y + 26,
       draw: () => {
-        SC.drawCharacter(ctx, player.x, player.y, T, "player", player.dir, player.animTime, player.moving, player.sprinting);
+        SC.drawCharacter(ctx, player.x, player.y, T, player.role || "player", player.dir, player.animTime, player.moving, player.sprinting);
         if (player.bubble && player.bubbleTimer > 0) {
           SC.drawBubble(ctx, player.x + 16, player.y, player.bubble, time);
         }
