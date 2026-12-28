@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HCMUS Pixel Battle · ĐH Khoa Học Tự Nhiên Cơ Sở 2</title>
+  <title>HCMUS Campus RPG · ĐH Khoa Học Tự Nhiên Cơ Sở 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
@@ -11,174 +11,132 @@
 </head>
 <body>
   <div class="console-shell">
-    <!-- Top Retro Handheld Header -->
+    <!-- Top Retro-Modern Handheld Header -->
     <header class="console-header">
       <div class="console-brand">
         <span class="power-led"></span>
-        <span class="brand-title">HCMUS ADVANCE · CS2</span>
+        <span class="brand-title">HCMUS RPG · GEN 5</span>
+        <span class="phase-pill">PHASE 1</span>
       </div>
       <div class="quick-bar">
-        <button id="btnToggleMap" class="mini-key map-btn" title="Mở Bản đồ Cơ sở 2 (Phím B)">🗺️ Bản đồ CS2</button>
-        <button id="btnModeOverworld" class="mini-key" title="Quay về sân trường">Sân trường</button>
-        <button id="btnModeBoss1" class="mini-key" title="Đấu nhanh Boss 1: Quái vật ĐRL">Boss 1: ĐRL</button>
-        <button id="btnModeBoss2" class="mini-key" title="Đấu nhanh Boss 2: Quái vật Môn học">Boss 2: GPA</button>
-        <button id="btnAudioToggle" class="mini-key audio-on" title="Bật/Tắt nhạc 8-bit (Phím M)">🔊 8-BIT</button>
+        <button id="btnToggleMinimap" class="mini-key" title="Bật/Tắt Minimap (Phím M)">📍 Minimap [M]</button>
+        <button id="btnToggleFullMap" class="mini-key map-btn" title="Sơ đồ toàn trường (Phím B)">🗺️ Bản đồ CS2 [B]</button>
+        <button id="btnAudioSettings" class="mini-key" title="Cài đặt âm lượng (Phím P)">🎛️ Loa [P]</button>
+        <button id="btnQuickMute" class="mini-key audio-on" title="Tắt/Bật âm thanh nhanh">🔊 Âm thanh</button>
       </div>
     </header>
 
-    <!-- Main Screen Bezel -->
+    <!-- Main HD-2D Viewport Bezel -->
     <main class="screen-bezel">
       <div class="screen-stage" id="screenStage">
-        <!-- Main 60 FPS Pixel Canvas (540x360 crisp viewport) -->
-        <canvas id="gameCanvas" width="540" height="360"></canvas>
+        <canvas id="gameCanvas" width="600" height="390"></canvas>
 
-        <!-- Overworld HUD (Quest Tracker, Live Mini-Map, Space Prompt, Touch D-Pad) -->
-        <div id="overworldUi" class="overworld-ui">
-          <div class="ow-top-row">
-            <div class="quest-pill" id="questPill">
-              <span class="quest-dot"></span>
-              <span id="questText">Nhiệm vụ: Khám phá trường &amp; tới cổng Nhà Điều Hành nộp ĐRL</span>
-            </div>
-            <!-- Mini-map Preview Box -->
-            <div class="minimap-card" id="minimapCard" title="Bấm để phóng to Bản đồ Cơ sở 2">
-              <canvas id="minimapCanvas" width="128" height="88"></canvas>
-              <span class="minimap-label">BẢN ĐỒ CS2 [B]</span>
-            </div>
-          </div>
-
-          <div class="ow-bottom-row">
-            <div class="dpad">
-              <button class="dpad-btn up" data-dir="up" aria-label="Lên">▲</button>
-              <button class="dpad-btn left" data-dir="left" aria-label="Trái">◀</button>
-              <button class="dpad-btn center" id="btnOwInteract" title="Tương tác (SPACE)">A</button>
-              <button class="dpad-btn right" data-dir="right" aria-label="Phải">▶</button>
-              <button class="dpad-btn down" data-dir="down" aria-label="Xuống">▼</button>
-            </div>
-            <div class="ow-right-hints">
-              <div id="interactHint" class="interact-pill hidden">Bấm <b>SPACE</b> để xem thông tin</div>
-              <button id="btnOpenMapQuick" class="cta-pixel-btn">🗺️ XEM BẢN ĐỒ</button>
-            </div>
+        <!-- Sliding RPG Zone Banner (Top Left) -->
+        <div id="zoneBanner" class="zone-banner hidden">
+          <div class="zone-banner-accent"></div>
+          <div>
+            <div id="zoneBannerTitle" class="zone-banner-title">Quảng Trường Nhà Điều Hành</div>
+            <div id="zoneBannerSub" class="zone-banner-sub">Trụ sở Chính · Phòng Lab Giáo Sư</div>
           </div>
         </div>
 
-        <!-- Battle HUD Overlays -->
-        <div id="battleHud" class="battle-hud hidden">
-          <!-- Enemy Status Box -->
-          <div class="hud-box enemy-box" id="enemyHudBox">
-            <div class="hud-row">
-              <span id="enemyName" class="hud-name">DRL-METAGOLEM</span>
-              <span id="enemyLv" class="hud-lv">LV.50</span>
-            </div>
-            <div class="hud-badges" id="enemyTypes">
-              <span class="type-pill steel">THÉP</span>
-            </div>
-            <div class="hp-bar-wrap">
-              <span class="hp-label">HP</span>
-              <div class="hp-track">
-                <div id="enemyHpFill" class="hp-fill" style="width:100%"></div>
-              </div>
-            </div>
-            <div class="hud-subrow">
-              <span id="enemyStatusText" class="status-tags"></span>
-              <span id="enemyHpNum" class="hp-num">200/200</span>
-            </div>
-          </div>
-
-          <!-- Player Status Box -->
-          <div class="hud-box player-box" id="playerHudBox">
-            <div class="hud-row">
-              <span id="playerName" class="hud-name">SV HCMUS</span>
-              <span id="playerLv" class="hud-lv">K26</span>
-            </div>
-            <div class="hud-badges">
-              <span class="type-pill hcmus">ÁO TRẮNG KHTN</span>
-              <span id="playerCapBadge" class="type-pill cap hidden">TRẦN ĐRL: 70</span>
-            </div>
-            <div class="hp-bar-wrap">
-              <span id="playerHpLabel" class="hp-label">ĐRL</span>
-              <div class="hp-track">
-                <div id="playerHpFill" class="hp-fill" style="width:100%"></div>
-                <div id="playerCapLock" class="hp-cap-lock" style="width:0%"></div>
-              </div>
-            </div>
-            <div class="hud-subrow">
-              <span id="playerStatusText" class="status-tags"></span>
-              <span id="playerHpNum" class="hp-num">100/100</span>
-            </div>
-          </div>
+        <!-- Live Toggleable Minimap [M] (Top Right) -->
+        <div class="minimap-card" id="minimapCard" title="Bấm để mở Bản đồ CS2 (Phím B)">
+          <canvas id="minimapCanvas" width="136" height="114"></canvas>
+          <span class="minimap-label">CS2 · [M] Ẩn · [B] Phóng</span>
         </div>
 
-        <!-- Cinematic Overlay (Mega Evolution / Incursion / Urgent Late Bell) -->
-        <div id="cinematicOverlay" class="cinematic-overlay hidden">
-          <div id="cinematicText" class="cinematic-text"></div>
+        <!-- Bottom On-Screen Touch Controls & Contextual SPACE Prompt -->
+        <div class="overworld-bottom">
+          <div class="dpad">
+            <button class="dpad-btn up" data-dir="up" aria-label="Lên">▲</button>
+            <button class="dpad-btn left" data-dir="left" aria-label="Trái">◀</button>
+            <button class="dpad-btn center" id="btnOwInteract" title="Tương tác (SPACE/E)">A</button>
+            <button class="dpad-btn right" data-dir="right" aria-label="Phải">▶</button>
+            <button class="dpad-btn down" data-dir="down" aria-label="Xuống">▼</button>
+          </div>
+          <div id="interactHint" class="interact-pill hidden">Nhấn <b>SPACE / E</b> để tương tác</div>
         </div>
 
-        <!-- Full Interactive Campus 2 Map Modal -->
-        <div id="campusMapModal" class="map-modal hidden">
-          <div class="map-modal-card">
-            <div class="map-modal-head">
+        <!-- Full Interactive Campus 2 Map Modal [B] -->
+        <div id="campusMapModal" class="rpg-modal hidden">
+          <div class="rpg-modal-card map-card">
+            <div class="rpg-modal-head">
               <div>
-                <h3>🗺️ BẢN ĐỒ ĐH KHOA HỌC TỰ NHIÊN — CƠ SỞ 2 (LINH TRUNG)</h3>
-                <p>Khu đô thị ĐHQG-HCM · P. Đông Hòa / Linh Trung, TP. Thủ Đức</p>
+                <h3>🗺️ SƠ ĐỒ THẾ GIỚI MỞ — ĐH KHOA HỌC TỰ NHIÊN CƠ SỞ 2</h3>
+                <p>Tòa A–G · Đài phun nước E–F · Nhà Xe · Nhà Điều Hành · Nhà Thể Dục · Vòng xoay NVH SV · PTNK</p>
               </div>
               <button id="btnCloseMapModal" class="mini-key">Đóng [B]</button>
             </div>
-            <canvas id="fullMapCanvas" width="460" height="250"></canvas>
+            <canvas id="fullMapCanvas" width="480" height="300"></canvas>
             <div class="map-legend">
-              <span><i class="dot dot-you"></i> Vị trí của bạn</span>
-              <span><i class="dot dot-goal"></i> Mục tiêu nhiệm vụ</span>
-              <span><i class="dot dot-ndh"></i> Nhà Điều Hành (Boss 1: ĐRL)</span>
-              <span><i class="dot dot-f"></i> Tòa F (Toán Rời Rạc · Boss 2: GPA)</span>
-              <span><i class="dot dot-park"></i> Hồ Đài Phun Nước · Tòa B/C/D/E · Căng tin</span>
+              <span><i class="dot dot-you"></i> Bạn</span>
+              <span><i class="dot dot-ndh"></i> Nhà Điều Hành (Lab)</span>
+              <span><i class="dot dot-gym"></i> Nhà Thể Dục (Gym)</span>
+              <span><i class="dot dot-nvh"></i> NVH SV (Hồi phục/Shop)</span>
+              <span><i class="dot dot-park"></i> Cỏ cao hoang dã</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio Settings Modal [P] -->
+        <div id="audioModal" class="rpg-modal hidden">
+          <div class="rpg-modal-card audio-card">
+            <div class="rpg-modal-head">
+              <h3>🎛️ CÀI ĐẶT ÂM THANH &amp; NHẠC NỀN</h3>
+              <button id="btnCloseAudioModal" class="mini-key">Đóng [P]</button>
+            </div>
+            <div class="slider-group">
+              <label><span>Âm lượng tổng (Master)</span><b id="volMasterVal">75%</b></label>
+              <input id="volMaster" type="range" min="0" max="100" value="75" />
+            </div>
+            <div class="slider-group">
+              <label><span>Nhạc nền (BGM)</span><b id="volBgmVal">45%</b></label>
+              <input id="volBgm" type="range" min="0" max="100" value="45" />
+            </div>
+            <div class="slider-group">
+              <label><span>Hiệu ứng (SFX)</span><b id="volSfxVal">80%</b></label>
+              <input id="volSfx" type="range" min="0" max="100" value="80" />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Classic RPG Dialogue & Command Deck -->
-      <section class="battle-deck" id="battleDeck">
-        <div class="dialogue-box" id="dialogueBox">
-          <p id="dialogueText">Chào mừng đến Trường ĐH Khoa học Tự nhiên (Cơ sở 2)! Dùng phím mũi tên / WASD để đi lại, bấm SPACE trước cổng trường, tòa nhà hoặc NPC để xem thông tin.</p>
+      <!-- 9-Slice RPG Dialogue Bar with Portrait & Quick Actions -->
+      <section class="rpg-deck">
+        <div class="dialogue-frame" id="dialogueBox">
+          <div class="portrait-wrap">
+            <canvas id="portraitCanvas" width="64" height="64"></canvas>
+          </div>
+          <div class="dialogue-body">
+            <div id="dialogueSpeaker" class="speaker-tag">ĐH KHTN · CƠ SỞ 2</div>
+            <p id="dialogueText">Chào mừng đến ĐH KHTN Cơ sở 2! Dùng WASD / Mũi tên để đi dạo mượt 60 FPS (giữ Shift để chạy nhanh), bước vào cỏ cao nghe tiếng sột soạt, nhấn SPACE / E để nói chuyện &amp; kiểm tra tòa nhà!</p>
+          </div>
           <span id="dialogueCursor" class="blink-arrow hidden">▼</span>
         </div>
 
-        <!-- Overworld Quick Info Panel -->
-        <div class="action-panel ow-side-panel" id="owSidePanel">
-          <button id="btnSideInspect" class="cmd-btn radar full-span">🔍 SPACE · Xem địa danh / Nói chuyện</button>
-          <button id="btnSideMap" class="cmd-btn bag">🗺️ Bản đồ CS2</button>
-          <button id="btnSideSprintHint" class="cmd-btn run">🏃 Giữ Shift chạy nhanh</button>
-        </div>
-
-        <!-- Battle 2x2 Main Menu -->
-        <div class="action-panel hidden" id="mainMenuPanel">
-          <button class="cmd-btn fight" data-cmd="fight">⚔️ CHIẾN ĐẤU</button>
-          <button class="cmd-btn bag" data-cmd="bag">🎒 TÚI ĐỒ</button>
-          <button class="cmd-btn radar" data-cmd="info">📡 SOI BOSS</button>
-          <button class="cmd-btn run" data-cmd="run">🏃 SÂN TRƯỜNG</button>
-        </div>
-
-        <!-- 4 Moves Submenu -->
-        <div class="action-panel moves-panel hidden" id="movesPanel"></div>
-
-        <!-- Bag Submenu -->
-        <div class="action-panel bag-panel hidden" id="bagPanel"></div>
-
-        <!-- End-of-Battle Menu -->
-        <div class="action-panel hidden" id="endPanel">
-          <button id="btnNextOrRetry" class="cmd-btn fight full-span">▶ TIẾP TỤC HÀNH TRÌNH</button>
-          <button id="btnBackOverworld" class="cmd-btn run full-span">🗺️ QUAY VỀ SÂN TRƯỜNG</button>
+        <div class="side-controls">
+          <button id="btnSideInspect" class="cmd-btn primary">🔍 SPACE / E · Tương tác</button>
+          <div class="key-tips">
+            <span><b>Shift</b> Chạy nhanh (bụi chân)</span>
+            <span><b>M</b> Bật/tắt Minimap · <b>B</b> Sơ đồ trường</span>
+            <span><b>P</b> Chỉnh âm lượng Master/BGM/SFX</span>
+          </div>
         </div>
       </section>
     </main>
-
-    <footer class="console-footer">
-      <span>⌨️ <b>Di chuyển:</b> WASD / Mũi tên · <b>Tương tác:</b> SPACE · <b>Bản đồ CS2:</b> B · <b>Nhạc:</b> M</span>
-      <span>🎓 <b>Cốt truyện:</b> Cổng trường → Nhà Điều Hành (Boss ĐRL) → Trễ Toán Rời Rạc chạy tới Tòa F (Boss GPA)</span>
-    </footer>
   </div>
 
-  <script src="./audio.js"></script>
-  <script src="./sprites.js"></script>
-  <script src="./game.js"></script>
+  <!-- Clean Modular Script Loading (Works on GitHub Pages, raw.githack, localhost AND offline file:///) -->
+  <script src="./src/assets/palettes.js"></script>
+  <script src="./src/audio/audioManager.js"></script>
+  <script src="./src/assets/spritesChars.js"></script>
+  <script src="./src/assets/spritesWorld.js"></script>
+  <script src="./src/map/worldMap.js"></script>
+  <script src="./src/engine/physics.js"></script>
+  <script src="./src/engine/camera.js"></script>
+  <script src="./src/engine/renderer.js"></script>
+  <script src="./src/ui/hudAndMenus.js"></script>
+  <script src="./src/main.js"></script>
 </body>
 </html>
