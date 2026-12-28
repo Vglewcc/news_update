@@ -174,6 +174,14 @@ window.HCMUSGame.Renderer = (() => {
         ctx.rect(0, 0, viewW, viewH);
         ctx.arc(viewW / 2, viewH / 2, openR, 0, Math.PI * 2, true);
         ctx.fill("evenodd");
+      } else if (transition.type === "battle_wipe") {
+        const bands = 10;
+        const bh = Math.ceil(viewH / bands);
+        for (let i = 0; i < bands; i++) {
+          const w = viewW * Math.min(1, transition.alpha * 1.25);
+          ctx.fillStyle = transition.alpha < 0.35 && Math.floor(transition.alpha * 30) % 2 === 0 ? "#ffffff" : "#090d16";
+          ctx.fillRect(i % 2 === 0 ? 0 : viewW - w, i * bh, w, bh + 1);
+        }
       } else {
         ctx.fillStyle = `rgba(9, 13, 22, ${transition.alpha})`;
         ctx.fillRect(0, 0, viewW, viewH);
@@ -256,6 +264,14 @@ window.HCMUSGame.Renderer = (() => {
       ctx.rect(0, 0, viewW, viewH);
       ctx.arc(viewW / 2, viewH / 2, openR, 0, Math.PI * 2, true);
       ctx.fill("evenodd");
+    } else if (transition.type === "battle_wipe") {
+      const bands = 10;
+      const bh = Math.ceil(viewH / bands);
+      for (let i = 0; i < bands; i++) {
+        const w = viewW * Math.min(1, transition.alpha * 1.25);
+        ctx.fillStyle = transition.alpha < 0.35 && Math.floor(transition.alpha * 30) % 2 === 0 ? "#ffffff" : "#090d16";
+        ctx.fillRect(i % 2 === 0 ? 0 : viewW - w, i * bh, w, bh + 1);
+      }
     } else {
       ctx.fillStyle = `rgba(9, 13, 22, ${transition.alpha})`;
       ctx.fillRect(0, 0, viewW, viewH);

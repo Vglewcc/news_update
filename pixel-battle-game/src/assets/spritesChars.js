@@ -135,14 +135,21 @@ window.HCMUSGame.SpritesChars = (() => {
   // Draw RPG Dialogue Portrait onto a 64x64 portrait canvas!
   function drawPortrait(ctx, role = "prof") {
     ctx.clearRect(0, 0, 64, 64);
-    const o = OUTFITS[role] || OUTFITS.player;
-    // Soft backdrop gradient
     const g = ctx.createLinearGradient(0, 0, 0, 64);
+    if (role === "boss_drl" || role === "boss_gpa") {
+      g.addColorStop(0, role === "boss_drl" ? "#7f1d1d" : "#3b0764");
+      g.addColorStop(1, "#090d16");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      if (window.HCMUSGame.SpritesMonsters) {
+        window.HCMUSGame.SpritesMonsters.drawMonster(ctx, role === "boss_drl" ? "drl_metagolem" : "gpa_phantom", 32, 34, 1.75, 0.5);
+      }
+      return;
+    }
     g.addColorStop(0, "#1e3a8a");
     g.addColorStop(1, "#0f172a");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 64, 64);
-    // Crisp magnified bust view
     drawCharacter(ctx, 8, 22, 48, role, "down", 0, false, false);
   }
 

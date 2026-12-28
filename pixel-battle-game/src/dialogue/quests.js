@@ -42,6 +42,9 @@ window.HCMUSGame.Quests = (() => {
       chosenFaculty: null,
       starterId: null,
       party: [],
+      pcBox: [],
+      defeatedTrainers: [],
+      savedPos: null,
       bag: {
         campus_ball: 0,
         super_ball: 0,
@@ -72,7 +75,9 @@ window.HCMUSGame.Quests = (() => {
     if (gs.quests.q2_park === "active") return `NV2: Ra bãi cỏ cao Công viên E–F đấu/bắt quái hoang dã (${gs.wildDefeatedOrCaught}/1)!`;
     if (gs.quests.q2_park === "ready") return "NV2: Quay về Phòng Lab Nhà Điều Hành báo cáo Giáo Sư nhận thưởng!";
     if (gs.quests.q3_gym === "active") return "NV3: Vào Nhà Thể Dục (phía Bắc) đánh bại Thủ lĩnh Gym nhận Huy hiệu!";
-    return "🏆 Đã hoàn thành chuỗi nhiệm vụ chính! Tự do khám phá, thu phục & săn Boss ĐRL/GPA!";
+    if (!gs.bossDrlDefeated) return "🔥 SỰ KIỆN ĐẶC BIỆT: Ra cổng Nhà Điều Hành (hoặc hỏi Trợ lý) đối đầu Boss ĐRL-METAGOLEM!";
+    if (!gs.bossGpaDefeated) return "⏰ KHẨN CẤP: Trễ giờ Toán Rời Rạc! Chạy ngay lên Tòa F đối đầu Boss GPA-PHANTOM REAPER!";
+    return "🏆 CHIẾN THẦN KHTN! Đã chinh phục Gym + 2 Boss ĐRL/GPA! Tự do khám phá & hoàn thiện 16/16 Monsterdex!";
   }
 
   return { QUEST_DEFS, createInitialState, getActiveObjective };

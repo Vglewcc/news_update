@@ -111,7 +111,7 @@ window.HCMUSGame.Interiors = (() => {
           name: "Nhân Viên Căn-tin",
           role: "shop",
           x: 12.2 * T, y: 6.8 * T, dir: "left",
-          talk: "Chào bạn! Quầy Căn-tin bán đầy đủ Bóng thu phục, Trà Sữa hồi máu, Thuốc giải độc và Sổ tay quy chế. Menu mua sắm sẽ mở cửa ở Phase 4 nhé!",
+          talk: "Chào bạn! Quầy Căn-tin Nhà Văn Hóa bán đầy đủ Bóng Thu Phục, Siêu Bóng, Trà Sữa hồi máu và Thuốc giải trạng thái. Bạn muốn mua gì nào?",
         },
         {
           id: "sv_reader",

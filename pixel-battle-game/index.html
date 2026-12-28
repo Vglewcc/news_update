@@ -16,14 +16,16 @@
       <div class="console-brand">
         <span class="power-led"></span>
         <span class="brand-title">HCMUS RPG · GEN 5</span>
-        <span class="phase-pill">PHASE 3</span>
+        <span class="phase-pill">FULL RPG</span>
       </div>
       <div class="quick-bar">
+        <button id="btnPartyModal" class="mini-key party-btn" title="Đội hình & Túi đồ (Phím T)">🎒 Đội hình [T]</button>
+        <button id="btnDexModal" class="mini-key dex-btn" title="Từ điển Quái vật 16 loài (Phím X)">📖 Dex [X]</button>
         <button id="btnQuestLog" class="mini-key quest-btn" title="Nhật ký Nhiệm vụ (Phím Q / Tab)">📜 Nhiệm vụ [Q]</button>
-        <button id="btnToggleMinimap" class="mini-key" title="Bật/Tắt Minimap (Phím M)">📍 Minimap [M]</button>
-        <button id="btnToggleFullMap" class="mini-key map-btn" title="Sơ đồ toàn trường (Phím B)">🗺️ Bản đồ [B]</button>
-        <button id="btnAudioSettings" class="mini-key" title="Cài đặt âm lượng (Phím P)">🎛️ Loa [P]</button>
-        <button id="btnQuickMute" class="mini-key audio-on" title="Tắt/Bật âm thanh nhanh">🔊 Âm thanh</button>
+        <button id="btnToggleMinimap" class="mini-key" title="Bật/Tắt Minimap (Phím M)">📍 Map [M]</button>
+        <button id="btnToggleFullMap" class="mini-key map-btn" title="Sơ đồ toàn trường (Phím B)">🗺️ CS2 [B]</button>
+        <button id="btnAudioSettings" class="mini-key" title="Âm thanh & Lưu game (Phím P)">⚙️ [P]</button>
+        <button id="btnQuickMute" class="mini-key audio-on" title="Tắt/Bật âm thanh nhanh">🔊</button>
       </div>
     </header>
 
@@ -68,7 +70,72 @@
           </div>
         </div>
 
-        <!-- 10-FACULTY STARTER PICKER MODAL (Tied to User's HCMUS Project!) -->
+        <!-- FULL GEN 4-5 POKÉMON BATTLE OVERLAY -->
+        <div id="battleOverlay" class="battle-overlay hidden">
+          <div class="battle-shell">
+            <div class="battle-topbar">
+              <span id="bArenaTitle" class="battle-arena-title">⚔️ TRẬN ĐẤU HOANG DÃ</span>
+              <div id="bEnemyPartyDots" class="b-party-dots"></div>
+            </div>
+            <div class="battle-stage">
+              <canvas id="battleCanvas" width="600" height="280"></canvas>
+              <!-- Enemy Status Plate (Top Left) -->
+              <div class="b-hud-plate enemy-plate">
+                <div class="b-plate-head">
+                  <b id="bEnemyName">Mầm Lá</b>
+                  <span id="bEnemyLv" class="b-lv">Lv.4</span>
+                </div>
+                <div id="bEnemyTypes" class="b-types"></div>
+                <div class="b-hp-track">
+                  <div id="bEnemyHpFill" class="b-hp-fill hp-high" style="width:100%"></div>
+                </div>
+                <div id="bEnemyHpText" class="b-hp-num">40/40</div>
+              </div>
+              <!-- Player Status Plate (Bottom Right) -->
+              <div class="b-hud-plate player-plate">
+                <div class="b-plate-head">
+                  <b id="bPlayerName">Hỏa Cáo FIT</b>
+                  <span id="bPlayerLv" class="b-lv">Lv.5</span>
+                </div>
+                <div id="bPlayerStatus" class="b-status-tag"></div>
+                <div class="b-hp-track">
+                  <div id="bPlayerHpFill" class="b-hp-fill hp-high" style="width:100%"></div>
+                  <div class="hp-cap-lock" style="width:0%"></div>
+                </div>
+                <div id="bPlayerHpText" class="b-hp-num">42/42</div>
+                <div class="b-xp-track"><div id="bPlayerXpFill" class="b-xp-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+            <!-- Battle Log & 4-Command Deck -->
+            <div class="battle-deck">
+              <div class="battle-log-box">
+                <p id="battleLogText">Chuẩn bị chiến đấu!</p>
+              </div>
+              <div class="battle-cmd-pane">
+                <div id="bMenuRoot" class="b-menu-root">
+                  <button id="bBtnFight" class="b-cmd fight">⚔️ Chiến đấu</button>
+                  <button id="bBtnBag" class="b-cmd bag">🎒 Túi đồ</button>
+                  <button id="bBtnParty" class="b-cmd party">🐾 Đội hình</button>
+                  <button id="bBtnRun" class="b-cmd run">🏃 Chạy trốn</button>
+                </div>
+                <div id="bMenuMoves" class="b-sub-menu hidden">
+                  <div id="bMovesGrid" class="b-moves-grid"></div>
+                  <button id="bBtnMovesBack" class="b-back-btn">↩ Quay lại</button>
+                </div>
+                <div id="bMenuBag" class="b-sub-menu hidden">
+                  <div id="bBagGrid" class="b-list-grid"></div>
+                  <button id="bBtnBagBack" class="b-back-btn">↩ Quay lại</button>
+                </div>
+                <div id="bMenuParty" class="b-sub-menu hidden">
+                  <div id="bPartyGrid" class="b-list-grid"></div>
+                  <button id="bBtnPartyBack" class="b-back-btn">↩ Quay lại</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-FACULTY STARTER PICKER MODAL -->
         <div id="starterModal" class="rpg-modal hidden">
           <div class="rpg-modal-card starter-card">
             <div class="rpg-modal-head">
@@ -90,6 +157,49 @@
                 <button id="btnConfirmStarter" class="cmd-btn confirm-starter-btn">✨ CHỌN KHOA &amp; NHẬN LINH THÚ!</button>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Canteen Shop Modal (Nhà Văn Hóa Sinh Viên) -->
+        <div id="shopModal" class="rpg-modal hidden">
+          <div class="rpg-modal-card shop-card">
+            <div class="rpg-modal-head">
+              <div>
+                <h3>🛒 CĂN-TIN NHÀ VĂN HÓA SINH VIÊN</h3>
+                <p id="shopCoinsVal">💰 300 Xu Campus</p>
+              </div>
+              <button id="btnCloseShopModal" class="mini-key">Đóng</button>
+            </div>
+            <div id="shopItemList" class="shop-list"></div>
+          </div>
+        </div>
+
+        <!-- Party & Bag Modal [T] -->
+        <div id="partyModal" class="rpg-modal hidden">
+          <div class="rpg-modal-card party-card-modal">
+            <div class="rpg-modal-head">
+              <div>
+                <h3>🎒 ĐỘI HÌNH LINH THÚ &amp; TÚI ĐỒ</h3>
+                <p id="pcBoxInfo">Đội hình tối đa 6 Linh thú.</p>
+              </div>
+              <button id="btnClosePartyModal" class="mini-key">Đóng [T]</button>
+            </div>
+            <div id="partyBagStrip" class="party-bag-strip"></div>
+            <div id="partyList" class="party-list"></div>
+          </div>
+        </div>
+
+        <!-- Monsterdex Modal [X] -->
+        <div id="dexModal" class="rpg-modal hidden">
+          <div class="rpg-modal-card dex-card-modal">
+            <div class="rpg-modal-head">
+              <div>
+                <h3>📖 TỪ ĐIỂN QUÁI VẬT HCMUS (MONSTERDEX · 16 LOÀI)</h3>
+                <p id="dexProgressText">Đã gặp: 0/16 · Đã thu phục: 0/16</p>
+              </div>
+              <button id="btnCloseDexModal" class="mini-key">Đóng [X]</button>
+            </div>
+            <div id="dexGrid" class="dex-grid"></div>
           </div>
         </div>
 
@@ -128,11 +238,11 @@
           </div>
         </div>
 
-        <!-- Audio Settings Modal [P] -->
+        <!-- Audio & Save System Modal [P] -->
         <div id="audioModal" class="rpg-modal hidden">
           <div class="rpg-modal-card audio-card">
             <div class="rpg-modal-head">
-              <h3>🎛️ CÀI ĐẶT ÂM THANH &amp; NHẠC NỀN</h3>
+              <h3>⚙️ CÀI ĐẶT ÂM THANH &amp; LƯU TIẾN ĐỘ</h3>
               <button id="btnCloseAudioModal" class="mini-key">Đóng [P]</button>
             </div>
             <div class="slider-group">
@@ -147,6 +257,11 @@
               <label><span>Hiệu ứng (SFX)</span><b id="volSfxVal">80%</b></label>
               <input id="volSfx" type="range" min="0" max="100" value="80" />
             </div>
+            <div class="save-actions">
+              <button id="btnManualSave" class="cmd-btn">💾 Lưu Game Ngay</button>
+              <button id="btnResetSave" class="cmd-btn danger-btn">🗑️ Chơi Mới (Xóa Save)</button>
+            </div>
+            <div id="saveStatusMsg" class="save-status-msg"></div>
           </div>
         </div>
       </div>
@@ -168,7 +283,7 @@
           <div class="trainer-summary">
             <div id="hudFacultyText" class="ts-fac">Chưa chọn Khoa</div>
             <div id="hudStarterText" class="ts-mon">Chưa có Linh thú Khởi đầu</div>
-            <div id="hudBagSummary" class="ts-bag">💰 300 Xu · 🔴 0 Bóng · 🏆 0 Huy hiệu</div>
+            <div id="hudBagSummary" class="ts-bag">💰 300 Xu · 🔴 0 Bóng · 🏆 0 Huy hiệu · 📖 0/16</div>
           </div>
           <button id="btnSideInspect" class="cmd-btn primary">🔍 SPACE / E · Tương tác</button>
         </div>
@@ -176,7 +291,7 @@
     </main>
   </div>
 
-  <!-- Clean Modular Script Loading -->
+  <!-- Clean Modular Script Loading (All 16 Modules) -->
   <script src="./src/assets/palettes.js"></script>
   <script src="./src/audio/audioManager.js"></script>
   <script src="./src/monsters/monsterData.js"></script>
@@ -187,6 +302,7 @@
   <script src="./src/map/interiors.js"></script>
   <script src="./src/dialogue/quests.js"></script>
   <script src="./src/dialogue/dialogueSystem.js"></script>
+  <script src="./src/monsters/battleSystem.js"></script>
   <script src="./src/engine/physics.js"></script>
   <script src="./src/engine/camera.js"></script>
   <script src="./src/engine/renderer.js"></script>

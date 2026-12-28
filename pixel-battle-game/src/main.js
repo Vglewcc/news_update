@@ -1,7 +1,11 @@
 /* ==========================================================================
-   HCMUS RPG — Phase 3 Main Loop
-   Overworld + 5 Interiors + Branching Dialogue + 10-Faculty Starter Picker
-   + Professor Quest Chain + Dynamic NPC Quest Icons (!/?) + Auto-Save
+   HCMUS RPG — Phase 4 Complete Main Loop
+   - Overworld + 5 Interiors + 10-Faculty Starter Picker + Professor Quest Chain
+   - Wild Tall-Grass Encounters by Habitat (Park E-F / Parking / Academic)
+   - Gym Trainers & Gym Leader (Huy hiệu Tự Nhiên)
+   - Story & Quick-Challenge Boss 1 (DRL-METAGOLEM -> MEGA DRL-TITAN X)
+     & Boss 2 (GPA-PHANTOM REAPER)
+   - Canteen Shop, Party Manager [T], Monsterdex [X], Full Save/Reset
    ========================================================================== */
 (() => {
   const G = window.HCMUSGame;
@@ -16,6 +20,7 @@
   const MD = G.MonsterData;
   const Quests = G.Quests;
   const Dialogue = G.DialogueSystem;
+  const Battle = G.BattleSystem;
 
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
@@ -36,17 +41,19 @@
   function loadSave() {
     try {
       const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
-      if (raw && raw.quests && Array.isArray(raw.party)) return raw;
+      if (raw && raw.quests && Array.isArray(raw.party)) {
+        const base = Quests.createInitialState();
+        return {
+          ...base,
+          ...raw,
+          bag: { ...base.bag, ...(raw.bag || {}) },
+          quests: { ...base.quests, ...(raw.quests || {}) },
+          pcBox: Array.isArray(raw.pcBox) ? raw.pcBox : [],
+          defeatedTrainers: Array.isArray(raw.defeatedTrainers) ? raw.defeatedTrainers : [],
+        };
+      }
     } catch (_) {}
     return Quests.createInitialState();
-  }
-
-  function persistSave() {
-    try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(gameState));
-    } catch (_) {}
-    UI.syncTrainerHud(gameState);
-    syncDynamicNpcIcons();
   }
 
   // Restore collected interior item balls from save
@@ -61,6 +68,8 @@
   let outdoorReturn = { x: World.spawn.x, y: World.spawn.y, dir: "down" };
   let warpCooldown = 0;
   let healFlashTimer = 0;
+  let wildGrassSteps = 0;
+  let ambushCooldown = 0;
 
   const player = {
     id: "player",
@@ -75,6 +84,43 @@
     bubble: null,
     bubbleTimer: 0,
   };
+
+  // Restore saved player location / active room cleanly
+  if (gameState.savedPos) {
+    const sp = gameState.savedPos;
+    if (sp.roomId && Interiors.ROOMS[sp.roomId]) {
+      activeRoom = Interiors.ROOMS[sp.roomId];
+      player.x = sp.x;
+      player.y = sp.y;
+      player.dir = sp.dir || "down";
+      if (sp.outdoorReturn) outdoorReturn = sp.outdoorReturn;
+      document.getElementById("minimapCard").classList.add("hidden");
+    } else if (typeof sp.x === "number" && typeof sp.y === "number") {
+      player.x = Math.max(32, Math.min(World.WIDTH - 64, sp.x));
+      player.y = Math.max(32, Math.min(World.HEIGHT - 64, sp.y));
+      player.dir = sp.dir || "up";
+    }
+  }
+
+  function persistSave() {
+    gameState.savedPos = {
+      x: Math.round(player.x),
+      y: Math.round(player.y),
+      dir: player.dir,
+      roomId: activeRoom ? activeRoom.id : null,
+      outdoorReturn,
+    };
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(gameState));
+    } catch (_) {}
+    UI.syncTrainerHud(gameState);
+    syncDynamicNpcIcons();
+  }
+
+  function resetSaveAndReload() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+    window.location.reload();
+  }
 
   const outdoorNpcs = World.NPCS.map((n) => ({
     ...n,
@@ -97,12 +143,12 @@
 
   const transition = { active: true, type: "iris", alpha: 1.0, dir: -1, speed: 1.8, onMid: null };
 
-  function triggerTransition(type = "iris", onMid = null) {
+  function triggerTransition(type = "iris", onMid = null, speed = 2.8) {
     transition.active = true;
     transition.type = type;
     transition.dir = 1;
     transition.alpha = 0;
-    transition.speed = 2.8;
+    transition.speed = speed;
     transition.onMid = onMid;
   }
 
@@ -129,10 +175,24 @@
     }
   }
 
+  function healEntireParty() {
+    gameState.party.forEach((m) => {
+      m.hp = m.maxHp;
+      m.hpCap = m.maxHp;
+      m.status = null;
+      m.shield = false;
+      m.moves.forEach((mv) => { mv.curPp = mv.pp; });
+    });
+  }
+
   // ---------- Dynamic Quest Icons (! / ?) Above NPCs ----------
   function syncDynamicNpcIcons() {
     const assistOut = outdoorNpcs.find((n) => n.id === "assist_ndh");
-    if (assistOut) assistOut.bubble = gameState.quests.q1_starter === "active" ? "!" : null;
+    if (assistOut) {
+      if (gameState.quests.q1_starter === "active") assistOut.bubble = "!";
+      else if (gameState.gymDefeated && !gameState.bossDrlDefeated) assistOut.bubble = "!";
+      else assistOut.bubble = null;
+    }
 
     const profLab = Interiors.ROOMS.lab_ndh.npcs.find((n) => n.id === "prof_lab");
     if (profLab) {
@@ -145,6 +205,189 @@
     if (gymLeader) {
       gymLeader.bubble = gameState.quests.q3_gym === "active" ? "!" : null;
     }
+
+    const mathProf = Interiors.ROOMS.toa_e.npcs.find((n) => n.id === "prof_math_in");
+    if (mathProf) {
+      mathProf.bubble = gameState.bossDrlDefeated && !gameState.bossGpaDefeated ? "!" : null;
+    }
+  }
+
+  // ---------- Launch Battles (Wild / Gym / Bosses) + Safe Defeat Recovery ----------
+  function restoreBgmAfterBattle() {
+    Audio.crossfadeBgm(activeRoom ? activeRoom.bgm : "overworld");
+  }
+
+  function handleBattleDefeatRecovery() {
+    healEntireParty();
+    const nvhRoom = Interiors.ROOMS.nvh_center;
+    const nvhBuilding = World.BUILDINGS.find((b) => b.id === "nvh");
+    if (nvhBuilding) outdoorReturn = { x: nvhBuilding.door.x - 16, y: nvhBuilding.door.y + 8, dir: "down" };
+    activeRoom = nvhRoom;
+    player.x = 8.5 * World.TILE;
+    player.y = 6.2 * World.TILE;
+    player.dir = "up";
+    healFlashTimer = 1.6;
+    warpCooldown = 0.6;
+    document.getElementById("minimapCard").classList.add("hidden");
+    Camera.snap(player.x + 16, player.y + 16, VIEW_W, VIEW_H, nvhRoom.cols * World.TILE, nvhRoom.rows * World.TILE);
+    Audio.crossfadeBgm("center");
+    Audio.sfx.healJingle();
+    persistSave();
+    Dialogue.start([{ speaker: "Cô Y Tá Campus", role: "nurse", text: "💚 Đừng lo lắng! Cô đã hồi phục 100% HP & PP cho toàn bộ đội hình của bạn tại Nhà Văn Hóa Sinh Viên rồi. Hãy nâng cấp thêm ở Công viên E–F hoặc ghé Căn-tin mua thêm vật phẩm nhé!" }]);
+  }
+
+  function launchBattleWithWipe(battleOpts) {
+    if (!gameState.party.length || !gameState.party.some((m) => m.hp > 0)) {
+      Dialogue.start([{ speaker: "Thông báo", role: "player", text: "Bạn cần vào Nhà Điều Hành gặp Giáo Sư nhận Linh thú Khởi đầu trước khi chiến đấu!" }]);
+      return;
+    }
+    keys.clear();
+    touchDir.active = null;
+    const userOnEnd = battleOpts.onEnd;
+    triggerTransition("battle_wipe", () => {
+      Battle.start({
+        ...battleOpts,
+        gameState,
+        onEnd: (res) => {
+          persistSave();
+          if (res.outcome === "lose") {
+            handleBattleDefeatRecovery();
+            return;
+          }
+          transition.type = "fade";
+          transition.alpha = 0.85;
+          transition.dir = -1;
+          transition.active = true;
+          restoreBgmAfterBattle();
+          if (userOnEnd) userOnEnd(res);
+          persistSave();
+        },
+      });
+    }, 3.6);
+  }
+
+  function triggerWildEncounter(tileType) {
+    const leadLv = gameState.party[0] ? gameState.party[0].level : 5;
+    let pool;
+    let arena = "park";
+    let title = "🌿 QUÁI HOANG DÃ · CÔNG VIÊN E–F";
+
+    if (tileType === 3) {
+      pool = ["leafsprite", "droplet", "leafsprite", "droplet", "florabio", "aqualily"];
+      arena = "park";
+      title = "🌿 QUÁI HOANG DÃ · CÔNG VIÊN ĐÀI PHUN NƯỚC";
+    } else if (tileType === 4) {
+      pool = ["sparkrat", "gearbug", "sparkrat", "gearbug", "voltchip"];
+      arena = "parking";
+      title = "⚡ QUÁI HOANG DÃ · VEN KHU NHÀ XE";
+    } else {
+      pool = ["algebrowl", "prismyx", "sparkrat", "leafsprite"];
+      arena = "park";
+      title = "✨ QUÁI HOANG DÃ · KHUÔN VIÊN GIẢNG ĐƯỜNG";
+    }
+
+    const spId = pool[Math.floor(Math.random() * pool.length)];
+    const lvl = Math.max(3, Math.min(12, leadLv - 1 + Math.floor(Math.random() * 3)));
+    const enemy = MD.createInstance(spId, lvl);
+
+    player.bubble = "!";
+    player.bubbleTimer = 0.7;
+
+    launchBattleWithWipe({
+      enemyParty: [enemy],
+      title,
+      arena,
+      isWild: true,
+      isBoss: false,
+      onEnd: (res) => {
+        if (res.outcome === "win") {
+          gameState.wildDefeatedOrCaught += 1;
+          if (gameState.quests.q2_park === "active" && gameState.wildDefeatedOrCaught >= 1) {
+            gameState.quests.q2_park = "ready";
+            Audio.sfx.levelUp();
+            Dialogue.start([{
+              speaker: "Nhiệm vụ Cập nhật!",
+              role: "prof",
+              voiceType: "prof",
+              text: `🎉 Xuất sắc! Bạn đã ${res.caught ? "thu phục" : "đánh bại"} [${enemy.name}]! Hãy quay về Phòng Lab trong Nhà Điều Hành báo cáo Giáo Sư (dấu ? vàng) để nhận 500 Xu + 3× Siêu Bóng nhé!`,
+            }]);
+          }
+        }
+      },
+    });
+  }
+
+  function startBossDrlBattle() {
+    const bossLv = Math.max(7, (gameState.party[0]?.level || 5) + 1);
+    const boss = MD.createInstance("drl_metagolem", bossLv);
+    launchBattleWithWipe({
+      enemyParty: [boss],
+      title: "🚨 BOSS 1: QUÁI VẬT ĐIỂM RÈN LUYỆN (HỆ THÉP)",
+      arena: "boss_drl",
+      isWild: false,
+      isBoss: true,
+      allowRetreat: true,
+      rewardCoins: 800,
+      introText: "🚨 DRL-METAGOLEM nhảy xổ ra ngay cổng Nhà Điều Hành! Hãy cảnh giác Quy chế Mục 6 & chiêu INFORMATION INCURSION!",
+      onEnd: (res) => {
+        ambushCooldown = 4;
+        if (res.outcome === "win") {
+          const firstClear = !gameState.bossDrlDefeated;
+          gameState.bossDrlDefeated = true;
+          if (!gameState.dexSeen.includes("drl_metagolem")) gameState.dexSeen.push("drl_metagolem");
+          if (!gameState.dexCaught.includes("drl_metagolem")) gameState.dexCaught.push("drl_metagolem");
+          Audio.sfx.levelUp();
+          Dialogue.start([
+            {
+              speaker: "Chiến thắng Boss ĐRL!",
+              role: "player",
+              text: firstClear
+                ? "🔥 BẠN ĐÃ ĐÁNH BẠI MEGA DRL-TITAN X! Bảng Điểm Rèn Luyện đã được giải cứu an toàn (+800 Xu Campus)!"
+                : "🔥 Bạn lại một lần nữa hạ gục MEGA DRL-TITAN X (+800 Xu Campus)!",
+            },
+            {
+              speaker: "⚠️ THÔNG BÁO KHẨN TỪ NEWS HUB!",
+              role: "prof",
+              voiceType: "prof",
+              text: "⏰ ÔI KHÔNG! ĐÃ TRỄ GIỜ HỌC MÔN TOÁN RỜI RẠC (MTH00045) TẠI TÒA F RỒI! Hãy chạy ngay lên Tòa F (phía Đông Công viên Đài phun nước) — cẩn thận Quái vật Môn học đang phục kích trên đường!",
+            },
+          ]);
+        }
+      },
+    });
+  }
+
+  function startBossGpaBattle() {
+    const bossLv = Math.max(8, (gameState.party[0]?.level || 5) + 2);
+    const boss = MD.createInstance("gpa_phantom", bossLv);
+    launchBattleWithWipe({
+      enemyParty: [boss],
+      title: "👻 BOSS 2: QUÁI VẬT ĐIỂM MÔN HỌC (MA / BÓNG TỐI)",
+      arena: "boss_gpa",
+      isWild: false,
+      isBoss: true,
+      allowRetreat: true,
+      rewardCoins: 1200,
+      introText: "👻 Một luồng bóng tối ập xuống lối lên Tòa F! GPA-PHANTOM REAPER vung lưỡi hái Tích phân & Deadline 23:59 chặn đường bạn!",
+      onEnd: (res) => {
+        ambushCooldown = 4;
+        if (res.outcome === "win") {
+          gameState.bossGpaDefeated = true;
+          if (!gameState.dexSeen.includes("gpa_phantom")) gameState.dexSeen.push("gpa_phantom");
+          if (!gameState.dexCaught.includes("gpa_phantom")) gameState.dexCaught.push("gpa_phantom");
+          if (!gameState.badges.includes("Chiến Thần KHTN")) gameState.badges.push("Chiến Thần KHTN");
+          Audio.sfx.victory();
+          Dialogue.start([
+            {
+              speaker: "🏆 HOÀN THÀNH ĐẠI CHIẾN KHTN!",
+              role: "prof",
+              voiceType: "prof",
+              text: "🎉 PHI THƯỜNG! Bạn đã đánh bại cả MEGA DRL-TITAN X lẫn GPA-PHANTOM REAPER, giành danh hiệu [Chiến Thần KHTN] + 1.200 Xu! Giờ bạn có thể tự do khám phá trường, săn đủ 16/16 Monsterdex [X] hoặc tái đấu bất kỳ Boss nào!",
+            },
+          ]);
+        }
+      },
+    });
   }
 
   // ---------- Professor Quest & Faculty Starter Picker Logic ----------
@@ -172,14 +415,12 @@
     spawnParticles(player.x + 16, player.y + 8, ["#fde047", "#38bdf8", "#4ade80", "#f472b6"], 22, 60, 4);
 
     if (!isFirstPick) {
-      Dialogue.start([
-        {
-          speaker: "Giáo Sư Khoa Học Tự Nhiên",
-          role: "prof",
-          voiceType: "prof",
-          text: `Đã cập nhật! Bạn vừa đổi sang đại diện ${sp.facultyName} cùng Linh thú [${sp.name}] (Lv.${mon.level})!`,
-        },
-      ]);
+      Dialogue.start([{
+        speaker: "Giáo Sư Khoa Học Tự Nhiên",
+        role: "prof",
+        voiceType: "prof",
+        text: `Đã cập nhật! Bạn vừa đổi sang đại diện ${sp.facultyName} cùng Linh thú [${sp.name}] (Lv.${mon.level})!`,
+      }]);
       return;
     }
 
@@ -194,13 +435,13 @@
         speaker: "Giáo Sư Khoa Học Tự Nhiên",
         role: "prof",
         voiceType: "prof",
-        text: "Ta tặng bạn Từ điển Quái vật (Monsterdex) cùng 5× Bóng Thu Phục và 3× Thuốc Hồi Máu. Hãy nhấn Q bất kỳ lúc nào để mở Nhật ký Nhiệm vụ (Quest Log)!",
+        text: "Ta tặng bạn Từ điển Quái vật Monsterdex [X], 5× Bóng Thu Phục và 3× Trà Sữa Hồi Máu. Bạn có thể bấm [T] quản lý Đội hình hoặc [Q] xem Nhiệm vụ!",
       },
       {
         speaker: "Giáo Sư Khoa Học Tự Nhiên",
         role: "prof",
         voiceType: "prof",
-        text: "Nhiệm vụ 2: Hãy ra bãi cỏ cao ở Công viên Đài phun nước giữa Tòa E và Tòa F để khảo sát & thu phục quái hoang dã, rồi quay lại báo cáo cho ta nhé!",
+        text: "Nhiệm vụ 2: Hãy ra bãi cỏ cao ở Công viên Đài phun nước giữa Tòa E và Tòa F để chiến đấu hoặc ném Bóng thu phục quái hoang dã, rồi quay về báo cáo ta nhé!",
       },
     ]);
   }
@@ -247,23 +488,22 @@
           speaker: "Giáo Sư Khoa Học Tự Nhiên",
           role: "prof",
           voiceType: "prof",
-          text: "Nhận ngay phần thưởng 500 Xu Campus + 3× Siêu Bóng! Nhiệm vụ 3 đã mở: Hãy tiến lên phía Bắc vào Nhà Thể Dục (Gym) thách đấu Thủ lĩnh để giành Huy hiệu Tự Nhiên!",
+          text: "Nhận ngay phần thưởng 500 Xu Campus + 3× Siêu Bóng! Nhiệm vụ 3 đã mở: Hãy tiến lên phía Bắc vào Nhà Thể Dục (Gym) đánh bại Thủ lĩnh để giành Huy hiệu Tự Nhiên!",
         },
       ]);
     } else {
       const sp = MD.SPECIES[gameState.starterId];
       Dialogue.start(
-        [
-          {
-            speaker: "Giáo Sư Khoa Học Tự Nhiên",
-            role: "prof",
-            voiceType: "prof",
-            text: `Linh thú [${sp ? sp.name : "Khởi đầu"}] của ${sp ? sp.facultyName : "bạn"} đang rất sung sức! Bạn có muốn đổi lại Khoa Khởi đầu không?`,
-          },
-        ],
+        [{
+          speaker: "Giáo Sư Khoa Học Tự Nhiên",
+          role: "prof",
+          voiceType: "prof",
+          text: `Linh thú [${sp ? sp.name : "Khởi đầu"}] của ${sp ? sp.facultyName : "bạn"} đang rất sung sức! Monsterdex của bạn đã thu phục ${gameState.dexCaught.length}/16 loài.`,
+        }],
         {
           choices: [
             { label: "🔄 Xem / Đổi Khoa & Linh thú Khởi đầu", onSelect: () => UI.openStarterPicker(handlePickStarter) },
+            { label: "📖 Mở Từ điển Quái vật [X]", onSelect: () => UI.toggleDexModal(gameState) },
             { label: "📜 Xem Nhật ký Nhiệm vụ [Q]", onSelect: () => UI.toggleQuestModal(gameState) },
             { label: "👋 Cảm ơn Giáo Sư!", onSelect: () => {} },
           ],
@@ -274,14 +514,12 @@
 
   function talkToNurse() {
     Dialogue.start(
-      [
-        {
-          speaker: "Cô Y Tá Campus",
-          role: "nurse",
-          voiceType: "npc",
-          text: "Chào mừng đến Trung tâm Hồi phục Nhà Văn Hóa Sinh Viên! Bạn có muốn mình hồi phục toàn bộ HP & PP cho đội hình hoàn toàn miễn phí không?",
-        },
-      ],
+      [{
+        speaker: "Cô Y Tá Campus",
+        role: "nurse",
+        voiceType: "npc",
+        text: "Chào mừng đến Trung tâm Hồi phục Nhà Văn Hóa Sinh Viên! Bạn có muốn mình hồi phục toàn bộ HP & PP cho đội hình hoàn toàn miễn phí không?",
+      }],
       {
         choices: [
           {
@@ -289,11 +527,7 @@
             onSelect: () => {
               healFlashTimer = 1.5;
               Audio.sfx.healJingle();
-              gameState.party.forEach((m) => {
-                m.hp = m.maxHp;
-                m.hpCap = m.maxHp;
-                m.moves.forEach((mv) => { mv.curPp = mv.pp; });
-              });
+              healEntireParty();
               persistSave();
               player.bubble = "♥";
               player.bubbleTimer = 1.4;
@@ -306,6 +540,134 @@
         ],
       }
     );
+  }
+
+  function talkToShop() {
+    Dialogue.start(
+      [{
+        speaker: "Nhân Viên Căn-tin",
+        role: "shop",
+        voiceType: "npc",
+        text: `Chào bạn! Bạn hiện có ${gameState.coins} Xu Campus. Căn-tin đang sẵn hàng Bóng Thu Phục, Siêu Bóng, Trà Sữa & Thuốc giải độc!`,
+      }],
+      {
+        choices: [
+          { label: "🛒 Mở Cửa hàng Căn-tin", onSelect: () => UI.openShopModal(gameState) },
+          { label: "Để sau nhé!", onSelect: () => {} },
+        ],
+      }
+    );
+  }
+
+  function talkToGymNpc(npc) {
+    if (!gameState.party.length) {
+      Dialogue.start([{ speaker: npc.name, role: npc.role, text: "Bạn chưa có Linh thú! Hãy ghé Nhà Điều Hành gặp Giáo Sư chọn Khoa Khởi đầu rồi quay lại đấu trường nhé!" }]);
+      return;
+    }
+
+    if (npc.id === "gym_trainer_1") {
+      const done = gameState.defeatedTrainers.includes("gym_trainer_1");
+      Dialogue.start(
+        [{ speaker: npc.name, role: npc.role, text: done ? "Trận trước bạn đánh quá đỉnh! Muốn đấu giao hữu thêm một ván khởi động nữa không?" : "Dừng lại! Muốn gặp Thủ lĩnh Nhà Thể Dục, trước hết hãy vượt qua bài khởi động của mình đã!" }],
+        {
+          choices: [
+            {
+              label: "⚔️ Nhận lời thách đấu! (Lv.5)",
+              onSelect: () => launchBattleWithWipe({
+                enemyParty: [MD.createInstance("sparkrat", 5), MD.createInstance("leafsprite", 5)],
+                title: "🏟️ GYM TRAINER #1 · KHỞI ĐỘNG THỂ CHẤT",
+                arena: "gym",
+                isWild: false,
+                rewardCoins: 220,
+                onEnd: (res) => {
+                  if (res.outcome === "win" && !gameState.defeatedTrainers.includes("gym_trainer_1")) {
+                    gameState.defeatedTrainers.push("gym_trainer_1");
+                  }
+                },
+              }),
+            },
+            { label: "Để mình chuẩn bị thêm", onSelect: () => {} },
+          ],
+        }
+      );
+    } else if (npc.id === "gym_trainer_2") {
+      const done = gameState.defeatedTrainers.includes("gym_trainer_2");
+      Dialogue.start(
+        [{ speaker: npc.name, role: npc.role, text: done ? "Đội hình của bạn đã sẵn sàng gặp Thủ lĩnh rồi! Hay muốn đấu lại với mình?" : "Mình là chặng gác cổng cuối cùng trước Thủ lĩnh! Hãy thử sức với cặp linh thú hệ Thép & Nước của mình!" }],
+        {
+          choices: [
+            {
+              label: "⚔️ Thách đấu Trainer #2! (Lv.6)",
+              onSelect: () => launchBattleWithWipe({
+                enemyParty: [MD.createInstance("gearbug", 6), MD.createInstance("droplet", 6)],
+                title: "🏟️ GYM TRAINER #2 · ĐẤU TRƯỜNG CS2",
+                arena: "gym",
+                isWild: false,
+                rewardCoins: 260,
+                onEnd: (res) => {
+                  if (res.outcome === "win" && !gameState.defeatedTrainers.includes("gym_trainer_2")) {
+                    gameState.defeatedTrainers.push("gym_trainer_2");
+                  }
+                },
+              }),
+            },
+            { label: "Để sau nhé", onSelect: () => {} },
+          ],
+        }
+      );
+    } else if (npc.id === "gym_leader") {
+      Dialogue.start(
+        [{
+          speaker: npc.name,
+          role: "gym",
+          text: gameState.gymDefeated
+            ? "Chào nhà vô địch mang Huy hiệu Tự Nhiên! Bạn muốn tái đấu giao hữu trên sàn gỗ Nhà Thể Dục không?"
+            : "Chào Tân sinh viên áo trắng KHTN! Ta là Thủ lĩnh Nhà Thể Dục Cơ sở 2! Hãy dốc toàn lực để giành lấy [Huy hiệu Tự Nhiên] đầu tiên!",
+        }],
+        {
+          choices: [
+            {
+              label: "🏆 THÁCH ĐẤU THỦ LĨNH NHÀ THỂ DỤC! (Lv.7–8)",
+              onSelect: () => launchBattleWithWipe({
+                enemyParty: [MD.createInstance("crystalox", 7), MD.createInstance("terragon", 8)],
+                title: "🏆 TRANH HUY HIỆU · THỦ LĨNH NHÀ THỂ DỤC",
+                arena: "gym",
+                isWild: false,
+                isBoss: true,
+                allowRetreat: true,
+                rewardCoins: 1000,
+                introText: "🏆 Thủ lĩnh Nhà Thể Dục bước ra giữa sàn gỗ cam rực lửa! Trận chiến tranh HUY HIỆU TỰ NHIÊN chính thức bắt đầu!",
+                onEnd: (res) => {
+                  if (res.outcome === "win") {
+                    const firstClear = !gameState.gymDefeated;
+                    gameState.gymDefeated = true;
+                    gameState.quests.q3_gym = "done";
+                    if (!gameState.badges.includes("Huy hiệu Tự Nhiên")) gameState.badges.push("Huy hiệu Tự Nhiên");
+                    Audio.sfx.levelUp();
+                    Dialogue.start([
+                      {
+                        speaker: "Thủ Lĩnh Nhà Thể Dục",
+                        role: "gym",
+                        text: firstClear
+                          ? "🏆 CHÚC MỪNG! Bạn đã xuất sắc đánh bại ta và giành được [HUY HIỆU TỰ NHIÊN] + 1.000 Xu Campus!"
+                          : "🏆 Trận tái đấu quá tuyệt vời! Bạn xứng đáng là nhà vô địch ĐH KHTN CS2!",
+                      },
+                      {
+                        speaker: "🚨 CẢNH BÁO TỪ NHÀ ĐIỀU HÀNH!",
+                        role: "prof",
+                        voiceType: "prof",
+                        text: "⚠️ BÁO ĐỘNG ĐỎ! Quái vật Điểm Rèn Luyện hệ Thép [DRL-METAGOLEM] vừa xuất hiện ngay trước Cổng Nhà Điều Hành! Hãy quay xuống Nhà Điều Hành để ngăn chặn nó ngay!",
+                      },
+                    ]);
+                  }
+                },
+              }),
+            },
+            { label: "Để em luyện cấp thêm đã!", onSelect: () => {} },
+          ],
+        }
+      );
+    }
   }
 
   // ---------- Building Enter / Exit Warp ----------
@@ -329,6 +691,7 @@
       UI.showZoneBanner(targetRoom.name, targetRoom.sub);
       UI.setPassiveHint(`Bên trong ${targetRoom.name}. Bước lên thảm đỏ ▼ LỐI RA phía dưới để quay lại sân trường.`);
       document.getElementById("minimapCard").classList.add("hidden");
+      persistSave();
     });
   }
 
@@ -350,6 +713,7 @@
       currentZone = z;
       UI.showZoneBanner(z.name, z.sub);
       document.getElementById("minimapCard").classList.remove("hidden");
+      persistSave();
     });
   }
 
@@ -369,6 +733,20 @@
               else n.dir = dy > 0 ? "down" : "up";
               if (n.id === "prof_lab") return talkToProfessor();
               if (n.id === "nurse_nvh") return talkToNurse();
+              if (n.id === "shop_nvh") return talkToShop();
+              if (n.id === "gym_leader" || n.id === "gym_trainer_1" || n.id === "gym_trainer_2") return talkToGymNpc(n);
+              if (n.id === "prof_math_in" && gameState.party.length) {
+                Dialogue.start(
+                  [{ speaker: n.name, role: "prof", voiceType: "prof", text: n.talk }],
+                  {
+                    choices: [
+                      { label: "👻 Thách đấu Boss 2: Quái vật Môn học (GPA-PHANTOM REAPER)!", onSelect: startBossGpaBattle },
+                      { label: "📚 Dạ em đã rõ thưa Thầy!", onSelect: () => {} },
+                    ],
+                  }
+                );
+                return;
+              }
               Dialogue.start([{ speaker: n.name, role: n.role, voiceType: n.voiceType || "npc", text: n.talk }]);
             },
           };
@@ -435,11 +813,25 @@
             if (Math.abs(dx) > Math.abs(dy)) n.dir = dx > 0 ? "right" : "left";
             else n.dir = dy > 0 ? "down" : "up";
             n.pauseTimer = 3.5;
-            const extra =
-              n.id === "assist_ndh" && gameState.starterId
-                ? ` Tuyệt quá, bạn đã chọn [${MD.SPECIES[gameState.starterId].name}] của ${MD.SPECIES[gameState.starterId].facultyName}! Hãy ra Công viên E–F thử sức nhé!`
-                : "";
-            Dialogue.start([{ speaker: n.name, role: n.role, voiceType: n.role === "prof" ? "prof" : "npc", text: n.talk + extra }]);
+
+            if (n.id === "assist_ndh" && gameState.party.length) {
+              Dialogue.start(
+                [{
+                  speaker: n.name,
+                  role: n.role,
+                  text: "Cổng Nhà Điều Hành đang có sóng năng lượng lạ từ Quái vật Điểm Rèn Luyện (Hệ Thép)! Bạn có muốn kích hoạt trận chiến Boss ngay không?",
+                }],
+                {
+                  choices: [
+                    { label: "🚨 Thách đấu Boss 1: DRL-METAGOLEM (Mega Evolve!)", onSelect: startBossDrlBattle },
+                    { label: "👻 Thách đấu Boss 2: GPA-PHANTOM REAPER (Ma/Bóng tối)", onSelect: startBossGpaBattle },
+                    { label: "👋 Để mình khám phá trường thêm", onSelect: () => {} },
+                  ],
+                }
+              );
+              return;
+            }
+            Dialogue.start([{ speaker: n.name, role: n.role, voiceType: n.role === "prof" ? "prof" : "npc", text: n.talk }]);
           },
         };
       }
@@ -471,6 +863,7 @@
 
   function handleInteract() {
     unlockAudioOnce();
+    if (Battle.isActive()) return;
     if (Dialogue.isOpen()) { Dialogue.advance(); return; }
     const target = findNearestInteraction();
     if (target) { Audio.sfx.uiConfirm(); target.run(); }
@@ -496,18 +889,32 @@
 
   function isAnyModalOpen() {
     return (
+      Battle.isActive() ||
       !document.getElementById("campusMapModal").classList.contains("hidden") ||
       !document.getElementById("audioModal").classList.contains("hidden") ||
       !document.getElementById("starterModal").classList.contains("hidden") ||
-      !document.getElementById("questModal").classList.contains("hidden")
+      !document.getElementById("questModal").classList.contains("hidden") ||
+      !document.getElementById("shopModal").classList.contains("hidden") ||
+      !document.getElementById("partyModal").classList.contains("hidden") ||
+      !document.getElementById("dexModal").classList.contains("hidden")
     );
+  }
+
+  function closeAllModals() {
+    ["campusMapModal", "audioModal", "questModal", "shopModal", "partyModal", "dexModal"].forEach((id) =>
+      document.getElementById(id).classList.add("hidden")
+    );
+    UI.closeStarterPicker();
   }
 
   function update(dt) {
     totalTime += dt;
+    if (Battle.isActive()) return;
+
     Dialogue.update(dt);
     if (warpCooldown > 0) warpCooldown = Math.max(0, warpCooldown - dt);
     if (healFlashTimer > 0) healFlashTimer = Math.max(0, healFlashTimer - dt);
+    if (ambushCooldown > 0) ambushCooldown = Math.max(0, ambushCooldown - dt);
 
     if (transition.active) {
       transition.alpha += transition.dir * transition.speed * dt;
@@ -521,7 +928,7 @@
 
     if (bufferedInteract > 0) {
       bufferedInteract -= dt;
-      if (!transition.active) { bufferedInteract = 0; handleInteract(); }
+      if (!transition.active && !isAnyModalOpen()) { bufferedInteract = 0; handleInteract(); }
     }
 
     for (const [k, v] of rustleMap.entries()) {
@@ -584,14 +991,55 @@
                   return;
                 }
               }
+
+              // Story Boss 1 Ambush at Cổng Nhà Điều Hành after beating Gym!
+              if (ambushCooldown <= 0 && gameState.gymDefeated && !gameState.bossDrlDefeated && gameState.party.some((m) => m.hp > 0)) {
+                const ndh = World.BUILDINGS.find((b) => b.id === "ndh");
+                if (ndh && Math.hypot(player.x + 16 - ndh.door.x, player.y + 16 - (ndh.door.y + 28)) < 46) {
+                  ambushCooldown = 6;
+                  player.bubble = "!";
+                  player.bubbleTimer = 1.2;
+                  Dialogue.start(
+                    [{ speaker: "🚨 QUÁI VẬT ĐRL XUẤT HIỆN!", role: "boss_drl", text: "CLANG!! Một cỗ máy hệ Thép khổng lồ nhảy vọt xuống ngay trước Cổng Nhà Điều Hành — DRL-METAGOLEM chặn lối vào!" }],
+                    { onDone: startBossDrlBattle }
+                  );
+                  return;
+                }
+              }
+
+              // Story Boss 2 Ambush on the way to Tòa F after beating Boss 1!
+              if (ambushCooldown <= 0 && gameState.bossDrlDefeated && !gameState.bossGpaDefeated && gameState.party.some((m) => m.hp > 0)) {
+                const toaF = World.BUILDINGS.find((b) => b.id === "toa_f");
+                if (toaF && Math.hypot(player.x + 16 - toaF.door.x, player.y + 16 - (toaF.door.y + 30)) < 68) {
+                  ambushCooldown = 6;
+                  player.bubble = "!";
+                  player.bubbleTimer = 1.2;
+                  Dialogue.start(
+                    [{ speaker: "👻 PHỤC KÍCH TRƯỚC TÒA F!", role: "boss_gpa", text: "Màn sương tím lạnh lẽo bao phủ đường tới Tòa F! GPA-PHANTOM REAPER hiện hình ngay khi bạn đang chạy trễ giờ Toán Rời Rạc!" }],
+                    { onDone: startBossGpaBattle }
+                  );
+                  return;
+                }
+              }
+
+              // Tall Grass Rustle + Wild Encounters!
               const tc = Math.floor((player.x + 16) / World.TILE), tr = Math.floor((player.y + 24) / World.TILE);
               const coordKey = `${tc},${tr}`;
               if (coordKey !== lastTileCoord) {
                 lastTileCoord = coordKey;
-                if (Physics.getTileAt(World, player.x + 16, player.y + 24) >= 3) {
+                const tileVal = Physics.getTileAt(World, player.x + 16, player.y + 24);
+                if (tileVal >= 3) {
                   rustleMap.set(coordKey, 1.0);
                   Audio.sfx.grassRustle();
                   spawnParticles(player.x + 16, player.y + 24, ["#4ade80", "#22c55e", "#bbf7d0"], 6, 48, 3);
+                  if (gameState.party.length > 0 && gameState.party.some((m) => m.hp > 0)) {
+                    wildGrassSteps += 1;
+                    if (wildGrassSteps >= 3 && Math.random() < 0.26) {
+                      wildGrassSteps = 0;
+                      triggerWildEncounter(tileVal);
+                      return;
+                    }
+                  }
                 }
               }
             }
@@ -618,6 +1066,7 @@
   }
 
   function render() {
+    if (Battle.isActive()) return;
     const camOffset = Camera.getOffset();
     if (activeRoom) {
       Interiors.renderInterior(ctx, VIEW_W, VIEW_H, activeRoom, player, activeRoom.npcs, fxParticles, totalTime, camOffset, healFlashTimer);
@@ -646,6 +1095,7 @@
     const k = e.key.toLowerCase();
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", " ", "tab"].includes(k)) e.preventDefault();
     unlockAudioOnce();
+    if (Battle.isActive()) return;
 
     if (Dialogue.isOpen()) {
       if (k === "arrowup" || k === "w") { Dialogue.moveChoice(-1); return; }
@@ -654,22 +1104,19 @@
       return;
     }
 
-    if (k === "escape") {
-      ["campusMapModal", "audioModal", "questModal"].forEach((id) => document.getElementById(id).classList.add("hidden"));
-      UI.closeStarterPicker();
-      return;
-    }
+    if (k === "escape") { closeAllModals(); return; }
     if (isAnyModalOpen()) {
-      if (k === "q" || k === "tab") {
-        if (!document.getElementById("questModal").classList.contains("hidden")) UI.toggleQuestModal(gameState);
-      } else if (k === "b" && !document.getElementById("campusMapModal").classList.contains("hidden")) {
-        UI.toggleFullMap();
-      } else if (k === "p" && !document.getElementById("audioModal").classList.contains("hidden")) {
-        UI.toggleAudioModal();
-      }
+      if ((k === "q" || k === "tab") && !document.getElementById("questModal").classList.contains("hidden")) UI.toggleQuestModal(gameState);
+      else if (k === "t" && !document.getElementById("partyModal").classList.contains("hidden")) UI.togglePartyModal(gameState);
+      else if (k === "x" && !document.getElementById("dexModal").classList.contains("hidden")) UI.toggleDexModal(gameState);
+      else if (k === "b" && !document.getElementById("campusMapModal").classList.contains("hidden")) UI.toggleFullMap();
+      else if (k === "p" && !document.getElementById("audioModal").classList.contains("hidden")) UI.toggleAudioModal();
       return;
     }
+
     if (k === "q" || k === "tab") { UI.toggleQuestModal(gameState); return; }
+    if (k === "t") { UI.togglePartyModal(gameState); return; }
+    if (k === "x") { UI.toggleDexModal(gameState); return; }
     if (k === "m" && !activeRoom) { UI.toggleMinimap(); return; }
     if (k === "b" && !activeRoom) { UI.toggleFullMap(); return; }
     if (k === "p") { UI.toggleAudioModal(); return; }
@@ -697,14 +1144,22 @@
   document.getElementById("btnToggleFullMap").addEventListener("click", () => { if (!activeRoom) UI.toggleFullMap(); });
   document.getElementById("minimapCard").addEventListener("click", () => { if (!activeRoom) UI.toggleFullMap(); });
   document.getElementById("btnCloseMapModal").addEventListener("click", UI.toggleFullMap);
-  UI.bindAllControls(() => gameState);
+
+  Battle.bindBattleControls();
+  UI.bindAllControls(() => gameState, { onSave: persistSave, onReset: resetSaveAndReload });
 
   // Boot!
   SC.drawPortrait(document.getElementById("portraitCanvas").getContext("2d"), "player");
   UI.syncTrainerHud(gameState);
   syncDynamicNpcIcons();
-  Camera.snap(player.x + 16, player.y + 16, VIEW_W, VIEW_H, World.WIDTH, World.HEIGHT);
-  currentZone = World.getZoneAt(player.x + 16, player.y + 20);
-  UI.showZoneBanner(currentZone.name, currentZone.sub);
+  const initW = activeRoom ? activeRoom.cols * World.TILE : World.WIDTH;
+  const initH = activeRoom ? activeRoom.rows * World.TILE : World.HEIGHT;
+  Camera.snap(player.x + 16, player.y + 16, VIEW_W, VIEW_H, initW, initH);
+  if (activeRoom) {
+    UI.showZoneBanner(activeRoom.name, activeRoom.sub);
+  } else {
+    currentZone = World.getZoneAt(player.x + 16, player.y + 20);
+    UI.showZoneBanner(currentZone.name, currentZone.sub);
+  }
   requestAnimationFrame(tick);
 })();

@@ -1,8 +1,8 @@
 /* ==========================================================================
-   HCMUS RPG — Phase 3 UI Manager
-   - Zone Banner, Minimap [M], Full Map [B], Audio Sliders [P]
+   HCMUS RPG — Phase 4 Complete UI Manager
+   - Zone Banner, Minimap [M], Full Map [B], Audio & Save Settings [P]
    - 10-Faculty Starter Picker Modal (Live pixel monster sprites!)
-   - Quest Log Modal [Q / Tab] & Live Trainer Status Strip
+   - Quest Log [Q/Tab], Canteen Shop, Party & Bag [T], Monsterdex 16 Species [X]
    ========================================================================== */
 window.HCMUSGame = window.HCMUSGame || {};
 
@@ -12,6 +12,7 @@ window.HCMUSGame.UI = (() => {
   const MD = window.HCMUSGame.MonsterData;
   const SM = window.HCMUSGame.SpritesMonsters;
   const Quests = window.HCMUSGame.Quests;
+  const BS = window.HCMUSGame.BattleSystem;
 
   let zoneHideTimer = null;
   let selectedStarterId = "bytefox";
@@ -51,8 +52,10 @@ window.HCMUSGame.UI = (() => {
   function syncTrainerHud(gs) {
     const lead = gs.party[0];
     $("hudFacultyText").textContent = lead ? MD.SPECIES[lead.speciesId].facultyName : "Chưa chọn Khoa (vào Nhà Điều Hành!)";
-    $("hudStarterText").textContent = lead ? `${lead.name} · Lv.${lead.level} (${lead.hp}/${lead.maxHp} HP)` : "Chưa có Linh thú Khởi đầu";
-    $("hudBagSummary").textContent = `💰 ${gs.coins} Xu · 🔴 ${gs.bag.campus_ball + gs.bag.super_ball} Bóng · 🏆 ${gs.badges.length} Huy hiệu`;
+    $("hudStarterText").textContent = lead
+      ? `${lead.name} · Lv.${lead.level} (${Math.ceil(lead.hp)}/${lead.maxHp} HP) · Đội ${gs.party.length}/6`
+      : "Chưa có Linh thú Khởi đầu";
+    $("hudBagSummary").textContent = `💰 ${gs.coins} Xu · 🔴 ${gs.bag.campus_ball + gs.bag.super_ball} Bóng · 🏆 ${gs.badges.length} Huy hiệu · 📖 ${gs.dexCaught.length}/16`;
     $("questStripText").textContent = Quests.getActiveObjective(gs);
   }
 
@@ -109,7 +112,6 @@ window.HCMUSGame.UI = (() => {
         </button>`;
     }).join("");
 
-    // Draw crisp static thumbnails for all 10 faculty starters
     grid.querySelectorAll("canvas[data-mini-sp]").forEach((cv) => {
       const c2 = cv.getContext("2d");
       c2.imageSmoothingEnabled = false;
@@ -120,7 +122,6 @@ window.HCMUSGame.UI = (() => {
     $("starterModal").classList.remove("hidden");
     Audio.sfx.uiConfirm();
 
-    // Live animated big preview canvas for selected Faculty Starter!
     let t = 0;
     const prevCv = $("starterPreviewCanvas");
     const pCtx = prevCv.getContext("2d");
@@ -180,6 +181,131 @@ window.HCMUSGame.UI = (() => {
     if (!m.classList.contains("hidden")) renderQuestLog(gs);
   }
 
+  // ---------- CANTEEN SHOP MODAL (Nhà Văn Hóa Sinh Viên) ----------
+  function renderShop(gs) {
+    $("shopCoinsVal").textContent = `💰 ${gs.coins} Xu Campus`;
+    $("shopItemList").innerHTML = BS.SHOP_ITEMS.map((it) => {
+      const owned = gs.bag[it.id] || 0;
+      const canBuy = gs.coins >= it.price;
+      return `
+        <div class="shop-row">
+          <div class="shop-info">
+            <div class="shop-title">${it.icon} <b>${it.name}</b> <span class="shop-owned">(Đang có: ×${owned})</span></div>
+            <p>${it.desc}</p>
+          </div>
+          <button class="cmd-btn shop-buy-btn" data-buy-id="${it.id}" ${canBuy ? "" : "disabled"}>Mua · ${it.price} Xu</button>
+        </div>`;
+    }).join("");
+  }
+
+  function openShopModal(gs) {
+    renderShop(gs);
+    $("shopModal").classList.remove("hidden");
+    Audio.sfx.uiConfirm();
+  }
+
+  function closeShopModal() {
+    $("shopModal").classList.add("hidden");
+  }
+
+  // ---------- PARTY & BAG MODAL [T] ----------
+  function renderPartyModal(gs) {
+    const bag = gs.bag;
+    $("partyBagStrip").innerHTML = `
+      <span>💰 <b>${gs.coins}</b> Xu</span>
+      <span>🔴 Bóng: <b>${bag.campus_ball}</b></span>
+      <span>🔵 Siêu Bóng: <b>${bag.super_ball}</b></span>
+      <span>🧋 Trà Sữa: <b>${bag.potion}</b></span>
+      <span>⚡ Siêu Thuốc: <b>${bag.super_potion}</b></span>
+      <span>🧪 Giải Độc: <b>${bag.antidote}</b></span>
+    `;
+    if (!gs.party.length) {
+      $("partyList").innerHTML = `<div class="empty-msg">Bạn chưa có Linh thú nào! Hãy vào Nhà Điều Hành gặp Giáo Sư để chọn Khoa &amp; nhận Linh thú Khởi đầu.</div>`;
+    } else {
+      $("partyList").innerHTML = gs.party
+        .map((m, idx) => {
+          const hpPct = Math.round((m.hp / Math.max(1, m.maxHp)) * 100);
+          const hpClass = hpPct > 50 ? "hp-high" : hpPct > 20 ? "hp-mid" : "hp-low";
+          const types = m.types.map((t) => `<span class="el-mini" style="background:${MD.TYPES[t].bg}">${MD.TYPES[t].name}</span>`).join("");
+          const canHeal = m.hp < m.maxHp && (bag.potion > 0 || bag.super_potion > 0);
+          return `
+            <div class="party-card ${idx === 0 ? "lead" : ""}">
+              <canvas class="party-cv" width="56" height="56" data-party-sp="${m.speciesId}"></canvas>
+              <div class="party-info">
+                <div class="party-head">
+                  <b>${idx === 0 ? "⭐ " : ""}${m.name}</b>
+                  <span class="party-lv">Lv.${m.level}</span>
+                  <div class="party-types">${types}</div>
+                </div>
+                <div class="party-hp-line">
+                  <div class="mini-hp-track"><div class="mini-hp-fill ${hpClass}" style="width:${hpPct}%"></div></div>
+                  <span>HP ${Math.ceil(m.hp)}/${m.maxHp} · XP ${m.xp}/${m.nextXp}</span>
+                </div>
+                <div class="party-moves">${m.moves.map((mv) => `${mv.name} (${mv.curPp}/${mv.pp})`).join(" · ")}</div>
+              </div>
+              <div class="party-actions">
+                ${idx > 0 ? `<button class="mini-key" data-set-lead="${idx}">Đặt Chủ lực</button>` : `<span class="lead-badge">CHỦ LỰC</span>`}
+                ${canHeal ? `<button class="mini-key heal-btn" data-heal-idx="${idx}">🧋 Hồi HP</button>` : ""}
+              </div>
+            </div>`;
+        })
+        .join("");
+      $("partyList").querySelectorAll("canvas[data-party-sp]").forEach((cv) => {
+        const c2 = cv.getContext("2d");
+        c2.imageSmoothingEnabled = false;
+        SM.drawMonster(c2, cv.dataset.partySp, 28, 30, 1.55, 0.3);
+      });
+    }
+    const boxCount = (gs.pcBox || []).length;
+    $("pcBoxInfo").textContent = boxCount > 0 ? `💻 Kho Lab Giáo Sư hiện đang lưu giữ thêm ${boxCount} Linh thú đã thu phục.` : `🏆 Huy hiệu: ${gs.badges.length ? gs.badges.join(", ") : "Chưa có (Thách đấu Nhà Thể Dục!)"}`;
+  }
+
+  function togglePartyModal(gs) {
+    const m = $("partyModal");
+    if (!m) return;
+    m.classList.toggle("hidden");
+    Audio.sfx.uiMove();
+    if (!m.classList.contains("hidden")) renderPartyModal(gs);
+  }
+
+  // ---------- MONSTERDEX MODAL [X] (ALL 16 SPECIES!) ----------
+  function renderDexModal(gs) {
+    const allSp = Object.values(MD.SPECIES).sort((a, b) => a.dexNo - b.dexNo);
+    $("dexProgressText").textContent = `Đã gặp: ${gs.dexSeen.length}/16 · Đã thu phục: ${gs.dexCaught.length}/16`;
+    $("dexGrid").innerHTML = allSp
+      .map((sp) => {
+        const seen = gs.dexSeen.includes(sp.id);
+        const caught = gs.dexCaught.includes(sp.id);
+        const tHtml = seen ? sp.types.map((t) => `<span class="el-mini" style="background:${MD.TYPES[t].bg}">${MD.TYPES[t].name}</span>`).join("") : `<span class="el-mini" style="background:#334155">???</span>`;
+        return `
+          <div class="dex-card ${caught ? "caught" : seen ? "seen" : "unknown"}">
+            <div class="dex-top">
+              <span class="dex-no">#${String(sp.dexNo).padStart(2, "0")}</span>
+              <span class="dex-status">${caught ? "★ Đã bắt" : seen ? "👁️ Đã gặp" : "🔒 Ẩn"}</span>
+            </div>
+            <canvas class="dex-cv ${seen ? "" : "silhouette"}" width="64" height="64" data-dex-sp="${sp.id}"></canvas>
+            <div class="dex-name">${seen ? sp.name : "???"}</div>
+            <div class="dex-types">${tHtml}</div>
+            <p class="dex-desc">${seen ? (sp.facultyName || sp.habitat || sp.desc) : "Khám phá Công viên E–F, Nhà Xe hoặc Phòng Lab để khám phá loài này!"}</p>
+          </div>`;
+      })
+      .join("");
+
+    $("dexGrid").querySelectorAll("canvas[data-dex-sp]").forEach((cv) => {
+      const c2 = cv.getContext("2d");
+      c2.imageSmoothingEnabled = false;
+      SM.drawMonster(c2, cv.dataset.dexSp, 32, 34, 1.75, 0.2);
+    });
+  }
+
+  function toggleDexModal(gs) {
+    const m = $("dexModal");
+    if (!m) return;
+    m.classList.toggle("hidden");
+    Audio.sfx.uiMove();
+    if (!m.classList.contains("hidden")) renderDexModal(gs);
+  }
+
   function toggleMinimap() {
     const card = $("minimapCard");
     if (!card) return;
@@ -199,13 +325,14 @@ window.HCMUSGame.UI = (() => {
     const m = $("audioModal");
     if (!m) return;
     m.classList.toggle("hidden");
+    $("saveStatusMsg").textContent = "";
     Audio.sfx.uiMove();
   }
 
-  function bindAllControls(getGameState) {
+  function bindAllControls(getGameState, hooks = {}) {
     const syncMuteBtn = () => {
       const muted = Audio.getVolumes().muted;
-      $("btnQuickMute").textContent = muted ? "🔇 Tắt tiếng" : "🔊 Âm thanh";
+      $("btnQuickMute").textContent = muted ? "🔇" : "🔊";
       $("btnQuickMute").classList.toggle("audio-on", !muted);
     };
 
@@ -228,14 +355,71 @@ window.HCMUSGame.UI = (() => {
 
     $("btnQuestLog").addEventListener("click", () => toggleQuestModal(getGameState()));
     $("btnCloseQuestModal").addEventListener("click", () => toggleQuestModal(getGameState()));
+    $("btnPartyModal").addEventListener("click", () => togglePartyModal(getGameState()));
+    $("btnClosePartyModal").addEventListener("click", () => togglePartyModal(getGameState()));
+    $("btnDexModal").addEventListener("click", () => toggleDexModal(getGameState()));
+    $("btnCloseDexModal").addEventListener("click", () => toggleDexModal(getGameState()));
+    $("btnCloseShopModal").addEventListener("click", closeShopModal);
 
+    // Manual Save & Reset Save buttons inside Settings [P]
+    $("btnManualSave").addEventListener("click", () => {
+      if (hooks.onSave) hooks.onSave();
+      Audio.sfx.uiConfirm();
+      $("saveStatusMsg").textContent = "✅ Đã lưu toàn bộ tiến độ, đội hình, túi đồ & vị trí vào trình duyệt!";
+    });
+    $("btnResetSave").addEventListener("click", () => {
+      if (!window.confirm("Bạn chắc chắn muốn xóa dữ liệu lưu hiện tại và bắt đầu hành trình mới từ đầu?")) return;
+      if (hooks.onReset) hooks.onReset();
+    });
+
+    // Shop Buy Delegation
+    $("shopItemList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-buy-id]");
+      if (!btn || btn.disabled) return;
+      const gs = getGameState();
+      const item = BS.SHOP_ITEMS.find((i) => i.id === btn.dataset.buyId);
+      if (!item || gs.coins < item.price) return;
+      gs.coins -= item.price;
+      gs.bag[item.id] = (gs.bag[item.id] || 0) + 1;
+      Audio.sfx.uiConfirm();
+      if (hooks.onSave) hooks.onSave();
+      renderShop(gs);
+    });
+
+    // Party Reorder & Out-of-Battle Heal
+    $("partyList").addEventListener("click", (e) => {
+      const leadBtn = e.target.closest("[data-set-lead]");
+      const healBtn = e.target.closest("[data-heal-idx]");
+      const gs = getGameState();
+      if (leadBtn) {
+        const idx = Number(leadBtn.dataset.setLead);
+        if (idx > 0 && idx < gs.party.length) {
+          const [picked] = gs.party.splice(idx, 1);
+          gs.party.unshift(picked);
+          Audio.sfx.uiConfirm();
+          if (hooks.onSave) hooks.onSave();
+          renderPartyModal(gs);
+        }
+      } else if (healBtn) {
+        const idx = Number(healBtn.dataset.healIdx);
+        const mon = gs.party[idx];
+        if (!mon) return;
+        if (gs.bag.potion > 0) { gs.bag.potion -= 1; mon.hp = Math.min(mon.maxHp, mon.hp + 35); }
+        else if (gs.bag.super_potion > 0) { gs.bag.super_potion -= 1; mon.hp = Math.min(mon.maxHp, mon.hp + 80); }
+        else return;
+        Audio.sfx.healJingle();
+        if (hooks.onSave) hooks.onSave();
+        renderPartyModal(gs);
+      }
+    });
+
+    // Starter Picker Delegation
     $("facultyStarterGrid").addEventListener("click", (e) => {
       const card = e.target.closest(".faculty-starter-card");
       if (!card) return;
       Audio.sfx.uiMove();
       renderStarterDetail(card.dataset.spId);
     });
-
     $("btnConfirmStarter").addEventListener("click", () => {
       const picked = selectedStarterId;
       closeStarterPicker();
@@ -254,7 +438,11 @@ window.HCMUSGame.UI = (() => {
     syncTrainerHud,
     openStarterPicker,
     closeStarterPicker,
+    openShopModal,
+    closeShopModal,
     toggleQuestModal,
+    togglePartyModal,
+    toggleDexModal,
     toggleMinimap,
     toggleFullMap,
     toggleAudioModal,
