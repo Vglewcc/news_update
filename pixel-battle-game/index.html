@@ -16,22 +16,29 @@
       <div class="console-brand">
         <span class="power-led"></span>
         <span class="brand-title">HCMUS RPG · GEN 5</span>
-        <span class="phase-pill">PHASE 2</span>
+        <span class="phase-pill">PHASE 3</span>
       </div>
       <div class="quick-bar">
+        <button id="btnQuestLog" class="mini-key quest-btn" title="Nhật ký Nhiệm vụ (Phím Q / Tab)">📜 Nhiệm vụ [Q]</button>
         <button id="btnToggleMinimap" class="mini-key" title="Bật/Tắt Minimap (Phím M)">📍 Minimap [M]</button>
-        <button id="btnToggleFullMap" class="mini-key map-btn" title="Sơ đồ toàn trường (Phím B)">🗺️ Bản đồ CS2 [B]</button>
+        <button id="btnToggleFullMap" class="mini-key map-btn" title="Sơ đồ toàn trường (Phím B)">🗺️ Bản đồ [B]</button>
         <button id="btnAudioSettings" class="mini-key" title="Cài đặt âm lượng (Phím P)">🎛️ Loa [P]</button>
         <button id="btnQuickMute" class="mini-key audio-on" title="Tắt/Bật âm thanh nhanh">🔊 Âm thanh</button>
       </div>
     </header>
+
+    <!-- Active Quest Objective Strip -->
+    <div class="quest-strip">
+      <span class="quest-strip-dot"></span>
+      <span id="questStripText">NV1: Vào Nhà Điều Hành gặp Giáo Sư để chọn Khoa &amp; nhận Linh thú Khởi đầu!</span>
+    </div>
 
     <!-- Main HD-2D Viewport Bezel -->
     <main class="screen-bezel">
       <div class="screen-stage" id="screenStage">
         <canvas id="gameCanvas" width="600" height="390"></canvas>
 
-        <!-- Sliding RPG Zone Banner (Top Left) -->
+        <!-- Sliding RPG Zone Banner -->
         <div id="zoneBanner" class="zone-banner hidden">
           <div class="zone-banner-accent"></div>
           <div>
@@ -40,13 +47,13 @@
           </div>
         </div>
 
-        <!-- Live Toggleable Minimap [M] (Top Right) -->
+        <!-- Live Toggleable Minimap [M] -->
         <div class="minimap-card" id="minimapCard" title="Bấm để mở Bản đồ CS2 (Phím B)">
           <canvas id="minimapCanvas" width="136" height="114"></canvas>
           <span class="minimap-label">CS2 · [M] Ẩn · [B] Phóng</span>
         </div>
 
-        <!-- Bottom On-Screen Touch Controls & Contextual SPACE Prompt -->
+        <!-- Bottom Touch D-Pad & Contextual SPACE Prompt -->
         <div class="overworld-bottom">
           <div class="dpad">
             <button class="dpad-btn up" data-dir="up" aria-label="Lên">▲</button>
@@ -55,7 +62,49 @@
             <button class="dpad-btn right" data-dir="right" aria-label="Phải">▶</button>
             <button class="dpad-btn down" data-dir="down" aria-label="Xuống">▼</button>
           </div>
-          <div id="interactHint" class="interact-pill hidden">Nhấn <b>SPACE / E</b> để tương tác</div>
+          <div class="bottom-right-stack">
+            <div id="choiceBox" class="choice-box hidden"></div>
+            <div id="interactHint" class="interact-pill hidden">Nhấn <b>SPACE / E</b> để tương tác</div>
+          </div>
+        </div>
+
+        <!-- 10-FACULTY STARTER PICKER MODAL (Tied to User's HCMUS Project!) -->
+        <div id="starterModal" class="rpg-modal hidden">
+          <div class="rpg-modal-card starter-card">
+            <div class="rpg-modal-head">
+              <div>
+                <h3>🎓 CHỌN KHOA HCMUS &amp; LINH THÚ KHỞI ĐẦU (10 KHOA)</h3>
+                <p>Mỗi Khoa trong dự án ĐH KHTN của bạn mang một Linh thú đồng hành và hệ nguyên tố đặc trưng!</p>
+              </div>
+              <button id="btnCancelStarter" class="mini-key">Để sau</button>
+            </div>
+            <div class="starter-layout">
+              <div id="facultyStarterGrid" class="faculty-starter-grid"></div>
+              <div class="starter-detail-pane">
+                <canvas id="starterPreviewCanvas" width="112" height="112"></canvas>
+                <div id="starterDetailFaculty" class="sd-fac">Khoa CNTT (FIT)</div>
+                <div id="starterDetailName" class="sd-name">Hỏa Cáo FIT (Bytefox)</div>
+                <div id="starterDetailTypes" class="sd-types"></div>
+                <p id="starterDetailDesc" class="sd-desc"></p>
+                <div id="starterDetailStats" class="sd-stats"></div>
+                <button id="btnConfirmStarter" class="cmd-btn confirm-starter-btn">✨ CHỌN KHOA &amp; NHẬN LINH THÚ!</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quest Log Modal [Q / Tab] -->
+        <div id="questModal" class="rpg-modal hidden">
+          <div class="rpg-modal-card quest-card">
+            <div class="rpg-modal-head">
+              <div>
+                <h3>📜 NHẬT KÝ NHIỆM VỤ CAMPUS (QUEST LOG)</h3>
+                <p>Hoàn thành chuỗi nhiệm vụ cùng Giáo Sư để chinh phục ĐH KHTN Cơ sở 2!</p>
+              </div>
+              <button id="btnCloseQuestModal" class="mini-key">Đóng [Q]</button>
+            </div>
+            <div id="questLogList" class="quest-log-list"></div>
+          </div>
         </div>
 
         <!-- Full Interactive Campus 2 Map Modal [B] -->
@@ -64,7 +113,7 @@
             <div class="rpg-modal-head">
               <div>
                 <h3>🗺️ SƠ ĐỒ THẾ GIỚI MỞ — ĐH KHOA HỌC TỰ NHIÊN CƠ SỞ 2</h3>
-                <p>Tòa A–G · Đài phun nước E–F · Nhà Xe · Nhà Điều Hành · Nhà Thể Dục · Vòng xoay NVH SV · PTNK</p>
+                <p>Tòa A–G · Đài phun nước E–F · Nhà Xe · Nhà Điều Hành · Nhà Thể Dục · NVH SV · PTNK</p>
               </div>
               <button id="btnCloseMapModal" class="mini-key">Đóng [B]</button>
             </div>
@@ -102,7 +151,7 @@
         </div>
       </div>
 
-      <!-- 9-Slice RPG Dialogue Bar with Portrait & Quick Actions -->
+      <!-- 9-Slice RPG Dialogue Bar with Portrait & Live Trainer Summary -->
       <section class="rpg-deck">
         <div class="dialogue-frame" id="dialogueBox">
           <div class="portrait-wrap">
@@ -110,30 +159,34 @@
           </div>
           <div class="dialogue-body">
             <div id="dialogueSpeaker" class="speaker-tag">ĐH KHTN · CƠ SỞ 2</div>
-            <p id="dialogueText">Chào mừng đến ĐH KHTN Cơ sở 2! Dùng WASD / Mũi tên để đi dạo mượt 60 FPS (giữ Shift để chạy nhanh), bước vào cỏ cao nghe tiếng sột soạt, nhấn SPACE / E để nói chuyện &amp; kiểm tra tòa nhà!</p>
+            <p id="dialogueText">Hãy bước vào Nhà Điều Hành ngay trước mặt để gặp Giáo Sư, chọn Khoa học tập của bạn (10 Khoa HCMUS) và nhận Linh thú Khởi đầu + 5 Bóng Thu Phục!</p>
           </div>
           <span id="dialogueCursor" class="blink-arrow hidden">▼</span>
         </div>
 
         <div class="side-controls">
-          <button id="btnSideInspect" class="cmd-btn primary">🔍 SPACE / E · Tương tác</button>
-          <div class="key-tips">
-            <span><b>Shift</b> Chạy nhanh (bụi chân)</span>
-            <span><b>M</b> Bật/tắt Minimap · <b>B</b> Sơ đồ trường</span>
-            <span><b>P</b> Chỉnh âm lượng Master/BGM/SFX</span>
+          <div class="trainer-summary">
+            <div id="hudFacultyText" class="ts-fac">Chưa chọn Khoa</div>
+            <div id="hudStarterText" class="ts-mon">Chưa có Linh thú Khởi đầu</div>
+            <div id="hudBagSummary" class="ts-bag">💰 300 Xu · 🔴 0 Bóng · 🏆 0 Huy hiệu</div>
           </div>
+          <button id="btnSideInspect" class="cmd-btn primary">🔍 SPACE / E · Tương tác</button>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Clean Modular Script Loading (Works on GitHub Pages, raw.githack, localhost AND offline file:///) -->
+  <!-- Clean Modular Script Loading -->
   <script src="./src/assets/palettes.js"></script>
   <script src="./src/audio/audioManager.js"></script>
+  <script src="./src/monsters/monsterData.js"></script>
+  <script src="./src/assets/spritesMonsters.js"></script>
   <script src="./src/assets/spritesChars.js"></script>
   <script src="./src/assets/spritesWorld.js"></script>
   <script src="./src/map/worldMap.js"></script>
   <script src="./src/map/interiors.js"></script>
+  <script src="./src/dialogue/quests.js"></script>
+  <script src="./src/dialogue/dialogueSystem.js"></script>
   <script src="./src/engine/physics.js"></script>
   <script src="./src/engine/camera.js"></script>
   <script src="./src/engine/renderer.js"></script>

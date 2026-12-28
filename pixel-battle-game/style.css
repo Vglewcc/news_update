@@ -263,16 +263,17 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- Modals (Full Map & Audio Settings) ---------- */
+/* ---------- Modals (Starter Picker, Quest Log, Full Map & Audio Settings) ---------- */
 .rpg-modal {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.84);
+  background: rgba(2, 6, 23, 0.86);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
-  z-index: 30;
+  padding: 16px;
+  z-index: 60;
 }
 
 .rpg-modal-card {
@@ -451,3 +452,154 @@ body {
   #minimapCanvas { width: 88px; height: 74px; }
   .zone-banner-title { font-size: 11px; }
 }
+
+/* ---------- Phase 3: Quest Strip, Choice Box, 10-Faculty Starter Picker & Quest Log ---------- */
+.mini-key.quest-btn { border-color: #eab308; color: #fef08a; }
+
+.quest-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 2px solid #0284c7;
+  border-radius: 9px;
+  padding: 5px 11px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e0f2fe;
+}
+.quest-strip-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #fde047; flex-shrink: 0;
+  box-shadow: 0 0 8px #fde047;
+}
+
+.bottom-right-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.choice-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--cream);
+  border: 3px solid var(--navy);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 240px;
+  max-width: 340px;
+}
+
+.choice-btn {
+  font-family: var(--font-vi);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background: #e2e8f0;
+  color: #0f172a;
+  cursor: pointer;
+}
+.choice-btn.selected, .choice-btn:hover {
+  background: #bae6fd;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+/* 10-Faculty Starter Picker Modal */
+.starter-card { max-width: 740px; max-height: 90vh; display: flex; flex-direction: column; }
+.starter-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+.faculty-starter-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 68vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.faculty-starter-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+  color: #f8fafc;
+}
+.faculty-starter-card:hover { border-color: #38bdf8; }
+.faculty-starter-card.selected { border-color: #fde047; background: #1e3a8a; }
+.starter-mini-cv { width: 46px; height: 46px; flex-shrink: 0; image-rendering: pixelated; }
+.fsc-info { min-width: 0; }
+.fsc-fac { font-size: 11px; font-weight: 700; color: #7dd3fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fsc-name { font-size: 12.5px; font-weight: 800; color: #fff; }
+.fsc-types { display: flex; gap: 4px; margin-top: 3px; }
+.el-mini { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: #fff; }
+
+.starter-detail-pane {
+  background: #172033;
+  border: 2px solid #334155;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+  max-height: 68vh;
+}
+#starterPreviewCanvas { width: 112px; height: 112px; image-rendering: pixelated; flex-shrink: 0; }
+.sd-fac { font-size: 11px; font-weight: 800; color: #7dd3fc; margin-top: 4px; }
+.sd-name { font-size: 15px; font-weight: 800; color: #fde047; }
+.sd-types { display: flex; gap: 5px; margin: 6px 0; }
+.el-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fff; color: #fff; }
+.sd-desc { font-size: 11.5px; color: #cbd5e1; margin: 4px 0 10px; line-height: 1.45; }
+.sd-stats { width: 100%; display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.stat-row { display: grid; grid-template-columns: 60px 1fr 24px; align-items: center; gap: 6px; font-size: 11px; text-align: left; }
+.stat-bar { height: 7px; background: #0f172a; border-radius: 4px; overflow: hidden; }
+.stat-bar div { height: 100%; border-radius: 4px; }
+.confirm-starter-btn { width: 100%; background: linear-gradient(180deg, #f59e0b, #d97706); border-color: #fef08a; color: #090d16; font-size: 12px; padding: 9px 10px; }
+
+@media (max-width: 680px) {
+  .starter-layout { grid-template-columns: 1fr; }
+  .faculty-starter-grid { max-height: 28vh; }
+  .starter-detail-pane { max-height: 44vh; }
+}
+
+/* Quest Log Modal */
+.quest-card { max-width: 560px; max-height: 85vh; display: flex; flex-direction: column; }
+.quest-log-list { display: flex; flex-direction: column; gap: 8px; max-height: 64vh; overflow-y: auto; }
+.quest-item { background: #1e293b; border: 2px solid #334155; border-radius: 8px; padding: 8px 10px; }
+.quest-item.active { border-color: #38bdf8; }
+.quest-item.ready { border-color: #fde047; }
+.quest-item.done { border-color: #22c55e; opacity: 0.85; }
+.quest-item-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; }
+.quest-item p { margin: 4px 0; font-size: 11px; color: #cbd5e1; line-height: 1.4; }
+.quest-reward { font-size: 10.5px; font-weight: 700; color: #fde047; }
+.q-badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+.q-badge.active { background: #0284c7; color: #fff; }
+.q-badge.ready { background: #f59e0b; color: #090d16; }
+.q-badge.done { background: #15803d; color: #fff; }
+.q-badge.locked { background: #475569; color: #e2e8f0; }
+
+/* Trainer Status Strip inside Side Controls */
+.trainer-summary { display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
+.ts-fac { font-weight: 800; color: #7dd3fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-mon { font-weight: 700; color: #fde047; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-bag { font-family: var(--font-num); font-size: 10.5px; color: #e2e8f0; }

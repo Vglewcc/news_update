@@ -42,11 +42,11 @@ window.HCMUSGame.Interiors = (() => {
       interactables: [
         {
           id: "starter_capsules",
-          x: 12.7 * T, y: 5.5 * T, r: 44,
-          label: "Xem 3 Quả cầu Khởi đầu (Lửa / Nước / Cỏ)",
-          speaker: "Bàn Chọn Khởi Đầu",
+          x: 12.7 * T, y: 5.6 * T, r: 58,
+          label: "Mở Giao diện Chọn 10 Khoa Khởi Đầu",
+          speaker: "Bàn Chọn Khoa & Linh Thú Khởi Đầu",
           role: "prof",
-          text: "🔴 Quả cầu Lửa (Hỏa Cáo Lab) · 🔵 Quả cầu Nước (Thủy Rái Đài Phun) · 🟢 Quả cầu Cỏ (Mầm Cú Tự Nhiên). Hãy nói chuyện với Giáo Sư để mở giao diện chọn bạn đồng hành ở Phase 3!",
+          text: "10 Linh thú đại diện cho 10 Khoa ĐH Khoa học Tự nhiên (CNTT, Sinh học, Môi trường, Toán-Tin, Vật lý, Hóa học, Vật liệu, ĐTVT, Địa chất, KH Liên ngành) đang chờ bạn lựa chọn!",
         },
       ],
       npcs: [
@@ -57,7 +57,7 @@ window.HCMUSGame.Interiors = (() => {
           x: 8.5 * T, y: 3.4 * T, dir: "down",
           bubble: "!",
           voiceType: "prof",
-          talk: "Chào mừng Tân sinh viên đến Phòng Lab tại Nhà Điều Hành! Trên bàn bên phải là 3 Quả cầu Khởi đầu (Lửa, Nước, Cỏ). Chuỗi nhiệm vụ nhận Starter & Monsterdex sẽ sẵn sàng ngay khi kích hoạt Phase 3!",
+          talk: "Chào mừng Tân sinh viên đến Phòng Lab tại Nhà Điều Hành! Trên bàn bên phải là Thiết bị Chọn Khoa & Linh thú Khởi đầu của 10 Khoa trường ĐH Khoa học Tự nhiên!",
         },
         {
           id: "assist_lab",
