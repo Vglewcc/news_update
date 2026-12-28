@@ -14,6 +14,7 @@ window.HCMUSGame.BattleSystem = (() => {
   const MD = window.HCMUSGame.MonsterData;
   const SM = window.HCMUSGame.SpritesMonsters;
   const SC = window.HCMUSGame.SpritesChars;
+  const CS = window.HCMUSGame.BattleCutscenes;
   const Audio = window.HCMUSGame.AudioManager;
 
   const SHOP_ITEMS = [
@@ -162,13 +163,13 @@ window.HCMUSGame.BattleSystem = (() => {
         nhBtn.classList.remove("hidden");
         nhBtn.classList.toggle("nh-active", b.newsHubTurns > 0);
         if (b.newsHubTurns > 0) {
-          nhBtn.textContent = `📡 NEWSHUB ĐANG BẬT (còn ${b.newsHubTurns} lượt · Đã chắn Incursion!)`;
+          nhBtn.textContent = `📱 NewsHub (Đang bật · ${b.newsHubTurns} lượt)`;
           nhBtn.disabled = true;
         } else if (b.newsHubCd > 0) {
-          nhBtn.textContent = `📡 NewsHub đang tải lại feed... (chờ ${b.newsHubCd} lượt)`;
+          nhBtn.textContent = `📱 NewsHub (chờ ${b.newsHubCd} lượt)`;
           nhBtn.disabled = true;
         } else {
-          nhBtn.textContent = "📡 BẬT NEWSHUB HCMUS (Gỡ khóa trần & Chắn Incursion!)";
+          nhBtn.textContent = "📱 NewsHub";
           nhBtn.disabled = false;
         }
         $("bBtnParty").textContent = b.assistCd > 0 ? `🤖 Hỗ trợ (chờ ${b.assistCd} lượt)` : "🤖 Gọi Linh thú Phụ";
@@ -336,17 +337,17 @@ window.HCMUSGame.BattleSystem = (() => {
     }
     if (atkMon.status === "stunned") {
       atkMon.status = null;
-      await say(`⚡ ${atkMon.name} đang bị CHOÁNG vì bùng nổ tin tức đa nguồn và mất lượt! (Bật NewsHub để miễn nhiễm!)`, 1050);
+      await say(`⚡ ${atkMon.name} bị choáng giữa cơn bão thông báo và mất lượt!`, 950);
       return;
     }
-    if (atkMon.status === "confused" && Math.random() < 0.5) {
-      const selfDmg = Math.max(8, Math.round(atkMon.maxHp * 0.16));
+    if (atkMon.status === "confused" && Math.random() < 0.35) {
+      const selfDmg = Math.max(5, Math.round(atkMon.maxHp * 0.1));
       atkMon.hp = Math.max(0, atkMon.hp - selfDmg);
       Audio.sfx.hit();
       if (isPlayer) { b.playerHitFlash = 0.25; b.shake = 0.25; }
       else { b.enemyHitFlash = 0.25; b.shake = 0.25; }
       syncHud();
-      await say(`🌀 ${atkMon.name} bị Lú Quy Chế 1962 nên tự làm mất ${selfDmg} ĐRL! (Bật NewsHub để giải ngay!)`, 1050);
+      await say(`🌀 ${atkMon.name} bị Lú Quy Chế 1962 nên tự làm mất ${selfDmg} ĐRL!`, 950);
       return;
     }
 
@@ -482,13 +483,13 @@ window.HCMUSGame.BattleSystem = (() => {
       }
     }
 
-    // Secondary Move Effects (NewsHub blocks Confusion / Stun / Late Updates Cap Lock!)
+    // Secondary Move Effects
     if (defMon.hp > 0) {
       const protectedByNewsHub = !isPlayer && b.studentMode && b.newsHubTurns > 0;
       if (move.status && !defMon.status) {
         if (protectedByNewsHub) {
-          await say("📡 NewsHub đã lọc nhiễu thông báo — bạn miễn nhiễm trạng thái bất lợi!", 850);
-        } else if (Math.random() < 0.72) {
+          await say("📱 NewsHub tự động lọc nhiễu thông báo — bạn hoàn toàn miễn nhiễm!", 850);
+        } else if (Math.random() < 0.45) {
           defMon.status = move.status;
           syncHud();
           const stName = move.status === "confused" ? "LÚ QUY CHẾ" : move.status === "stunned" ? "CHOÁNG TIN TỨC" : "ÁM DEADLINE 23:59";
@@ -497,12 +498,12 @@ window.HCMUSGame.BattleSystem = (() => {
       }
       if (move.lowerCap) {
         if (protectedByNewsHub) {
-          await say("📡 NewsHub nhắc hạn đăng ký sớm — chặn đứng bẫy khóa trần ĐRL!", 850);
+          await say("📱 NewsHub nhắc hạn sớm — chặn đứng bẫy khóa trần ĐRL!", 850);
         } else {
-          defMon.hpCap = Math.max(Math.round(defMon.maxHp * 0.45), defMon.hpCap - 18);
+          defMon.hpCap = Math.max(Math.round(defMon.maxHp * 0.65), defMon.hpCap - 10);
           if (defMon.hp > defMon.hpCap) defMon.hp = defMon.hpCap;
           syncHud();
-          await say(`🔒 Trễ hạn nộp minh chứng! Trần ĐRL tối đa bị khóa xuống chỉ còn ${defMon.hpCap}/100!`, 900);
+          await say(`🔒 Trễ hạn nộp minh chứng! Trần ĐRL tối đa tụt xuống ${defMon.hpCap}/100!`, 850);
         }
       }
       if (move.drain) {
@@ -514,26 +515,42 @@ window.HCMUSGame.BattleSystem = (() => {
     }
   }
 
-  // ---------- Boss 1 Mystic Book Mega Evolution Trigger & Enemy AI ----------
+  // Helper: Run a full 60 FPS Pixel-Art Cutscene directly on #battleCanvas!
+  function runCutscene(playFn) {
+    return new Promise((resolve) => {
+      b.inCutscene = true;
+      $("battleOverlay").classList.add("in-cutscene");
+      playFn($("battleCanvas"), () => {
+        b.inCutscene = false;
+        $("battleOverlay").classList.remove("in-cutscene");
+        resolve();
+      });
+    });
+  }
+
+  // ---------- Boss 1 Mystic Book Mega Evolution Cutscene & Incursion Branching ----------
   async function checkBossMegaPhase() {
     const em = getActiveEnemyMon();
     if (em.speciesId === "drl_metagolem" && !em.isMega && em.hp > 0 && em.hp <= em.maxHp * 0.62) {
+      await say("📅 ĐỘT NGỘT BÙNG NỔ TUẦN LỄ THI KẾT THÚC HỌC PHẦN! Cuốn Cổ Thư bắt đầu phát sáng dữ dội...", 950);
+      await runCutscene(CS.playMegaOrbCharge);
+
       em.isMega = true;
       em.name = "MEGA CODEX ĐRL-X";
       if (!em.types.includes("dark")) em.types.push("dark");
       em.hp = Math.min(em.maxHp, em.hp + 45);
+      em.incursionReady = true;
+      em.megaTurnCount = 1;
       const pm = getActivePlayerMon();
       if (b.newsHubTurns <= 0) {
-        pm.hpCap = Math.min(pm.hpCap, 65);
+        pm.hpCap = Math.min(pm.hpCap, 72);
         if (pm.hp > pm.hpCap) pm.hp = pm.hpCap;
       }
-      b.megaFlash = 1.0;
-      b.shake = 0.65;
-      Audio.sfx.megaEvolve();
       syncHud();
-      await say("🚨 CẢNH BÁO TỐI MẬT! Cuốn Sổ GRIMOIRE ĐRL-1962 xé phong ấn TIẾN HÓA MEGA → [MEGA CODEX ĐRL-X] (Mystic / Bóng tối)!", 1350);
-      await say("🔒 Quy chế ĐRL mới 1962/HD-KHTN siết trần điểm tối đa còn 65/100 & kích hoạt tuyệt chiêu hủy diệt [INFORMATION INCURSION]!", 1450);
+      await say("☢️ MEGA CODEX ĐRL-X đã hợp thể toàn bộ báo cáo, bài sinh hoạt & lịch thi thành Quả cầu Khủng hoảng Thông tin (-5 · -10 · -15) và chuẩn bị ném tới ở lượt sau!", 1500);
+      return true;
     }
+    return false;
   }
 
   async function enemyTurn() {
@@ -541,21 +558,39 @@ window.HCMUSGame.BattleSystem = (() => {
     const pm = getActivePlayerMon();
     if (!em || em.hp <= 0 || !pm || pm.hp <= 0) return;
 
-    await checkBossMegaPhase();
+    const justEvolved = await checkBossMegaPhase();
+    if (justEvolved) return; // Give player 1 tense decision turn while the giant -5/-10/-15 orb looms above!
 
-    // Boss 1 Mega Incursion — recurring every 2-3 turns, ONLY survivable with NewsHub!
+    // Boss 1 Mega Incursion — Branching Pixel-Art Cutscenes!
     if (em.isMega) {
       em.megaTurnCount = (em.megaTurnCount || 0) + 1;
       if (em.incursionReady) {
         em.incursionReady = false;
-        await executeMove("enemy", { id: "information_incursion", name: "INFORMATION INCURSION", type: "mystic", power: 999, acc: 100, fx: "incursion" });
+        if (b.newsHubTurns > 0) {
+          // CUTSCENE 2B: NEWSHUB CATCHES ALL INFO & REFLECTS STRAIGHT BACK INTO BOSS!
+          await say("📱 Sinh viên nâng [NewsHub] lên đón đầu Quả cầu Khủng hoảng Thông tin!", 750);
+          await runCutscene(CS.playNewsHubReflect);
+          const reflectDmg = 115;
+          em.hp = Math.max(0, em.hp - reflectDmg);
+          pm.hpCap = pm.maxHp;
+          pm.hp = Math.min(pm.maxHp, pm.hp + 15);
+          syncHud();
+          await say(`⚡ ĐÒN PHẢN NEWSHUB TUYỆT ĐỈNH! Toàn bộ thông báo, báo cáo & điểm trừ đã được gom trọn và dội ngược thẳng vào MEGA CODEX ĐRL-X gây ${reflectDmg} sát thương cực đại!`, 1450);
+        } else {
+          // CUTSCENE 2A: NO NEWSHUB -> BOSS HURLS ORB -> STUDENT COLLAPSES AT 0 ĐRL!
+          await say("☢️ MEGA CODEX ĐRL-X tung Quả cầu Khủng hoảng Thông tin (-5 · -10 · -15) thẳng về phía bạn!", 800);
+          await runCutscene(CS.playIncursionDefeat);
+          pm.hp = 0;
+          syncHud();
+          await say("💥 Quả cầu báo cáo, bài sinh hoạt & hàng loạt điểm trừ -5, -10, -15 đã thổi bay toàn bộ Điểm Rèn Luyện! Bạn gục ngã giữa biển thông báo hỗn loạn...", 1500);
+        }
         return;
       }
-      if (em.megaTurnCount === 1 || em.megaTurnCount % 3 === 0) {
+      if (em.megaTurnCount % 3 === 0) {
         em.incursionReady = true;
         Audio.sfx.incursionCharge();
         b.shake = 0.42;
-        await say("☢️ MEGA CODEX ĐRL-X mở toang 6 Mục Quy Chế tích tụ [INFORMATION INCURSION — TRỪ SẠCH 100% ĐRL]! BẮT BUỘC bấm [📡 BẬT NEWSHUB HCMUS] ở lượt này để sống sót!", 1600);
+        await say("☢️ MEGA CODEX ĐRL-X tiếp tục gom hàng trăm báo cáo & điểm trừ (-5 · -10 · -15) tạo Quả cầu Khủng hoảng Thông tin mới!", 1400);
         return;
       }
     }
@@ -597,7 +632,7 @@ window.HCMUSGame.BattleSystem = (() => {
     Audio.sfx.electricVfx();
     spawnVfx("electric", "player");
     syncHud();
-    await say(`📡 ĐÃ KÍCH HOẠT [NEWSHUB HCMUS] (3 lượt)! Gom đủ tin HCMUS · CTSV · Khảo thí · Khoa · Facebook · Mail — Mở khóa trần 100 ĐRL, hồi +${pm.hp - before} ĐRL & bật khiên đánh chặn INFORMATION INCURSION!`, 1450);
+    await say(`📱 Đã bật [NewsHub] (3 lượt)! Toàn bộ kênh tin HCMUS · CTSV · Khảo thí · Khoa · Facebook · Mail đang đồng bộ thời gian thực (+${pm.hp - before} ĐRL)!`, 1200);
 
     await enemyTurn();
     const st = await handleFaintChecks();
@@ -913,7 +948,7 @@ window.HCMUSGame.BattleSystem = (() => {
   // ---------- 60 FPS Canvas Battle Scene Renderer ----------
   function renderBattleFrame(dt) {
     const cv = $("battleCanvas");
-    if (!cv || !b) return;
+    if (!cv || !b || b.inCutscene) return;
     const ctx = cv.getContext("2d");
     ctx.imageSmoothingEnabled = false;
     const W = 600, H = 280;
@@ -1012,6 +1047,10 @@ window.HCMUSGame.BattleSystem = (() => {
         isMega: Boolean(em.isMega),
         hitFlash: b.enemyHitFlash > 0,
       });
+      // Hovering Giant -5 / -10 / -15 Incursion Orb looming above MEGA CODEX ĐRL-X while player chooses!
+      if (em.isMega && em.incursionReady) {
+        CS.drawGiantOrb(ctx, ex - 22, ey - 48, 24, b.time, false);
+      }
       ctx.restore();
     }
 
@@ -1201,6 +1240,7 @@ window.HCMUSGame.BattleSystem = (() => {
       assistSprite: null,
       newsHubTurns: 0,
       newsHubCd: 0,
+      inCutscene: false,
       playerIdx: firstAlive,
       enemyParty,
       enemyIdx: 0,

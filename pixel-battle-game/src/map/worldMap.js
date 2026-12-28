@@ -261,6 +261,32 @@ window.HCMUSGame.WorldMap = (() => {
       x: 29.2 * TILE, y: 7.4 * TILE, dir: "down",
       talk: "Nhà Thể Dục phía sau mình là Đấu trường Gym của Cơ sở 2! Hãy chuẩn bị đội hình thật mạnh trước khi thách đấu Thủ lĩnh nhé!",
     },
+    // Exhausted / Burned-Out HCMUS Students suffering from DRL & GPA chaos!
+    {
+      id: "tired_ndh_1", name: "Sinh viên Rã Rời (Rớt ĐRL)", role: "tired_white",
+      x: 31.3 * TILE, y: 31.4 * TILE, dir: "down", bubble: "...",
+      talk: "Haizz... Mắt mình thâm như gấu trúc rồi... Mới coi bảng ĐRL dự kiến xong bị trừ tận -15 điểm vì trễ hạn nộp bài thu hoạch SHCD với quên nộp minh chứng hiến máu... Nhiều trang web với group Facebook quá theo không kịp nổi...",
+    },
+    {
+      id: "tired_ndh_2", name: "Sinh viên Đau Đầu Quy Chế", role: "tired_navy",
+      x: 39.2 * TILE, y: 31.8 * TILE, dir: "down", bubble: "...",
+      talk: "Quy chế ĐRL mới 1962/HD-KHTN siết trần điểm từng mục rồi bạn ơi... Đang mùa thi kết thúc học phần mà báo cáo, khảo sát bắt buộc cứ nổ thông báo rải rác khắp nơi, rã rời cả người...",
+    },
+    {
+      id: "tired_toaf", name: "Sinh viên Thức Trắng Toán Rời Rạc", role: "tired_maroon",
+      x: 42.4 * TILE, y: 20.0 * TILE, dir: "down", bubble: "...",
+      talk: "3 đêm liền cày Đồ thị & Logic mệnh đề (MTH00045) ở Tòa F rồi... Sáng nay còn suýt lỡ thông báo đổi phòng thi trên trang Khảo thí, điểm môn học mà tụt chắc mình xỉu ngang luôn quá...",
+    },
+    {
+      id: "tired_park", name: "Sinh viên Hụt Deadline", role: "tired_white",
+      x: 33.4 * TILE, y: 19.6 * TILE, dir: "down", bubble: "...",
+      talk: "Ủa hôm qua hết hạn đăng ký Xuân Tình Nguyện với giải Thể thao Sinh viên khỏe rồi hả?! Mình lo làm đồ án môn không kịp check mail khoa thế là bay mất điểm cộng luôn...",
+    },
+    {
+      id: "tired_parking", name: "Sinh viên Cạn Pin", role: "tired_navy",
+      x: 19.5 * TILE, y: 18.6 * TILE, dir: "down", bubble: "...",
+      talk: "Vừa chạy từ Tòa A sang Tòa F nộp báo cáo, quay qua đã thấy 4-5 thông báo mới từ CTSV, Đoàn Hội, Khoa... Giá mà có một nơi gom gọn hết mọi tin quan trọng lại thì đỡ khổ biết mấy...",
+    },
   ];
 
   function getZoneAt(px, py) {

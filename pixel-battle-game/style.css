@@ -650,6 +650,7 @@ body {
 .b-ball-dot.fainted { background: #475569; border-color: #94a3b8; opacity: 0.55; }
 
 .battle-stage { position: relative; width: 100%; background: #090d16; }
+.battle-overlay.in-cutscene .b-hud-plate { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 #battleCanvas { width: 100%; height: auto; display: block; image-rendering: pixelated; }
 
 .b-hud-plate {

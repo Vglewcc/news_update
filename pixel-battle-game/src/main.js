@@ -326,15 +326,15 @@
   }
 
   function startBossDrlBattle() {
-    const boss = MD.createInstance("drl_metagolem", 11);
-    boss.maxHp = 215;
-    boss.hp = 215;
-    boss.hpCap = 215;
-    boss.atk = 76;
-    boss.def = 72;
+    const boss = MD.createInstance("drl_metagolem", 10);
+    boss.maxHp = 180;
+    boss.hp = 180;
+    boss.hpCap = 180;
+    boss.atk = 46;
+    boss.def = 44;
     launchBattleWithWipe({
       enemyParty: [boss],
-      title: "📖 BOSS 1: GRIMOIRE ĐRL-1962 (HỆ MYSTIC · CỰC KHÓ — CẦN NEWSHUB!)",
+      title: "📖 BOSS 1: GRIMOIRE ĐRL-1962 (HỆ MYSTIC)",
       arena: "boss_drl",
       isWild: false,
       isBoss: true,
@@ -342,7 +342,7 @@
       playerMode: "student",
       studentType: "drl",
       rewardCoins: 1000,
-      introText: "📖 Cuốn Sổ Tay Quy Chế huyền bí [GRIMOIRE ĐRL-1962] (Hệ Mystic) mở toang ngay Cổng Nhà Điều Hành! Cảnh báo CỰC KHÓ: Chỉ khi bấm [📡 BẬT NEWSHUB HCMUS] đồng bộ thông báo kịp lúc mới sống sót qua cơn bão INFORMATION INCURSION!",
+      introText: "📖 Cuốn Cổ Thư Quy Chế [GRIMOIRE ĐRL-1962] (Hệ Mystic) mở toang ngay Cổng Nhà Điều Hành! Hàng loạt quy định, thông báo & hạn nộp đang ập đến!",
       onEnd: (res) => {
         ambushCooldown = 5;
         if (res.outcome === "win") {
@@ -356,11 +356,11 @@
               speaker: "Chiến thắng Boss Sổ Quy Chế ĐRL!",
               role: "player",
               text: firstClear
-                ? "🔥 PHI THƯỜNG! Nhờ kết hợp [NewsHub HCMUS] cùng ICPC, Xuân Tình Nguyện, Hiến Máu & SV Khỏe, bạn đã đóng sập cuốn [MEGA CODEX ĐRL-X] (+1.000 Xu Campus)!"
+                ? "🔥 PHI THƯỜNG! Bạn đã đánh bại cuốn Cổ Thư [MEGA CODEX ĐRL-X] và bảo toàn thành công Bảng Điểm Rèn Luyện (+1.000 Xu Campus)!"
                 : "🔥 Bạn lại một lần nữa chinh phục cuốn sách huyền bí [MEGA CODEX ĐRL-X] (+1.000 Xu Campus)!",
             },
             {
-              speaker: "⚠️ THÔNG BÁO KHẨN TỪ NEWS HUB!",
+              speaker: "⚠️ THÔNG BÁO KHẨN!",
               role: "prof",
               voiceType: "prof",
               text: "⏰ ÔI KHÔNG! ĐÃ TRỄ GIỜ HỌC MÔN TOÁN RỜI RẠC (MTH00045) TẠI TÒA F RỒI! Hãy chạy ngay lên Tòa F (phía Đông Công viên Đài phun nước) — Boss Quái vật Môn học đang phục kích trên đường!",
@@ -841,7 +841,7 @@
                 }],
                 {
                   choices: [
-                    { label: "📖 Đối đầu Boss 1: GRIMOIRE ĐRL-1962 (Mystic · Cực khó!)", onSelect: startBossDrlBattle },
+                    { label: "📖 Đối đầu Boss 1: GRIMOIRE ĐRL-1962 (Hệ Mystic)", onSelect: startBossDrlBattle },
                     { label: "👻 Đối đầu Boss 2: GPA-PHANTOM REAPER (Ma/Bóng tối)", onSelect: startBossGpaBattle },
                     { label: "🏛️ Để mình vào Nhà Điều Hành gặp Giáo Sư trước", onSelect: () => {} },
                   ],
@@ -1018,7 +1018,7 @@
                   player.bubble = "!";
                   player.bubbleTimer = 1.2;
                   Dialogue.start(
-                    [{ speaker: "📖 SỔ QUY CHẾ ĐRL XUẤT HIỆN TẠI NHÀ ĐIỀU HÀNH!", role: "boss_drl", text: "Một cuốn Cổ Thư Quy Chế khổng lồ bốc hào quang tím — [GRIMOIRE ĐRL-1962] (Hệ Mystic) — bay lơ lửng chặn ngay Cổng Nhà Điều Hành! Hãy nhớ bật [📡 NewsHub HCMUS] để sống sót!" }],
+                    [{ speaker: "📖 SỔ QUY CHẾ ĐRL XUẤT HIỆN TẠI NHÀ ĐIỀU HÀNH!", role: "boss_drl", text: "Một cuốn Cổ Thư Quy Chế khổng lồ bốc hào quang tím — [GRIMOIRE ĐRL-1962] (Hệ Mystic) — bay lơ lửng chặn ngay Cổng Nhà Điều Hành!" }],
                     {
                       choices: [
                         { label: "⚔️ Sẵn sàng! Sinh viên HCMUS trực tiếp chiến đấu!", onSelect: startBossDrlBattle },

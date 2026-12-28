@@ -76,10 +76,10 @@ window.HCMUSGame.MonsterData = (() => {
     splash_jet:    { name: "Bắn Tia Nước",       type: "water",    power: 42, acc: 98, pp: 22, fx: "water" },
     gym_smash:     { name: "Cú Đập Đấu Trường",  type: "fighting", power: 64, acc: 94, pp: 12, fx: "fighting" },
     // Boss 1 (DRL Mystic Grimoire) & Boss 2 (GPA Ghost/Dark) Special Moves
-    drl_confusion: { name: "Confusion (Lú Quy Chế 1962)", type: "mystic", power: 60, acc: 98, pp: 15, fx: "psychic", status: "confused" },
-    drl_explosion: { name: "Explosion of News (Bão Tin)", type: "mystic", power: 72, acc: 95, pp: 12, fx: "fire",    status: "stunned" },
-    drl_late:      { name: "Late Updates (Trễ Hạn ĐK)",   type: "mystic", power: 78, acc: 98, pp: 12, fx: "ghost",   lowerCap: true },
-    drl_seal_page: { name: "Ấn Triện Trừ Điểm (-10 ĐRL)", type: "mystic", power: 68, acc: 96, pp: 12, fx: "psychic", lowerCap: true },
+    drl_confusion: { name: "Confusion (Lú Quy Chế 1962)", type: "mystic", power: 44, acc: 96, pp: 15, fx: "psychic", status: "confused" },
+    drl_explosion: { name: "Explosion of News (Bão Tin)", type: "mystic", power: 48, acc: 94, pp: 12, fx: "fire",    status: "stunned" },
+    drl_late:      { name: "Late Updates (Trễ Hạn ĐK)",   type: "mystic", power: 50, acc: 96, pp: 12, fx: "ghost",   lowerCap: true },
+    drl_seal_page: { name: "Ấn Triện Trừ Điểm (-10 ĐRL)", type: "mystic", power: 46, acc: 95, pp: 12, fx: "psychic", lowerCap: true },
     shadow_curve:  { name: "Shadow Bell Curve",         type: "dark",  power: 55, acc: 95, pp: 12, fx: "ghost" },
     phantom_2359:  { name: "Phantom Deadline 23:59",    type: "ghost", power: 52, acc: 98, pp: 12, fx: "ghost", status: "cursed" },
     retake_curse:  { name: "Retake Curse (Học Lại)",    type: "ghost", power: 56, acc: 95, pp: 10, fx: "ghost", drain: 0.5 },
@@ -266,9 +266,9 @@ window.HCMUSGame.MonsterData = (() => {
     // ===== SPECIAL BOSSES =====
     drl_metagolem: {
       id: "drl_metagolem", dexNo: 15, name: "GRIMOIRE ĐRL-1962 (Boss Sổ Quy Chế)",
-      types: ["mystic"], base: { hp: 118, atk: 88, def: 86, spd: 64 },
+      types: ["mystic"], base: { hp: 100, atk: 62, def: 60, spd: 52 },
       moves: ["drl_confusion", "drl_explosion", "drl_late", "drl_seal_page"],
-      desc: "Cuốn Sổ Tay Quy Chế Điểm Rèn Luyện hệ Mystic cực kỳ đáng sợ! Tiến hóa Mega thành MEGA CODEX ĐRL-X, khóa trần điểm & tung tuyệt chiêu hủy diệt INFORMATION INCURSION — CHỈ CÓ THỂ SỐNG SÓT KHI BẬT NEWSHUB!",
+      desc: "Cuốn Cổ Thư Quy Chế Điểm Rèn Luyện hệ Mystic! Khi vào tuần thi kết thúc học phần sẽ bùng nổ tiến hóa thành MEGA CODEX ĐRL-X và hợp thể mọi báo cáo, bài sinh hoạt thành Quả cầu Khủng hoảng Thông tin (-5 · -10 · -15)!",
       colors: { main: "#7e22ce", shade: "#3b0764", light: "#fef3c7", accent: "#f59e0b", eye: "#ef4444" },
       shape: "boss_book",
     },

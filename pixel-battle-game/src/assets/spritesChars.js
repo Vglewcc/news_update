@@ -61,6 +61,21 @@ window.HCMUSGame.SpritesChars = (() => {
       shirt: "#1e293b", shirtSh: "#0f172a", shoulder: "#f97316", collar: "#38bdf8",
       pants: "#0f172a", shoe: "#f97316", spiky: true, eye: "#0284c7",
     },
+    tired_white: {
+      hair: "#1e293b", hairHi: "#475569", skin: "#e9d5c5", skinSh: "#cbb19e",
+      shirt: "#f1f5f9", shirtSh: "#cbd5e1", shoulder: "#0f2557", collar: "#ffffff",
+      pants: "#1e293b", shoe: "#334155", style: "raglan", tired: true, eye: "#475569",
+    },
+    tired_navy: {
+      hair: "#27272a", hairHi: "#52525b", skin: "#e6cfc0", skinSh: "#c5a998",
+      shirt: "#0f2557", shirtSh: "#09183b", shoulder: "#0f2557", collar: "#e2e8f0",
+      pants: "#334155", shoe: "#64748b", style: "navy_polo", tired: true, eye: "#475569",
+    },
+    tired_maroon: {
+      hair: "#3b1d12", hairHi: "#6d3b27", skin: "#e9d5c5", skinSh: "#cbb19e",
+      shirt: "#6b1b29", shirtSh: "#4c101b", shoulder: "#6b1b29", collar: "#e2e8f0",
+      pants: "#1e293b", shoe: "#0f172a", style: "maroon_polo", hairLong: true, tired: true, eye: "#475569",
+    },
   };
 
   function makeGrid(size) {
@@ -193,7 +208,7 @@ window.HCMUSGame.SpritesChars = (() => {
 
     const lf = Math.round(stride * 2);
     const rf = -lf;
-    const by = -bob;
+    const by = o.tired ? 1 - Math.min(1, bob) : -bob;
 
     // Legs & Sneakers
     if (!isSide) {
@@ -269,9 +284,25 @@ window.HCMUSGame.SpritesChars = (() => {
     }
 
     if (dir === "down") {
-      px.rect(12, 10 + by, 2, 2, INK); px.set(12, 10 + by, "#ffffff");
-      px.rect(18, 10 + by, 2, 2, INK); px.set(18, 10 + by, "#ffffff");
-      px.set(11, 12 + by, "#f472b6"); px.set(20, 12 + by, "#f472b6");
+      if (o.tired) {
+        // Exhausted half-closed droopy eyes + dark purple under-eye bags + messy sweat drop!
+        px.line(11, 10 + by, 14, 10 + by, INK);
+        px.line(18, 10 + by, 21, 10 + by, INK);
+        px.rect(12, 11 + by, 2, 1, "#6b21a8"); // Dark eyebag
+        px.rect(18, 11 + by, 2, 1, "#6b21a8");
+        px.line(14, 13 + by, 18, 13 + by, "#64748b"); // Tired flat/wavy frown
+        px.rect(22, 8 + by, 1, 2, "#38bdf8"); // Sweat drop
+        // Floating dark purple gloom streaks above messy hair!
+        if (Math.floor(animTime * 3) % 2 === 0) {
+          px.line(10, 2 + by, 10, 5 + by, "#7e22ce");
+          px.line(13, 1 + by, 13, 4 + by, "#9333ea");
+          px.line(21, 2 + by, 21, 5 + by, "#7e22ce");
+        }
+      } else {
+        px.rect(12, 10 + by, 2, 2, INK); px.set(12, 10 + by, "#ffffff");
+        px.rect(18, 10 + by, 2, 2, INK); px.set(18, 10 + by, "#ffffff");
+        px.set(11, 12 + by, "#f472b6"); px.set(20, 12 + by, "#f472b6");
+      }
       if (o.glasses) {
         px.line(11, 9 + by, 21, 9 + by, "#d97706");
         px.line(11, 12 + by, 14, 12 + by, "#d97706");
@@ -358,16 +389,35 @@ window.HCMUSGame.SpritesChars = (() => {
     px.poly([[15, 22], [17, 29], [22, 22], [27, 26], [32, 20], [37, 26], [42, 22], [47, 29], [49, 22], [47, 14], [17, 14]], o.hair);
     px.rect(22, 12, 14, 2, o.hairHi);
 
-    // Pixel Eyes w/ White Sclera, Colored Iris & Crisp Catchlight
-    [24, 40].forEach((ex) => {
-      px.rect(ex - 3, 26, 6, 7, "#ffffff");
-      px.rect(ex - 2, 27, 4, 5, o.eye || "#1e3a8a");
-      px.rect(ex - 1, 29, 2, 3, INK);
-      px.rect(ex - 2, 27, 2, 2, "#ffffff");
-      px.line(ex - 4, 24, ex + 3, 24, o.hair, 1);
-    });
-    px.rect(19, 34, 3, 2, "#f472b6"); px.rect(42, 34, 3, 2, "#f472b6");
-    px.line(29, 37, 35, 37, "#9a3412", 1);
+    // Pixel Eyes w/ White Sclera, Colored Iris & Crisp Catchlight (or Exhausted Dark Eyebags!)
+    if (o.tired) {
+      // Messy stray hair + dark purple gloom lines at top of portrait
+      px.line(14, 4, 14, 12, "#7e22ce", 2);
+      px.line(18, 3, 18, 10, "#9333ea", 1);
+      px.line(48, 4, 48, 12, "#7e22ce", 2);
+      // Heavy droopy eyelids + deep purple eye-bags + cold sweat drop!
+      [24, 40].forEach((ex) => {
+        px.rect(ex - 3, 28, 6, 4, "#ffffff");
+        px.rect(ex - 2, 29, 4, 3, "#475569");
+        px.rect(ex - 1, 30, 2, 2, INK);
+        px.rect(ex - 4, 26, 8, 2, o.skinSh); // Heavy droopy lid
+        px.line(ex - 4, 28, ex + 3, 28, INK, 1);
+        px.line(ex - 3, 33, ex + 2, 33, "#6b21a8", 2); // Deep dark circles!
+        px.line(ex - 4, 24, ex + 3, 25, o.hair, 1);
+      });
+      px.rect(45, 22, 3, 5, "#38bdf8"); px.set(46, 23, "#ffffff"); // Sweat drop
+      px.line(28, 38, 30, 37, "#64748b", 1); px.line(30, 37, 34, 38, "#64748b", 1); px.line(34, 38, 36, 37, "#64748b", 1);
+    } else {
+      [24, 40].forEach((ex) => {
+        px.rect(ex - 3, 26, 6, 7, "#ffffff");
+        px.rect(ex - 2, 27, 4, 5, o.eye || "#1e3a8a");
+        px.rect(ex - 1, 29, 2, 3, INK);
+        px.rect(ex - 2, 27, 2, 2, "#ffffff");
+        px.line(ex - 4, 24, ex + 3, 24, o.hair, 1);
+      });
+      px.rect(19, 34, 3, 2, "#f472b6"); px.rect(42, 34, 3, 2, "#f472b6");
+      px.line(29, 37, 35, 37, "#9a3412", 1);
+    }
 
     if (o.glasses) {
       px.line(19, 25, 29, 25, "#d97706"); px.line(19, 33, 29, 33, "#d97706");

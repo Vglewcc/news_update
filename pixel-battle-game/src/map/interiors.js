@@ -120,6 +120,13 @@ window.HCMUSGame.Interiors = (() => {
           x: 3.8 * T, y: 8.4 * T, dir: "up",
           talk: "Thư viện Nhà Văn Hóa yên tĩnh thật! Bạn thử nhấn SPACE vào các kệ sách bên trái để đọc bí kíp khắc hệ nhé.",
         },
+        {
+          id: "tired_nvh",
+          name: "Sinh viên Kiệt Sức Cuối Kỳ",
+          role: "tired_maroon",
+          x: 5.8 * T, y: 9.2 * T, dir: "down", bubble: "...",
+          talk: "Mình vào Nhà Văn Hóa uống ly cà phê hồi sức đây... Tuần thi kết thúc học phần mà báo cáo môn học với hoạt động cộng điểm ĐRL dồn ập tới một lượt, nhìn ai ngoài sân cũng rã rời hết trơn...",
+        },
       ],
     },
 
@@ -239,6 +246,13 @@ window.HCMUSGame.Interiors = (() => {
           role: "maroon",
           x: 4.5 * T, y: 6.7 * T, dir: "up",
           talk: "Nghe bảo ở góc cuối bên phải giảng đường có ai để quên một quả cầu vật phẩm ẩn đấy!",
+        },
+        {
+          id: "tired_toae_in",
+          name: "Sinh viên Gục Bàn Môn Học",
+          role: "tired_white",
+          x: 12.2 * T, y: 6.7 * T, dir: "down", bubble: "...",
+          talk: "Tuần sau thi kết thúc học phần rồi mà đề cương Toán Rời Rạc dài cả trăm trang... Đã vậy chiều nay còn hạn chót nộp bài thu hoạch điểm rèn luyện nữa, đầu óc quay cuồng quá...",
         },
       ],
     },
