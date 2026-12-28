@@ -823,8 +823,10 @@ window.HCMUSGame.BattleSystem = (() => {
     const cv = $("battleCanvas");
     if (!cv || !b) return;
     const ctx = cv.getContext("2d");
-    ctx.imageSmoothingEnabled = false;
-    const W = cv.width, H = cv.height;
+    ctx.imageSmoothingEnabled = true;
+    const W = 600, H = 280;
+    const scaleX = cv.width / W;
+    const scaleY = cv.height / H;
     b.time += dt;
 
     // Smooth HP & XP interpolation
@@ -854,6 +856,7 @@ window.HCMUSGame.BattleSystem = (() => {
     const sy = b.shake > 0 ? (Math.random() - 0.5) * 10 * (b.shake / 0.4) : 0;
 
     ctx.save();
+    ctx.scale(scaleX, scaleY);
     ctx.translate(sx, sy);
 
     // 1. Arena Backdrop Gradient by Habitat / Boss!
@@ -912,7 +915,7 @@ window.HCMUSGame.BattleSystem = (() => {
       const ey = 96 + Math.sin(b.enemyLunge * Math.PI) * 14 + b.enemyFaint * 58;
       ctx.save();
       if (b.enemyFaint > 0) ctx.globalAlpha = Math.max(0, 1 - b.enemyFaint);
-      SM.drawMonster(ctx, em.speciesId, ex, ey, em.isMega ? 3.5 : 3.1, b.time, {
+      SM.drawMonster(ctx, em.speciesId, ex, ey, em.isMega ? 3.85 : 3.45, b.time, {
         isBack: false,
         isMega: Boolean(em.isMega),
         hitFlash: b.enemyHitFlash > 0,
@@ -927,11 +930,11 @@ window.HCMUSGame.BattleSystem = (() => {
       ctx.save();
       if (b.playerFaint > 0) ctx.globalAlpha = Math.max(0, 1 - b.playerFaint);
       if (pm.isStudent) {
-        SC.drawStudentBattleBack(ctx, px, py, 3.5, b.time, {
+        SC.drawStudentBattleBack(ctx, px, py, 3.8, b.time, {
           hitFlash: b.playerHitFlash > 0,
         });
       } else {
-        SM.drawMonster(ctx, pm.speciesId, px, py, 3.4, b.time, {
+        SM.drawMonster(ctx, pm.speciesId, px, py, 3.65, b.time, {
           isBack: true,
           hitFlash: b.playerHitFlash > 0,
         });

@@ -24,15 +24,15 @@
 
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
-  ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingEnabled = true;
 
   const miniCanvas = document.getElementById("minimapCanvas");
   const miniCtx = miniCanvas.getContext("2d");
   const fullMapCanvas = document.getElementById("fullMapCanvas");
   const fullMapCtx = fullMapCanvas.getContext("2d");
 
-  const VIEW_W = canvas.width;
-  const VIEW_H = canvas.height;
+  const VIEW_W = 600;
+  const VIEW_H = 390;
   const SAVE_KEY = "hcmus_rpg_save_v1";
 
   // ---------- Persistent RPG State ----------
@@ -1094,11 +1094,16 @@
   function render() {
     if (Battle.isActive()) return;
     const camOffset = Camera.getOffset();
+    ctx.save();
+    ctx.scale(canvas.width / VIEW_W, canvas.height / VIEW_H);
     if (activeRoom) {
       Interiors.renderInterior(ctx, VIEW_W, VIEW_H, activeRoom, player, activeRoom.npcs, fxParticles, totalTime, camOffset, healFlashTimer);
       Renderer.renderTransitionOverlay(ctx, VIEW_W, VIEW_H, transition);
     } else {
       Renderer.renderWorld(ctx, VIEW_W, VIEW_H, World, player, outdoorNpcs, fxParticles, rustleMap, totalTime, camOffset, currentZone, transition);
+    }
+    ctx.restore();
+    if (!activeRoom) {
       if (!document.getElementById("minimapCard").classList.contains("hidden")) {
         Renderer.renderMinimap(miniCtx, miniCanvas.width, miniCanvas.height, World, player, totalTime, false);
       }

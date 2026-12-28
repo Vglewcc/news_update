@@ -103,7 +103,7 @@ window.HCMUSGame.UI = (() => {
         .join("");
       return `
         <button class="faculty-starter-card" data-sp-id="${sp.id}">
-          <canvas class="starter-mini-cv" width="56" height="56" data-mini-sp="${sp.id}"></canvas>
+          <canvas class="starter-mini-cv" width="96" height="96" data-mini-sp="${sp.id}"></canvas>
           <div class="fsc-info">
             <div class="fsc-fac">${sp.facultyName}</div>
             <div class="fsc-name">${sp.name}</div>
@@ -114,8 +114,8 @@ window.HCMUSGame.UI = (() => {
 
     grid.querySelectorAll("canvas[data-mini-sp]").forEach((cv) => {
       const c2 = cv.getContext("2d");
-      c2.imageSmoothingEnabled = false;
-      SM.drawMonster(c2, cv.dataset.miniSp, 28, 30, 1.55, 0.4);
+      c2.imageSmoothingEnabled = true;
+      SM.drawMonster(c2, cv.dataset.miniSp, 48, 50, 2.55, 0.4);
     });
 
     renderStarterDetail(selectedStarterId);
@@ -125,17 +125,17 @@ window.HCMUSGame.UI = (() => {
     let t = 0;
     const prevCv = $("starterPreviewCanvas");
     const pCtx = prevCv.getContext("2d");
-    pCtx.imageSmoothingEnabled = false;
+    pCtx.imageSmoothingEnabled = true;
     const animatePreview = () => {
       if ($("starterModal").classList.contains("hidden")) return;
       t += 0.03;
       pCtx.clearRect(0, 0, prevCv.width, prevCv.height);
-      const g = pCtx.createRadialGradient(56, 62, 8, 56, 62, 56);
+      const g = pCtx.createRadialGradient(112, 120, 16, 112, 120, 110);
       g.addColorStop(0, "rgba(56, 189, 248, 0.35)");
       g.addColorStop(1, "rgba(15, 23, 42, 0.1)");
       pCtx.fillStyle = g;
       pCtx.fillRect(0, 0, prevCv.width, prevCv.height);
-      SM.drawMonster(pCtx, selectedStarterId, 56, 60, 2.8, t);
+      SM.drawMonster(pCtx, selectedStarterId, 112, 118, 5.4, t);
       starterAnimFrame = requestAnimationFrame(animatePreview);
     };
     if (starterAnimFrame) cancelAnimationFrame(starterAnimFrame);
@@ -230,7 +230,7 @@ window.HCMUSGame.UI = (() => {
           const canHeal = m.hp < m.maxHp && (bag.potion > 0 || bag.super_potion > 0);
           return `
             <div class="party-card ${idx === 0 ? "lead" : ""}">
-              <canvas class="party-cv" width="56" height="56" data-party-sp="${m.speciesId}"></canvas>
+              <canvas class="party-cv" width="112" height="112" data-party-sp="${m.speciesId}"></canvas>
               <div class="party-info">
                 <div class="party-head">
                   <b>${idx === 0 ? "⭐ " : ""}${m.name}</b>
@@ -252,8 +252,8 @@ window.HCMUSGame.UI = (() => {
         .join("");
       $("partyList").querySelectorAll("canvas[data-party-sp]").forEach((cv) => {
         const c2 = cv.getContext("2d");
-        c2.imageSmoothingEnabled = false;
-        SM.drawMonster(c2, cv.dataset.partySp, 28, 30, 1.55, 0.3);
+        c2.imageSmoothingEnabled = true;
+        SM.drawMonster(c2, cv.dataset.partySp, 56, 60, 3.0, 0.3);
       });
     }
     const boxCount = (gs.pcBox || []).length;
@@ -283,7 +283,7 @@ window.HCMUSGame.UI = (() => {
               <span class="dex-no">#${String(sp.dexNo).padStart(2, "0")}</span>
               <span class="dex-status">${caught ? "★ Đã bắt" : seen ? "👁️ Đã gặp" : "🔒 Ẩn"}</span>
             </div>
-            <canvas class="dex-cv ${seen ? "" : "silhouette"}" width="64" height="64" data-dex-sp="${sp.id}"></canvas>
+            <canvas class="dex-cv ${seen ? "" : "silhouette"}" width="128" height="128" data-dex-sp="${sp.id}"></canvas>
             <div class="dex-name">${seen ? sp.name : "???"}</div>
             <div class="dex-types">${tHtml}</div>
             <p class="dex-desc">${seen ? (sp.facultyName || sp.habitat || sp.desc) : "Khám phá Công viên E–F, Nhà Xe hoặc Phòng Lab để khám phá loài này!"}</p>
@@ -293,8 +293,8 @@ window.HCMUSGame.UI = (() => {
 
     $("dexGrid").querySelectorAll("canvas[data-dex-sp]").forEach((cv) => {
       const c2 = cv.getContext("2d");
-      c2.imageSmoothingEnabled = false;
-      SM.drawMonster(c2, cv.dataset.dexSp, 32, 34, 1.75, 0.2);
+      c2.imageSmoothingEnabled = true;
+      SM.drawMonster(c2, cv.dataset.dexSp, 64, 68, 3.4, 0.2);
     });
   }
 
