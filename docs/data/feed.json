@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-28 12:29:50",
-  "next_crawl_at": "2026-12-28 14:29:50",
+  "generated_at": "2026-12-28 22:55:53",
+  "next_crawl_at": "2026-12-29 00:55:53",
   "interval_hours": 2,
-  "added_last_run": 3,
+  "added_last_run": 8,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +1 mới)"
+      "status": "OK (20 tin, +5 mới)"
     },
     {
       "id": 2,
@@ -20,7 +20,7 @@
       "id": 3,
       "name": "Phòng Công tác Sinh viên (CTSV)",
       "type": "json",
-      "status": "OK (20 tin, +1 mới)"
+      "status": "OK (20 tin, +2 mới)"
     },
     {
       "id": 4,
@@ -32,16 +32,64 @@
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (6 tin, +1 mới)"
+      "status": "OK (6 tin, +0 mới)"
     },
     {
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
-      "status": "OK (6 tin, +0 mới)"
+      "status": "OK (7 tin, +1 mới)"
     }
   ],
   "articles": [
+    {
+      "id": 1045589267,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "20 năm Chương trình Tiên tiến ngành Khoa học máy tính: Tiên phong đổi mới, khẳng định chất lượng đào tạo",
+      "url": "https://hcmus.edu.vn/20-nam-chuong-trinh-tien-tien-nganh-khoa-hoc-may-tinh-tien-phong-doi-moi-khang-dinh-chat-luong-dao-tao/",
+      "summary": "Ngày 28/12/2026, Khoa Công nghệ thông tin, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM tổ chức Lễ kỷ niệm 20 năm thành lập Chương trình Tiên tiến ngành Khoa…",
+      "category": "Thông báo",
+      "published_at": "2026-12-28 19:10:30",
+      "deadline_at": "",
+      "created_at": "2026-12-28 22:55:53"
+    },
+    {
+      "id": 1196074105,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "Thông báo tuyển dụng – Bệnh viện Đại học Y Dược Buôn Ma Thuột",
+      "url": "https://hcmus.edu.vn/thong-bao-tuyen-dung-benh-vien-dai-hoc-y-duoc-buon-ma-thuot/",
+      "summary": "THÔNG BÁO TUYỂN DỤNG Đơn vị Hỗ trợ sinh sản IVFMD Buôn Ma Thuột – Bệnh viện Đại học Y Dược Buôn Ma Thuột tuyển dụng: Vị trí: Chuyên viên…",
+      "category": "Cơ hội",
+      "published_at": "2026-12-28 15:09:38",
+      "deadline_at": "2027-03-31",
+      "created_at": "2026-12-28 22:55:53"
+    },
+    {
+      "id": 4035481896,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "Trường Đại học Khoa học tự nhiên có 10 tập thể, 14 cá nhân được Đảng ủy ĐHQG-HCM khen thưởng năm 2026",
+      "url": "https://hcmus.edu.vn/truong-dai-hoc-khoa-hoc-tu-nhien-co-10-tap-the-14-ca-nhan-duoc-dang-uy-dhqg-hcm-khen-thuong-nam-2026/",
+      "summary": "Tại Hội nghị Gặp gỡ Đảng viên trẻ ĐHQG-HCM năm 2026, Đảng ủy ĐHQG-HCM đã tuyên dương, khen thưởng 10 tập thể và 14 cá nhân thuộc Trường Đại học…",
+      "category": "Thông báo",
+      "published_at": "2026-12-28 14:30:54",
+      "deadline_at": "",
+      "created_at": "2026-12-28 22:55:53"
+    },
+    {
+      "id": 3253325413,
+      "source_id": 6,
+      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+      "title": "🫡 [XUÂN TÌNH NGUYỆN 2027] - ĐỘI HÌNH XUÂN CHIẾN SĨ 🫡 “Xuân về mang nắng lên non, Mang theo lời chúc sắt son nghĩa tình...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02CKNd78H7qRshc9vuLfWHcYz9HyVdJDPFX6gkvZFeVMRkP9aLyJEx1eKsa51eFu6Bl",
+      "summary": "🫡 [XUÂN TÌNH NGUYỆN 2027] - ĐỘI HÌNH XUÂN CHIẾN SĨ 🫡 “Xuân về mang nắng lên non, Mang theo lời chúc sắt son nghĩa tình. Áo vàng gặp áo quân binh, Góp bao hơi ấm, thắm tình mùa xuân.” 🌸 Xuân là mùa của đoàn viên, của những chuyến đi trở về và những phút giây…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-28 13:00:51",
+      "deadline_at": "2027-01-01",
+      "created_at": "2026-12-28 22:55:53"
+    },
     {
       "id": 901914577,
       "source_id": 1,
@@ -53,6 +101,30 @@
       "published_at": "2026-12-28 09:15:52",
       "deadline_at": "",
       "created_at": "2026-12-28 12:29:50"
+    },
+    {
+      "id": 3042159951,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "Thông báo tuyển dụng - Bệnh viện Đại học Y Dược Buôn Ma Thuột",
+      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-tuyen-dung-benh-vien-dai-hoc-y-duoc-buon-ma-thuot",
+      "summary": "Thông báo tuyển dụng - Bệnh viện Đại học Y Dược Buôn Ma Thuột Đơn vị Hỗ trợ sinh sản IVFMD Buôn Ma Thuột – Bệnh viện Đại học Y Dược Buôn Ma Thuột tuyển dụng: - Vị trí: Chuyên viên Phôi học, ưu tiên các ứng viên tốt nghiệp ngành Sinh học,…",
+      "category": "Cơ hội",
+      "published_at": "2026-12-28 08:37:40",
+      "deadline_at": "2027-03-31",
+      "created_at": "2026-12-28 22:55:53"
+    },
+    {
+      "id": 3542115787,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "Thông báo về việc triển khai thực hiện Quyết định số 50/2026/QĐ-TTg về tín dụng đối với học sinh, sinh viên",
+      "url": "https://ctsv.hcmus.edu.vn/news/thong-bao-ve-viec-trien-khai-thuc-hien-quyet-dinh-so-50-2026-qd-ttg-ve-tin-dung-doi-voi-hoc-sinh-sinh-vien",
+      "summary": "THÔNG BÁO V/v triển khai thực hiện Quyết định số 50/2026/QĐ-TTg về tín dụng đối với học sinh, sinh viên Căn cứ vào Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026 của Thủ tướng Chính Phủ về tín dụng đối với học sinh, sinh viên; Căn cứ vào…",
+      "category": "Thông báo",
+      "published_at": "2026-12-28 06:34:33",
+      "deadline_at": "",
+      "created_at": "2026-12-28 22:55:53"
     },
     {
       "id": 4055566760,
@@ -509,6 +581,30 @@
       "published_at": "2026-12-17 21:39:05",
       "deadline_at": "2026-12-18",
       "created_at": "2026-12-27 20:02:26"
+    },
+    {
+      "id": 1166367737,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "Trường Đại học Khoa học tự nhiên ký kết hợp tác với Công ty TNHH EEO Việt Nam",
+      "url": "https://hcmus.edu.vn/truong-dai-hoc-khoa-hoc-tu-nhien-ky-ket-hop-tac-voi-cong-ty-tnhh-eeo-viet-nam/",
+      "summary": "Ngày 17/12, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM (Trường ĐH KHTN) tổ chức Lễ ký kết Bản ghi nhớ hợp tác (MoU) với Công ty TNHH EEO Việt…",
+      "category": "Thông báo",
+      "published_at": "2026-12-17 17:17:49",
+      "deadline_at": "",
+      "created_at": "2026-12-28 22:55:53"
+    },
+    {
+      "id": 957361082,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "Trường Đại học Khoa học tự nhiên ký kết hợp tác với Công ty TNHH Thiết kế Renesas Việt Nam",
+      "url": "https://hcmus.edu.vn/truong-dai-hoc-khoa-hoc-tu-nhien-ky-ket-hop-tac-voi-cong-ty-tnhh-thiet-ke-renesas-viet-nam/",
+      "summary": "Ngày 17/12, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM tổ chức Lễ ký kết Biên bản ghi nhớ hợp tác (MoU) với Công ty TNHH Thiết kế Renesas Việt…",
+      "category": "Thông báo",
+      "published_at": "2026-12-17 16:59:33",
+      "deadline_at": "",
+      "created_at": "2026-12-28 22:55:53"
     },
     {
       "id": 454860505,
