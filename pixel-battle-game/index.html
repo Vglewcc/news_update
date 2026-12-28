@@ -20,6 +20,7 @@
       </div>
       <div class="quick-bar">
         <button id="btnToggleGender" class="mini-key gender-btn" title="Đổi nhân vật Nam (Áo Trắng) / Nữ (Áo Polo Đỏ)">👤 Nam · Trắng</button>
+        <button id="btnBossRematch" class="mini-key boss-rematch-btn" title="Đấu lại với Boss ĐRL / Boss Môn Học (Phím R)">⚔️ Đấu Boss [R]</button>
         <button id="btnPartyModal" class="mini-key party-btn" title="Đội hình & Túi đồ (Phím T)">🎒 Đội hình [T]</button>
         <button id="btnDexModal" class="mini-key dex-btn" title="Từ điển Quái vật 16 loài (Phím X)">📖 Dex [X]</button>
         <button id="btnQuestLog" class="mini-key quest-btn" title="Nhật ký Nhiệm vụ (Phím Q / Tab)">📜 Nhiệm vụ [Q]</button>
@@ -247,6 +248,38 @@
             <img id="nhMentorImg" src="./assets/newshub_mentor.png" alt="Tiền bối HCMUS giới thiệu NewsHub" />
           </div>
           <div id="mentorStageTag" class="mentor-stage-tag">🎓 TIỀN BỐI ĐH KHTN · HCMUS · NEWSHUB</div>
+        </div>
+
+        <!-- Quick Boss Rematch Modal [R] -->
+        <div id="bossRematchModal" class="rpg-modal hidden">
+          <div class="rpg-modal-card rematch-card">
+            <div class="rpg-modal-head">
+              <div>
+                <h3>⚔️ ĐẤU LẠI VỚI BOSS (REMATCH)</h3>
+                <p>Hồi phục 100% &amp; thách đấu lại ngay Boss Điểm Rèn Luyện hoặc Boss Môn Học!</p>
+              </div>
+              <button id="btnCloseBossRematch" class="mini-key">Đóng [R]</button>
+            </div>
+            <div class="rematch-list">
+              <button id="btnFightBoss1" class="rematch-boss-btn boss1">
+                <div>
+                  <b>📖 Boss 1: GRIMOIRE ĐRL-1962 → MEGA CODEX ĐRL-X</b>
+                  <small>Hệ Mystic · 2 Quả cầu Thông tin (-5/-10/-15) &amp; Cutscene 2 Hành tinh va chạm</small>
+                </div>
+                <span>⚔️ Đấu ngay</span>
+              </button>
+              <button id="btnFightBoss2" class="rematch-boss-btn boss2">
+                <div>
+                  <b>👻 Boss 2: GPA-PHANTOM REAPER → MEGA GPA-OMEGA</b>
+                  <small>Hệ Ma/Bóng tối · Con Trỏ Laser, Sơ Đồ Hasse, Hội Tụ Sát Thương &amp; Phòng Thi Lại</small>
+                </div>
+                <span>⚔️ Đấu ngay</span>
+              </button>
+            </div>
+            <div class="rematch-footer">
+              <button id="btnRematchToggleNh" class="mini-key">📱 NewsHub: Chưa trang bị</button>
+            </div>
+          </div>
         </div>
 
         <!-- Audio & Save System Modal [P] -->

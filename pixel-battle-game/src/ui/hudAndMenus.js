@@ -67,6 +67,10 @@ window.HCMUSGame.UI = (() => {
     if (nhBtn) {
       nhBtn.textContent = gs.hasNewsHub ? "📱 NewsHub: Đang trang bị (Tắt để test)" : "📱 NewsHub: Chưa trang bị (Bật để test)";
     }
+    const rmNhBtn = $("btnRematchToggleNh");
+    if (rmNhBtn) {
+      rmNhBtn.textContent = gs.hasNewsHub ? "📱 NewsHub: Đang trang bị (Bấm để tắt)" : "📱 NewsHub: Chưa trang bị (Bấm để bật)";
+    }
   }
 
   // ---------- 10-FACULTY STARTER PICKER MODAL ----------
@@ -362,6 +366,14 @@ window.HCMUSGame.UI = (() => {
     Audio.sfx.uiMove();
   }
 
+  function toggleBossRematchModal(gs) {
+    const m = $("bossRematchModal");
+    if (!m) return;
+    m.classList.toggle("hidden");
+    Audio.sfx.uiMove();
+    if (!m.classList.contains("hidden") && gs) syncTrainerHud(gs);
+  }
+
   function bindAllControls(getGameState, hooks = {}) {
     const syncMuteBtn = () => {
       const muted = Audio.getVolumes().muted;
@@ -396,6 +408,24 @@ window.HCMUSGame.UI = (() => {
     $("btnToggleGender").addEventListener("click", () => {
       Audio.sfx.uiConfirm();
       if (hooks.onToggleGender) hooks.onToggleGender();
+    });
+    $("btnBossRematch").addEventListener("click", () => toggleBossRematchModal(getGameState()));
+    $("btnCloseBossRematch").addEventListener("click", () => toggleBossRematchModal(getGameState()));
+    $("btnFightBoss1").addEventListener("click", () => {
+      $("bossRematchModal").classList.add("hidden");
+      Audio.sfx.uiConfirm();
+      if (hooks.onRematchBoss1) hooks.onRematchBoss1();
+    });
+    $("btnFightBoss2").addEventListener("click", () => {
+      $("bossRematchModal").classList.add("hidden");
+      Audio.sfx.uiConfirm();
+      if (hooks.onRematchBoss2) hooks.onRematchBoss2();
+    });
+    $("btnRematchToggleNh").addEventListener("click", () => {
+      const gs = getGameState();
+      gs.hasNewsHub = !gs.hasNewsHub;
+      Audio.sfx.uiConfirm();
+      if (hooks.onSave) hooks.onSave();
     });
     $("btnToggleNewsHubTest").addEventListener("click", () => {
       const gs = getGameState();
@@ -494,6 +524,7 @@ window.HCMUSGame.UI = (() => {
     toggleMinimap,
     toggleFullMap,
     toggleAudioModal,
+    toggleBossRematchModal,
     bindAllControls,
   };
 })();

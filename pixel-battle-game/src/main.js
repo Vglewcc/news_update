@@ -1060,12 +1060,13 @@
       !document.getElementById("questModal").classList.contains("hidden") ||
       !document.getElementById("shopModal").classList.contains("hidden") ||
       !document.getElementById("partyModal").classList.contains("hidden") ||
-      !document.getElementById("dexModal").classList.contains("hidden")
+      !document.getElementById("dexModal").classList.contains("hidden") ||
+      !document.getElementById("bossRematchModal").classList.contains("hidden")
     );
   }
 
   function closeAllModals() {
-    ["campusMapModal", "audioModal", "questModal", "shopModal", "partyModal", "dexModal"].forEach((id) =>
+    ["campusMapModal", "audioModal", "questModal", "shopModal", "partyModal", "dexModal", "bossRematchModal"].forEach((id) =>
       document.getElementById(id).classList.add("hidden")
     );
     UI.closeStarterPicker();
@@ -1290,8 +1291,11 @@
       else if (k === "x" && !document.getElementById("dexModal").classList.contains("hidden")) UI.toggleDexModal(gameState);
       else if (k === "b" && !document.getElementById("campusMapModal").classList.contains("hidden")) UI.toggleFullMap();
       else if (k === "p" && !document.getElementById("audioModal").classList.contains("hidden")) UI.toggleAudioModal();
+      else if (k === "r" && !document.getElementById("bossRematchModal").classList.contains("hidden")) UI.toggleBossRematchModal(gameState);
       return;
     }
+
+    if (k === "r") { UI.toggleBossRematchModal(gameState); return; }
 
     if (k === "q" || k === "tab") { UI.toggleQuestModal(gameState); return; }
     if (k === "t") { UI.togglePartyModal(gameState); return; }
@@ -1330,6 +1334,8 @@
     onSave: persistSave,
     onReset: resetSaveAndReload,
     onToggleGender: togglePlayerGender,
+    onRematchBoss1: () => { healEntireParty(); UI.closeMentorStage(); Dialogue.close(); startBossDrlBattle(); },
+    onRematchBoss2: () => { healEntireParty(); UI.closeMentorStage(); Dialogue.close(); startBossGpaBattle(); },
   });
 
   // Boot!
