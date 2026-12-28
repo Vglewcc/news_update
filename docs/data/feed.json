@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-28 06:35:45",
-  "next_crawl_at": "2026-12-28 08:35:45",
+  "generated_at": "2026-12-28 12:29:50",
+  "next_crawl_at": "2026-12-28 14:29:50",
   "interval_hours": 2,
-  "added_last_run": 0,
+  "added_last_run": 3,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +0 mới)"
+      "status": "OK (20 tin, +1 mới)"
     },
     {
       "id": 2,
@@ -20,7 +20,7 @@
       "id": 3,
       "name": "Phòng Công tác Sinh viên (CTSV)",
       "type": "json",
-      "status": "OK (20 tin, +0 mới)"
+      "status": "OK (20 tin, +1 mới)"
     },
     {
       "id": 4,
@@ -32,7 +32,7 @@
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (5 tin, +0 mới)"
+      "status": "OK (6 tin, +1 mới)"
     },
     {
       "id": 6,
@@ -42,6 +42,42 @@
     }
   ],
   "articles": [
+    {
+      "id": 901914577,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "Từ tri thức đến thị trường: FIIS 2026 thúc đẩy hợp tác khoa học và đổi mới sáng tạo",
+      "url": "https://hcmus.edu.vn/tu-tri-thuc-den-thi-truong-fiis-2026-thuc-day-hop-tac-khoa-hoc-va-doi-moi-sang-tao/",
+      "summary": "Ngày 22/12/2026, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM phối hợp với Trung tâm Đổi mới sáng tạo ĐHQG-HCM và Cộng đồng Cựu sinh viên Khoa học tổ chức…",
+      "category": "Thông báo",
+      "published_at": "2026-12-28 09:15:52",
+      "deadline_at": "",
+      "created_at": "2026-12-28 12:29:50"
+    },
+    {
+      "id": 4055566760,
+      "source_id": 5,
+      "source_name": "Facebook - Phòng CTSV (OSA)",
+      "title": "HƯỚNG DẪN HOẠT ĐỘNG VÀ MINH CHỨNG ĐÁNH GIÁ KẾT QUẢ RÈN LUYỆN CỦA SINH VIÊN Ngày 18/12/2026, Trường Đại học Khoa học tự n...",
+      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid04DzMHHKw8oVzDUmpcPNiiijKP7JWAZdyLXtMim3oghGkYttXMZJFX93UMawq4a3Jl",
+      "summary": "HƯỚNG DẪN HOẠT ĐỘNG VÀ MINH CHỨNG ĐÁNH GIÁ KẾT QUẢ RÈN LUYỆN CỦA SINH VIÊN Ngày 18/12/2026, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM ban hành Hướng dẫn số 1962/HD-KHTN về việc đánh giá kết quả rèn luyện của sinh viên. 🔗 Sinh viên xem thông báo tại:…",
+      "category": "Thông báo",
+      "published_at": "2026-12-28 03:39:14",
+      "deadline_at": "",
+      "created_at": "2026-12-28 12:29:50"
+    },
+    {
+      "id": 188626021,
+      "source_id": 3,
+      "source_name": "Phòng Công tác Sinh viên (CTSV)",
+      "title": "Hướng dẫn hoạt động và minh chứng đánh giá kết quả rèn luyện của sinh viên",
+      "url": "https://ctsv.hcmus.edu.vn/news/huong-dan-hoat-dong-va-minh-chung-danh-gia-ket-qua-ren-luyen-cua-sinh-vien",
+      "summary": "Hướng dẫn hoạt động và minh chứng đánh giá kết quả rèn luyện của sinh viên Ngày 18/12/2026, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM ban hành Hướng dẫn số 1962/HD-KHTN về việc đánh giá kết quả rèn luyện của sinh viên , nhằm hướng dẫn…",
+      "category": "Thông báo",
+      "published_at": "2026-12-28 03:08:02",
+      "deadline_at": "",
+      "created_at": "2026-12-28 12:29:50"
+    },
     {
       "id": 1410001973,
       "source_id": 6,
