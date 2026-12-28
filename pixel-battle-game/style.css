@@ -1,0 +1,522 @@
+/* ==========================================================================
+   HCMUS Pixel Battle — Retro GBC / GBA Handheld Styling
+   ========================================================================== */
+:root {
+  --shell-bg: #1e293b;
+  --bezel-bg: #0f172a;
+  --pixel-border: #111827;
+  --cream: #f8fafc;
+  --sky: #0284c7;
+  --sun: #f59e0b;
+  --hp-green: #22c55e;
+  --hp-yellow: #eab308;
+  --hp-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+  color: #f8fafc;
+  font-family: "VT323", "Courier New", monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.console-shell {
+  width: 100%;
+  max-width: 780px;
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  border: 4px solid #090d16;
+  border-radius: 20px 20px 36px 20px;
+  padding: 14px 16px 16px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.14);
+}
+
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.console-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.power-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.brand-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-shadow: 2px 2px 0 #0f172a;
+}
+
+.quick-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-key {
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  padding: 3px 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 2px solid #475569;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.08s, border-color 0.12s;
+}
+
+.mini-key:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.mini-key:active {
+  transform: translateY(1px);
+}
+
+.mini-key.audio-on {
+  border-color: #f59e0b;
+  color: #fde047;
+}
+
+/* ---------- Screen Bezel ---------- */
+.screen-bezel {
+  background: var(--bezel-bg);
+  border: 4px solid #020617;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8);
+}
+
+.screen-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: #1e293b;
+  border: 3px solid #000000;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- Battle HUD Boxes ---------- */
+.battle-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud-box {
+  position: absolute;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 3px solid #111827;
+  box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.45), inset 0 0 0 2px #cbd5e1;
+  border-radius: 8px 2px 8px 2px;
+  padding: 6px 10px;
+  width: 47%;
+  max-width: 280px;
+}
+
+.enemy-box {
+  top: 10px;
+  left: 10px;
+}
+
+.player-box {
+  bottom: 10px;
+  right: 10px;
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.hud-name {
+  font-family: "Press Start 2P", "VT323", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.hud-lv {
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: #475569;
+}
+
+.hud-badges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 4px 0 5px;
+}
+
+.type-pill {
+  font-family: "VT323", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.type-pill.steel { background: #64748b; border: 1px solid #334155; }
+.type-pill.mega { background: linear-gradient(90deg, #ec4899, #f59e0b); border: 1px solid #831843; }
+.type-pill.ghost { background: #6b21a8; border: 1px solid #3b0764; }
+.type-pill.dark { background: #1e1b4b; border: 1px solid #020617; }
+.type-pill.hcmus { background: #0284c7; border: 1px solid #0369a1; }
+.type-pill.cap { background: #dc2626; border: 1px solid #7f1d1d; animation: pulseCap 1.1s infinite; }
+
+@keyframes pulseCap {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.hp-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1e293b;
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+
+.hp-label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  color: #fde047;
+  min-width: 24px;
+}
+
+.hp-track {
+  position: relative;
+  flex: 1;
+  height: 11px;
+  background: #334155;
+  border: 1px solid #020617;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  background: var(--hp-green);
+  transition: width 0.35s ease, background-color 0.25s ease;
+}
+
+.hp-fill.warn { background: var(--hp-yellow); }
+.hp-fill.crit { background: var(--hp-red); }
+
+/* Hatched Locked Max-HP Cap zone during Mega DRL-Titan X */
+.hp-cap-lock {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.85),
+    rgba(220, 38, 38, 0.85) 4px,
+    rgba(15, 23, 42, 0.92) 4px,
+    rgba(15, 23, 42, 0.92) 8px
+  );
+  border-left: 2px solid #fca5a5;
+  transition: width 0.4s ease;
+}
+
+.hud-subrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 16px;
+}
+
+.status-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.st-tag {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 3px;
+  color: #fff;
+}
+.st-tag.conf { background: #d97706; }
+.st-tag.stun { background: #dc2626; }
+.st-tag.shield { background: #0284c7; }
+.st-tag.curse { background: #7e22ce; }
+.st-tag.incursion { background: #be185d; animation: pulseCap 0.6s infinite; }
+
+.hp-num {
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: #1e293b;
+}
+
+/* ---------- Cinematic Flash Banner ---------- */
+.cinematic-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 13, 22, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 20;
+  animation: flashIn 0.25s ease;
+}
+
+.cinematic-text {
+  font-family: "Press Start 2P", "VT323", monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+  color: #fde047;
+  text-shadow: 3px 3px 0 #be185d, -2px -2px 0 #0284c7;
+  letter-spacing: 0.04em;
+}
+
+@keyframes flashIn {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Overworld Controls Overlay ---------- */
+.overworld-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+}
+
+.ow-banner {
+  align-self: center;
+  background: rgba(15, 23, 42, 0.88);
+  color: #fde047;
+  border: 2px solid #38bdf8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.ow-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  grid-template-rows: repeat(3, 34px);
+  gap: 2px;
+  opacity: 0.88;
+}
+
+.dpad-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 2px solid #020617;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.dpad-btn:active { background: #0284c7; }
+.dpad-btn.up { grid-column: 2; grid-row: 1; }
+.dpad-btn.left { grid-column: 1; grid-row: 2; }
+.dpad-btn.center { grid-column: 2; grid-row: 2; background: #0284c7; font-weight: 700; }
+.dpad-btn.right { grid-column: 3; grid-row: 2; }
+.dpad-btn.down { grid-column: 2; grid-row: 3; }
+
+.cta-pixel-btn {
+  font-family: "Press Start 2P", "VT323", monospace;
+  font-size: 10px;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  color: #0f172a;
+  border: 3px solid #111827;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #78350f;
+  cursor: pointer;
+}
+.cta-pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #78350f;
+}
+
+/* ---------- Classic Pokémon Bottom Dialogue & Action Deck ---------- */
+.battle-deck {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8px;
+  min-height: 118px;
+}
+
+.dialogue-box {
+  position: relative;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 4px solid #111827;
+  box-shadow: inset 0 0 0 3px #94a3b8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 21px;
+  line-height: 1.28;
+  display: flex;
+  align-items: center;
+}
+
+.dialogue-box p {
+  margin: 0;
+}
+
+.blink-arrow {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  color: #dc2626;
+  font-size: 16px;
+  animation: blinkDown 0.7s infinite;
+}
+
+@keyframes blinkDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.action-panel {
+  background: #f8fafc;
+  border: 4px solid #111827;
+  box-shadow: inset 0 0 0 3px #cbd5e1;
+  border-radius: 8px;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cmd-btn {
+  font-family: "VT323", monospace;
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #e2e8f0;
+  border: 2px solid #334155;
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+  transition: background 0.1s, transform 0.06s;
+}
+
+.cmd-btn:hover:not(:disabled) {
+  background: #bae6fd;
+  border-color: #0284c7;
+}
+
+.cmd-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cmd-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.cmd-btn.fight { background: #fee2e2; border-color: #b91c1c; }
+.cmd-btn.bag { background: #fef3c7; border-color: #b45309; }
+.cmd-btn.radar { background: #e0f2fe; border-color: #0369a1; }
+.cmd-btn.run { background: #f1f5f9; border-color: #475569; }
+.cmd-btn.full-span { grid-column: 1 / -1; text-align: center; align-items: center; }
+
+.move-meta {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.back-btn {
+  grid-column: 1 / -1;
+  background: #e2e8f0;
+  text-align: center;
+  align-items: center;
+  padding: 3px 6px;
+  font-size: 16px;
+}
+
+.console-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 17px;
+  color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+  body { padding: 6px; }
+  .console-shell { padding: 10px; }
+  .battle-deck { grid-template-columns: 1fr; }
+  .hud-box { width: 54%; padding: 5px 7px; }
+  .hud-name { font-size: 8.5px; }
+  .dialogue-box { font-size: 19px; min-height: 76px; }
+  .cmd-btn { font-size: 18px; padding: 7px 6px; }
+}
