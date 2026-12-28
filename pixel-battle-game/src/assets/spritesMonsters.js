@@ -187,121 +187,163 @@ window.HCMUSGame.SpritesMonsters = (() => {
   }
 
   // ========================================================================
-  // 15. BOSS 1: GRIMOIRE ĐRL-1962 -> MEGA CODEX ĐRL-X (ARCANE LIVING BOOK!)
-  //     72x72 Ultra-Detailed Gen 5 Pixel Art — MYSTIC Type!
+  // 15. BOSS 1: GRIMOIRE ĐRL-1962 -> FIERCE MEGA CODEX ĐRL-X (MYSTIC BOOK!)
+  //     72x72 Ultra-Detailed Gen 5 Pixel Art — Normal Tome vs Demonic Mega Tome!
   // ========================================================================
   function drawBossBook(px, t, isMega) {
-    const flap = Math.round(Math.sin(t * (isMega ? 6.5 : 3.8)) * 2);
-    const chainSw = Math.round(Math.sin(t * 4.5) * 2);
-    const pal = isMega
-      ? { cover: "#4c0519", coverHi: "#9f1239", coverDk: "#1f0510", gold: "#facc15", goldDk: "#b45309", page: "#fef3c7", pageSh: "#f5d0a9", aura: "#e879f9", eye: "#38bdf8" }
-      : { cover: "#4c1d95", coverHi: "#7e22ce", coverDk: "#2e1065", gold: "#f59e0b", goldDk: "#92400e", page: "#fef9c3", pageSh: "#e7d3a3", aura: "#c084fc", eye: "#ef4444" };
+    const flap = Math.round(Math.sin(t * (isMega ? 7.2 : 3.8)) * (isMega ? 3 : 2));
+    const chainSw = Math.round(Math.sin(t * 5.0) * 2);
 
-    // 1. MEGA EVOLVE ARCANE WING-PAGES & 6 ORBITING RUNE TABLETS (Mục 1..6!)
     if (isMega) {
-      // Glowing Mystic Wing-Scrolls radiating behind the Book
-      px.poly([[18, 22], [3, 8 + flap], [6, 20 + flap], [2, 31 + flap], [14, 34]], "#c026d3", "#701a75");
-      px.poly([[54, 22], [69, 8 + flap], [66, 20 + flap], [70, 31 + flap], [58, 34]], "#c026d3", "#701a75");
-      px.poly([[16, 24], [7, 14 + flap], [10, 28 + flap]], "#facc15");
-      px.poly([[56, 24], [65, 14 + flap], [62, 28 + flap]], "#facc15");
-      // 6 Orbiting Glowing Rule-Tablets (Mục 1..6!)
-      for (let i = 0; i < 6; i++) {
-        const a = t * 2.1 + (i * Math.PI) / 3;
-        const tx = Math.round(36 + Math.cos(a) * 31);
-        const ty = Math.round(33 + Math.sin(a) * 24);
-        px.rect(tx - 2, ty - 3, 5, 6, i % 2 ? "#facc15" : "#e879f9");
-        px.rect(tx - 1, ty - 2, 3, 4, "#0f172a");
-        px.set(tx, ty, i % 2 ? "#38bdf8" : "#fef08a");
-      }
-    } else {
-      // Orbiting floating Talisman Penalty Papers ("-10 ĐRL" parchment slips!)
+      // ===== FIERCE DEMONIC MEGA CODEX ĐRL-X (HORNED, FANGED, BLAZING WINGS!) =====
+      const fl2 = Math.round(Math.cos(t * 9) * 2);
+
+      // 1. Huge Blazing Dark-Crimson & Magenta Demonic Energy Wings bursting wide!
+      px.poly([[18, 26], [1, 4 + flap], [7, 19 + flap], [1, 29 + fl2], [9, 36 + flap], [2, 46 + fl2], [18, 43]], "#dc2626", "#7f1d1d");
+      px.poly([[17, 27], [6, 12 + flap], [10, 26 + fl2], [7, 39 + flap], [17, 39]], "#f59e0b", "#c026d3");
+      px.poly([[54, 26], [71, 4 + flap], [65, 19 + flap], [71, 29 - fl2], [63, 36 + flap], [70, 46 - fl2], [54, 43]], "#dc2626", "#7f1d1d");
+      px.poly([[55, 27], [66, 12 + flap], [62, 26 - fl2], [65, 39 + flap], [55, 39]], "#f59e0b", "#c026d3");
+
+      // 2. Massive Spiked Obsidian-Crimson Demon Horns erupting from top spine!
+      px.poly([[29, 17], [17, 2], [23, 14], [32, 16]], "#1e1b4b", "#090414");
+      px.poly([[26, 14], [19, 5], [29, 13]], "#ef4444");
+      px.poly([[43, 17], [55, 2], [49, 14], [40, 16]], "#1e1b4b", "#090414");
+      px.poly([[46, 14], [53, 5], [43, 13]], "#ef4444");
+      // Blazing Crown Spike & Magenta Halo Core
+      px.poly([[32, 15], [36, 1], [40, 15]], "#facc15", "#b45309");
+      px.ell(36, 10, 2.5, 3, "#ec4899", "#9d174d", "#ffffff");
+
+      // 3. Heavy Thick Iron Chain Anchors erupting from underneath the Mega Book!
       for (let i = 0; i < 4; i++) {
-        const a = t * 1.9 + (i * Math.PI) / 2;
-        const tx = Math.round(36 + Math.cos(a) * 30);
-        const ty = Math.round(30 + Math.sin(a) * 20);
-        px.rect(tx - 2, ty - 3, 5, 6, "#fef3c7");
-        px.line(tx - 1, ty - 1, tx + 1, ty - 1, "#dc2626");
-        px.line(tx - 1, ty + 1, tx + 1, ty + 1, "#7e22ce");
+        const ly = 53 + i * 4;
+        px.rect(20 + chainSw, ly, 6, 4, "#475569", "#1e293b");
+        px.rect(22 + chainSw, ly + 1, 2, 2, "#ef4444");
+        px.rect(46 - chainSw, ly, 6, 4, "#475569", "#1e293b");
+        px.rect(48 - chainSw, ly + 1, 2, 2, "#ef4444");
       }
+      // Shredded Blazing Bookmark Tentacles
+      px.poly([[32, 52], [40, 52], [43 + chainSw, 69], [36, 62], [30 + chainSw, 69]], "#dc2626", "#7f1d1d");
+      px.line(36, 53, 36 + chainSw, 63, "#fde047", 2);
+
+      // 4. Jagged Armored Obsidian-Crimson Hardcover Wings (Fiercer & Wider!)
+      px.poly([[35, 16], [7, 10 + flap], [4, 50 + flap], [34, 55]], "#1f0510", "#090414", INK);
+      px.poly([[33, 19], [10, 14 + flap], [7, 46 + flap], [32, 51]], "#7f1d1d", "#450a0a");
+      px.poly([[37, 16], [65, 10 + flap], [68, 50 + flap], [38, 55]], "#1f0510", "#090414", INK);
+      px.poly([[39, 19], [62, 14 + flap], [65, 46 + flap], [40, 51]], "#7f1d1d", "#450a0a");
+
+      // Razor Metallic Steel Fangs / Spiked Teeth lining both outer edges of the Book!
+      for (let k = 0; k < 4; k++) {
+        const ty = 17 + k * 8 + flap;
+        px.poly([[11, ty], [16, ty + 2], [11, ty + 5]], "#f8fafc", "#94a3b8");
+        px.poly([[61, ty], [56, ty + 2], [61, ty + 5]], "#f8fafc", "#94a3b8");
+      }
+      // Heavy Spiked Gold Corner Claws
+      px.poly([[7, 10 + flap], [16, 12 + flap], [10, 20 + flap]], "#facc15", "#b45309");
+      px.poly([[4, 50 + flap], [14, 51 + flap], [8, 41 + flap]], "#facc15", "#b45309");
+      px.poly([[65, 10 + flap], [56, 12 + flap], [62, 20 + flap]], "#facc15", "#b45309");
+      px.poly([[68, 50 + flap], [58, 51 + flap], [64, 41 + flap]], "#facc15", "#b45309");
+
+      // 5. Charred Glowing Pages with Crackling Crimson-Violet Curse Veins!
+      px.poly([[35, 19], [14, 15 + flap], [12, 46 + flap], [34, 50]], "#fde68a", "#d97706");
+      px.poly([[37, 19], [58, 15 + flap], [60, 46 + flap], [38, 50]], "#fde68a", "#d97706");
+      // Crackling crimson curse veins & red violation crosses on pages
+      px.line(16, 22 + flap, 28, 30, "#dc2626", 1);
+      px.line(28, 22 + flap, 16, 32, "#dc2626", 1);
+      px.line(44, 22 + flap, 56, 30, "#dc2626", 1);
+      px.line(56, 22 + flap, 44, 32, "#dc2626", 1);
+      for (let row = 0; row < 3; row++) {
+        const ly = 35 + row * 4 + Math.round(flap * 0.5);
+        px.line(16, ly, 29, ly + 1, "#701a75", 1);
+        px.line(43, ly + 1, 56, ly, "#701a75", 1);
+      }
+
+      // 6. Reinforced Spiked Spine & FURIOUS CRACKED BLOOD-RED MYSTIC EYE!
+      px.rect(31, 15, 10, 39, "#090414");
+      px.rect(32, 16, 8, 37, "#b45309", "#facc15");
+      // Huge Menacing Eye Socket with Jagged Spiked Brow Ridge (SUPER FIERCE!)
+      px.ell(36, 34, 11, 10, "#facc15", "#92400e");
+      px.ell(36, 34, 9, 8, "#090414");
+      const lookX = Math.round(Math.sin(t * 4.5) * 2);
+      px.ell(36, 34, 7.5, 5.5, "#fef08a", "#fca5a5");
+      px.ell(36 + lookX, 34, 4.5, 4.8, "#ef4444", "#991b1b");
+      px.rect(36 + lookX, 30, 1, 8, "#090414"); // Razor demon vertical slit!
+      px.set(34 + lookX, 31, "#ffffff");
+      px.set(35 + lookX, 31, "#ffffff");
+      // Furious Heavy Angry V-Shaped Armored Eyebrows slamming down over Eye!
+      px.poly([[23, 25], [35, 31], [35, 28], [24, 21]], "#090414");
+      px.poly([[24, 24], [34, 29], [25, 22]], "#facc15");
+      px.poly([[49, 25], [37, 31], [37, 28], [48, 21]], "#090414");
+      px.poly([[48, 24], [38, 29], [47, 22]], "#facc15");
+
+      // Blazing Crimson Lightning Arcs around Book
+      if (Math.floor(t * 8) % 2 === 0) {
+        px.line(12, 8, 19, 15, "#fde047", 1);
+        px.line(60, 8, 53, 15, "#ec4899", 1);
+      }
+      drawPixelText(px, "DRL", 30, 47, "#fef08a");
+      return;
     }
 
-    // 2. HANGING IRON CHAINS & LOCK PADLOCKS BELOW THE BOOK (Khóa điểm ĐRL!)
+    // ===== NORMAL FORM: GRIMOIRE ĐRL-1962 (Ancient Floating Mystic Tome) =====
+    const pal = { cover: "#4c1d95", coverHi: "#7e22ce", coverDk: "#2e1065", gold: "#f59e0b", goldDk: "#92400e", page: "#fef9c3", pageSh: "#e7d3a3", aura: "#c084fc", eye: "#ef4444" };
+
+    // Orbiting floating Talisman Penalty Papers
     for (let i = 0; i < 4; i++) {
-      const lx = 24 + chainSw * (i * 0.25), ly = 51 + i * 4;
-      const rx = 47 - chainSw * (i * 0.25), ry = 51 + i * 4;
-      px.ell(lx, ly, 2, 2, "#64748b", "#334155");
-      px.set(lx, ly, "#0b1120");
-      px.ell(rx, ry, 2, 2, "#64748b", "#334155");
-      px.set(rx, ry, "#0b1120");
+      const a = t * 1.9 + (i * Math.PI) / 2;
+      const tx = Math.round(36 + Math.cos(a) * 30);
+      const ty = Math.round(30 + Math.sin(a) * 20);
+      px.rect(tx - 2, ty - 3, 5, 6, "#fef3c7");
+      px.line(tx - 1, ty - 1, tx + 1, ty - 1, "#dc2626");
+      px.line(tx - 1, ty + 1, tx + 1, ty + 1, "#7e22ce");
     }
-    // Red Bookmark Ribbon Tails fluttering down the center spine
-    px.poly([[33, 50], [38, 50], [39 + chainSw, 65], [35 + chainSw, 61], [32 + chainSw, 66]], "#dc2626", "#991b1b");
-    px.line(35, 51, 35 + chainSw, 60, "#facc15");
 
-    // 3. HEAVY HARDCOVER BOOK WINGS (Opened wide in perspective!)
-    // Left Ornate Hardcover Back
+    // Hanging Chains & Red Bookmark Ribbon
+    for (let i = 0; i < 3; i++) {
+      const ly = 52 + i * 4;
+      px.ell(24 + chainSw * 0.5, ly, 2, 2, "#64748b", "#334155");
+      px.ell(47 - chainSw * 0.5, ly, 2, 2, "#64748b", "#334155");
+    }
+    px.poly([[33, 50], [38, 50], [39 + chainSw, 65], [35 + chainSw, 61], [32 + chainSw, 66]], "#dc2626", "#991b1b");
+
+    // Hardcover Book Wings
     px.poly([[35, 18], [9, 13 + flap], [6, 47 + flap], [34, 52]], pal.cover, pal.coverDk, INK);
     px.poly([[33, 21], [12, 17 + flap], [9, 44 + flap], [32, 48]], pal.coverHi, pal.cover);
-    // Right Ornate Hardcover Back
     px.poly([[37, 18], [63, 13 + flap], [66, 47 + flap], [38, 52]], pal.cover, pal.coverDk, INK);
     px.poly([[39, 21], [60, 17 + flap], [63, 44 + flap], [40, 48]], pal.coverHi, pal.cover);
 
-    // Riveted Golden-Bronze Metal Corner Clasps on all 4 corners!
+    // Golden Corner Clasps
     px.poly([[9, 13 + flap], [16, 14 + flap], [11, 21 + flap]], pal.gold, pal.goldDk);
     px.poly([[6, 47 + flap], [14, 48 + flap], [9, 40 + flap]], pal.gold, pal.goldDk);
     px.poly([[63, 13 + flap], [56, 14 + flap], [61, 21 + flap]], pal.gold, pal.goldDk);
     px.poly([[66, 47 + flap], [58, 48 + flap], [63, 40 + flap]], pal.gold, pal.goldDk);
 
-    // 4. THICK LAYERED PARCHMENT PAGE STACKS (Multi-page crisp edges!)
-    // Left open pages (bottom stack + top fluttering page)
+    // Thick Layered Parchment Pages + Printed Text Lines
     px.poly([[35, 20], [13, 16 + flap], [11, 44 + flap], [34, 48]], pal.pageSh, "#c4a47c");
     px.poly([[35, 19], [15, 14 + flap], [13, 41 + flap], [34, 45]], pal.page, pal.pageSh);
-    // Right open pages
     px.poly([[37, 20], [59, 16 + flap], [61, 44 + flap], [38, 48]], pal.pageSh, "#c4a47c");
     px.poly([[37, 19], [57, 14 + flap], [59, 41 + flap], [38, 45]], pal.page, pal.pageSh);
 
-    // 5. PRINTED REGULATION TEXT LINES & RED VIOLATION STAMPS ON PAGES!
     for (let row = 0; row < 5; row++) {
       const ly = 21 + row * 4 + Math.round(flap * 0.6);
       px.line(17, ly, 29, ly + 1, row === 2 ? "#dc2626" : "#475569");
       px.line(43, ly + 1, 55, ly, row === 1 ? "#dc2626" : "#475569");
     }
-    // Red wax regulation stamp seal on right page + mystical grid diagram on left page
     px.ell(51, 36 + Math.round(flap * 0.6), 3, 3, "#dc2626", "#991b1b");
     px.set(51, 36 + Math.round(flap * 0.6), "#fde047");
-    px.rect(18, 34 + Math.round(flap * 0.6), 7, 5, "#9333ea");
-    px.rect(19, 35 + Math.round(flap * 0.6), 5, 3, "#fef3c7");
 
-    // 6. REINFORCED ARCANE BOOK SPINE & CROWNED GOLDEN CLASP
+    // Spine, Crown & Living Eye
     px.rect(32, 16, 8, 35, pal.coverDk, pal.cover);
-    px.rect(33, 17, 6, 33, pal.goldDk);
     px.rect(34, 18, 4, 31, pal.gold);
-    // Spiked Crown Ornament on Top of Spine!
     px.poly([[31, 16], [28, 8], [34, 13], [36, 5], [38, 13], [44, 8], [41, 16]], pal.gold, pal.goldDk);
-    if (isMega) {
-      px.ell(36, 9, 2, 3, "#ec4899", "#9d174d", "#fbcfe8");
-    }
 
-    // 7. THE LIVING ALL-SEEING MYSTIC EYE OF ĐRL IN THE CENTER SPINE!
-    // Ornate golden frame around eye
     px.ell(36, 33, 9, 9, pal.gold, pal.goldDk);
     px.ell(36, 33, 7, 7, "#090414");
-    // Menacing Sclera & Glowing Slitted Pupil that scans!
     const lookX = Math.round(Math.sin(t * 2.8) * 2);
-    px.ell(36, 33, 6, 4.5, isMega ? "#fde047" : "#fef2f2");
+    px.ell(36, 33, 6, 4.5, "#fef2f2");
     px.ell(36 + lookX, 33, 3.2, 3.8, pal.eye, "#7f1d1d");
-    px.rect(36 + lookX, 30, 1, 6, "#090414"); // Sharp vertical dragon/mystic slit pupil!
-    px.set(34 + lookX, 31, "#ffffff"); // Specular glint
-    px.set(35 + lookX, 31, "#ffffff");
-
-    // Glowing "DRL" pixel inscription above spine buckle
+    px.rect(36 + lookX, 30, 1, 6, "#090414");
+    px.set(34 + lookX, 31, "#ffffff");
     drawPixelText(px, "DRL", 30, 44, "#fef08a");
-
-    // Floating mystical pixel sparkles around the Grimoire
-    if (Math.floor(t * 6) % 2 === 0) {
-      px.set(22, 10, pal.aura); px.set(50, 11, "#fde047");
-      px.set(12, 52, "#38bdf8"); px.set(60, 50, pal.aura);
-    }
   }
 
   // ========================================================================

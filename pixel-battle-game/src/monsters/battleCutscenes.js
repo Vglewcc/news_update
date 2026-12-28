@@ -18,6 +18,77 @@ window.HCMUSGame.BattleCutscenes = (() => {
 
   const PAPER_TAGS = ["BÁO CÁO", "SHCD", "KHẢO SÁT", "ĐỒ ÁN", "LỊCH THI", "THU HOẠCH", "MINH CHỨNG", "DEADLINE"];
   const PENALTY_NUMS = ["-5", "-10", "-15", "-10", "-5", "-15", "-10", "-15"];
+  const BOSS_ORBIT_NUMS = ["-5", "-10", "-15", "-25", "-10", "-15"];
+
+  // Helper: Draw a single Heavy Thick Pixel-Art Iron Chain Link!
+  function drawHeavyChainLink(ctx, x, y, ang, glowRed = true) {
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.rotate(ang);
+    ctx.fillStyle = "#0b1120";
+    ctx.fillRect(-11, -6, 22, 12);
+    ctx.fillStyle = "#475569";
+    ctx.fillRect(-9, -4, 18, 8);
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillRect(-8, -4, 16, 2);
+    ctx.fillStyle = glowRed ? "#dc2626" : "#0b1120";
+    ctx.fillRect(-5, -2, 10, 4);
+    ctx.restore();
+  }
+
+  // Draw a Massive Heavy Iron Binding Chain from (x1,y1) -> (x2,y2) + 3 Tight Coils & Giant Padlock around Student!
+  function drawBindingChains(ctx, bossX, bossY, stuX, stuY, t, progress = 1.0) {
+    if (progress <= 0) return;
+    ctx.save();
+    const curX = bossX + (stuX - bossX) * progress;
+    const curY = bossY + (stuY - bossY) * progress;
+    const dx = curX - bossX, dy = curY - bossY;
+    const dist = Math.hypot(dx, dy);
+    const ang = Math.atan2(dy, dx);
+    const links = Math.max(2, Math.floor(dist / 15));
+
+    // Main taut heavy iron chain stretching from Mega Book to Student!
+    for (let i = 0; i <= links; i++) {
+      const p = i / Math.max(1, links);
+      const sag = Math.sin(p * Math.PI) * 14 * (1 - progress * 0.45);
+      const lx = bossX + dx * p;
+      const ly = bossY + dy * p + sag + Math.sin(t * 9 + i) * 1.2;
+      drawHeavyChainLink(ctx, lx, ly, ang + (i % 2 ? 0.14 : -0.14), i % 3 === 0);
+    }
+
+    // Once chain reaches Student, wrap 3 thick heavy iron coils tightly around Student + Giant Crimson Padlock!
+    if (progress >= 0.88) {
+      const wrapShake = Math.sin(t * 14) * 1.1;
+      for (let row = -1; row <= 1; row++) {
+        for (let k = -2; k <= 2; k++) {
+          const cx = stuX + k * 15 + wrapShake;
+          const cy = stuY + 6 + row * 17 + k * (row * 2.5);
+          drawHeavyChainLink(ctx, cx, cy, row * 0.22, k === 0);
+        }
+      }
+      // Giant Spiked Crimson-Iron Padlock sealing Student's torso!
+      const px = Math.round(stuX + 12), py = Math.round(stuY + 8);
+      ctx.fillStyle = "#0b1120"; ctx.fillRect(px - 13, py - 11, 26, 22);
+      ctx.fillStyle = "#64748b"; ctx.fillRect(px - 11, py - 9, 22, 18);
+      ctx.fillStyle = "#ef4444"; ctx.fillRect(px - 8, py - 6, 16, 12);
+      ctx.fillStyle = "#0b1120"; ctx.fillRect(px - 2, py - 3, 4, 6);
+      ctx.fillStyle = "#fde047"; ctx.fillRect(px - 1, py - 2, 2, 3);
+      // Shackle top
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(px, py - 11, 7, Math.PI, 0); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Draw Glowing Floating Penalty Numbers (-5, -10, -15, -25) Orbiting Around Mega Boss's Body!
+  function drawBossOrbitNumbers(ctx, bossX, bossY, t) {
+    for (let i = 0; i < BOSS_ORBIT_NUMS.length; i++) {
+      const a = t * 2.2 + (i * Math.PI * 2) / BOSS_ORBIT_NUMS.length;
+      const nx = bossX + Math.cos(a) * 68;
+      const ny = bossY + Math.sin(a) * 44;
+      drawGlowingNumber(ctx, nx, ny, BOSS_ORBIT_NUMS[i], false, 0.95 + Math.sin(t * 8 + i) * 0.14);
+    }
+  }
 
   // Helper: Draw a crisp pixel-art flying document / report sheet
   function drawPixelPaper(ctx, x, y, rot, tag, purified = false) {
@@ -189,7 +260,7 @@ window.HCMUSGame.BattleCutscenes = (() => {
     }));
 
     const startTs = performance.now();
-    const DUR = 6.2; // 6.2s full dramatic cutscene
+    const DUR = 6.8; // 6.8s full dramatic cutscene incl. binding chains!
     let sfxStage = 0;
 
     function frame(now) {
@@ -201,14 +272,15 @@ window.HCMUSGame.BattleCutscenes = (() => {
 
       if (sfxStage === 0) { sfxStage = 1; Audio.sfx.megaEvolve(); }
       if (sfxStage === 1 && t > 1.8) { sfxStage = 2; Audio.sfx.incursionCharge(); }
-      if (sfxStage === 2 && t > 4.0) { sfxStage = 3; Audio.sfx.incursionCharge(); }
+      if (sfxStage === 2 && t > 3.9) { sfxStage = 3; Audio.sfx.steelVfx(); }
+      if (sfxStage === 3 && t > 5.0) { sfxStage = 4; Audio.sfx.incursionCharge(); }
 
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       ctx.scale(canvas.width / W, canvas.height / H);
 
       // Stormy Crimson-Violet Final Exam Backdrop
-      const shake = (t < 1.5 || t > 3.6) ? (Math.random() - 0.5) * 7 : 0;
+      const shake = (t < 1.5 || (t > 3.9 && t < 4.7) || t > 5.2) ? (Math.random() - 0.5) * 8 : 0;
       ctx.translate(shake, shake * 0.6);
       const bg = ctx.createLinearGradient(0, 0, 0, H);
       bg.addColorStop(0, "#1c0519");
@@ -229,14 +301,14 @@ window.HCMUSGame.BattleCutscenes = (() => {
       }
 
       if (t < 1.8) {
-        // ACT 1: FINAL EXAM EXPLOSION & BOOK MEGA EVOLVES!
+        // ACT 1: FINAL EXAM EXPLOSION & BOOK MEGA EVOLVES INTO FIERCE HORNED MEGA CODEX ĐRL-X!
         const flash = Math.max(0, 1 - Math.abs(t - 0.9) * 2.2);
-        SM.drawMonster(ctx, "drl_metagolem", 300, 152, 3.6 + t * 0.3, t, { isMega: t > 0.85, hitFlash: flash > 0.65 });
+        SM.drawMonster(ctx, "drl_metagolem", 300, 152, 3.8 + t * 0.35, t, { isMega: t > 0.85, hitFlash: flash > 0.65 });
+        if (t > 0.9) drawBossOrbitNumbers(ctx, 300, 152, t);
         if (flash > 0.1) {
           ctx.fillStyle = `rgba(253, 224, 71, ${flash * 0.55})`;
           ctx.fillRect(0, 0, W, H);
         }
-        // Flashing Red Calendar Stamp: KÌ THI KẾT THÚC HỌC PHẦN!
         ctx.fillStyle = "#7f1d1d";
         ctx.fillRect(156, 36, 288, 28);
         ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2; ctx.strokeRect(156, 36, 288, 28);
@@ -245,11 +317,12 @@ window.HCMUSGame.BattleCutscenes = (() => {
         ctx.textAlign = "center";
         ctx.fillText("📅 BÙNG NỔ KÌ THI KẾT THÚC HỌC PHẦN!", 300, 54);
         ctx.textAlign = "left";
-        drawCinemaBanner(ctx, "🚨 GRIMOIRE ĐRL-1962 XÉ PHONG ẤN TIẾN HÓA MEGA → MEGA CODEX ĐRL-X!", "#ec4899");
+        drawCinemaBanner(ctx, "🚨 GRIMOIRE ĐRL-1962 HÓA QUÁI THƯ DỮ TỢN → MEGA CODEX ĐRL-X!", "#ec4899");
       } else if (t < 3.8) {
         // ACT 2: REPORTS, SHCD, SURVEYS & DEADLINES EXPLODE EVERYWHERE!
-        const p = (t - 1.8) / 2.0; // 0 -> 1
-        SM.drawMonster(ctx, "drl_metagolem", 300, 178, 3.3, t, { isMega: true });
+        const p = (t - 1.8) / 2.0;
+        SM.drawMonster(ctx, "drl_metagolem", 300, 172, 3.6, t, { isMega: true });
+        drawBossOrbitNumbers(ctx, 300, 172, t);
         papers.forEach((pp, i) => {
           const scatter = Math.sin(p * Math.PI * 0.85);
           const px = 300 + Math.cos(pp.ang + p * 3.5) * (40 + scatter * 230);
@@ -260,25 +333,30 @@ window.HCMUSGame.BattleCutscenes = (() => {
           }
         });
         drawCinemaBanner(ctx, "📄 BÁO CÁO · BÀI SINH HOẠT · KHẢO SÁT · LỊCH THI BÙNG NỔ BAY TỨ TUNG!", "#f59e0b");
+      } else if (t < 5.0) {
+        // ACT 3: GIANT IRON BINDING CHAINS SHOOT OUT FROM MEGA BOSS & WRAP TIGHTLY AROUND STUDENT!
+        const p = Math.min(1, (t - 3.8) / 0.85);
+        SM.drawMonster(ctx, "drl_metagolem", 445, 110, 3.8, t, { isMega: true });
+        drawBossOrbitNumbers(ctx, 445, 110, t);
+        SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, { hitFlash: p > 0.85 && p < 0.98 });
+        drawBindingChains(ctx, 430, 145, 155, 194, t, p);
+        drawCinemaBanner(ctx, "⛓️ XIỀNG XÍCH QUY CHẾ KHỔNG LỒ LAO RA TRÓI CHẶT SINH VIÊN!", "#ef4444");
       } else {
-        // ACT 3: ALL PAPERS SPIRAL & FUSE INTO THE COLOSSAL -5 / -10 / -15 ORB!
-        const p = Math.min(1, (t - 3.8) / 2.2); // 0 -> 1
-        SM.drawMonster(ctx, "drl_metagolem", 300, 198, 2.9, t, { isMega: true });
-
-        // Remaining papers spiraling inward into the giant orb at (300, 102)
-        if (p < 0.72) {
-          const pull = 1 - p / 0.72;
+        // ACT 4: ALL PAPERS FUSE INTO THE COLOSSAL -5 / -10 / -15 ORB WHILE STUDENT IS CHAINED!
+        const p = Math.min(1, (t - 5.0) / 1.7);
+        SM.drawMonster(ctx, "drl_metagolem", 445, 126, 3.6, t, { isMega: true });
+        drawBossOrbitNumbers(ctx, 445, 126, t);
+        SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, {});
+        drawBindingChains(ctx, 430, 155, 155, 194, t, 1.0);
+        if (p < 0.65) {
+          const pull = 1 - p / 0.65;
           papers.forEach((pp) => {
             const ang = pp.ang + t * 5.2;
-            const px = 300 + Math.cos(ang) * (240 * pull + 12);
-            const py = 102 + Math.sin(ang) * (115 * pull + 10);
-            drawPixelPaper(ctx, px, py, ang, pp.tag, false);
+            drawPixelPaper(ctx, 360 + Math.cos(ang) * (200 * pull + 10), 86 + Math.sin(ang) * (95 * pull + 10), ang, pp.tag, false);
           });
         }
-        // Giant Growing Pulsing Orb + Glowing Red -5 / -10 / -15 orbiting!
-        const orbR = 14 + Math.min(1, p * 1.25) * 40;
-        drawGiantOrb(ctx, 300, 102, orbR, t, false);
-        drawCinemaBanner(ctx, "☢️ HỢP THỂ THÀNH QUẢ CẦU KHỦNG HOẢNG THÔNG TIN (-5 · -10 · -15 ĐRL)!", "#ef4444");
+        drawGiantOrb(ctx, 355, 86, 16 + Math.min(1, p * 1.25) * 34, t, false);
+        drawCinemaBanner(ctx, "☢️ HỢP THỂ QUẢ CẦU KHỦNG HOẢNG THÔNG TIN (-5 · -10 · -15 ĐRL)!", "#ef4444");
       }
 
       ctx.restore();
@@ -325,16 +403,18 @@ window.HCMUSGame.BattleCutscenes = (() => {
       ctx.beginPath(); ctx.ellipse(445, 132, 92, 22, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(155, 232, 112, 26, 0, 0, Math.PI * 2); ctx.fill();
 
-      SM.drawMonster(ctx, "drl_metagolem", 445, 98, 3.5, t, { isMega: true });
+      SM.drawMonster(ctx, "drl_metagolem", 445, 98, 3.85, t, { isMega: true });
+      drawBossOrbitNumbers(ctx, 445, 98, t);
 
       if (t < 1.55) {
-        // Boss hurls the colossal glowing -5 / -10 / -15 Orb across the screen!
+        // Boss hurls the colossal glowing -5 / -10 / -15 Orb while Student is trapped in heavy chains!
         const p = t / 1.55;
         const ox = 430 + (155 - 430) * (p * p);
         const oy = 68 + (185 - 68) * (p * p);
         SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, { hitFlash: p > 0.85 });
+        drawBindingChains(ctx, 430, 132, 155, 194, t, 1.0);
         drawGiantOrb(ctx, ox, oy, 38 + p * 12, t, false);
-        drawCinemaBanner(ctx, "☢️ MEGA CODEX ĐRL-X NÉM QUẢ CẦU KHỦNG HOẢNG THÔNG TIN TỚI!", "#ef4444");
+        drawCinemaBanner(ctx, "☢️ BỊ XIỀNG XÍCH TRÓI CHẶT! QUẢ CẦU KHỦNG HOẢNG THÔNG TIN LAO THẲNG TỚI!", "#ef4444");
       } else if (t < 2.9) {
         // Colossal Crimson Explosion + Raining glowing red -5 / -10 / -15!
         const p = (t - 1.55) / 1.35;
@@ -384,7 +464,7 @@ window.HCMUSGame.BattleCutscenes = (() => {
         return;
       }
 
-      if (sfxStep === 0 && t > 0.9) { sfxStep = 1; Audio.sfx.electricVfx(); }
+      if (sfxStep === 0 && t > 0.9) { sfxStep = 1; Audio.sfx.steelVfx(); Audio.sfx.electricVfx(); }
       if (sfxStep === 1 && t > 2.6) { sfxStep = 2; Audio.sfx.superEffective(); }
       if (sfxStep === 2 && t > 3.7) { sfxStep = 3; Audio.sfx.incursionBlast(); }
 
@@ -406,27 +486,35 @@ window.HCMUSGame.BattleCutscenes = (() => {
       ctx.beginPath(); ctx.ellipse(445, 132, 92, 22, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(155, 232, 112, 26, 0, 0, Math.PI * 2); ctx.fill();
 
-      SM.drawMonster(ctx, "drl_metagolem", 445, 98, 3.5, t, { isMega: true, hitFlash: t > 3.7 && t < 4.5 });
+      SM.drawMonster(ctx, "drl_metagolem", 445, 98, 3.85, t, { isMega: true, hitFlash: t > 3.7 && t < 4.5 });
+      if (t < 3.8) drawBossOrbitNumbers(ctx, 445, 98, t);
       SC.drawStudentBattleBack(ctx, 155, 194, 3.6, t, {});
 
       if (t < 1.1) {
-        // ACT 1: Giant chaotic Orb flies toward Student!
+        // ACT 1: Student still bound in giant chains as chaotic Orb flies in!
         const p = t / 1.1;
+        drawBindingChains(ctx, 430, 132, 155, 194, t, 1.0);
         const ox = 430 + (230 - 430) * p;
         const oy = 70 + (158 - 70) * p;
         drawGiantOrb(ctx, ox, oy, 38, t, false);
         drawCinemaBanner(ctx, "☢️ QUẢ CẦU THÔNG BÁO HỖN LOẠN ĐANG LAO THẲNG TỚI!", "#ef4444");
       } else if (t < 2.8) {
-        // ACT 2: STUDENT ACTIVATES NEWSHUB -> PIXEL RADAR CATCHES EVERY PAPER & FLIPS -5/-10/-15 TO +5/+10/+15!
+        // ACT 2: NEWSHUB SHATTERS THE GIANT CHAINS INTO FLYING SHARDS & CATCHES ALL INFO!
         const p = (t - 1.1) / 1.7;
+        if (p < 0.45) {
+          // Shattering iron chain shards flying outward!
+          for (let i = 0; i < 10; i++) {
+            const a = (i / 10) * Math.PI * 2 + 0.3;
+            drawHeavyChainLink(ctx, 155 + Math.cos(a) * p * 260, 190 + Math.sin(a) * p * 180, a + p * 8, false);
+          }
+        }
         // Expanding Cyan NewsHub Radar Dome
         ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.arc(215, 162, 34 + p * 54, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = "rgba(34, 211, 238, 0.16)";
         ctx.beginPath(); ctx.arc(215, 162, 34 + p * 54, 0, Math.PI * 2); ctx.fill();
 
-        // Catching flying reports & transforming them into purified synced cyan feeds!
-        const purified = p > 0.48;
+        const purified = p > 0.45;
         drawGiantOrb(ctx, 235, 152, 36 + Math.sin(p * Math.PI) * 8, t, purified);
         for (let i = 0; i < 6; i++) {
           const a = t * 4.5 + (i * Math.PI) / 3;
@@ -434,8 +522,8 @@ window.HCMUSGame.BattleCutscenes = (() => {
           drawPixelPaper(ctx, 235 + Math.cos(a) * dist, 152 + Math.sin(a) * dist * 0.65, a, PAPER_TAGS[i], purified);
         }
         drawCinemaBanner(ctx, purified
-          ? "📱 NEWSHUB ĐÃ GOM TRỌN 100% THÔNG BÁO: HCMUS · CTSV · KHẢO THÍ · KHOA · MAIL ✓"
-          : "📱 SINH VIÊN BẬT NEWSHUB! HỆ THỐNG ĐANG BẮT TRỌN TOÀN BỘ THÔNG TIN...", "#22d3ee");
+          ? "📱 PHÁ TAN XIỀNG XÍCH! NEWSHUB GOM TRỌN 100% THÔNG BÁO TRƯỜNG · KHOA · MAIL ✓"
+          : "📱 SINH VIÊN KÍCH HOẠT NEWSHUB! SÓNG RADAR ĐẬP TAN XIỀNG XÍCH TRÓI BUỘC!", "#22d3ee");
       } else if (t < 3.7) {
         // ACT 3: STUDENT REFLECTS THE PURIFIED GIANT CYAN ORB STRAIGHT BACK AT THE BOSS!
         const p = (t - 2.8) / 0.9;
@@ -472,6 +560,8 @@ window.HCMUSGame.BattleCutscenes = (() => {
 
   return {
     drawGiantOrb,
+    drawBindingChains,
+    drawBossOrbitNumbers,
     playMegaOrbCharge,
     playIncursionDefeat,
     playNewsHubReflect,

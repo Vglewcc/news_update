@@ -112,8 +112,9 @@ window.HCMUSGame.BattleSystem = (() => {
       : pm.status === "stunned" ? "⚡ Choáng Tin"
       : pm.status === "cursed" ? "👻 Ám Deadline"
       : "";
-    const nhBadge = b.newsHubTurns > 0 ? `📡 NewsHub (${b.newsHubTurns}) ` : "";
-    $("bPlayerStatus").textContent = nhBadge + (pm.shield ? (b.studentMode ? "🛡️ Khiên Minh Chứng " : "🛡️ Radar ") : "") + statusLabel;
+    const chainBadge = em.isMega && b.studentMode && b.newsHubTurns <= 0 ? "⛓️ Xích trói " : "";
+    const nhBadge = b.newsHubTurns > 0 ? `📱 NewsHub (${b.newsHubTurns}) ` : "";
+    $("bPlayerStatus").textContent = chainBadge + nhBadge + (pm.shield ? (b.studentMode ? "🛡️ Khiên Minh Chứng " : "🛡️ Radar ") : "") + statusLabel;
     const capNote = pm.hpCap < pm.maxHp ? ` (Trần ${pm.hpCap})` : "";
     if (b.studentMode && b.studentType === "drl") {
       $("bPlayerHpText").textContent = `ĐRL: ${Math.max(0, Math.ceil(pm.hp))}/${pm.maxHp}đ${capNote}`;
@@ -156,8 +157,10 @@ window.HCMUSGame.BattleSystem = (() => {
 
     if (mode === "root") {
       $("bMenuRoot").classList.remove("hidden");
-      $("bBtnRun").disabled = !b.isWild && !b.allowRetreat;
-      $("bBtnRun").textContent = b.isWild ? "🏃 Chạy trốn" : "🏳️ Rút lui";
+      const em = getActiveEnemyMon();
+      const chained = Boolean(b.studentMode && em && em.isMega && b.newsHubTurns <= 0);
+      $("bBtnRun").disabled = chained || (!b.isWild && !b.allowRetreat);
+      $("bBtnRun").textContent = chained ? "⛓️ Bị xích trói!" : b.isWild ? "🏃 Chạy trốn" : "🏳️ Rút lui";
       const nhBtn = $("bBtnNewsHub");
       if (b.studentMode) {
         nhBtn.classList.remove("hidden");
@@ -1042,14 +1045,18 @@ window.HCMUSGame.BattleSystem = (() => {
       const ey = 96 + Math.sin(b.enemyLunge * Math.PI) * 14 + b.enemyFaint * 58;
       ctx.save();
       if (b.enemyFaint > 0) ctx.globalAlpha = Math.max(0, 1 - b.enemyFaint);
-      SM.drawMonster(ctx, em.speciesId, ex, ey, em.isMega ? 3.85 : 3.45, b.time, {
+      SM.drawMonster(ctx, em.speciesId, ex, ey, em.isMega ? 4.1 : 3.45, b.time, {
         isBack: false,
         isMega: Boolean(em.isMega),
         hitFlash: b.enemyHitFlash > 0,
       });
+      // Continuous Glowing Penalty Numbers (-5, -10, -15, -25) orbiting Mega Boss body!
+      if (em.isMega) {
+        CS.drawBossOrbitNumbers(ctx, ex, ey, b.time);
+      }
       // Hovering Giant -5 / -10 / -15 Incursion Orb looming above MEGA CODEX ĐRL-X while player chooses!
       if (em.isMega && em.incursionReady) {
-        CS.drawGiantOrb(ctx, ex - 22, ey - 48, 24, b.time, false);
+        CS.drawGiantOrb(ctx, ex - 64, ey - 32, 23, b.time, false);
       }
       ctx.restore();
     }
@@ -1089,6 +1096,10 @@ window.HCMUSGame.BattleSystem = (() => {
         ctx.beginPath();
         ctx.ellipse(px, py + 4, 54, 46, 0, 0, Math.PI * 2);
         ctx.stroke();
+      }
+      // Giant Heavy Iron Binding Chains from Mega Boss wrapping Student tightly!
+      if (b.studentMode && em && em.isMega && b.newsHubTurns <= 0 && b.playerFaint === 0) {
+        CS.drawBindingChains(ctx, 430, 134, px, py, b.time, 1.0);
       }
       ctx.restore();
     }
@@ -1290,11 +1301,14 @@ window.HCMUSGame.BattleSystem = (() => {
   function finishBattle(result) {
     if (!b) return;
     const cb = b.onEnd;
+    const bossId = b.enemyParty && b.enemyParty[0] ? b.enemyParty[0].speciesId : null;
+    const studentType = b.studentType;
     b.active = false;
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     $("battleOverlay").classList.add("hidden");
+    $("battleOverlay").classList.remove("in-cutscene");
     b = null;
-    if (cb) cb(result);
+    if (cb) cb({ ...result, bossId, studentType });
   }
 
   function bindBattleControls() {

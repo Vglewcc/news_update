@@ -259,6 +259,13 @@
         onEnd: (res) => {
           persistSave();
           if (res.outcome === "lose") {
+            if (res.bossId === "drl_metagolem" || res.bossId === "gpa_phantom") {
+              healEntireParty();
+              persistSave();
+              restoreBgmAfterBattle();
+              UI.openNewsHubGuide();
+              return;
+            }
             handleBattleDefeatRecovery();
             return;
           }
@@ -914,12 +921,13 @@
       !document.getElementById("questModal").classList.contains("hidden") ||
       !document.getElementById("shopModal").classList.contains("hidden") ||
       !document.getElementById("partyModal").classList.contains("hidden") ||
-      !document.getElementById("dexModal").classList.contains("hidden")
+      !document.getElementById("dexModal").classList.contains("hidden") ||
+      !document.getElementById("newshubGuideModal").classList.contains("hidden")
     );
   }
 
   function closeAllModals() {
-    ["campusMapModal", "audioModal", "questModal", "shopModal", "partyModal", "dexModal"].forEach((id) =>
+    ["campusMapModal", "audioModal", "questModal", "shopModal", "partyModal", "dexModal", "newshubGuideModal"].forEach((id) =>
       document.getElementById(id).classList.add("hidden")
     );
     UI.closeStarterPicker();
@@ -1179,7 +1187,12 @@
   document.getElementById("btnCloseMapModal").addEventListener("click", UI.toggleFullMap);
 
   Battle.bindBattleControls();
-  UI.bindAllControls(() => gameState, { onSave: persistSave, onReset: resetSaveAndReload });
+  UI.bindAllControls(() => gameState, {
+    onSave: persistSave,
+    onReset: resetSaveAndReload,
+    onRematchBossDrl: startBossDrlBattle,
+    onRecoverAtCenter: handleBattleDefeatRecovery,
+  });
 
   // Boot!
   SC.drawPortrait(document.getElementById("portraitCanvas").getContext("2d"), "player");

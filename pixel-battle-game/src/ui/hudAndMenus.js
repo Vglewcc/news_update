@@ -321,6 +321,18 @@ window.HCMUSGame.UI = (() => {
     return !m.classList.contains("hidden");
   }
 
+  function openNewsHubGuide() {
+    const m = $("newshubGuideModal");
+    if (!m) return;
+    m.classList.remove("hidden");
+    Audio.sfx.zoneChime();
+  }
+
+  function closeNewsHubGuide() {
+    const m = $("newshubGuideModal");
+    if (m) m.classList.add("hidden");
+  }
+
   function toggleAudioModal() {
     const m = $("audioModal");
     if (!m) return;
@@ -360,6 +372,16 @@ window.HCMUSGame.UI = (() => {
     $("btnDexModal").addEventListener("click", () => toggleDexModal(getGameState()));
     $("btnCloseDexModal").addEventListener("click", () => toggleDexModal(getGameState()));
     $("btnCloseShopModal").addEventListener("click", closeShopModal);
+    $("btnNhRematchBoss").addEventListener("click", () => {
+      closeNewsHubGuide();
+      Audio.sfx.uiConfirm();
+      if (hooks.onRematchBossDrl) hooks.onRematchBossDrl();
+    });
+    $("btnNhGoCenter").addEventListener("click", () => {
+      closeNewsHubGuide();
+      Audio.sfx.uiMove();
+      if (hooks.onRecoverAtCenter) hooks.onRecoverAtCenter();
+    });
 
     // Manual Save & Reset Save buttons inside Settings [P]
     $("btnManualSave").addEventListener("click", () => {
@@ -440,6 +462,8 @@ window.HCMUSGame.UI = (() => {
     closeStarterPicker,
     openShopModal,
     closeShopModal,
+    openNewsHubGuide,
+    closeNewsHubGuide,
     toggleQuestModal,
     togglePartyModal,
     toggleDexModal,
