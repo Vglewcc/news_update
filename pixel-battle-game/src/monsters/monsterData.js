@@ -15,21 +15,23 @@ window.HCMUSGame.MonsterData = (() => {
     fighting: { name: "Giác đấu",  color: "#f97316", bg: "#9a3412" },
     ghost:    { name: "Ma",        color: "#a855f7", bg: "#581c87" },
     dark:     { name: "Bóng tối",  color: "#475569", bg: "#1e1b4b" },
+    mystic:   { name: "Mystic",    color: "#e879f9", bg: "#701a75" },
     normal:   { name: "Thường",    color: "#a8a29e", bg: "#57534e" },
   };
 
   // Classic Pokémon-style Type Effectiveness Chart (2.0 = Super Effective, 0.5 = Not Very Effective)
   const CHART = {
-    fire:     { grass: 2, steel: 2, water: 0.5, fire: 0.5 },
-    water:    { fire: 2, grass: 0.5, water: 0.5 },
-    grass:    { water: 2, fire: 0.5, grass: 0.5, steel: 0.5 },
-    electric: { water: 2, grass: 0.5, electric: 0.5 },
-    steel:    { psychic: 1.5, fire: 0.5, water: 0.5, steel: 0.5 },
-    psychic:  { fighting: 2, dark: 0.5, steel: 0.5, psychic: 0.5 },
-    fighting: { steel: 2, normal: 2, dark: 2, ghost: 0.5, psychic: 0.5 },
+    fire:     { grass: 2, steel: 2, water: 0.5, fire: 0.5, mystic: 0.5 },
+    water:    { fire: 2, grass: 0.5, water: 0.5, mystic: 0.5 },
+    grass:    { water: 2, fire: 0.5, grass: 0.5, steel: 0.5, mystic: 0.5 },
+    electric: { water: 2, grass: 0.5, electric: 0.5, mystic: 1.5 },
+    steel:    { psychic: 1.5, fire: 0.5, water: 0.5, steel: 0.5, mystic: 0.5 },
+    psychic:  { fighting: 2, dark: 0.5, steel: 0.5, psychic: 0.5, mystic: 0.5 },
+    fighting: { steel: 2, normal: 2, dark: 2, ghost: 0.5, psychic: 0.5, mystic: 1.5 },
     ghost:    { psychic: 2, ghost: 2, dark: 0.5, normal: 0.5 },
     dark:     { psychic: 2, ghost: 2, fighting: 0.5, dark: 0.5 },
-    normal:   { steel: 0.5, ghost: 0.5 },
+    mystic:   { normal: 1.5, psychic: 1.5, fighting: 1.5, electric: 0.5 },
+    normal:   { steel: 0.5, ghost: 0.5, mystic: 0.5 },
   };
 
   function getEffectiveness(moveType, defTypes) {
@@ -73,10 +75,11 @@ window.HCMUSGame.MonsterData = (() => {
     gear_spin:     { name: "Xoay Bánh Răng",     type: "steel",    power: 46, acc: 95, pp: 20, fx: "steel" },
     splash_jet:    { name: "Bắn Tia Nước",       type: "water",    power: 42, acc: 98, pp: 22, fx: "water" },
     gym_smash:     { name: "Cú Đập Đấu Trường",  type: "fighting", power: 64, acc: 94, pp: 12, fx: "fighting" },
-    // Boss 1 (DRL Steel) & Boss 2 (GPA Ghost/Dark) Special Moves
-    drl_confusion: { name: "Confusion (Lú Quy Chế)",    type: "steel", power: 45, acc: 96, pp: 15, fx: "steel", status: "confused" },
-    drl_explosion: { name: "Explosion of News",         type: "steel", power: 52, acc: 92, pp: 10, fx: "fire",  status: "stunned" },
-    drl_late:      { name: "Late Updates (Trễ Hạn)",    type: "steel", power: 62, acc: 96, pp: 10, fx: "steel", lowerCap: true },
+    // Boss 1 (DRL Mystic Grimoire) & Boss 2 (GPA Ghost/Dark) Special Moves
+    drl_confusion: { name: "Confusion (Lú Quy Chế 1962)", type: "mystic", power: 60, acc: 98, pp: 15, fx: "psychic", status: "confused" },
+    drl_explosion: { name: "Explosion of News (Bão Tin)", type: "mystic", power: 72, acc: 95, pp: 12, fx: "fire",    status: "stunned" },
+    drl_late:      { name: "Late Updates (Trễ Hạn ĐK)",   type: "mystic", power: 78, acc: 98, pp: 12, fx: "ghost",   lowerCap: true },
+    drl_seal_page: { name: "Ấn Triện Trừ Điểm (-10 ĐRL)", type: "mystic", power: 68, acc: 96, pp: 12, fx: "psychic", lowerCap: true },
     shadow_curve:  { name: "Shadow Bell Curve",         type: "dark",  power: 55, acc: 95, pp: 12, fx: "ghost" },
     phantom_2359:  { name: "Phantom Deadline 23:59",    type: "ghost", power: 52, acc: 98, pp: 12, fx: "ghost", status: "cursed" },
     retake_curse:  { name: "Retake Curse (Học Lại)",    type: "ghost", power: 56, acc: 95, pp: 10, fx: "ghost", drain: 0.5 },
@@ -260,14 +263,14 @@ window.HCMUSGame.MonsterData = (() => {
       shape: "golem",
     },
 
-    // ===== SPECIAL BOSSES & GYM ACE =====
+    // ===== SPECIAL BOSSES =====
     drl_metagolem: {
-      id: "drl_metagolem", dexNo: 15, name: "DRL-METAGOLEM (Boss ĐRL)",
-      types: ["steel"], base: { hp: 92, atk: 68, def: 78, spd: 50 },
-      moves: ["drl_confusion", "drl_explosion", "drl_late", "crystal_edge"],
-      desc: "Quái vật Điểm Rèn Luyện hệ Thép! Có khả năng tiến hóa MEGA thành MEGA DRL-TITAN X (thêm Mục 6, khóa trần HP & Information Incursion)!",
-      colors: { main: "#94a3b8", shade: "#334155", light: "#f1f5f9", accent: "#ef4444", eye: "#ef4444" },
-      shape: "boss_steel",
+      id: "drl_metagolem", dexNo: 15, name: "GRIMOIRE ĐRL-1962 (Boss Sổ Quy Chế)",
+      types: ["mystic"], base: { hp: 118, atk: 88, def: 86, spd: 64 },
+      moves: ["drl_confusion", "drl_explosion", "drl_late", "drl_seal_page"],
+      desc: "Cuốn Sổ Tay Quy Chế Điểm Rèn Luyện hệ Mystic cực kỳ đáng sợ! Tiến hóa Mega thành MEGA CODEX ĐRL-X, khóa trần điểm & tung tuyệt chiêu hủy diệt INFORMATION INCURSION — CHỈ CÓ THỂ SỐNG SÓT KHI BẬT NEWSHUB!",
+      colors: { main: "#7e22ce", shade: "#3b0764", light: "#fef3c7", accent: "#f59e0b", eye: "#ef4444" },
+      shape: "boss_book",
     },
     gpa_phantom: {
       id: "gpa_phantom", dexNo: 16, name: "GPA-PHANTOM REAPER (Boss Môn Học)",

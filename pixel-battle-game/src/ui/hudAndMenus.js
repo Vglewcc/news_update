@@ -114,7 +114,7 @@ window.HCMUSGame.UI = (() => {
 
     grid.querySelectorAll("canvas[data-mini-sp]").forEach((cv) => {
       const c2 = cv.getContext("2d");
-      c2.imageSmoothingEnabled = true;
+      c2.imageSmoothingEnabled = false;
       SM.drawMonster(c2, cv.dataset.miniSp, 48, 50, 2.55, 0.4);
     });
 
@@ -125,7 +125,7 @@ window.HCMUSGame.UI = (() => {
     let t = 0;
     const prevCv = $("starterPreviewCanvas");
     const pCtx = prevCv.getContext("2d");
-    pCtx.imageSmoothingEnabled = true;
+    pCtx.imageSmoothingEnabled = false;
     const animatePreview = () => {
       if ($("starterModal").classList.contains("hidden")) return;
       t += 0.03;
@@ -252,7 +252,7 @@ window.HCMUSGame.UI = (() => {
         .join("");
       $("partyList").querySelectorAll("canvas[data-party-sp]").forEach((cv) => {
         const c2 = cv.getContext("2d");
-        c2.imageSmoothingEnabled = true;
+        c2.imageSmoothingEnabled = false;
         SM.drawMonster(c2, cv.dataset.partySp, 56, 60, 3.0, 0.3);
       });
     }
@@ -293,7 +293,7 @@ window.HCMUSGame.UI = (() => {
 
     $("dexGrid").querySelectorAll("canvas[data-dex-sp]").forEach((cv) => {
       const c2 = cv.getContext("2d");
-      c2.imageSmoothingEnabled = true;
+      c2.imageSmoothingEnabled = false;
       SM.drawMonster(c2, cv.dataset.dexSp, 64, 68, 3.4, 0.2);
     });
   }

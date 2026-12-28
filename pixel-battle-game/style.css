@@ -132,6 +132,8 @@ body {
   width: 100%;
   height: 100%;
   display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 /* ---------- Sliding Zone Banner ---------- */
@@ -376,6 +378,7 @@ body {
   width: 100%;
   height: 100%;
   display: block;
+  image-rendering: pixelated;
 }
 
 .dialogue-body { flex: 1; min-width: 0; }
@@ -542,7 +545,7 @@ body {
 }
 .faculty-starter-card:hover { border-color: #38bdf8; }
 .faculty-starter-card.selected { border-color: #fde047; background: #1e3a8a; }
-.starter-mini-cv { width: 48px; height: 48px; flex-shrink: 0; }
+.starter-mini-cv { width: 48px; height: 48px; flex-shrink: 0; image-rendering: pixelated; }
 .fsc-info { min-width: 0; }
 .fsc-fac { font-size: 11px; font-weight: 700; color: #7dd3fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fsc-name { font-size: 12.5px; font-weight: 800; color: #fff; }
@@ -561,7 +564,7 @@ body {
   overflow-y: auto;
   max-height: 68vh;
 }
-#starterPreviewCanvas { width: 120px; height: 120px; flex-shrink: 0; }
+#starterPreviewCanvas { width: 120px; height: 120px; flex-shrink: 0; image-rendering: pixelated; }
 .sd-fac { font-size: 11px; font-weight: 800; color: #7dd3fc; margin-top: 4px; }
 .sd-name { font-size: 15px; font-weight: 800; color: #fde047; }
 .sd-types { display: flex; gap: 5px; margin: 6px 0; }
@@ -647,7 +650,7 @@ body {
 .b-ball-dot.fainted { background: #475569; border-color: #94a3b8; opacity: 0.55; }
 
 .battle-stage { position: relative; width: 100%; background: #090d16; }
-#battleCanvas { width: 100%; height: auto; display: block; }
+#battleCanvas { width: 100%; height: auto; display: block; image-rendering: pixelated; }
 
 .b-hud-plate {
   position: absolute;
@@ -719,6 +722,20 @@ body {
 .b-cmd.bag   { background: linear-gradient(180deg, #f59e0b, #b45309); border-color: #fde68a; }
 .b-cmd.party { background: linear-gradient(180deg, #22c55e, #15803d); border-color: #bbf7d0; }
 .b-cmd.run   { background: linear-gradient(180deg, #3b82f6, #1d4ed8); border-color: #bfdbfe; }
+.b-cmd.newshub-btn {
+  grid-column: 1 / -1;
+  background: linear-gradient(90deg, #0284c7, #06b6d4, #2563eb);
+  border-color: #fef08a;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 7px 10px;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+.b-cmd.newshub-btn.nh-active {
+  background: linear-gradient(90deg, #15803d, #0d9488);
+  border-color: #86efac;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+}
 .b-cmd:disabled { opacity: 0.45; cursor: not-allowed; }
 .b-cmd:not(:disabled):hover { filter: brightness(1.1); transform: translateY(-1px); }
 
@@ -776,7 +793,7 @@ body {
   background: #1e293b; border: 2px solid #334155; border-radius: 9px; padding: 7px 10px;
 }
 .party-card.lead { border-color: #fde047; background: #1e2d4a; }
-.party-cv { width: 54px; height: 54px; }
+.party-cv { width: 54px; height: 54px; image-rendering: pixelated; }
 .party-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 12.5px; }
 .party-lv { font-family: var(--font-num); font-size: 11px; color: #7dd3fc; font-weight: 800; }
 .party-types { display: flex; gap: 4px; }
@@ -802,7 +819,7 @@ body {
 .dex-card.seen { border-color: #38bdf8; }
 .dex-top { width: 100%; display: flex; justify-content: space-between; font-size: 10px; color: #94a3b8; font-weight: 700; }
 .dex-card.caught .dex-status { color: #fde047; }
-.dex-cv { width: 68px; height: 68px; }
+.dex-cv { width: 68px; height: 68px; image-rendering: pixelated; }
 .dex-cv.silhouette { filter: brightness(0.08) contrast(2); opacity: 0.75; }
 .dex-name { font-size: 11.5px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
 .dex-types { display: flex; gap: 4px; margin: 4px 0; }
