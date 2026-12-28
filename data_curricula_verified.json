@@ -1,0 +1,3064 @@
+{
+  "math-toantin-2026": {
+    "id": "math-toantin-2026",
+    "name": "Toán tin (K2026 · 7460117)",
+    "faculty": "Khoa Toán - Tin học - HCMUS",
+    "faculty_key": "math",
+    "total_credits": 135,
+    "official_url": "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_TOAN-TIN.pdf",
+    "class_prefixes": [
+      "TTI",
+      "TOANTIN"
+    ],
+    "verified": "full",
+    "semesters": {
+      "1": [
+        {
+          "code": "ADD00031",
+          "name": "Anh văn 1 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00021",
+          "name": "Thể dục 1 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "CSC00003",
+          "name": "Tin học cơ sở [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00101",
+          "name": "Triết học Mác – Lênin [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00010",
+          "name": "Giải tích 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00011",
+          "name": "Vi tích phân 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00034",
+          "name": "Đại số tuyến tính 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00043",
+          "name": "Toán rời rạc 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00088",
+          "name": "Thực hành đại số tuyến tính 1A [BB]",
+          "credits": 1
+        }
+      ],
+      "2": [
+        {
+          "code": "ADD00032",
+          "name": "Anh văn 2 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00022",
+          "name": "Thể dục 2 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "BAA00004",
+          "name": "Pháp luật đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00005",
+          "name": "Kinh tế đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00006",
+          "name": "Tâm lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00008",
+          "name": "Kỹ năng làm việc nhóm và học tập [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00016",
+          "name": "Đổi mới sáng tạo và khởi nghiệp [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00013",
+          "name": "Vi tích phân 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00017",
+          "name": "Phương trình vi phân [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00055",
+          "name": "Cơ sở lập trình [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10441",
+          "name": "Đại số tuyến tính 2A [BB]",
+          "credits": 4
+        }
+      ],
+      "3": [
+        {
+          "code": "ADD00033",
+          "name": "Anh văn 3 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00102",
+          "name": "Kinh tế chính trị Mác - Lênin [BB]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00001",
+          "name": "Môi trường đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "GEO00002",
+          "name": "Khoa học Trái đất [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00014",
+          "name": "Giải tích 3A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00019",
+          "name": "Giải tích 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00031",
+          "name": "Đại số đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00042",
+          "name": "Xác suất [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00084",
+          "name": "Thực hành đại số đại cương [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH00087",
+          "name": "Thực hành Phần mềm tính toán [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10405",
+          "name": "Cấu trúc dữ liệu và giải thuật [BB]",
+          "credits": 4
+        }
+      ],
+      "4": [
+        {
+          "code": "ADD00034",
+          "name": "Anh văn 4 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10109",
+          "name": "Thực hành thống kê [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH10133",
+          "name": "Lý thuyết thống kê [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10312",
+          "name": "Cơ sở dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10407",
+          "name": "Lập trình hướng đối tượng [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10605",
+          "name": "Python cho khoa học dữ [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10003",
+          "name": "Mô hình hóa toán học [TC]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10412",
+          "name": "Hàm biến phức [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10433",
+          "name": "Giải tích số [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10449",
+          "name": "Quy hoạch tuyến tính [TC]",
+          "credits": 4
+        }
+      ],
+      "5": [
+        {
+          "code": "BAA00104",
+          "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+          "credits": 2
+        },
+        {
+          "code": "BIO00001",
+          "name": "Sinh đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00002",
+          "name": "Sinh đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00081",
+          "name": "Thực tập Sinh đại cương 1 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "BIO00082",
+          "name": "Thực tập Sinh đại cương 2 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "CHE00002",
+          "name": "Hóa đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00081",
+          "name": "Thực hành Hóa ĐC 1 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00082",
+          "name": "Thực hành Hóa ĐC 2 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "PHY00001",
+          "name": "Vật lý đại cương 1 (Cơ- nhiệt) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00002",
+          "name": "Vật lý đại cương 2 (Điện từ-Quang) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00081",
+          "name": "Thực hành Vật lý ĐC [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10318",
+          "name": "Nhập môn trí tuệ nhân tạo [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10442",
+          "name": "Toán rời rạc 2A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10439",
+          "name": "Phương pháp số trong đại số tuyến tính [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10566",
+          "name": "Xử lý số liệu thống kê [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10317",
+          "name": "Phân tích xử lý ảnh [TC]",
+          "credits": 4
+        }
+      ],
+      "6": [
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng Hồ Chí Minh [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10353",
+          "name": "Nhập môn máy học [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10358",
+          "name": "Khai thác dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10323",
+          "name": "Xử lý đa chiều [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10325",
+          "name": "Phân tích thuật toán [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10344",
+          "name": "Hệ quản trị cơ sở dữ liệu [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10450",
+          "name": "Thuật toán tối ưu [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10619",
+          "name": "Thống kê nhiều chiều [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10708",
+          "name": "Thống kê Bayes [TC]",
+          "credits": 4
+        }
+      ],
+      "7": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        },
+        {
+          "code": "MTH10315",
+          "name": "Phân tích và thiết kế hệ thống thông tin [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10322",
+          "name": "Nhận dạng mẫu [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10332",
+          "name": "Kiểm thử phần mềm [TC]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10354",
+          "name": "Máy học nâng cao [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10623",
+          "name": "Hệ thống tư vấn [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10628",
+          "name": "Trực quan hóa dữ liệu [TC]",
+          "credits": 3
+        }
+      ],
+      "8": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        },
+        {
+          "code": "MTH10359",
+          "name": "Xử lý ngôn ngữ tự nhiên [TC]",
+          "credits": 4
+        }
+      ]
+    }
+  },
+  "math-toanud-2026": {
+    "id": "math-toanud-2026",
+    "name": "Toán ứng dụng (K2026 · 7460112)",
+    "faculty": "Khoa Toán - Tin học - HCMUS",
+    "faculty_key": "math",
+    "total_credits": 135,
+    "official_url": "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_TOAN-UNG-DUNG.pdf",
+    "class_prefixes": [
+      "TUD",
+      "TOANUD"
+    ],
+    "verified": "full",
+    "semesters": {
+      "1": [
+        {
+          "code": "ADD00031",
+          "name": "Anh văn 1 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00021",
+          "name": "Thể dục 1 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "CSC00003",
+          "name": "Tin học cơ sở [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00101",
+          "name": "Triết học Mác – Lênin [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00010",
+          "name": "Giải tích 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00011",
+          "name": "Vi tích phân 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00034",
+          "name": "Đại số tuyến tính 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00043",
+          "name": "Toán rời rạc 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00088",
+          "name": "Thực hành đại số tuyến tính 1A [BB]",
+          "credits": 1
+        }
+      ],
+      "2": [
+        {
+          "code": "ADD00032",
+          "name": "Anh văn 2 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00022",
+          "name": "Thể dục 2 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "BAA00004",
+          "name": "Pháp luật đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00005",
+          "name": "Kinh tế đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00006",
+          "name": "Tâm lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00008",
+          "name": "Kỹ năng làm việc nhóm và học tập [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00016",
+          "name": "Đổi mới sáng tạo và khởi nghiệp [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00013",
+          "name": "Vi tích phân 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00017",
+          "name": "Phương trình vi phân [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00055",
+          "name": "Cơ sở lập trình [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10441",
+          "name": "Đại số tuyến tính 2A [BB]",
+          "credits": 4
+        }
+      ],
+      "3": [
+        {
+          "code": "ADD00033",
+          "name": "Anh văn 3 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00102",
+          "name": "Kinh tế chính trị Mác - Lênin [BB]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00001",
+          "name": "Môi trường đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "GEO00002",
+          "name": "Khoa học Trái đất [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00014",
+          "name": "Giải tích 3A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00019",
+          "name": "Giải tích 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00031",
+          "name": "Đại số đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00042",
+          "name": "Xác suất [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00084",
+          "name": "Thực hành đại số đại cương [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH00087",
+          "name": "Thực hành Phần mềm tính toán [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10405",
+          "name": "Cấu trúc dữ liệu và giải thuật [TC]",
+          "credits": 4
+        },
+        {
+          "code": "ADD00034",
+          "name": "Anh văn 4 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10004",
+          "name": "Tính toán mô phỏng [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10109",
+          "name": "Thực hành thống kê [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH10133",
+          "name": "Lý thuyết thống kê [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10403",
+          "name": "Giải tích hàm [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10449",
+          "name": "Quy hoạch tuyến tính [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10312",
+          "name": "Cơ sở dữ liệu [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10412",
+          "name": "Hàm biến phức [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10421",
+          "name": "Đại số hiện đại [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10605",
+          "name": "Python cho khoa học dữ liệu [TC]",
+          "credits": 4
+        }
+      ],
+      "4": [],
+      "5": [
+        {
+          "code": "BAA00104",
+          "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+          "credits": 2
+        },
+        {
+          "code": "BIO00001",
+          "name": "Sinh đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00002",
+          "name": "Sinh đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00081",
+          "name": "Thực tập Sinh đại cương 1 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "BIO00082",
+          "name": "Thực tập Sinh đại cương 2 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "CHE00001",
+          "name": "Hóa đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00002",
+          "name": "Hóa đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00081",
+          "name": "Thực hành Hóa ĐC 1 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00082",
+          "name": "Thực hành Hóa ĐC 2 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "PHY00001",
+          "name": "Vật lý đại cương 1 (Cơ- nhiệt) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00002",
+          "name": "Vật lý đại cương 2 (Điện từ-Quang) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00081",
+          "name": "Thực hành Vật lý ĐC [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10003",
+          "name": "Mô hình hóa toán học [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10201",
+          "name": "Toán tài chính căn bản [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10427",
+          "name": "Cơ học lý thuyết [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10428",
+          "name": "Cơ học môi trường liên tục [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10429",
+          "name": "Phương pháp phần tử hữu hạn [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10426",
+          "name": "Quá trình ngẫu nhiên [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10442",
+          "name": "Toán rời rạc 2A [TC]",
+          "credits": 4
+        }
+      ],
+      "6": [
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng Hồ Chí Minh [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10433",
+          "name": "Giải tích số [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10435",
+          "name": "Cơ học chất lỏng [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10414",
+          "name": "Phương trình đạo hàm riêng [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10619",
+          "name": "Thống kê nhiều chiều [TC]",
+          "credits": 4
+        }
+      ],
+      "7": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        }
+      ],
+      "8": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        }
+      ]
+    }
+  },
+  "math-khdl-2026": {
+    "id": "math-khdl-2026",
+    "name": "Khoa học Dữ liệu (K2026 · 7460108)",
+    "faculty": "Khoa Toán - Tin học - HCMUS",
+    "faculty_key": "math",
+    "total_credits": 138,
+    "official_url": "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_KH-DU-LIEU.pdf",
+    "class_prefixes": [
+      "KHDL",
+      "DS"
+    ],
+    "verified": "full",
+    "semesters": {
+      "1": [
+        {
+          "code": "ADD00031",
+          "name": "Anh văn 1 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00021",
+          "name": "Thể dục 1 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "CSC00003",
+          "name": "Tin học cơ sở [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00010",
+          "name": "Giải tích 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00011",
+          "name": "Vi tích phân 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00034",
+          "name": "Đại số tuyến tính 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00043",
+          "name": "Toán rời rạc 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00055",
+          "name": "Cơ sở lập trình [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00088",
+          "name": "Thực hành đại số tuyến tính 1A [BB]",
+          "credits": 1
+        },
+        {
+          "code": "BAA00022",
+          "name": "Thể dục 2 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "BAA00101",
+          "name": "Triết học Mác - Lênin [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00004",
+          "name": "Pháp luật đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00013",
+          "name": "Vi tích phân 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10405",
+          "name": "Cấu trúc dữ liệu và giải thuật [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10441",
+          "name": "Đại số tuyến tính 2A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "BAA00005",
+          "name": "Kinh tế đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00006",
+          "name": "Tâm lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00008",
+          "name": "Kỹ năng làm việc nhóm và học tập [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00016",
+          "name": "Đổi mới sáng tạo và khởi nghiệp [TC]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00001",
+          "name": "Môi trường đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "GEO00002",
+          "name": "Khoa học Trái đất [TC]",
+          "credits": 2
+        }
+      ],
+      "2": [],
+      "3": [
+        {
+          "code": "ADD00033",
+          "name": "Anh văn 3 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00102",
+          "name": "Kinh tế chính trị Mác - Lênin [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00014",
+          "name": "Giải tích 3A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00019",
+          "name": "Giải tích 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00042",
+          "name": "Xác suất [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10605",
+          "name": "Python cho khoa học dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "BIO00001",
+          "name": "Sinh đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00002",
+          "name": "Sinh đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00081",
+          "name": "Thực tập Sinh đại cương 1 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "BIO00082",
+          "name": "Thực tập Sinh đại cương 2 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "CHE00001",
+          "name": "Hóa đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00002",
+          "name": "Hóa đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00081",
+          "name": "Thực hành Hóa đại cương 1 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00082",
+          "name": "Thực hành Hóa đại cương 2 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "PHY00001",
+          "name": "Vật lý đại cương 1 (Cơ - Nhiệt) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00002",
+          "name": "Vật lý đại cương 2 (Điện từ - Quang) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00081",
+          "name": "Thực hành Vật lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "ADD00034",
+          "name": "Anh văn 4 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00023",
+          "name": "Lý thuyết thống kê [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00024",
+          "name": "Thực hành thống kê [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH10006",
+          "name": "Nhập môn Khoa học dữ liệu [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10312",
+          "name": "Cơ sở dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10407",
+          "name": "Lập trình hướng đối tượng [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10607",
+          "name": "Phương pháp số cho khoa học dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10449",
+          "name": "Quy hoạch tuyến tính [TC]",
+          "credits": 4
+        }
+      ],
+      "4": [],
+      "5": [
+        {
+          "code": "BAA00104",
+          "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10005",
+          "name": "Hệ điều hành Unix [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10318",
+          "name": "Nhập môn trí tuệ nhân tạo [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10344",
+          "name": "Hệ quản trị cơ sở dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10442",
+          "name": "Toán rời rạc 2A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10628",
+          "name": "Trực quan hóa dữ liệu [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10311",
+          "name": "Mạng máy tính [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10566",
+          "name": "Xử lý số liệu thống kê [TC]",
+          "credits": 4
+        }
+      ],
+      "6": [
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng Hồ Chí Minh [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10358",
+          "name": "Khai thác dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10353",
+          "name": "Nhập môn máy học [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10359",
+          "name": "Xử lý ngôn ngữ tự nhiên [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10619",
+          "name": "Thống kê nhiều chiều [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10629",
+          "name": "Nhập môn DevOps [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10634",
+          "name": "Mô hình thống kê cho dữ liệu lớn và trí tuệ nhân tạo [TC]",
+          "credits": 4
+        }
+      ],
+      "7": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        },
+        {
+          "code": "MTH10354",
+          "name": "Máy học nâng cao [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10356",
+          "name": "Trí tuệ nhân tạo nâng cao [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10606",
+          "name": "Xử lý dữ liệu lớn [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10623",
+          "name": "Hệ thống tư vấn [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10624",
+          "name": "Phân tích mạng xã hội [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10631",
+          "name": "Phân tích dữ liệu và trí tuệ kinh doanh [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10632",
+          "name": "Trực quan hóa dữ liệu nâng cao [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10635",
+          "name": "Kỹ thuật xử lý dữ liệu [TC]",
+          "credits": 4
+        }
+      ],
+      "8": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        },
+        {
+          "code": "MTH10636",
+          "name": "Chuyên đề khai thác dữ liệu [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10637",
+          "name": "Chuyên đề ứng dụng trí tuệ nhân tạo trong doanh nghiệp [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10638",
+          "name": "Chuyên đề đạo đức và an toàn dữ liệu [TC]",
+          "credits": 2
+        }
+      ]
+    }
+  },
+  "math-toanhoc-2026": {
+    "id": "math-toanhoc-2026",
+    "name": "Toán học (K2026 · 7460101)",
+    "faculty": "Khoa Toán - Tin học - HCMUS",
+    "faculty_key": "math",
+    "total_credits": 135,
+    "official_url": "https://www.math.hcmus.edu.vn/dao-tao-dai-hoc/chuong-trinh-chuan",
+    "class_prefixes": [
+      "TTH",
+      "TOAN"
+    ],
+    "verified": "full",
+    "semesters": {
+      "1": [
+        {
+          "code": "ADD00031",
+          "name": "Anh văn 1 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00021",
+          "name": "Thể dục 1 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "CSC00003",
+          "name": "Tin học cơ sở [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00101",
+          "name": "Triết học Mác – Lênin [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00010",
+          "name": "Giải tích 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00011",
+          "name": "Vi tích phân 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00034",
+          "name": "Đại số tuyến tính 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00043",
+          "name": "Toán rời rạc 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00088",
+          "name": "Thực hành đại số tuyến tính 1A [BB]",
+          "credits": 1
+        }
+      ],
+      "2": [
+        {
+          "code": "ADD00032",
+          "name": "Anh văn 2 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00022",
+          "name": "Thể dục 2 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "BAA00004",
+          "name": "Pháp luật đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00005",
+          "name": "Kinh tế đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00006",
+          "name": "Tâm lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00008",
+          "name": "Kỹ năng làm việc nhóm và học tập [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00016",
+          "name": "Đổi mới sáng tạo và khởi nghiệp [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00013",
+          "name": "Vi tích phân 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00017",
+          "name": "Phương trình vi phân [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00055",
+          "name": "Cơ sở lập trình [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10441",
+          "name": "Đại số tuyến tính 2A [BB]",
+          "credits": 4
+        }
+      ],
+      "3": [
+        {
+          "code": "ADD00033",
+          "name": "Anh văn 3 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00102",
+          "name": "Kinh tế chính trị Mác - Lênin [BB]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00001",
+          "name": "Môi trường đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "GEO00002",
+          "name": "Khoa học Trái đất [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00014",
+          "name": "Giải tích 3A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00019",
+          "name": "Giải tích 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00031",
+          "name": "Đại số đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00042",
+          "name": "Xác suất [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00084",
+          "name": "Thực hành đại số đại cương [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH00087",
+          "name": "Thực hành Phần mềm tính toán [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10405",
+          "name": "Cấu trúc dữ liệu và giải thuật [TC]",
+          "credits": 4
+        }
+      ],
+      "4": [
+        {
+          "code": "ADD00034",
+          "name": "Anh văn 4 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10109",
+          "name": "Thực hành thống kê [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH10133",
+          "name": "Lý thuyết thống kê [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10403",
+          "name": "Giải tích hàm [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10412",
+          "name": "Hàm biến phức [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10421",
+          "name": "Đại số hiện đại [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10433",
+          "name": "Giải tích số [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10312",
+          "name": "Cơ sở dữ liệu [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10442",
+          "name": "Toán rời rạc 2A [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10449",
+          "name": "Quy hoạch tuyến tính [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10507",
+          "name": "Lý thuyết tổ hợp [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10525",
+          "name": "Nhóm tuyến tính [TC]",
+          "credits": 4
+        }
+      ],
+      "5": [
+        {
+          "code": "BAA00104",
+          "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00001",
+          "name": "Hóa đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00002",
+          "name": "Hóa đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00081",
+          "name": "Thực hành Hóa ĐC 1 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00082",
+          "name": "Thực hành Hóa ĐC 2 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BIO00001",
+          "name": "Sinh đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00002",
+          "name": "Sinh đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00081",
+          "name": "Thực tập Sinh đại cương 1 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "BIO00082",
+          "name": "Thực tập Sinh đại cương 2 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "PHY00001",
+          "name": "Vật lý đại cương 1 (Cơ [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00002",
+          "name": "Vật lý đại cương 2 (Điện từ- Quang) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00081",
+          "name": "Thực hành Vật lý ĐC [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10419",
+          "name": "Đại số giao hoán [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10420",
+          "name": "Lý thuyết vành và môđun [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10426",
+          "name": "Quá trình ngẫu nhiên [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10001",
+          "name": "Lý luận dạy học [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10003",
+          "name": "Mô hình hóa toán học [TC]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10201",
+          "name": "Toán tài chính căn bản [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10428",
+          "name": "Cơ học môi trường liên tục [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10596",
+          "name": "Lý thuyết nhóm [TC]",
+          "credits": 4
+        }
+      ],
+      "6": [
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng Hồ Chí Minh [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10422",
+          "name": "Lý thuyết trường và Galois [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10353",
+          "name": "Nhập môn máy học [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10497",
+          "name": "Lý thuyết biểu diễn nhóm hữu hạn [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10498",
+          "name": "Lý thuyết số [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10004",
+          "name": "Tính toán mô phỏng [TC]",
+          "credits": 3
+        }
+      ],
+      "7": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        },
+        {
+          "code": "MTH10002",
+          "name": "Dạy toán bằng tiếng Anh [TC]",
+          "credits": 3
+        }
+      ],
+      "8": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        }
+      ]
+    }
+  },
+  "math-cntn-2026": {
+    "id": "math-cntn-2026",
+    "name": "Cử nhân Tài năng Toán học (K2026 · 7460101)",
+    "faculty": "Khoa Toán - Tin học - HCMUS",
+    "faculty_key": "math",
+    "total_credits": 135,
+    "official_url": "https://www.math.hcmus.edu.vn/dao-tao-dai-hoc/chuong-trinh-chuan",
+    "class_prefixes": [
+      "CNTN_TOAN"
+    ],
+    "verified": "full",
+    "semesters": {
+      "1": [
+        {
+          "code": "ADD00031",
+          "name": "Anh văn 1 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00021",
+          "name": "Thể dục 1 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "CSC00003",
+          "name": "Tin học cơ sở [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00101",
+          "name": "Triết học Mác – Lênin [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00010",
+          "name": "Giải tích 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00011",
+          "name": "Vi tích phân 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00034",
+          "name": "Đại số tuyến tính 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00043",
+          "name": "Toán rời rạc 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00088",
+          "name": "Thực hành đại số tuyến tính 1A [BB]",
+          "credits": 1
+        }
+      ],
+      "2": [
+        {
+          "code": "ADD00032",
+          "name": "Anh văn 2 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00022",
+          "name": "Thể dục 2 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "BAA00004",
+          "name": "Pháp luật đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00005",
+          "name": "Kinh tế đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00006",
+          "name": "Tâm lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00008",
+          "name": "Kỹ năng làm việc nhóm và học tập [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00016",
+          "name": "Đổi mới sáng tạo và khởi nghiệp [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00013",
+          "name": "Vi tích phân 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00017",
+          "name": "Phương trình vi phân [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00055",
+          "name": "Cơ sở lập trình [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10441",
+          "name": "Đại số tuyến tính 2A [BB]",
+          "credits": 4
+        }
+      ],
+      "3": [
+        {
+          "code": "ADD00033",
+          "name": "Anh văn 3 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00102",
+          "name": "Kinh tế chính trị Mác - Lênin [BB]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00001",
+          "name": "Môi trường đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "GEO00002",
+          "name": "Khoa học Trái đất [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00014",
+          "name": "Giải tích 3A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00019",
+          "name": "Giải tích 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00031",
+          "name": "Đại số đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00042",
+          "name": "Xác suất [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00084",
+          "name": "Thực hành đại số đại cương [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH00087",
+          "name": "Thực hành Phần mềm tính toán [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10405",
+          "name": "Cấu trúc dữ liệu và giải thuật [TC]",
+          "credits": 4
+        }
+      ],
+      "4": [
+        {
+          "code": "ADD00034",
+          "name": "Anh văn 4 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10109",
+          "name": "Thực hành thống kê [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH10133",
+          "name": "Lý thuyết thống kê [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10403",
+          "name": "Giải tích hàm [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10412",
+          "name": "Hàm biến phức [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10421",
+          "name": "Đại số hiện đại [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10433",
+          "name": "Giải tích số [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10312",
+          "name": "Cơ sở dữ liệu [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10442",
+          "name": "Toán rời rạc 2A [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10449",
+          "name": "Quy hoạch tuyến tính [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10507",
+          "name": "Lý thuyết tổ hợp [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10525",
+          "name": "Nhóm tuyến tính [TC]",
+          "credits": 4
+        }
+      ],
+      "5": [
+        {
+          "code": "BAA00104",
+          "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00001",
+          "name": "Hóa đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00002",
+          "name": "Hóa đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00081",
+          "name": "Thực hành Hóa ĐC 1 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00082",
+          "name": "Thực hành Hóa ĐC 2 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BIO00001",
+          "name": "Sinh đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00002",
+          "name": "Sinh đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00081",
+          "name": "Thực tập Sinh đại cương 1 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "BIO00082",
+          "name": "Thực tập Sinh đại cương 2 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "PHY00001",
+          "name": "Vật lý đại cương 1 (Cơ- nhiệt) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00002",
+          "name": "Vật lý đại cương 2 (Điện từ- Quang) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00081",
+          "name": "Thực hành Vật lý ĐC [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10419",
+          "name": "Đại số giao hoán [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10420",
+          "name": "Lý thuyết vành và môđun [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10426",
+          "name": "Quá trình ngẫu nhiên [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10001",
+          "name": "Lý luận dạy học [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10003",
+          "name": "Mô hình hóa toán học [TC]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10201",
+          "name": "Toán tài chính căn bản [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10428",
+          "name": "Cơ học môi trường liên tục [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10596",
+          "name": "Lý thuyết nhóm [TC]",
+          "credits": 4
+        }
+      ],
+      "6": [
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng Hồ Chí Minh [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10422",
+          "name": "Lý thuyết trường và Galois [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10353",
+          "name": "Nhập môn máy học [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10497",
+          "name": "Lý thuyết biểu diễn nhóm hữu hạn [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10498",
+          "name": "Lý thuyết số [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10004",
+          "name": "Tính toán mô phỏng [TC]",
+          "credits": 3
+        }
+      ],
+      "7": [
+        {
+          "code": "MTH10002",
+          "name": "Dạy toán bằng tiếng Anh [TC]",
+          "credits": 3
+        }
+      ],
+      "8": []
+    }
+  },
+  "math-thongke-2026": {
+    "id": "math-thongke-2026",
+    "name": "Thống kê (K2026 · 7460201)",
+    "faculty": "Khoa Toán - Tin học - HCMUS",
+    "faculty_key": "math",
+    "total_credits": 135,
+    "official_url": "https://www.math.hcmus.edu.vn/dao-tao-dai-hoc/chuong-trinh-chuan",
+    "class_prefixes": [
+      "TKE",
+      "STAT"
+    ],
+    "verified": "full",
+    "semesters": {
+      "1": [
+        {
+          "code": "ADD00031",
+          "name": "Anh văn 1 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00021",
+          "name": "Thể dục 1 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "CSC00003",
+          "name": "Tin học cơ sở [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00010",
+          "name": "Giải tích 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00011",
+          "name": "Vi tích phân 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00034",
+          "name": "Đại số tuyến tính 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00043",
+          "name": "Toán rời rạc 1A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00055",
+          "name": "Cơ sở lập trình [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00088",
+          "name": "Thực hành đại số tuyến tính 1A [BB]",
+          "credits": 1
+        }
+      ],
+      "2": [
+        {
+          "code": "ADD00032",
+          "name": "Anh văn 2 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00022",
+          "name": "Thể dục 2 (không tính GPA)",
+          "credits": 2
+        },
+        {
+          "code": "BAA00101",
+          "name": "Triết học Mác - Lênin [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00004",
+          "name": "Pháp luật đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00013",
+          "name": "Vi tích phân 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10405",
+          "name": "Cấu trúc dữ liệu và giải thuật [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10441",
+          "name": "Đại số tuyến tính 2A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "BAA00005",
+          "name": "Kinh tế đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00006",
+          "name": "Tâm lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00008",
+          "name": "Kỹ năng làm việc nhóm và học tập [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00016",
+          "name": "Đổi mới sáng tạo và khởi nghiệp [TC]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00001",
+          "name": "Môi trường đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00003",
+          "name": "Con người và Môi trường [TC]",
+          "credits": 2
+        },
+        {
+          "code": "GEO00002",
+          "name": "Khoa học Trái đất [TC]",
+          "credits": 2
+        },
+        {
+          "code": "ADD00033",
+          "name": "Anh văn 3 (không tính GPA)",
+          "credits": 3
+        }
+      ],
+      "3": [
+        {
+          "code": "BAA00102",
+          "name": "Kinh tế chính trị Mác - Lênin [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00014",
+          "name": "Giải tích 3A [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH00019",
+          "name": "Giải tích 2A [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00042",
+          "name": "Xác suất [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10605",
+          "name": "Python cho Khoa học dữ liệu [TC]",
+          "credits": 4
+        },
+        {
+          "code": "BIO00001",
+          "name": "Sinh đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00002",
+          "name": "Sinh đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "BIO00081",
+          "name": "Thực tập Sinh đại cương 1 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "BIO00082",
+          "name": "Thực tập Sinh đại cương 2 [TC]",
+          "credits": 1
+        },
+        {
+          "code": "CHE00001",
+          "name": "Hóa đại cương 1 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00002",
+          "name": "Hóa đại cương 2 [TC]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00081",
+          "name": "Thực hành Hóa đại cương 1 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00082",
+          "name": "Thực hành Hóa đại cương 2 [TC]",
+          "credits": 2
+        },
+        {
+          "code": "PHY00001",
+          "name": "Vật lý đại cương 1 (Cơ [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00002",
+          "name": "Vật lý đại cương 2 (Điện từ - Quang) [TC]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00081",
+          "name": "Thực hành Vật lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "ADD00034",
+          "name": "Anh văn 4 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00023",
+          "name": "Lý thuyết thống kê [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00024",
+          "name": "Thực hành thống kê [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH10201",
+          "name": "Toán tài chính căn bản [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10312",
+          "name": "Cơ sở dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10449",
+          "name": "Quy hoạch tuyến tính [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10220",
+          "name": "Toán bảo hiểm cơ bản [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10407",
+          "name": "Lập trình hướng đối tượng [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10519",
+          "name": "Xác suất cho bảo hiểm [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10705",
+          "name": "Công nghệ tài chính [TC]",
+          "credits": 3
+        }
+      ],
+      "4": [
+        {
+          "code": "ADD00034",
+          "name": "Anh văn 4 (không tính GPA)",
+          "credits": 3
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00023",
+          "name": "Lý thuyết thống kê [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00024",
+          "name": "Thực hành thống kê [BB]",
+          "credits": 1
+        },
+        {
+          "code": "MTH10312",
+          "name": "Cơ sở dữ liệu [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10449",
+          "name": "Quy hoạch tuyến tính [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10201",
+          "name": "Toán tài chính căn bản [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10220",
+          "name": "Toán bảo hiểm cơ bản [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10407",
+          "name": "Lập trình hướng đối tượng [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10519",
+          "name": "Xác suất cho bảo hiểm [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10705",
+          "name": "Công nghệ tài chính [TC]",
+          "credits": 3
+        }
+      ],
+      "5": [
+        {
+          "code": "BAA00104",
+          "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10007",
+          "name": "Nhập môn Thống kê ứng dụng [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10008",
+          "name": "ANOVA và Thiết kế thí nghiệm [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10511",
+          "name": "Mô hình thống kê tuyến tính [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10701",
+          "name": "Mô hình chuỗi thời gian và dự báo [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10209",
+          "name": "Toán tài chính nâng cao [TC]",
+          "credits": 4
+        },
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng Hồ Chí Minh [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10318",
+          "name": "Nhập môn trí tuệ nhân tạo [BB]",
+          "credits": 4
+        }
+      ],
+      "6": [
+        {
+          "code": "MTH10558",
+          "name": "Máy học thống kê [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10619",
+          "name": "Thống kê nhiều chiều [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10708",
+          "name": "Thống kê Bayes [BB]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10565",
+          "name": "Mô hình tuyến tính tổng quát [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10358",
+          "name": "Khai thác dữ liệu [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10515",
+          "name": "Thống kê phi tham số [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10703",
+          "name": "Mô hình chuỗi thời gian nâng cao [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        },
+        {
+          "code": "MTH10606",
+          "name": "Xử lý dữ liệu lớn [TC]",
+          "credits": 4
+        },
+        {
+          "code": "MTH10802",
+          "name": "Chuyên đề Nguyên lý thống kê nhà nước [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH10803",
+          "name": "Chuyên đề Phát triển phần mềm thống kê [BB]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng Hồ Chí Minh [BB]",
+          "credits": 2
+        }
+      ],
+      "7": [
+        {
+          "code": "MTH10628",
+          "name": "Trực quan hóa dữ liệu [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        },
+        {
+          "code": "MTH10606",
+          "name": "Xử lý dữ liệu lớn [TC]",
+          "credits": 4
+        }
+      ],
+      "8": [
+        {
+          "code": "MTH10595",
+          "name": "Khóa luận tốt nghiệp [BB]",
+          "credits": 10
+        },
+        {
+          "code": "MTH10597",
+          "name": "Đồ án tốt nghiệp [BB]",
+          "credits": 6
+        }
+      ]
+    }
+  },
+  "mst-khvl-2026": {
+    "id": "mst-khvl-2026",
+    "name": "Khoa học Vật liệu (K2026 · 7440122)",
+    "faculty": "Khoa Khoa học & Công nghệ Vật liệu - HCMUS",
+    "faculty_key": "mst",
+    "total_credits": 135,
+    "official_url": "https://mst.hcmus.edu.vn/UserFile/editor/files/Ch%C6%B0%C6%A1ng%20tr%C3%ACnh%20%C4%91%C3%A0o%20t%E1%BA%A1o/KHVL_26_DKD.pdf",
+    "class_prefixes": [
+      "KHVL",
+      "MST"
+    ],
+    "verified": "full",
+    "semesters": {
+      "1": [
+        {
+          "code": "CSC00003",
+          "name": "Tin học cơ sở [BB]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00001",
+          "name": "Hoá đại cương 1 [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00003",
+          "name": "Vi tích phân 1B [BB]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00001",
+          "name": "Vật lý đại cương 1 (Cơ – nhiệt) [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC00010",
+          "name": "Giới thiệu ngành Khoa học vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST00001",
+          "name": "An toàn phòng thí nghiệm [TC]",
+          "credits": 2
+        },
+        {
+          "code": "GEO00002",
+          "name": "Khoa học trái đất [TC]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00001",
+          "name": "Môi trường đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00004",
+          "name": "Pháp luật đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00021",
+          "name": "Thể dục 1 (không tính GPA)",
+          "credits": 2
+        }
+      ],
+      "2": [
+        {
+          "code": "BAA00101",
+          "name": "Triết học Mác - Lênin [BB]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00002",
+          "name": "Hoá đại cương 2 [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00002",
+          "name": "Toán cao cấp C [BB]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00002",
+          "name": "Vật lý đại cương 2 (Điện từ-Quang) [BB]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00081",
+          "name": "Thực hành Vật lý đại cương [BB]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00022",
+          "name": "Thể dục 2 (không tính GPA)",
+          "credits": 2
+        }
+      ],
+      "3": [
+        {
+          "code": "BAA00030",
+          "name": "Giáo dục quốc phòng (không tính GPA)",
+          "credits": 4
+        },
+        {
+          "code": "BAA00102",
+          "name": "Kinh tế chính trị Mác- Lênin [BB]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00007",
+          "name": "Phương pháp luận sáng tạo [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00005",
+          "name": "Kinh tế đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00006",
+          "name": "Tâm lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "PHY00004",
+          "name": "Vật lý hiện đại (Lượng tử-Nguyên tử- Hạt nhân) [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC00002",
+          "name": "Thực hành Hóa đại cương [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00040",
+          "name": "Xác suất thống kê [BB]",
+          "credits": 3
+        }
+      ],
+      "4": [
+        {
+          "code": "MSC00003",
+          "name": "Sinh học đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC00001",
+          "name": "Đại cương khoa học vật liệu [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MST10011",
+          "name": "Kỹ năng làm việc chuyên nghiệp [BB]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10031",
+          "name": "Anh văn chuyên ngành 1 [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC10030",
+          "name": "Tin học chuyên ngành [BB]",
+          "credits": 3
+        }
+      ],
+      "5": [
+        {
+          "code": "MSC10032",
+          "name": "Anh văn chuyên ngành 2 [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC10034",
+          "name": "Hóa vô cơ [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10039",
+          "name": "Vật liệu kim loại, bán dẫn, điện môi [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10042",
+          "name": "Cơ sở khoa học chất rắn [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng HCM [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10041",
+          "name": "Vật liệu gốm sứ [BB]",
+          "credits": 2
+        }
+      ],
+      "6": [
+        {
+          "code": "BAA00104",
+          "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10002",
+          "name": "Thực tập hóa vô cơ [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10033",
+          "name": "Hóa hữu cơ [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10003",
+          "name": "Phương pháp chế tạo vật liệu vô cơ [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC10040",
+          "name": "Vật liệu polymer composite và nano composite [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC10009",
+          "name": "Sinh học cơ sở [BB]",
+          "credits": 3
+        }
+      ],
+      "7": [
+        {
+          "code": "MSC10038",
+          "name": "Các phương pháp phân tích tính chất của vật liệu [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MST10001",
+          "name": "Thực tập hóa hữu cơ [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10004",
+          "name": "Phương pháp chế tạo vật liệu hữu cơ [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC10043",
+          "name": "Nhiệt động lực học vật liệu [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC10037",
+          "name": "Các phương pháp phân tích cấu trúc và hình thái vật liệu [BB]",
+          "credits": 3
+        }
+      ],
+      "8": [
+        {
+          "code": "MSC10035",
+          "name": "Thực tập sinh [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10036",
+          "name": "Thực hành chế tạo và phân tích vật liệu [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MSC10044",
+          "name": "Tính toán và mô phỏng trong vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10500",
+          "name": "Đổi mới sáng tạo và khởi nghiệp [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10502",
+          "name": "Xử lý số liệu thống kê và quy hoạch thực nghiệm, tối ưu hóa [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC10503",
+          "name": "Kỹ thuật biến tính bề mặt vật liệu [BB]",
+          "credits": 2
+        }
+      ]
+    }
+  },
+  "mst-cnvl-2026": {
+    "id": "mst-cnvl-2026",
+    "name": "Công nghệ Vật liệu (K2026 · 7510402)",
+    "faculty": "Khoa Khoa học & Công nghệ Vật liệu - HCMUS",
+    "faculty_key": "mst",
+    "total_credits": 135,
+    "official_url": "https://mst.hcmus.edu.vn/UserFile/editor/files/Ch%C6%B0%C6%A1ng%20tr%C3%ACnh%20%C4%91%C3%A0o%20t%E1%BA%A1o/CNVL_K26_DKD.pdf",
+    "class_prefixes": [
+      "CNVL"
+    ],
+    "verified": "full",
+    "semesters": {
+      "1": [
+        {
+          "code": "BAA00004",
+          "name": "Pháp luật đại cương [BB]",
+          "credits": 3
+        },
+        {
+          "code": "CHE00001",
+          "name": "Hoá đại cương 1 [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00003",
+          "name": "Vi tích phân 1B [BB]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00001",
+          "name": "Vật lý đại cương 1 (Cơ – nhiệt) [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MST00003",
+          "name": "Nhập môn ngành công nghệ Vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00021",
+          "name": "Thể dục 1 (không tính GPA)",
+          "credits": 2
+        }
+      ],
+      "2": [
+        {
+          "code": "GEO00002",
+          "name": "Khoa học trái đất [TC]",
+          "credits": 2
+        },
+        {
+          "code": "ENV00001",
+          "name": "Môi trường đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MST00001",
+          "name": "An toàn phòng thí nghiệm [TC]",
+          "credits": 2
+        },
+        {
+          "code": "CHE00002",
+          "name": "Hoá đại cương 2 [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MTH00002",
+          "name": "Toán cao cấp C [BB]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00002",
+          "name": "Vật lý đại cương 2 (Điện từ-Quang) [BB]",
+          "credits": 3
+        },
+        {
+          "code": "CSC00003",
+          "name": "Tin học cơ sở [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00022",
+          "name": "Thể dục 2 (không tính GPA)",
+          "credits": 2
+        }
+      ],
+      "3": [
+        {
+          "code": "BAA00101",
+          "name": "Triết học Mác - Lênin [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00005",
+          "name": "Kinh tế đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00007",
+          "name": "Phương pháp luận sáng tạo [TC]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00006",
+          "name": "Tâm lý đại cương [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MST00005",
+          "name": "Kỹ năng học tập và làm việc chuyên nghiệp [TC]",
+          "credits": 2
+        },
+        {
+          "code": "MSC00002",
+          "name": "Thực hành Hóa đại cương [BB]",
+          "credits": 2
+        },
+        {
+          "code": "PHY00081",
+          "name": "Thực hành vật lý đại cương [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MTH00040",
+          "name": "Xác suất thống kê [BB]",
+          "credits": 3
+        },
+        {
+          "code": "PHY00004",
+          "name": "Vật lý hiện đại (Lượng tử-Nguyên tử-Hạt nhân) [BB]",
+          "credits": 3
+        },
+        {
+          "code": "BAA00030",
+          "name": "Giáo dục quốc phòng (không tính GPA)",
+          "credits": 4
+        }
+      ],
+      "4": [
+        {
+          "code": "BAA00102",
+          "name": "Kinh tế chính trị Mác- Lênin [BB]",
+          "credits": 2
+        },
+        {
+          "code": "BAA00103",
+          "name": "Chủ nghĩa xã hội khoa học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC00004",
+          "name": "Đại cương khoa học vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST00004",
+          "name": "Sinh học tế bào, phân tử và vi sinh vật [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MST10033",
+          "name": "Hóa học vật liệu [BB]",
+          "credits": 3
+        }
+      ],
+      "5": [
+        {
+          "code": "BAA00003",
+          "name": "Tư tưởng HCM [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MSC00005",
+          "name": "Thực hành Đại cương khoa học vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10023",
+          "name": "Nhiệt động lực học vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10035",
+          "name": "Cơ sở khoa học chất rắn [BB]",
+          "credits": 3
+        },
+        {
+          "code": "MST10021",
+          "name": "Kỹ thụật sinh học [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10030",
+          "name": "Vật liệu polymer và composite [BB]",
+          "credits": 2
+        }
+      ],
+      "6": [
+        {
+          "code": "BAA00104",
+          "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10025",
+          "name": "Vật liệu ceramic [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10016",
+          "name": "Phương pháp chế tạo vật liệu hữu cơ [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10024",
+          "name": "Vật liệu kim loại, hợp kim [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10026",
+          "name": "Vật liệu bán dẫn [BB]",
+          "credits": 2
+        }
+      ],
+      "7": [
+        {
+          "code": "MST10005",
+          "name": "Thực hành các phương pháp chế tạo vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10029",
+          "name": "Phương pháp chế tạo vật liệu vô cơ [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10037",
+          "name": "Tính chất cơ lý của vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10017",
+          "name": "Các phương pháp phân tích cấu trúc và hình thái vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10018",
+          "name": "Các phương pháp phân tích tính chất của vật liệu [BB]",
+          "credits": 2
+        }
+      ],
+      "8": [
+        {
+          "code": "MST10020",
+          "name": "Kỹ thuật biến tính vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10015",
+          "name": "Tính toán và mô phỏng cho vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10008",
+          "name": "Thực hành các phương pháp phân tích vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10034",
+          "name": "Quy trình, hệ thống và sản xuất vật liệu [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10036",
+          "name": "Công nghệ vật liệu xanh và kinh tế tuần hoàn [BB]",
+          "credits": 2
+        },
+        {
+          "code": "MST10137",
+          "name": "Đổi mới sáng tạo và khởi nghiệp [BB]",
+          "credits": 2
+        }
+      ]
+    }
+  }
+}

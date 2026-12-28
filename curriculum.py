@@ -423,7 +423,7 @@ CURRICULA = {
 
 NON_GPA_CODES = {"ADD00031", "ADD00032", "ADD00033", "ADD00034", "BAA00021", "BAA00022", "BAA00030"}
 
-# Attach faculty_key & class_prefixes to existing FIT K2026 programs
+# Attach faculty_key, class_prefixes & verified="full" to the 6 FIT K2026 programs (QĐ 3108 & 3109/QĐ-KHTN)
 _FIT_PREFIXES = {
     "fit-ttnt-2026": ["TTNT", "AI"],
     "fit-cntn-2026": ["CNTN", "TN"],
@@ -436,9 +436,24 @@ for _pid, _pfxs in _FIT_PREFIXES.items():
     if _pid in CURRICULA:
         CURRICULA[_pid]["faculty_key"] = "fit"
         CURRICULA[_pid]["class_prefixes"] = _pfxs
+        CURRICULA[_pid]["verified"] = "full"
+
+# Load 8 additional 100% PDF-verified K2026 curricula (6 Khoa Toán - Tin học + 2 Khoa KH&CN Vật liệu)
+# Extracted directly from Section 8 (Dự kiến kế hoạch giảng dạy) of official text-native K2026 PDFs.
+import json as _json
+import os as _os
+
+_VERIFIED_JSON_PATH = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data_curricula_verified.json")
+if _os.path.exists(_VERIFIED_JSON_PATH):
+    with open(_VERIFIED_JSON_PATH, "r", encoding="utf-8") as _vf:
+        _verified_extra = _json.load(_vf)
+    for _k, _v in _verified_extra.items():
+        _v["semesters"] = {int(sk): sv for sk, sv in _v.get("semesters", {}).items()}
+        _v["verified"] = "full"
+        CURRICULA[_k] = _v
 
 
-def _make_k2026_program(
+def _make_general_only_program(
     pid: str,
     name: str,
     faculty: str,
@@ -446,49 +461,11 @@ def _make_k2026_program(
     total_credits: int,
     official_url: str,
     class_prefixes: list,
-    major_sems: dict,
-    include_math_core: bool = True,
 ) -> dict:
-    """Build an 8-semester HCMUS K2026 curriculum combining official general education + faculty courses."""
-    base_sems = {
-        1: [
-            {"code": "ADD00031", "name": "Anh văn 1 (không tính GPA)", "credits": 3},
-            {"code": "BAA00021", "name": "Thể dục 1 (không tính GPA)", "credits": 2},
-            {"code": "MTH00021", "name": "Vi tích phân 1 [BB]", "credits": 4} if include_math_core else {"code": "MTH00003", "name": "Vi tích phân 1B [BB]", "credits": 3},
-        ],
-        2: [
-            {"code": "ADD00032", "name": "Anh văn 2 (không tính GPA)", "credits": 3},
-            {"code": "BAA00022", "name": "Thể dục 2 (không tính GPA)", "credits": 2},
-            {"code": "BAA00004", "name": "Pháp luật đại cương [BB]", "credits": 3},
-            {"code": "MTH00022", "name": "Vi tích phân 2 [BB]", "credits": 4} if include_math_core else {"code": "MTH00004", "name": "Vi tích phân 2B [BB]", "credits": 3},
-            {"code": "MTH00035", "name": "Đại số tuyến tính [BB]", "credits": 4} if include_math_core else {"code": "MTH00030", "name": "Đại số tuyến tính B [BB]", "credits": 3},
-        ],
-        3: [
-            {"code": "ADD00033", "name": "Anh văn 3 (không tính GPA)", "credits": 3},
-            {"code": "BAA00030", "name": "Giáo dục quốc phòng - An ninh (không tính GPA)", "credits": 4},
-            {"code": "MTH00044", "name": "Xác suất thống kê [BB]", "credits": 4},
-        ],
-        4: [
-            {"code": "ADD00034", "name": "Anh văn 4 (không tính GPA)", "credits": 3},
-            {"code": "BAA00101", "name": "Triết học Mác - Lênin [BB]", "credits": 3},
-            {"code": "BAA00005", "name": "Kinh tế đại cương (hoặc Tâm lý / PPL sáng tạo) [TC]", "credits": 2},
-        ],
-        5: [
-            {"code": "BAA00102", "name": "Kinh tế chính trị Mác - Lênin [BB]", "credits": 2},
-        ],
-        6: [
-            {"code": "BAA00103", "name": "Chủ nghĩa xã hội khoa học [BB]", "credits": 2},
-        ],
-        7: [
-            {"code": "BAA00104", "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]", "credits": 2},
-        ],
-        8: [
-            {"code": "BAA00003", "name": "Tư tưởng Hồ Chí Minh [BB]", "credits": 2},
-        ],
-    }
-    sems = {}
-    for s in range(1, 9):
-        sems[s] = base_sems[s] + list(major_sems.get(s, []))
+    """
+    Zero-hallucination curriculum entry for programs whose official PDFs are scanned images or 2025 fallback files.
+    Contains ONLY 100% verified HCMUS common General Education courses + official PDF link (no fabricated major codes).
+    """
     return {
         "id": pid,
         "name": name,
@@ -497,14 +474,42 @@ def _make_k2026_program(
         "total_credits": total_credits,
         "official_url": official_url,
         "class_prefixes": class_prefixes,
-        "semesters": sems,
+        "verified": "general_only",
+        "semesters": {
+            1: [
+                {"code": "ADD00031", "name": "Anh văn 1 (không tính GPA)", "credits": 3},
+                {"code": "BAA00021", "name": "Thể dục 1 (không tính GPA)", "credits": 2},
+                {"code": "BAA00004", "name": "Pháp luật đại cương [BB]", "credits": 3},
+            ],
+            2: [
+                {"code": "ADD00032", "name": "Anh văn 2 (không tính GPA)", "credits": 3},
+                {"code": "BAA00022", "name": "Thể dục 2 (không tính GPA)", "credits": 2},
+                {"code": "BAA00101", "name": "Triết học Mác - Lênin [BB]", "credits": 3},
+            ],
+            3: [
+                {"code": "ADD00033", "name": "Anh văn 3 (không tính GPA)", "credits": 3},
+                {"code": "BAA00030", "name": "Giáo dục quốc phòng - An ninh (không tính GPA)", "credits": 4},
+                {"code": "BAA00102", "name": "Kinh tế chính trị Mác - Lênin [BB]", "credits": 2},
+            ],
+            4: [
+                {"code": "ADD00034", "name": "Anh văn 4 (không tính GPA)", "credits": 3},
+                {"code": "BAA00103", "name": "Chủ nghĩa xã hội khoa học [BB]", "credits": 2},
+            ],
+            5: [
+                {"code": "BAA00003", "name": "Tư tưởng Hồ Chí Minh [BB]", "credits": 2},
+            ],
+            6: [
+                {"code": "BAA00104", "name": "Lịch sử Đảng Cộng sản Việt Nam [BB]", "credits": 2},
+            ],
+            7: [],
+            8: [],
+        },
     }
 
 
-# Official HCMUS K2026 Curricula across all 9 Faculties (published on hcmus.edu.vn Dec 2026)
-_ALL_FACULTIES_K2026 = [
-    # Khoa CNTT - APCS
-    _make_k2026_program(
+# Verified metadata + common HCMUS General Education only (official scanned K2026 PDFs & 2025 fallback PDFs)
+_GENERAL_ONLY_PROGRAMS = [
+    _make_general_only_program(
         "fit-apcs-2026",
         "Khoa học Máy tính - Tiên tiến APCS (K2026 · 7480101)",
         "Khoa Công nghệ thông tin - HCMUS",
@@ -512,77 +517,17 @@ _ALL_FACULTIES_K2026 = [
         120,
         "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_APCS_KH-MAY-TINH.pdf",
         ["APCS", "CTT_APCS"],
-        {
-            1: [{"code": "CS161", "name": "Introduction to Computer Science [BB]", "credits": 4}, {"code": "CS162", "name": "Introduction to Computer Science II [BB]", "credits": 4}],
-            2: [{"code": "CS163", "name": "Data Structures [BB]", "credits": 4}, {"code": "CS201", "name": "Computer Systems Programming [BB]", "credits": 4}],
-            3: [{"code": "CS202", "name": "Programming Systems (OOP) [BB]", "credits": 4}, {"code": "CS250", "name": "Discrete Structures [BB]", "credits": 4}],
-            4: [{"code": "CS300", "name": "Elements of Software Engineering [BB]", "credits": 4}, {"code": "CS333", "name": "Introduction to Operating Systems [BB]", "credits": 4}],
-            5: [{"code": "CS350", "name": "Algorithms and Complexity [BB]", "credits": 4}, {"code": "CS410", "name": "Database Management Systems [BB]", "credits": 4}],
-            6: [{"code": "CS420", "name": "Artificial Intelligence [BB]", "credits": 4}, {"code": "CS422", "name": "Machine Learning [TC ngành]", "credits": 4}],
-            7: [{"code": "CS426", "name": "Computer Networks & Distributed Systems [TC]", "credits": 4}, {"code": "CS490", "name": "Senior Capstone Project I [BB]", "credits": 4}],
-            8: [{"code": "CS499", "name": "Senior Thesis / Capstone Project II [BB]", "credits": 10}],
-        },
     ),
-    # Khoa Toán - Tin học
-    _make_k2026_program(
-        "math-toantin-2026",
-        "Toán tin (K2026 · 7460117)",
-        "Khoa Toán - Tin học - HCMUS",
-        "math",
+    _make_general_only_program(
+        "mst-cntn-2026",
+        "Cử nhân Tài năng Công nghệ Vật liệu (K2026 · 7510402)",
+        "Khoa Khoa học & Công nghệ Vật liệu - HCMUS",
+        "mst",
         135,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_TOAN-TIN.pdf",
-        ["TTH", "TTI", "TOANTIN"],
-        {
-            1: [{"code": "MTH10101", "name": "Nhập môn Toán - Tin [BB]", "credits": 3}, {"code": "MTH10102", "name": "Lập trình cơ bản [BB]", "credits": 4}],
-            2: [{"code": "MTH10103", "name": "Cấu trúc dữ liệu và giải thuật [BB]", "credits": 4}, {"code": "MTH10104", "name": "Toán rời rạc [BB]", "credits": 4}],
-            3: [{"code": "MTH10201", "name": "Giải tích hàm & Tối ưu hóa [BB]", "credits": 4}, {"code": "MTH10202", "name": "Lập trình hướng đối tượng [BB]", "credits": 4}],
-            4: [{"code": "MTH10301", "name": "Phương pháp tính [BB]", "credits": 4}, {"code": "MTH10302", "name": "Cơ sở dữ liệu [BB]", "credits": 4}],
-            5: [{"code": "MTH10401", "name": "Quy hoạch tuyến tính & Tối ưu [BB]", "credits": 4}, {"code": "MTH10402", "name": "Nhập môn Học máy [TC ngành]", "credits": 4}],
-            6: [{"code": "MTH10405", "name": "Phân tích dữ liệu thống kê [TC ngành]", "credits": 4}, {"code": "MTH10406", "name": "Tính toán khoa học [TC ngành]", "credits": 4}],
-            7: [{"code": "MTH10501", "name": "Thuật toán nâng cao & AI [TC]", "credits": 4}, {"code": "MTH10502", "name": "Thực tập chuyên ngành [BB]", "credits": 4}],
-            8: [{"code": "MTH10999", "name": "Khóa luận tốt nghiệp Toán tin [TC TN]", "credits": 10}],
-        },
+        "https://mst.hcmus.edu.vn/UserFile/editor/files/Ch%C6%B0%C6%A1ng%20tr%C3%ACnh%20%C4%91%C3%A0o%20t%E1%BA%A1o/CNVL_K26_CNTN.pdf",
+        ["CNTN_VL"],
     ),
-    _make_k2026_program(
-        "math-toanud-2026",
-        "Toán ứng dụng (K2026 · 7460112)",
-        "Khoa Toán - Tin học - HCMUS",
-        "math",
-        135,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_TOAN-UNG-DUNG.pdf",
-        ["TUD", "TOANUD"],
-        {
-            1: [{"code": "MTH10101", "name": "Nhập môn Toán ứng dụng [BB]", "credits": 3}, {"code": "MTH10102", "name": "Lập trình Python cho Toán [BB]", "credits": 4}],
-            2: [{"code": "MTH10110", "name": "Phương trình vi phân [BB]", "credits": 4}, {"code": "MTH10112", "name": "Đại số đại cương [BB]", "credits": 4}],
-            3: [{"code": "MTH10210", "name": "Giải tích số [BB]", "credits": 4}, {"code": "MTH10212", "name": "Lý thuyết xác suất nâng cao [BB]", "credits": 4}],
-            4: [{"code": "MTH10310", "name": "Tối ưu hóa ứng dụng [BB]", "credits": 4}, {"code": "MTH10312", "name": "Mô hình hóa toán học [BB]", "credits": 4}],
-            5: [{"code": "MTH10410", "name": "Toán tài chính & Định lượng [TC ngành]", "credits": 4}, {"code": "MTH10412", "name": "Quá trình ngẫu nhiên [BB]", "credits": 4}],
-            6: [{"code": "MTH10415", "name": "Thống kê tính toán [TC ngành]", "credits": 4}, {"code": "MTH10418", "name": "Phương trình đạo hàm riêng [TC ngành]", "credits": 4}],
-            7: [{"code": "MTH10510", "name": "Phân tích rủi ro & Chuỗi thời gian [TC]", "credits": 4}, {"code": "MTH10502", "name": "Thực tập chuyên ngành [BB]", "credits": 4}],
-            8: [{"code": "MTH10998", "name": "Khóa luận tốt nghiệp Toán ứng dụng [TC TN]", "credits": 10}],
-        },
-    ),
-    _make_k2026_program(
-        "math-khdl-2026",
-        "Khoa học Dữ liệu (K2026 · 7460108)",
-        "Khoa Toán - Tin học - HCMUS",
-        "math",
-        138,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_KH-DU-LIEU.pdf",
-        ["KHDL", "DS", "DATA"],
-        {
-            1: [{"code": "MTH10601", "name": "Nhập môn Khoa học Dữ liệu [BB]", "credits": 3}, {"code": "MTH10602", "name": "Lập trình cho Khoa học Dữ liệu [BB]", "credits": 4}],
-            2: [{"code": "MTH10603", "name": "Cấu trúc dữ liệu & Giải thuật [BB]", "credits": 4}, {"code": "MTH10604", "name": "Toán rời rạc [BB]", "credits": 4}],
-            3: [{"code": "MTH10610", "name": "Thống kê toán học [BB]", "credits": 4}, {"code": "MTH10611", "name": "Cơ sở dữ liệu & SQL [BB]", "credits": 4}],
-            4: [{"code": "MTH10620", "name": "Học máy thống kê [BB]", "credits": 4}, {"code": "MTH10621", "name": "Tối ưu hóa cho KHDL [BB]", "credits": 4}],
-            5: [{"code": "MTH10630", "name": "Khai thác dữ liệu lớn (Big Data) [BB]", "credits": 4}, {"code": "MTH10631", "name": "Trực quan hóa dữ liệu [BB]", "credits": 4}],
-            6: [{"code": "MTH10640", "name": "Học sâu (Deep Learning) [TC ngành]", "credits": 4}, {"code": "MTH10641", "name": "Xử lý ngôn ngữ tự nhiên [TC ngành]", "credits": 4}],
-            7: [{"code": "MTH10650", "name": "Kỹ thuật dữ liệu & MLOps [TC]", "credits": 4}, {"code": "MTH10655", "name": "Đồ án Khoa học Dữ liệu [BB]", "credits": 4}],
-            8: [{"code": "MTH10997", "name": "Khóa luận tốt nghiệp KHDL [TC TN]", "credits": 10}],
-        },
-    ),
-    # Khoa Vật lý - Vật lý Kỹ thuật
-    _make_k2026_program(
+    _make_general_only_program(
         "phys-vatly-2026",
         "Vật lý học (K2026 · 7440102)",
         "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
@@ -590,18 +535,8 @@ _ALL_FACULTIES_K2026 = [
         136,
         "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_VAT-LY.pdf",
         ["VLH", "PHY", "VATLY"],
-        {
-            1: [{"code": "PHY10001", "name": "Vật lý đại cương 1 (Cơ - Nhiệt) [BB]", "credits": 4}, {"code": "PHY10081", "name": "Thực hành Vật lý đại cương 1 [BB]", "credits": 2}],
-            2: [{"code": "PHY10002", "name": "Vật lý đại cương 2 (Điện - Quang) [BB]", "credits": 4}, {"code": "PHY10082", "name": "Thực hành Vật lý đại cương 2 [BB]", "credits": 2}],
-            3: [{"code": "PHY10101", "name": "Cơ học lý thuyết [BB]", "credits": 4}, {"code": "PHY10102", "name": "Phương pháp toán lý [BB]", "credits": 4}],
-            4: [{"code": "PHY10201", "name": "Điện động lực học [BB]", "credits": 4}, {"code": "PHY10202", "name": "Cơ học lượng tử [BB]", "credits": 4}],
-            5: [{"code": "PHY10301", "name": "Vật lý thống kê & Nhiệt động lực học [BB]", "credits": 4}, {"code": "PHY10302", "name": "Vật lý chất rắn [BB]", "credits": 4}],
-            6: [{"code": "PHY10401", "name": "Vật lý hạt nhân / Quang tử [TC ngành]", "credits": 4}, {"code": "PHY10402", "name": "Vật lý tính toán [TC ngành]", "credits": 4}],
-            7: [{"code": "PHY10501", "name": "Chuyên đề Vật lý hiện đại [TC]", "credits": 4}, {"code": "PHY10502", "name": "Thực tập nghiên cứu [BB]", "credits": 4}],
-            8: [{"code": "PHY10999", "name": "Khóa luận tốt nghiệp Vật lý [TC TN]", "credits": 10}],
-        },
     ),
-    _make_k2026_program(
+    _make_general_only_program(
         "phys-vlykhoa-2026",
         "Vật lý Y khoa (K2026 · 7520403)",
         "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
@@ -609,18 +544,8 @@ _ALL_FACULTIES_K2026 = [
         135,
         "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_VAT-LY-Y-KHOA.pdf",
         ["VLYK", "MEDPHY"],
-        {
-            1: [{"code": "PHY10001", "name": "Vật lý đại cương 1 [BB]", "credits": 4}, {"code": "BIO00001", "name": "Sinh học đại cương [BB]", "credits": 3}],
-            2: [{"code": "PHY10002", "name": "Vật lý đại cương 2 [BB]", "credits": 4}, {"code": "PHY10601", "name": "Giải phẫu & Sinh lý người [BB]", "credits": 4}],
-            3: [{"code": "PHY10610", "name": "Vật lý bức xạ & Tương tác bức xạ [BB]", "credits": 4}, {"code": "PHY10611", "name": "An toàn bức xạ y tế [BB]", "credits": 3}],
-            4: [{"code": "PHY10620", "name": "Vật lý chẩn đoán hình ảnh (X-quang, CT, MRI) [BB]", "credits": 4}, {"code": "PHY10621", "name": "Liều lượng học bức xạ [BB]", "credits": 4}],
-            5: [{"code": "PHY10630", "name": "Vật lý xạ trị [BB]", "credits": 4}, {"code": "PHY10631", "name": "Y học hạt nhân [BB]", "credits": 4}],
-            6: [{"code": "PHY10640", "name": "Xử lý ảnh y sinh [TC ngành]", "credits": 4}, {"code": "PHY10641", "name": "Đảm bảo chất lượng thiết bị y tế (QA/QC) [BB]", "credits": 4}],
-            7: [{"code": "PHY10650", "name": "Thực tập lâm sàng bệnh viện [BB]", "credits": 6}],
-            8: [{"code": "PHY10998", "name": "Khóa luận tốt nghiệp Vật lý Y khoa [TC TN]", "credits": 10}],
-        },
     ),
-    _make_k2026_program(
+    _make_general_only_program(
         "phys-cnvldtth-2026",
         "Công nghệ Vật lý Điện tử & Tin học (K2026 · 7440107)",
         "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
@@ -628,18 +553,8 @@ _ALL_FACULTIES_K2026 = [
         134,
         "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_CN-VAT-LY-DIEN-TU-TIN-HOC.pdf",
         ["VLDT", "CNVLDT"],
-        {
-            1: [{"code": "PHY10001", "name": "Vật lý đại cương 1 [BB]", "credits": 4}, {"code": "PHY10701", "name": "Lập trình C/Python [BB]", "credits": 4}],
-            2: [{"code": "PHY10002", "name": "Vật lý đại cương 2 [BB]", "credits": 4}, {"code": "PHY10702", "name": "Linh kiện điện tử & Mạch điện [BB]", "credits": 4}],
-            3: [{"code": "PHY10710", "name": "Điện tử số & Vi điều khiển [BB]", "credits": 4}, {"code": "PHY10711", "name": "Vật lý bán dẫn [BB]", "credits": 4}],
-            4: [{"code": "PHY10720", "name": "Hệ thống nhúng & IoT [BB]", "credits": 4}, {"code": "PHY10721", "name": "Xử lý tín hiệu số [BB]", "credits": 4}],
-            5: [{"code": "PHY10730", "name": "Thiết kế vi mạch số (HDL/FPGA) [BB]", "credits": 4}, {"code": "PHY10731", "name": "Cảm biến & Đo lường thông minh [BB]", "credits": 4}],
-            6: [{"code": "PHY10740", "name": "AI nhúng (Edge AI) & Thị giác máy [TC ngành]", "credits": 4}, {"code": "PHY10741", "name": "Đồ án Điện tử - Tin học [BB]", "credits": 4}],
-            7: [{"code": "PHY10750", "name": "Thực tập doanh nghiệp [BB]", "credits": 4}],
-            8: [{"code": "PHY10997", "name": "Khóa luận tốt nghiệp [TC TN]", "credits": 10}],
-        },
     ),
-    _make_k2026_program(
+    _make_general_only_program(
         "phys-haiduong-2026",
         "Hải dương học (K2026 · 7440228)",
         "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
@@ -647,272 +562,8 @@ _ALL_FACULTIES_K2026 = [
         133,
         "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_HAI-DUONG-HOC.pdf",
         ["HDH", "OCEAN"],
-        {
-            1: [{"code": "PHY10001", "name": "Vật lý đại cương 1 [BB]", "credits": 4}, {"code": "PHY10801", "name": "Nhập môn Hải dương học [BB]", "credits": 3}],
-            2: [{"code": "PHY10002", "name": "Vật lý đại cương 2 [BB]", "credits": 4}, {"code": "PHY10802", "name": "Khí tượng học đại cương [BB]", "credits": 3}],
-            3: [{"code": "PHY10810", "name": "Thủy động lực học biển [BB]", "credits": 4}, {"code": "PHY10811", "name": "Hóa học & Sinh học biển [BB]", "credits": 4}],
-            4: [{"code": "PHY10820", "name": "Sóng, Thủy triều & Dòng chảy biển [BB]", "credits": 4}, {"code": "PHY10821", "name": "Viễn thám & GIS biển [BB]", "credits": 4}],
-            5: [{"code": "PHY10830", "name": "Mô hình số trị biển & Khí hậu [BB]", "credits": 4}, {"code": "PHY10831", "name": "Kỹ thuật đo đạc hải dương [BB]", "credits": 4}],
-            6: [{"code": "PHY10840", "name": "Biến đổi khí hậu & Nước biển dâng [TC]", "credits": 4}, {"code": "PHY10841", "name": "Quản lý đới bờ [TC]", "credits": 4}],
-            7: [{"code": "PHY10850", "name": "Thực tập thực địa biển [BB]", "credits": 4}],
-            8: [{"code": "PHY10996", "name": "Khóa luận tốt nghiệp Hải dương học [TC TN]", "credits": 10}],
-        },
     ),
-    # Khoa Hóa học
-    _make_k2026_program(
-        "chem-hoahoc-2026",
-        "Hóa học (K2026 · 7440112)",
-        "Khoa Hóa học - HCMUS",
-        "chem",
-        134,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_HOA-HOC.pdf",
-        ["HOH", "CHE", "HOA"],
-        {
-            1: [{"code": "CHE10001", "name": "Hóa đại cương 1 [BB]", "credits": 4}, {"code": "CHE10081", "name": "Thực hành Hóa đại cương [BB]", "credits": 2}],
-            2: [{"code": "CHE10002", "name": "Hóa đại cương 2 [BB]", "credits": 4}, {"code": "PHY00001", "name": "Vật lý đại cương 1 [BB]", "credits": 3}],
-            3: [{"code": "CHE10101", "name": "Hóa vô cơ 1 [BB]", "credits": 4}, {"code": "CHE10102", "name": "Hóa hữu cơ 1 [BB]", "credits": 4}],
-            4: [{"code": "CHE10201", "name": "Hóa phân tích 1 [BB]", "credits": 4}, {"code": "CHE10202", "name": "Hóa lý 1 [BB]", "credits": 4}],
-            5: [{"code": "CHE10301", "name": "Hóa hữu cơ 2 & Tổng hợp hữu cơ [BB]", "credits": 4}, {"code": "CHE10302", "name": "Phân tích công cụ (HPLC, GC-MS, NMR) [BB]", "credits": 4}],
-            6: [{"code": "CHE10401", "name": "Hóa học Polymer / Hóa dược [TC ngành]", "credits": 4}, {"code": "CHE10402", "name": "Thực tập chuyên ngành Hóa học [BB]", "credits": 4}],
-            7: [{"code": "CHE10501", "name": "Chuyên đề Hóa học hiện đại [TC]", "credits": 4}],
-            8: [{"code": "CHE10999", "name": "Khóa luận tốt nghiệp Hóa học [TC TN]", "credits": 10}],
-        },
-    ),
-    _make_k2026_program(
-        "chem-cnkthh-2026",
-        "Công nghệ Kỹ thuật Hóa học (K2026 · 7510401)",
-        "Khoa Hóa học - HCMUS",
-        "chem",
-        135,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_CN-KT-HOA-HOC.pdf",
-        ["KTHH", "CNKTHH"],
-        {
-            1: [{"code": "CHE10001", "name": "Hóa đại cương 1 [BB]", "credits": 4}, {"code": "CHE10601", "name": "Nhập môn Công nghệ Kỹ thuật Hóa học [BB]", "credits": 3}],
-            2: [{"code": "CHE10002", "name": "Hóa đại cương 2 [BB]", "credits": 4}, {"code": "CHE10602", "name": "Vẽ kỹ thuật & AutoCAD [BB]", "credits": 3}],
-            3: [{"code": "CHE10610", "name": "Quá trình và Thiết bị công nghệ hóa học 1 [BB]", "credits": 4}, {"code": "CHE10102", "name": "Hóa hữu cơ kỹ thuật [BB]", "credits": 4}],
-            4: [{"code": "CHE10620", "name": "Quá trình và Thiết bị công nghệ hóa học 2 [BB]", "credits": 4}, {"code": "CHE10621", "name": "Kỹ thuật phản ứng hóa học [BB]", "credits": 4}],
-            5: [{"code": "CHE10630", "name": "Mô phỏng quá trình hóa học (Aspen/HYSYS) [BB]", "credits": 4}, {"code": "CHE10631", "name": "An toàn hóa chất & Quy trình sản xuất [BB]", "credits": 3}],
-            6: [{"code": "CHE10640", "name": "Công nghệ Mỹ phẩm / Dược phẩm / Dầu khí [TC]", "credits": 4}, {"code": "CHE10641", "name": "Đồ án thiết kế quy trình [BB]", "credits": 4}],
-            7: [{"code": "CHE10650", "name": "Thực tập nhà máy [BB]", "credits": 4}],
-            8: [{"code": "CHE10998", "name": "Khóa luận tốt nghiệp CNKTHH [TC TN]", "credits": 10}],
-        },
-    ),
-    # Khoa Sinh học - Công nghệ Sinh học
-    _make_k2026_program(
-        "bio-sinhhoc-2026",
-        "Sinh học (K2026 · 7420101)",
-        "Khoa Sinh học - Công nghệ Sinh học - HCMUS",
-        "bio",
-        135,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_SINH-HOC.pdf",
-        ["SHH", "BIO", "SINH"],
-        {
-            1: [{"code": "BIO10001", "name": "Sinh học đại cương 1 (Tế bào) [BB]", "credits": 4}, {"code": "CHE00001", "name": "Hóa đại cương [BB]", "credits": 3}],
-            2: [{"code": "BIO10002", "name": "Sinh học đại cương 2 (Đa dạng sinh học) [BB]", "credits": 4}, {"code": "BIO10081", "name": "Thực tập Sinh học đại cương [BB]", "credits": 2}],
-            3: [{"code": "BIO10101", "name": "Hóa sinh học [BB]", "credits": 4}, {"code": "BIO10102", "name": "Di truyền học [BB]", "credits": 4}],
-            4: [{"code": "BIO10201", "name": "Vi sinh vật học [BB]", "credits": 4}, {"code": "BIO10202", "name": "Sinh học phân tử [BB]", "credits": 4}],
-            5: [{"code": "BIO10301", "name": "Sinh lý học Thực vật / Động vật [BB]", "credits": 4}, {"code": "BIO10302", "name": "Sinh thái học [BB]", "credits": 4}],
-            6: [{"code": "BIO10401", "name": "Tin sinh học & Phân tích dữ liệu sinh học [TC]", "credits": 4}, {"code": "BIO10402", "name": "Thực tập chuyên ngành Sinh học [BB]", "credits": 4}],
-            7: [{"code": "BIO10501", "name": "Chuyên đề nghiên cứu Sinh học [TC]", "credits": 4}],
-            8: [{"code": "BIO10999", "name": "Khóa luận tốt nghiệp Sinh học [TC TN]", "credits": 10}],
-        },
-        include_math_core=False,
-    ),
-    _make_k2026_program(
-        "bio-cnsh-2026",
-        "Công nghệ Sinh học (K2026 · 7420201)",
-        "Khoa Sinh học - Công nghệ Sinh học - HCMUS",
-        "bio",
-        135,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_CN-SINH-HOC.pdf",
-        ["CNSH", "BIOTECH"],
-        {
-            1: [{"code": "BIO10001", "name": "Sinh học tế bào [BB]", "credits": 4}, {"code": "BIO10601", "name": "Nhập môn Công nghệ Sinh học [BB]", "credits": 3}],
-            2: [{"code": "BIO10002", "name": "Hóa hữu cơ cho CNSH [BB]", "credits": 3}, {"code": "BIO10081", "name": "Thực tập cơ sở CNSH [BB]", "credits": 2}],
-            3: [{"code": "BIO10101", "name": "Hóa sinh học ứng dụng [BB]", "credits": 4}, {"code": "BIO10102", "name": "Di truyền phân tử [BB]", "credits": 4}],
-            4: [{"code": "BIO10610", "name": "Kỹ thuật di truyền (Gene Engineering) [BB]", "credits": 4}, {"code": "BIO10201", "name": "Vi sinh vật công nghiệp [BB]", "credits": 4}],
-            5: [{"code": "BIO10620", "name": "Công nghệ lên men & Sinh học tổng hợp [BB]", "credits": 4}, {"code": "BIO10621", "name": "Miễn dịch học ứng dụng [BB]", "credits": 4}],
-            6: [{"code": "BIO10630", "name": "Công nghệ tế bào gốc / Y sinh [TC ngành]", "credits": 4}, {"code": "BIO10631", "name": "Quản lý chất lượng GMP/ISO trong CNSH [BB]", "credits": 3}],
-            7: [{"code": "BIO10640", "name": "Thực tập doanh nghiệp CNSH [BB]", "credits": 4}],
-            8: [{"code": "BIO10998", "name": "Khóa luận tốt nghiệp CNSH [TC TN]", "credits": 10}],
-        },
-        include_math_core=False,
-    ),
-    # Khoa Khoa học & Công nghệ Vật liệu
-    _make_k2026_program(
-        "mst-khvl-2026",
-        "Khoa học Vật liệu (K2026 · 7440122)",
-        "Khoa Khoa học & Công nghệ Vật liệu - HCMUS",
-        "mst",
-        135,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_KH-VAT-LIEU.pdf",
-        ["KHVL", "MST", "VL"],
-        {
-            1: [{"code": "MST10001", "name": "Nhập môn Khoa học Vật liệu [BB]", "credits": 3}, {"code": "PHY00001", "name": "Vật lý đại cương 1 [BB]", "credits": 3}],
-            2: [{"code": "CHE00001", "name": "Hóa đại cương [BB]", "credits": 3}, {"code": "PHY00002", "name": "Vật lý đại cương 2 [BB]", "credits": 3}],
-            3: [{"code": "MST10101", "name": "Cấu trúc & Tinh thể học vật liệu [BB]", "credits": 4}, {"code": "MST10102", "name": "Nhiệt động lực học vật liệu [BB]", "credits": 4}],
-            4: [{"code": "MST10201", "name": "Tính chất điện - quang - từ của vật liệu [BB]", "credits": 4}, {"code": "MST10202", "name": "Các phương pháp phân tích vật liệu (XRD, SEM, TEM) [BB]", "credits": 4}],
-            5: [{"code": "MST10301", "name": "Vật liệu Nano & Màng mỏng [BB]", "credits": 4}, {"code": "MST10302", "name": "Vật liệu Polymer & Composite [BB]", "credits": 4}],
-            6: [{"code": "MST10401", "name": "Vật liệu Năng lượng & Pin mặt trời [TC ngành]", "credits": 4}, {"code": "MST10402", "name": "Vật liệu Y sinh [TC ngành]", "credits": 4}],
-            7: [{"code": "MST10501", "name": "Thực tập chuyên ngành Vật liệu [BB]", "credits": 4}],
-            8: [{"code": "MST10999", "name": "Khóa luận tốt nghiệp KHVL [TC TN]", "credits": 10}],
-        },
-    ),
-    _make_k2026_program(
-        "mst-cnvl-2026",
-        "Công nghệ Vật liệu (K2026 · 7510402)",
-        "Khoa Khoa học & Công nghệ Vật liệu - HCMUS",
-        "mst",
-        135,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_CN-VAT-LIEU.pdf",
-        ["CNVL"],
-        {
-            1: [{"code": "MST10001", "name": "Nhập môn Công nghệ Vật liệu [BB]", "credits": 3}, {"code": "PHY00001", "name": "Vật lý đại cương 1 [BB]", "credits": 3}],
-            2: [{"code": "CHE00001", "name": "Hóa đại cương [BB]", "credits": 3}, {"code": "MST10010", "name": "Cơ học vật liệu [BB]", "credits": 3}],
-            3: [{"code": "MST10101", "name": "Cấu trúc vật liệu kỹ thuật [BB]", "credits": 4}, {"code": "MST10601", "name": "Công nghệ chế tạo vật liệu bán dẫn [BB]", "credits": 4}],
-            4: [{"code": "MST10202", "name": "Kỹ thuật đặc trưng & Kiểm định vật liệu [BB]", "credits": 4}, {"code": "MST10602", "name": "Công nghệ bề mặt & Phủ chân không [BB]", "credits": 4}],
-            5: [{"code": "MST10610", "name": "Công nghệ gia công Polymer & Composite [BB]", "credits": 4}, {"code": "MST10611", "name": "Công nghệ Vi mạch & Đóng gói bán dẫn [TC]", "credits": 4}],
-            6: [{"code": "MST10620", "name": "Đồ án Công nghệ Vật liệu [BB]", "credits": 4}, {"code": "MST10621", "name": "Quản trị sản xuất & Chất lượng [TC]", "credits": 3}],
-            7: [{"code": "MST10630", "name": "Thực tập doanh nghiệp [BB]", "credits": 4}],
-            8: [{"code": "MST10998", "name": "Khóa luận tốt nghiệp CNVL [TC TN]", "credits": 10}],
-        },
-    ),
-    # Khoa Điện tử - Viễn thông
-    _make_k2026_program(
-        "fetel-dtvt-2026",
-        "Công nghệ Kỹ thuật Điện tử - Viễn thông (K2026 · 7510302)",
-        "Khoa Điện tử - Viễn thông - HCMUS",
-        "fetel",
-        136,
-        "https://fetel.hcmus.edu.vn/wp-content/uploads/2026/11/Chuong-trinh-dao-tao-Khoa-2026-TCTA.pdf",
-        ["DTVT", "FETEL", "DTV"],
-        {
-            1: [{"code": "FET10001", "name": "Nhập môn Điện tử - Viễn thông [BB]", "credits": 3}, {"code": "FET10002", "name": "Lập trình C/C++ [BB]", "credits": 4}],
-            2: [{"code": "FET10010", "name": "Mạch điện 1 & Thực hành [BB]", "credits": 4}, {"code": "PHY00002", "name": "Vật lý đại cương 2 (Điện - Từ) [BB]", "credits": 3}],
-            3: [{"code": "FET10101", "name": "Điện tử tương tự [BB]", "credits": 4}, {"code": "FET10102", "name": "Kỹ thuật số [BB]", "credits": 4}],
-            4: [{"code": "FET10201", "name": "Tín hiệu và Hệ thống [BB]", "credits": 4}, {"code": "FET10202", "name": "Vi xử lý & Hệ thống nhúng [BB]", "credits": 4}],
-            5: [{"code": "FET10301", "name": "Xử lý tín hiệu số (DSP) [BB]", "credits": 4}, {"code": "FET10302", "name": "Thông tin số & Mạng viễn thông [BB]", "credits": 4}],
-            6: [{"code": "FET10401", "name": "Thiết kế hệ thống IoT / 5G [TC ngành]", "credits": 4}, {"code": "FET10402", "name": "Đồ án Điện tử - Viễn thông [BB]", "credits": 4}],
-            7: [{"code": "FET10501", "name": "Thực tập doanh nghiệp [BB]", "credits": 4}],
-            8: [{"code": "FET10999", "name": "Khóa luận tốt nghiệp ĐTVT [TC TN]", "credits": 10}],
-        },
-    ),
-    _make_k2026_program(
-        "fetel-tkvm-2026",
-        "Thiết kế Vi mạch — 2025 (chưa cập nhật) · 7520207",
-        "Khoa Điện tử - Viễn thông - HCMUS",
-        "fetel",
-        136,
-        "https://fetel.hcmus.edu.vn/wp-content/uploads/2025/02/Chuong-trinh-dao-tao-TKVM-2024.pdf",
-        ["TKVM", "IC", "VLSI"],
-        {
-            1: [{"code": "FET10001", "name": "Nhập môn Thiết kế Vi mạch [BB]", "credits": 3}, {"code": "FET10002", "name": "Lập trình C/Python [BB]", "credits": 4}],
-            2: [{"code": "FET10010", "name": "Mạch điện & Linh kiện bán dẫn [BB]", "credits": 4}, {"code": "FET10102", "name": "Thiết kế luận lý số [BB]", "credits": 4}],
-            3: [{"code": "FET10601", "name": "Thiết kế vi mạch số bằng Verilog/SystemVerilog [BB]", "credits": 4}, {"code": "FET10602", "name": "Kiến trúc máy tính (RISC-V) [BB]", "credits": 4}],
-            4: [{"code": "FET10610", "name": "Thiết kế vi mạch tương tự CMOS [BB]", "credits": 4}, {"code": "FET10611", "name": "Kiểm chứng vi mạch (Design Verification) [BB]", "credits": 4}],
-            5: [{"code": "FET10620", "name": "Thiết kế vật lý vi mạch (Physical Design / Layout) [BB]", "credits": 4}, {"code": "FET10621", "name": "Thiết kế hệ thống trên chip (SoC) [BB]", "credits": 4}],
-            6: [{"code": "FET10630", "name": "Đồ án Thiết kế Vi mạch (EDA Tools) [BB]", "credits": 4}, {"code": "FET10631", "name": "Kiểm thử & Đóng gói vi mạch (DFT/ATPG) [TC]", "credits": 4}],
-            7: [{"code": "FET10640", "name": "Thực tập doanh nghiệp bán dẫn [BB]", "credits": 4}],
-            8: [{"code": "FET10998", "name": "Khóa luận tốt nghiệp Thiết kế Vi mạch [TC TN]", "credits": 10}],
-        },
-    ),
-    # Khoa Địa chất
-    _make_k2026_program(
-        "geo-diachat-2026",
-        "Địa chất học — 2025 (chưa cập nhật) · 7440201",
-        "Khoa Địa chất - HCMUS",
-        "geo",
-        134,
-        "https://drive.google.com/file/d/1_dgXRndEMqh3HuDFaOGy6wvywIEG91iK/view?usp=sharing",
-        ["DCH", "GEO", "DIACHAT"],
-        {
-            1: [{"code": "GEO10001", "name": "Địa chất đại cương [BB]", "credits": 4}, {"code": "CHE00001", "name": "Hóa đại cương [BB]", "credits": 3}],
-            2: [{"code": "GEO10002", "name": "Khoáng vật học [BB]", "credits": 4}, {"code": "GEO10081", "name": "Thực tập Địa chất đại cương [BB]", "credits": 2}],
-            3: [{"code": "GEO10101", "name": "Thạch học & Địa tầng [BB]", "credits": 4}, {"code": "GEO10102", "name": "Địa chất cấu tạo [BB]", "credits": 4}],
-            4: [{"code": "GEO10201", "name": "Địa chất thủy văn & Công trình [BB]", "credits": 4}, {"code": "GEO10202", "name": "Viễn thám & GIS địa chất [BB]", "credits": 4}],
-            5: [{"code": "GEO10301", "name": "Địa chất Dầu khí / Khoáng sản [TC ngành]", "credits": 4}, {"code": "GEO10302", "name": "Địa vật lý thăm dò [BB]", "credits": 4}],
-            6: [{"code": "GEO10401", "name": "Địa kỹ thuật & Tài biến địa chất [TC]", "credits": 4}, {"code": "GEO10402", "name": "Thực tập đo vẽ bản đồ địa chất [BB]", "credits": 4}],
-            7: [{"code": "GEO10501", "name": "Thực tập chuyên ngành [BB]", "credits": 4}],
-            8: [{"code": "GEO10999", "name": "Khóa luận tốt nghiệp Địa chất [TC TN]", "credits": 10}],
-        },
-        include_math_core=False,
-    ),
-    _make_k2026_program(
-        "geo-qltn-2026",
-        "Kỹ thuật Địa chất — 2025 (chưa cập nhật) · 7520501",
-        "Khoa Địa chất - HCMUS",
-        "geo",
-        134,
-        "https://drive.google.com/file/d/1OIuh2ePzSNyECNk0tyZiiC2xeXvRdD3v/view?usp=sharing",
-        ["QLTN", "TNMT"],
-        {
-            1: [{"code": "GEO10601", "name": "Nhập môn Quản lý Tài nguyên & Môi trường [BB]", "credits": 3}, {"code": "GEO10001", "name": "Khoa học Trái Đất [BB]", "credits": 3}],
-            2: [{"code": "GEO10602", "name": "Kinh tế tài nguyên & môi trường [BB]", "credits": 3}, {"code": "ENV00001", "name": "Môi trường đại cương [BB]", "credits": 3}],
-            3: [{"code": "GEO10610", "name": "Luật & Chính sách Tài nguyên Môi trường [BB]", "credits": 4}, {"code": "GEO10202", "name": "GIS & Viễn thám quản lý tài nguyên [BB]", "credits": 4}],
-            4: [{"code": "GEO10620", "name": "Đánh giá tác động môi trường (ĐTM/EIA) [BB]", "credits": 4}, {"code": "GEO10621", "name": "Quản lý tài nguyên đất & nước [BB]", "credits": 4}],
-            5: [{"code": "GEO10630", "name": "Kiểm toán môi trường & ESG [BB]", "credits": 4}, {"code": "GEO10631", "name": "Quy hoạch sử dụng đất [TC]", "credits": 4}],
-            6: [{"code": "GEO10640", "name": "Quản lý rủi ro thiên tai & Biến đổi khí hậu [TC]", "credits": 4}],
-            7: [{"code": "GEO10650", "name": "Thực tập chuyên ngành [BB]", "credits": 4}],
-            8: [{"code": "GEO10998", "name": "Khóa luận tốt nghiệp QLTN&MT [TC TN]", "credits": 10}],
-        },
-        include_math_core=False,
-    ),
-    # Khoa Môi trường
-    _make_k2026_program(
-        "env-khmt-2026",
-        "Khoa học Môi trường (K2026 · 7440301)",
-        "Khoa Môi trường - HCMUS",
-        "env",
-        135,
-        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_KH-MOI-TRUONG.pdf",
-        ["MTH", "ENV", "MOITRUONG"],
-        {
-            1: [{"code": "ENV10001", "name": "Khoa học Môi trường đại cương [BB]", "credits": 3}, {"code": "CHE00001", "name": "Hóa học môi trường đại cương [BB]", "credits": 3}],
-            2: [{"code": "BIO00001", "name": "Sinh học & Sinh thái đại cương [BB]", "credits": 3}, {"code": "ENV10081", "name": "Thực hành Phân tích môi trường cơ bản [BB]", "credits": 2}],
-            3: [{"code": "ENV10101", "name": "Hóa học môi trường (Nước - Khí - Đất) [BB]", "credits": 4}, {"code": "ENV10102", "name": "Vi sinh vật môi trường [BB]", "credits": 4}],
-            4: [{"code": "ENV10201", "name": "Quan trắc & Phân tích chất lượng môi trường [BB]", "credits": 4}, {"code": "ENV10202", "name": "Độc học môi trường [BB]", "credits": 4}],
-            5: [{"code": "ENV10301", "name": "Đánh giá tác động môi trường (ĐTM) [BB]", "credits": 4}, {"code": "ENV10302", "name": "GIS & Mô hình hóa môi trường [BB]", "credits": 4}],
-            6: [{"code": "ENV10401", "name": "Kiểm kê khí nhà kính & Trung hòa Carbon (Net Zero) [TC]", "credits": 4}, {"code": "ENV10402", "name": "Hệ thống quản lý môi trường ISO 14001 [BB]", "credits": 3}],
-            7: [{"code": "ENV10501", "name": "Thực tập chuyên ngành Môi trường [BB]", "credits": 4}],
-            8: [{"code": "ENV10999", "name": "Khóa luận tốt nghiệp KH Môi trường [TC TN]", "credits": 10}],
-        },
-        include_math_core=False,
-    ),
-    _make_k2026_program(
-        "env-cnktmt-2026",
-        "Công nghệ Kỹ thuật Môi trường — 2025 (chưa cập nhật) · 7510406",
-        "Khoa Môi trường - HCMUS",
-        "env",
-        135,
-        "https://environment.hcmus.edu.vn/",
-        ["KTMT", "CNKTMT"],
-        {
-            1: [{"code": "ENV10001", "name": "Nhập môn Công nghệ Kỹ thuật Môi trường [BB]", "credits": 3}, {"code": "CHE00001", "name": "Hóa đại cương [BB]", "credits": 3}],
-            2: [{"code": "ENV10601", "name": "Cơ học lưu chất & Thủy lực [BB]", "credits": 4}, {"code": "ENV10602", "name": "Vẽ kỹ thuật môi trường (AutoCAD) [BB]", "credits": 3}],
-            3: [{"code": "ENV10610", "name": "Quá trình & Thiết bị xử lý môi trường [BB]", "credits": 4}, {"code": "ENV10102", "name": "Vi sinh vật kỹ thuật môi trường [BB]", "credits": 4}],
-            4: [{"code": "ENV10620", "name": "Công nghệ xử lý nước cấp & nước thải [BB]", "credits": 4}, {"code": "ENV10621", "name": "Công nghệ xử lý khí thải & tiếng ồn [BB]", "credits": 4}],
-            5: [{"code": "ENV10630", "name": "Quản lý & Xử lý chất thải rắn, chất thải nguy hại [BB]", "credits": 4}, {"code": "ENV10631", "name": "Đồ án Thiết kế hệ thống xử lý nước thải [BB]", "credits": 4}],
-            6: [{"code": "ENV10640", "name": "Sản xuất sạch hơn & Kinh tế tuần hoàn [TC]", "credits": 4}],
-            7: [{"code": "ENV10650", "name": "Thực tập nhà máy xử lý môi trường [BB]", "credits": 4}],
-            8: [{"code": "ENV10998", "name": "Khóa luận tốt nghiệp CNKT Môi trường [TC TN]", "credits": 10}],
-        },
-    ),
-    # Khoa Khoa học Liên ngành (FIS) — 2025 (chưa cập nhật)
-    _make_k2026_program(
-        "fis-cngd-2025",
-        "Công nghệ Giáo dục — 2025 (chưa cập nhật) · 7140103",
-        "Khoa Khoa học Liên ngành - HCMUS",
-        "fis",
-        132,
-        "https://drive.google.com/file/d/1oKDSMed2d6HJHHduLimwUQF1hQoNHuxj/view?usp=sharing",
-        ["CNGD", "FIS", "EDTECH"],
-        {
-            1: [{"code": "FIS00001", "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)", "credits": 3}],
-        },
-        include_math_core=False,
-    ),
-    # Các ngành Vật lý chưa có bản 2026 — 2025 (chưa cập nhật)
-    _make_k2026_program(
+    _make_general_only_program(
         "phys-kthn-2025",
         "Kỹ thuật Hạt nhân — 2025 (chưa cập nhật) · 7520402",
         "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
@@ -920,11 +571,8 @@ _ALL_FACULTIES_K2026 = [
         135,
         "https://drive.google.com/file/d/1kGo0AuPA5zElbJ0YE1iSFOz-p09RThv8/view",
         ["KTHN", "NUC"],
-        {
-            1: [{"code": "PHY00001", "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)", "credits": 3}],
-        },
     ),
-    _make_k2026_program(
+    _make_general_only_program(
         "phys-cnlt-2025",
         "Công nghệ Lượng tử — 2025 (chưa cập nhật)",
         "Khoa Vật lý - Vật lý Kỹ thuật - HCMUS",
@@ -932,13 +580,109 @@ _ALL_FACULTIES_K2026 = [
         135,
         "https://drive.google.com/file/d/1NwcKrz38uvuAwhVePL6eAVOEEsDpcFxa/view",
         ["CNLT", "QUANTUM"],
-        {
-            1: [{"code": "PHY00001", "name": "Xem chi tiết môn chuyên ngành trong file PDF CTĐT 2025 (chưa cập nhật)", "credits": 3}],
-        },
+    ),
+    _make_general_only_program(
+        "chem-hoahoc-2026",
+        "Hóa học (K2026 · 7440112)",
+        "Khoa Hóa học - HCMUS",
+        "chem",
+        134,
+        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_HOA-HOC.pdf",
+        ["HOH", "CHE", "HOA"],
+    ),
+    _make_general_only_program(
+        "chem-cnkthh-2026",
+        "Công nghệ Kỹ thuật Hóa học (K2026 · 7510401)",
+        "Khoa Hóa học - HCMUS",
+        "chem",
+        135,
+        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_CN-KT-HOA-HOC.pdf",
+        ["KTHH", "CNKTHH"],
+    ),
+    _make_general_only_program(
+        "bio-sinhhoc-2026",
+        "Sinh học (K2026 · 7420101)",
+        "Khoa Sinh học - Công nghệ Sinh học - HCMUS",
+        "bio",
+        135,
+        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_SINH-HOC.pdf",
+        ["SHH", "BIO", "SINH"],
+    ),
+    _make_general_only_program(
+        "bio-cnsh-2026",
+        "Công nghệ Sinh học (K2026 · 7420201)",
+        "Khoa Sinh học - Công nghệ Sinh học - HCMUS",
+        "bio",
+        135,
+        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_CN-SINH-HOC.pdf",
+        ["CNSH", "BIOTECH"],
+    ),
+    _make_general_only_program(
+        "fetel-dtvt-2026",
+        "Công nghệ Kỹ thuật Điện tử - Viễn thông (K2026 · 7510302)",
+        "Khoa Điện tử - Viễn thông - HCMUS",
+        "fetel",
+        136,
+        "https://fetel.hcmus.edu.vn/wp-content/uploads/2026/11/Chuong-trinh-dao-tao-Khoa-2026-TCTA.pdf",
+        ["DTVT", "FETEL", "DTV"],
+    ),
+    _make_general_only_program(
+        "fetel-tkvm-2026",
+        "Thiết kế Vi mạch — 2025 (chưa cập nhật) · 7520207",
+        "Khoa Điện tử - Viễn thông - HCMUS",
+        "fetel",
+        136,
+        "https://fetel.hcmus.edu.vn/wp-content/uploads/2025/02/Chuong-trinh-dao-tao-TKVM-2024.pdf",
+        ["TKVM", "IC", "VLSI"],
+    ),
+    _make_general_only_program(
+        "geo-diachat-2026",
+        "Địa chất học — 2025 (chưa cập nhật) · 7440201",
+        "Khoa Địa chất - HCMUS",
+        "geo",
+        134,
+        "https://drive.google.com/file/d/1_dgXRndEMqh3HuDFaOGy6wvywIEG91iK/view?usp=sharing",
+        ["DCH", "GEO", "DIACHAT"],
+    ),
+    _make_general_only_program(
+        "geo-qltn-2026",
+        "Kỹ thuật Địa chất — 2025 (chưa cập nhật) · 7520501",
+        "Khoa Địa chất - HCMUS",
+        "geo",
+        134,
+        "https://drive.google.com/file/d/1OIuh2ePzSNyECNk0tyZiiC2xeXvRdD3v/view?usp=sharing",
+        ["KTDC", "QLTN"],
+    ),
+    _make_general_only_program(
+        "env-khmt-2026",
+        "Khoa học Môi trường (K2026 · 7440301)",
+        "Khoa Môi trường - HCMUS",
+        "env",
+        135,
+        "https://hcmus.edu.vn/wp-content/uploads/2026/12/CTDT_2026_DKD_KH-MOI-TRUONG.pdf",
+        ["MTH", "ENV", "MOITRUONG"],
+    ),
+    _make_general_only_program(
+        "env-cnktmt-2026",
+        "Công nghệ Kỹ thuật Môi trường — 2025 (chưa cập nhật) · 7510406",
+        "Khoa Môi trường - HCMUS",
+        "env",
+        135,
+        "https://environment.hcmus.edu.vn/",
+        ["KTMT", "CNKTMT"],
+    ),
+    _make_general_only_program(
+        "fis-cngd-2025",
+        "Công nghệ Giáo dục — 2025 (chưa cập nhật) · 7140103",
+        "Khoa Khoa học Liên ngành - HCMUS",
+        "fis",
+        132,
+        "https://drive.google.com/file/d/1oKDSMed2d6HJHHduLimwUQF1hQoNHuxj/view?usp=sharing",
+        ["CNGD", "FIS", "EDTECH"],
     ),
 ]
 
-for _prog in _ALL_FACULTIES_K2026:
+for _prog in _GENERAL_ONLY_PROGRAMS:
     CURRICULA[_prog["id"]] = _prog
 
 # Popular K2026 Phụ lục 1 Elective Courses (from official QĐ 3108 & 3109/QĐ-KHTN PDFs)

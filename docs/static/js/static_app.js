@@ -530,7 +530,12 @@ function updateOfficialPdfLink(programId) {
 
 function renderStudy() {
   const curSem = Number($("studyCurrentSem").value) || 1;
-  $("studyDetectedBadge").textContent = `Đang ở HK${curSem}`;
+  const prog = appState.studyData && appState.studyData.curricula[$("studyProgram").value];
+  if (prog && prog.verified === "general_only") {
+    $("studyDetectedBadge").textContent = `HK${curSem} · Khối Đại cương chuẩn (mở PDF gốc xem môn chuyên ngành)`;
+  } else {
+    $("studyDetectedBadge").textContent = `HK${curSem} · Đã xác thực 100% từ PDF CTĐT K2026`;
+  }
   updateOfficialPdfLink($("studyProgram").value);
   const pills = [{ id: "current", label: `HK đang học (HK${curSem})` }, { id: "all", label: "Tất cả 8 HK" }, ...[1,2,3,4,5,6,7,8].map((n) => ({ id: String(n), label: `HK${n}` }))];
   $("studySemPills").innerHTML = pills.map((p) => `<button class="sem-pill ${String(appState.selectedSemFilter) === p.id ? "active" : ""}" data-sem-f="${p.id}">${p.label}</button>`).join("");
