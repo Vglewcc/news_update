@@ -22,6 +22,36 @@ window.HCMUSGame.BattleCutscenes = (() => {
   const PENALTY_NUMS = ["-5", "-10", "-15", "-10", "-5", "-15", "-10", "-15"];
   const BOSS_ORBIT_NUMS = ["-5", "-10", "-15", "-25", "-10", "-15"];
 
+  // Preload crisp indie pixel-art cutscene sprites (matching exact HCMUS student art style!)
+  function loadSpriteImg(src) {
+    const img = new Image();
+    img.src = src;
+    return img;
+  }
+  const IMG_STU_CHAINED = loadSpriteImg("./assets/student_cutscene_chained.png");
+  const IMG_STU_TERRIFIED = loadSpriteImg("./assets/student_cutscene_terrified.png");
+
+  function drawCutsceneStudentSprite(ctx, cx, cy, drawH, t, terrified = false) {
+    const img = terrified && IMG_STU_TERRIFIED.complete && IMG_STU_TERRIFIED.naturalWidth > 0
+      ? IMG_STU_TERRIFIED
+      : IMG_STU_CHAINED;
+    if (img && img.complete && img.naturalWidth > 0) {
+      const aspect = img.naturalWidth / img.naturalHeight;
+      const drawW = Math.round(drawH * aspect);
+      const tremorX = Math.round(Math.sin(t * 32) * Math.min(3.5, drawH * 0.014));
+      const tremorY = Math.round(Math.cos(t * 25) * Math.min(2.2, drawH * 0.009));
+      const dx = Math.round(cx - drawW / 2 + tremorX);
+      const dy = Math.round(cy - drawH / 2 + tremorY);
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, dx, dy, drawW, Math.round(drawH));
+      ctx.restore();
+      return;
+    }
+    // Safe fallback if image hasn't loaded yet
+    SC.drawStudentChainedFront(ctx, cx, cy, drawH / 36, t, { terrified });
+  }
+
   // Helper: Draw a single Heavy Thick Pixel-Art Iron Chain Link!
   function drawHeavyChainLink(ctx, x, y, ang, glowRed = true) {
     ctx.save();
@@ -409,30 +439,34 @@ window.HCMUSGame.BattleCutscenes = (() => {
   }
 
   // ========================================================================
-  // CUTSCENE 2A: NO NEWSHUB — 27s CINEMA SYNCED TO assets/incursion_end.mp3 (0:33->1:00)!
-  //   Shot 1 (0.0 -> 4.6s) : Front close-up of chained Student visibly struggling
-  //   Shot 2 (4.6 -> 16.6s): Continuous dramatic ZOOM-OUT -> TWO PLANET-SIZED Information
-  //                          Orbs colliding toward each other with tiny Student in the middle!
-  //   Shot 3 (16.6 -> 20.4s): COLOSSAL EXPLOSION ("NỔ BÙM")!
-  //   Shot 4 (20.4 -> 27.0s): Pitch-black darkness descends -> Stark glowing "0 ĐRL" appears!
+  // CUTSCENE 2A: NO NEWSHUB — 29.3s CINEMA BEAT-SYNCED TO assets/incursion_end.mp3 (0:33->1:02)!
+  //   - Audio fades in smoothly (0.0 -> 0.85s) & fades out smoothly after "your love..." (27.6 -> 29.3s)
+  //   - Timeline locked directly to live audio.currentTime so visuals NEVER drift out of sync!
+  //   Shot 1 (0.0 -> 5.6s)  : Front close-up of chained indie pixel HCMUS Student visibly struggling
+  //   Shot 2 (5.6 -> 19.8s) : Smooth dramatic ZOOM-OUT -> TWO PLANET-SIZED Information Orbs
+  //                           accelerating on "Why do the stars..." / "Don't they know..."
+  //   Shot 3 (19.8 -> 22.8s): COLOSSAL EXPLOSION ("NỔ BÙM!!") RIGHT ON "END OF THE WORLD!!"
+  //   Shot 4 (22.8 -> 29.3s): Pitch-black darkness ("It ended when I lost...") -> Stark glowing
+  //                           "0 ĐRL" ("...your love...") -> Smooth fade out to silence!
   // ========================================================================
   function playIncursionDefeat(canvas, onDone) {
     const ctx = canvas.getContext("2d");
     const W = 600, H = 280;
     const startTs = performance.now();
-    const DUR = 27.0; // Exact match to trimmed 0:33 -> 1:00 MP3 clip!
+    const DUR = 29.3;
+    const IMPACT_T = 19.8; // EXACT vocal & orchestral crash of "END OF THE WORLD!!"
     let finished = false;
     let blasted = false;
 
-    // Play the user's trimmed 0:33 -> 1:00 dramatic track!
-    Audio.playCutsceneTrack("./assets/incursion_end.mp3");
+    // Play remastered smooth soundtrack with 0.0 initial volume -> smooth fade-in!
+    const trackAudio = Audio.playCutsceneTrack("./assets/incursion_end.mp3", 0);
 
     // Pre-generate cosmic crimson ash / stars for zoom-out space
-    const stars = Array.from({ length: 48 }, (_, i) => ({
+    const stars = Array.from({ length: 56 }, (_, i) => ({
       x: (i * 97 + 23) % W,
       y: (i * 53 + 17) % H,
       s: (i % 3 === 0) ? 3 : 2,
-      col: i % 4 === 0 ? "#ef4444" : i % 3 === 0 ? "#c084fc" : "#94a3b8",
+      col: i % 4 === 0 ? "#ef4444" : i % 3 === 0 ? "#c084fc" : "#cbd5e1",
     }));
 
     function finishCutscene() {
@@ -445,8 +479,8 @@ window.HCMUSGame.BattleCutscenes = (() => {
     }
 
     function onSkipKey(e) {
-      const t = (performance.now() - startTs) / 1000;
-      if (t < 2.2) return;
+      const elapsed = (performance.now() - startTs) / 1000;
+      if (elapsed < 2.2) return;
       const k = e.key.toLowerCase();
       if (k === " " || k === "enter" || k === "escape") {
         e.preventDefault();
@@ -454,55 +488,67 @@ window.HCMUSGame.BattleCutscenes = (() => {
       }
     }
     function onSkipClick() {
-      const t = (performance.now() - startTs) / 1000;
-      if (t >= 2.2) finishCutscene();
+      const elapsed = (performance.now() - startTs) / 1000;
+      if (elapsed >= 2.2) finishCutscene();
     }
     window.addEventListener("keydown", onSkipKey);
     canvas.addEventListener("click", onSkipClick);
 
     function frame(now) {
       if (finished) return;
-      const t = (now - startTs) / 1000;
-      if (t >= DUR) {
+      const wallT = (now - startTs) / 1000;
+      // Lock cutscene time directly to actual audio playback clock so beats & visuals stay 100% synced!
+      const audioLive = trackAudio && !trackAudio.paused && trackAudio.currentTime > 0.02;
+      const t = audioLive ? trackAudio.currentTime : wallT;
+
+      // Silky smooth audio volume envelope: 0.85s fade-in at start, 1.7s fade-out after "your love..."
+      let env = 1.0;
+      if (t < 0.85) env = t / 0.85;
+      else if (t > 27.6) env = Math.max(0, 1 - (t - 27.6) / 1.7);
+      Audio.setCutsceneEnvelope(env);
+
+      if (t >= DUR || (trackAudio && trackAudio.ended && wallT > 10)) {
         finishCutscene();
         return;
       }
 
-      if (!blasted && t >= 16.6) {
+      if (!blasted && t >= IMPACT_T) {
         blasted = true;
-        Audio.sfx.incursionBlast();
+        // Subtle deep sub-boom layered softly so it accents "END OF THE WORLD!!" without drowning the vocals!
+        Audio.sfx.incursionBlast(0.45);
       }
 
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       ctx.scale(canvas.width / W, canvas.height / H);
 
-      // Screen shake escalates approaching planetary collision & peaks on impact!
+      // Screen shake escalates smoothly on "Don't they know..." & peaks on "END OF THE WORLD!!"
       let shakeAmp = 0;
-      if (t < 4.6) shakeAmp = 1.6;
-      else if (t < 16.6) {
-        const zp = (t - 4.6) / 12.0;
-        shakeAmp = zp > 0.55 ? (zp - 0.55) * 18 : 1.0;
-      } else if (t < 20.4) {
-        shakeAmp = Math.max(0, 24 * (1 - (t - 16.6) / 3.8));
+      if (t < 5.6) shakeAmp = 1.2;
+      else if (t < IMPACT_T) {
+        const zp = (t - 5.6) / (IMPACT_T - 5.6);
+        shakeAmp = zp > 0.62 ? Math.pow((zp - 0.62) / 0.38, 1.4) * 16 : 0.8;
+      } else if (t < 22.8) {
+        shakeAmp = Math.max(0, 22 * (1 - (t - IMPACT_T) / 3.0));
       }
       const sx = shakeAmp > 0 ? (Math.random() - 0.5) * shakeAmp : 0;
       const sy = shakeAmp > 0 ? (Math.random() - 0.5) * shakeAmp * 0.7 : 0;
       ctx.translate(sx, sy);
 
-      if (t < 4.6) {
+      if (t < 5.6) {
         // ====================================================================
-        // SHOT 1 (0.0s -> 4.6s): FRONT CLOSE-UP OF CHAINED STRUGGLING STUDENT!
+        // SHOT 1 (0.0s -> 5.6s): FRONT CLOSE-UP OF INDIE PIXEL HCMUS STUDENT
+        // BOUND IN HEAVY IRON CHAINS & VISIBLY UNCOMFORTABLE!
         // ====================================================================
         const bg = ctx.createRadialGradient(300, 145, 25, 300, 145, 320);
-        bg.addColorStop(0, "#3b0724");
-        bg.addColorStop(0.65, "#1a0410");
+        bg.addColorStop(0, "#2d0b22");
+        bg.addColorStop(0.65, "#150512");
         bg.addColorStop(1, "#05070d");
         ctx.fillStyle = bg;
         ctx.fillRect(-24, -24, W + 48, H + 48);
 
         // Ominous dual red/purple edge glow encroaching from left & right!
-        const edgePulse = 0.25 + 0.2 * Math.sin(t * 5) + (t / 4.6) * 0.32;
+        const edgePulse = 0.22 + 0.18 * Math.sin(t * 4.5) + (t / 5.6) * 0.34;
         const leftGlow = ctx.createLinearGradient(0, 0, 145, 0);
         leftGlow.addColorStop(0, `rgba(239, 68, 68, ${edgePulse})`);
         leftGlow.addColorStop(1, "rgba(0,0,0,0)");
@@ -513,36 +559,34 @@ window.HCMUSGame.BattleCutscenes = (() => {
         ctx.fillStyle = rightGlow; ctx.fillRect(W - 145, 0, 145, H);
 
         // Heavy background anchor chains stretching off-frame
-        drawBindingChains(ctx, -30, 60, 300, 165, t, 0.82);
-        drawBindingChains(ctx, 630, 60, 300, 165, t, 0.82);
+        drawBindingChains(ctx, -30, 62, 300, 185, t, 0.82);
+        drawBindingChains(ctx, 630, 62, 300, 185, t, 0.82);
 
-        // Close-up Front View of Chained Student Grimacing & Struggling!
-        SC.drawStudentChainedFront(ctx, 300, 158, 6.2, t, { terrified: t > 2.9 });
+        // Exact Indie Pixel-Art HCMUS Student Close-Up!
+        drawCutsceneStudentSprite(ctx, 300, 166, 232, t, t > 3.6);
 
         // Floating red penalty whispers crossing close-up
         for (let i = 0; i < 4; i++) {
-          const fx = (i % 2 === 0 ? 70 : 530) + Math.sin(t * 2.5 + i) * 18;
-          const fy = 68 + i * 42 + Math.cos(t * 3 + i) * 10;
-          drawGlowingNumber(ctx, fx, fy, PENALTY_NUMS[i], false, 1.1);
+          const fx = (i % 2 === 0 ? 74 : 526) + Math.sin(t * 2.3 + i) * 16;
+          const fy = 66 + i * 42 + Math.cos(t * 2.8 + i) * 10;
+          drawGlowingNumber(ctx, fx, fy, PENALTY_NUMS[i], false, 1.05);
         }
 
         drawCinemaBanner(
           ctx,
-          t < 2.8
-            ? "⛓️ BỊ XIỀNG XÍCH QUY CHẾ TRÓI CHẶT! SINH VIÊN VÙNG VẪY TRONG KHÓ CHỊU..."
+          t < 3.4
+            ? "⛓️ BỊ XIỀNG XÍCH QUY CHẾ TRÓI CHẶT! SINH VIÊN KHÓ CHỊU VÙNG VẪY..."
             : "😨 ÁNH ĐỎ RỰC BÙNG LÊN TỪ HAI PHÍA — KHÔNG THỂ THOÁT RA ĐƯỢC!",
           "#ef4444"
         );
-      } else if (t < 16.6) {
+      } else if (t < IMPACT_T) {
         // ====================================================================
-        // SHOT 2 (4.6s -> 16.6s): DRAMATIC ZOOM-OUT — TWO PLANET-SIZED ORBS
-        // COLLIDING WITH TINY CHAINED STUDENT TRAPPED IN THE MIDDLE!
+        // SHOT 2 (5.6s -> 19.8s): CONTINUOUS SILKY ZOOM-OUT — TWO PLANET-SIZED
+        // INFORMATION ORBS COLLIDING WITH TINY CHAINED STUDENT IN THE MIDDLE!
         // ====================================================================
-        const zp = (t - 4.6) / 12.0; // 0.0 -> 1.0
-        // Smooth ease curve so student shrinks dramatically & planets loom terrifyingly large!
-        const easeZoom = 1 - Math.pow(1 - zp, 2.1);
+        const zp = (t - 5.6) / (IMPACT_T - 5.6); // 0.0 -> 1.0
+        const easeZoom = 1 - Math.pow(1 - zp, 2.0);
 
-        // Deep cosmic dark-crimson void
         const bg = ctx.createRadialGradient(300, 145, 10, 300, 145, 360);
         bg.addColorStop(0, "#1c0412");
         bg.addColorStop(0.6, "#09040e");
@@ -558,29 +602,28 @@ window.HCMUSGame.BattleCutscenes = (() => {
         });
         ctx.globalAlpha = 1;
 
-        // Tiny Chained Student shrinking helplessly at dead center (300, 146)!
-        const stuScale = Math.max(0.88, 6.2 * Math.pow(1 - easeZoom * 0.85, 1.55));
-        // Subtle spotlight halo so the tiny student stays clearly readable right between the 2 planets!
-        ctx.fillStyle = "rgba(248, 250, 252, 0.09)";
-        ctx.beginPath(); ctx.arc(300, 146, 18 + stuScale * 8, 0, Math.PI * 2); ctx.fill();
-        SC.drawStudentChainedFront(ctx, 300, 146, stuScale, t, { terrified: true });
+        // Exact Indie Pixel HCMUS Student shrinking smoothly from 232px -> tiny 40px at dead center!
+        const stuH = Math.max(40, 232 * Math.pow(1 - easeZoom * 0.83, 1.5));
+        ctx.fillStyle = "rgba(248, 250, 252, 0.11)";
+        ctx.beginPath(); ctx.arc(300, 146, 16 + stuH * 0.34, 0, Math.PI * 2); ctx.fill();
+        drawCutsceneStudentSprite(ctx, 300, 146, stuH, t, true);
 
         // TWO COLOSSAL PLANET-SIZED INFORMATION ORBS rushing inward from Left & Right!
-        const planetR = 46 + Math.pow(zp, 0.85) * 144; // Grows from 46px -> 190px (PLANET-SIZED!)
-        const startDist = 355;
-        const endDist = planetR - 6; // Edges slam directly together at x = 300 right on the student!
-        const curDist = startDist + (endDist - startDist) * Math.pow(zp, 1.12);
+        const planetR = 46 + Math.pow(zp, 0.85) * 148; // Grows 46px -> 194px (PLANET-SIZED!)
+        const startDist = 365;
+        const endDist = planetR - 8; // Planetary rims collide at x = 300 right at t = 19.8s!
+        const curDist = startDist + (endDist - startDist) * Math.pow(zp, 1.2);
         const leftPlanetX = 300 - curDist;
         const rightPlanetX = 300 + curDist;
 
         drawPlanetaryOrb(ctx, leftPlanetX, 146, planetR, t, 0);
         drawPlanetaryOrb(ctx, rightPlanetX, 146, planetR, t, 1);
 
-        // Fierce crackling lightning arcs jumping between the two colliding planets across the tiny student!
-        if (zp > 0.42) {
-          const arcInt = (zp - 0.42) / 0.58;
+        // Crackling plasma lightning arcs leaping across the tiny student on "Don't they know..."!
+        if (zp > 0.52) {
+          const arcInt = (zp - 0.52) / 0.48;
           ctx.strokeStyle = arcInt > 0.7 ? "#ffffff" : "#fde047";
-          ctx.lineWidth = 2 + arcInt * 2;
+          ctx.lineWidth = 2 + arcInt * 2.2;
           for (let i = 0; i < 3; i++) {
             const lx1 = Math.max(20, leftPlanetX + planetR * 0.85);
             const lx2 = Math.min(580, rightPlanetX - planetR * 0.85);
@@ -593,107 +636,100 @@ window.HCMUSGame.BattleCutscenes = (() => {
           }
         }
 
-        // Approaching blinding pre-impact crimson glare at final 1.2s
+        // Rising golden-crimson pre-impact glare right before "END OF THE WORLD!!"
         if (zp > 0.88) {
           const glare = (zp - 0.88) / 0.12;
-          ctx.fillStyle = `rgba(254, 240, 138, ${glare * 0.45})`;
+          ctx.fillStyle = `rgba(254, 240, 138, ${glare * 0.52})`;
           ctx.fillRect(-20, -20, W + 40, H + 40);
         }
 
         drawCinemaBanner(
           ctx,
-          zp < 0.48
+          zp < 0.52
             ? "🪐 HAI QUẢ CẦU THÔNG TIN HÓA KHỔNG LỒ NHƯ HAI HÀNH TINH ĐANG LAO VÀO NHAU!"
             : "⚠️ BẠN QUÁ NHỎ BÉ Ở CHÍNH GIỮA — HAI HÀNH TINH THÔNG BÁO & ĐIỂM TRỪ SẮP VA CHẠM!",
           "#dc2626"
         );
-      } else if (t < 20.4) {
+      } else if (t < 22.8) {
         // ====================================================================
-        // SHOT 3 (16.6s -> 20.4s): "NỔ BÙM!!" COLOSSAL PLANETARY COLLISION!
+        // SHOT 3 (19.8s -> 22.8s): "NỔ BÙM!!" ON "IT'S THE END OF THE WORLD!!"
         // ====================================================================
-        const ep = (t - 16.6) / 3.8; // 0.0 -> 1.0
+        const ep = (t - IMPACT_T) / 3.0; // 0.0 -> 1.0
         ctx.fillStyle = "#090208";
         ctx.fillRect(-30, -30, W + 60, H + 60);
 
-        // Expanding colossal crimson-orange-gold pixel shockwaves!
-        const rad1 = 35 + Math.pow(ep, 0.55) * 440;
-        const rad2 = 20 + Math.pow(ep, 0.65) * 320;
-        ctx.fillStyle = `rgba(185, 28, 28, ${Math.max(0, 0.95 - ep * 0.85)})`;
+        const rad1 = 35 + Math.pow(ep, 0.55) * 450;
+        const rad2 = 20 + Math.pow(ep, 0.65) * 330;
+        ctx.fillStyle = `rgba(185, 28, 28, ${Math.max(0, 0.95 - ep * 0.88)})`;
         ctx.beginPath(); ctx.arc(300, 146, rad1, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(249, 115, 22, ${Math.max(0, 0.95 - ep * 0.95)})`;
+        ctx.fillStyle = `rgba(249, 115, 22, ${Math.max(0, 0.95 - ep * 0.98)})`;
         ctx.beginPath(); ctx.arc(300, 146, rad2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(254, 240, 138, ${Math.max(0, 1.0 - ep * 1.3)})`;
+        ctx.fillStyle = `rgba(254, 240, 138, ${Math.max(0, 1.0 - ep * 1.35)})`;
         ctx.beginPath(); ctx.arc(300, 146, rad2 * 0.52, 0, Math.PI * 2); ctx.fill();
 
-        // Blazing white flash at initial detonation!
-        if (ep < 0.22) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${1 - ep / 0.22})`;
+        if (ep < 0.24) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${1 - ep / 0.24})`;
           ctx.fillRect(-30, -30, W + 60, H + 60);
         }
 
-        // Shockwave debris: burning papers & giant glowing -5 / -10 / -15 / -25 blasting outward!
         for (let i = 0; i < 16; i++) {
           const a = (i / 16) * Math.PI * 2 + 0.2;
-          const dist = 30 + ep * (220 + (i % 3) * 70);
+          const dist = 30 + ep * (230 + (i % 3) * 70);
           const bx = 300 + Math.cos(a) * dist;
           const by = 146 + Math.sin(a) * dist * 0.72;
           if (i % 2 === 0) drawPixelPaper(ctx, bx, by, a + ep * 8, PAPER_TAGS[i % PAPER_TAGS.length], false);
           drawGlowingNumber(ctx, bx + 12, by - 10, BOSS_ORBIT_NUMS[i % BOSS_ORBIT_NUMS.length], false, 1.25 - ep * 0.3);
         }
 
-        // Expanding pixel shockwave ring outline
         ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, 0.9 - ep)})`;
         ctx.lineWidth = 6 * (1 - ep * 0.6);
         ctx.beginPath(); ctx.arc(300, 146, rad1 * 0.82, 0, Math.PI * 2); ctx.stroke();
 
-        // Darkness already starts creeping in smoothly near the end of Shot 3
-        if (ep > 0.7) {
-          const darkIn = (ep - 0.7) / 0.3;
-          ctx.fillStyle = `rgba(0, 0, 0, ${darkIn * 0.85})`;
+        // Smooth darkness engulfing as "It ended when I lost..." approaches!
+        if (ep > 0.66) {
+          const darkIn = (ep - 0.66) / 0.34;
+          ctx.fillStyle = `rgba(0, 0, 0, ${darkIn * 0.92})`;
           ctx.fillRect(-30, -30, W + 60, H + 60);
         }
 
-        if (ep < 0.82) {
+        if (ep < 0.78) {
           drawCinemaBanner(ctx, "💥 NỔ BÙM!! HAI HÀNH TINH THÔNG TIN VA CHẠM — QUÉT SẠCH ĐIỂM RÈN LUYỆN!", "#dc2626");
         }
       } else {
         // ====================================================================
-        // SHOT 4 (20.4s -> 27.0s): PITCH-BLACK DARKNESS DESCENDS -> "0 ĐRL"!
+        // SHOT 4 (22.8s -> 29.3s): PITCH-BLACK DARKNESS -> STARK GLOWING "0 ĐRL"
+        // RIGHT ON "...your love..." -> SILKY FADE TO BLACK & SILENCE!
         // ====================================================================
-        const dp = (t - 20.4) / 6.6; // 0.0 -> 1.0
+        const dp = (t - 22.8) / (DUR - 22.8); // 0.0 -> 1.0
         ctx.fillStyle = "#000000";
         ctx.fillRect(-30, -30, W + 60, H + 60);
 
-        // Residual dying red ember fade-out during first 1.3s of darkness
-        if (dp < 0.22) {
-          const ember = 1 - dp / 0.22;
-          const g = ctx.createRadialGradient(300, 146, 5, 300, 146, 210);
-          g.addColorStop(0, `rgba(153, 27, 27, ${ember * 0.4})`);
+        if (dp < 0.2) {
+          const ember = 1 - dp / 0.2;
+          const g = ctx.createRadialGradient(300, 146, 5, 300, 146, 200);
+          g.addColorStop(0, `rgba(153, 27, 27, ${ember * 0.38})`);
           g.addColorStop(1, "rgba(0,0,0,0)");
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, W, H);
         }
 
-        // Stark glowing crimson-white "0 ĐRL" slowly materializes out of total darkness!
         if (dp > 0.16) {
           const fadeIn = Math.min(1, (dp - 0.16) / 0.28);
-          const fadeOut = dp > 0.86 ? Math.max(0, 1 - (dp - 0.86) / 0.14) : 1;
+          const fadeOut = dp > 0.8 ? Math.max(0, 1 - (dp - 0.8) / 0.2) : 1;
           const alpha = fadeIn * fadeOut;
-          const pulse = 1 + Math.sin(t * 4.2) * 0.03;
+          const pulse = 1 + Math.sin(t * 3.8) * 0.028;
 
           ctx.save();
           ctx.globalAlpha = alpha;
           ctx.translate(300, 134);
           ctx.scale(pulse, pulse);
 
-          // Eerie crimson radial glow behind "0 ĐRL"
           const halo = ctx.createRadialGradient(0, 0, 10, 0, 0, 155);
-          halo.addColorStop(0, "rgba(220, 38, 38, 0.32)");
+          halo.addColorStop(0, "rgba(220, 38, 38, 0.34)");
           halo.addColorStop(1, "rgba(0, 0, 0, 0)");
           ctx.fillStyle = halo;
           ctx.fillRect(-170, -100, 340, 200);
 
-          // Giant crisp glowing "0 ĐRL"
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = "800 66px 'Silkscreen', 'JetBrains Mono', monospace";
@@ -707,7 +743,6 @@ window.HCMUSGame.BattleCutscenes = (() => {
           ctx.fillStyle = "#fecaca";
           ctx.fillText("0 ĐRL", -1, -1);
 
-          // Stark minimal subtitle below
           ctx.shadowBlur = 0;
           ctx.font = "700 12px 'Be Vietnam Pro', sans-serif";
           ctx.fillStyle = "#94a3b8";
@@ -716,8 +751,14 @@ window.HCMUSGame.BattleCutscenes = (() => {
         }
       }
 
+      // Smooth subtle fade-in curtain during first 0.55s
+      if (t < 0.55) {
+        ctx.fillStyle = `rgba(0, 0, 0, ${1 - t / 0.55})`;
+        ctx.fillRect(-30, -30, W + 60, H + 60);
+      }
+
       // Discreet bottom-right skip hint after 2.2s
-      if (t >= 2.2 && t < 26.2) {
+      if (t >= 2.2 && t < 28.0) {
         ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
         ctx.fillRect(462, 256, 132, 20);
         ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";

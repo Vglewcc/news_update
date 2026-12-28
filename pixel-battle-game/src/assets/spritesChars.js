@@ -97,6 +97,22 @@ window.HCMUSGame.SpritesChars = (() => {
   const chBuf = makeGrid(72);
   const ptBuf = makeGrid(64);
 
+  // Preload Indie Pixel-Art Bust Portraits matching user's exact reference style!
+  let lastPortraitCtx = null;
+  let lastPortraitRole = null;
+  function preloadImg(src, roleTag) {
+    const im = new Image();
+    im.onload = () => {
+      if (lastPortraitCtx && lastPortraitRole === roleTag) {
+        drawPortrait(lastPortraitCtx, lastPortraitRole);
+      }
+    };
+    im.src = src;
+    return im;
+  }
+  const IMG_PLAYER_PORTRAIT = preloadImg("./assets/student_hcmus.png", "player");
+  const IMG_MENTOR_PORTRAIT = preloadImg("./assets/newshub_mentor.png", "mentor");
+
   function createRaster(size) {
     const cells = new Array(size * size).fill(null);
 
@@ -345,9 +361,27 @@ window.HCMUSGame.SpritesChars = (() => {
   // 2. CRISP 64x64 PIXEL-ART RPG DIALOGUE BUST PORTRAIT
   // ========================================================================
   function drawPortrait(ctx, role = "prof") {
+    lastPortraitCtx = ctx;
+    lastPortraitRole = role;
     const W = ctx.canvas.width, H = ctx.canvas.height;
     ctx.clearRect(0, 0, W, H);
     ctx.imageSmoothingEnabled = false;
+
+    if (role === "player" || role === "mentor") {
+      const img = role === "mentor" ? IMG_MENTOR_PORTRAIT : IMG_PLAYER_PORTRAIT;
+      if (img && img.complete && img.naturalWidth > 0) {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, role === "mentor" ? "#1e3a8a" : "#2e2742");
+        g.addColorStop(1, "#0f172a");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        // Crop crisp upper bust (head + HCMUS polo collar/crest!)
+        const srcW = img.naturalWidth;
+        const srcH = Math.min(img.naturalHeight, Math.round(srcW * 1.02));
+        ctx.drawImage(img, 0, 0, srcW, srcH, 0, 2, W, H);
+        return;
+      }
+    }
 
     if (role === "boss_drl" || role === "boss_gpa") {
       const g = ctx.createLinearGradient(0, 0, 0, H);

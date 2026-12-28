@@ -11,6 +11,7 @@ window.HCMUSGame.AudioManager = (() => {
   let ctx = null;
   let masterGain = null;
   let bgmBus = null;
+  let bgmFilter = null;
   let sfxBus = null;
 
   const state = {
@@ -24,6 +25,8 @@ window.HCMUSGame.AudioManager = (() => {
     externalTracks: {}, // Hook for optional real .mp3/.ogg files
     activeHtmlAudio: null,
     cutsceneAudio: null,
+    cutsceneEnv: 1.0,
+    preloadedAudios: {},
   };
 
   function ensureContext() {
@@ -33,8 +36,13 @@ window.HCMUSGame.AudioManager = (() => {
       ctx = new AC();
       masterGain = ctx.createGain();
       bgmBus = ctx.createGain();
+      bgmFilter = ctx.createBiquadFilter();
+      bgmFilter.type = "lowpass";
+      bgmFilter.frequency.value = 2300;
+      bgmFilter.Q.value = 0.7;
       sfxBus = ctx.createGain();
-      bgmBus.connect(masterGain);
+      bgmBus.connect(bgmFilter);
+      bgmFilter.connect(masterGain);
       sfxBus.connect(masterGain);
       masterGain.connect(ctx.destination);
       applyVolumes();
@@ -46,16 +54,17 @@ window.HCMUSGame.AudioManager = (() => {
   }
 
   function applyVolumes() {
-    if (!masterGain || !bgmBus || !sfxBus || !ctx) return;
-    const now = ctx.currentTime;
-    masterGain.gain.setTargetAtTime(state.muted ? 0 : state.masterVol, now, 0.03);
-    bgmBus.gain.setTargetAtTime(state.bgmVol, now, 0.05);
-    sfxBus.gain.setTargetAtTime(state.sfxVol, now, 0.03);
+    if (masterGain && bgmBus && sfxBus && ctx) {
+      const now = ctx.currentTime;
+      masterGain.gain.setTargetAtTime(state.muted ? 0 : state.masterVol, now, 0.03);
+      bgmBus.gain.setTargetAtTime(state.bgmVol, now, 0.05);
+      sfxBus.gain.setTargetAtTime(state.sfxVol, now, 0.03);
+    }
     if (state.activeHtmlAudio) {
       state.activeHtmlAudio.volume = state.muted ? 0 : state.masterVol * state.bgmVol;
     }
     if (state.cutsceneAudio) {
-      state.cutsceneAudio.volume = state.muted ? 0 : Math.min(1, state.masterVol * 0.92);
+      state.cutsceneAudio.volume = state.muted ? 0 : Math.max(0, Math.min(1, state.masterVol * 0.95 * state.cutsceneEnv));
     }
   }
 
@@ -72,13 +81,14 @@ window.HCMUSGame.AudioManager = (() => {
     if (endFreq !== null) {
       osc.frequency.exponentialRampToValueAtTime(Math.max(24, endFreq), t0 + dur);
     }
+    const attack = bus === "bgm" ? 0.018 : 0.008;
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+    g.gain.linearRampToValueAtTime(vol, t0 + attack);
     g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
     osc.connect(g);
     g.connect(targetBus);
     osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
+    osc.stop(t0 + dur + 0.025);
   }
 
   function playNoise(dur, vol = 0.14, delay = 0, filterFreq = 1800) {
@@ -291,9 +301,9 @@ window.HCMUSGame.AudioManager = (() => {
       });
     },
     incursionCharge: () => playNote("sfx", 120, 0.55, "sawtooth", 0.11, 0, 740),
-    incursionBlast: () => {
-      playNoise(0.65, 0.22, 0, 700);
-      playNote("sfx", 580, 0.45, "sawtooth", 0.14, 0, 38);
+    incursionBlast: (volScale = 1.0) => {
+      playNoise(0.65, 0.2 * volScale, 0, 620);
+      playNote("sfx", 420, 0.5, "triangle", 0.13 * volScale, 0, 36);
     },
     victory: () => {
       const notes = [523, 523, 523, 659, 587, 659, 784, 1046];
@@ -305,6 +315,16 @@ window.HCMUSGame.AudioManager = (() => {
     },
   };
 
+  function preloadCutsceneTrack(url) {
+    if (!url || state.preloadedAudios[url]) return;
+    try {
+      const a = new Audio(url);
+      a.preload = "auto";
+      a.load();
+      state.preloadedAudios[url] = a;
+    } catch (_) {}
+  }
+
   function stopCutsceneTrack() {
     if (state.cutsceneAudio) {
       try {
@@ -312,17 +332,27 @@ window.HCMUSGame.AudioManager = (() => {
         state.cutsceneAudio.currentTime = 0;
       } catch (_) {}
       state.cutsceneAudio = null;
+      state.cutsceneEnv = 1.0;
     }
   }
 
-  function playCutsceneTrack(url) {
+  function setCutsceneEnvelope(env) {
+    state.cutsceneEnv = Math.max(0, Math.min(1, env));
+    if (state.cutsceneAudio) {
+      state.cutsceneAudio.volume = state.muted ? 0 : Math.max(0, Math.min(1, state.masterVol * 0.95 * state.cutsceneEnv));
+    }
+  }
+
+  function playCutsceneTrack(url, startAt = 0) {
     stopBgmImmediate();
     stopCutsceneTrack();
     state.currentTrack = null;
     try {
-      const audio = new Audio(url);
+      const audio = state.preloadedAudios[url] || new Audio(url);
       audio.loop = false;
-      audio.volume = state.muted ? 0 : Math.min(1, state.masterVol * 0.92);
+      audio.currentTime = startAt;
+      state.cutsceneEnv = 0.0;
+      audio.volume = 0;
       audio.play().catch(() => {});
       state.cutsceneAudio = audio;
       return audio;
@@ -335,7 +365,9 @@ window.HCMUSGame.AudioManager = (() => {
     ensureContext,
     crossfadeBgm,
     stopBgm: stopBgmImmediate,
+    preloadCutsceneTrack,
     playCutsceneTrack,
+    setCutsceneEnvelope,
     stopCutsceneTrack,
     registerExternalAudio: (name, url) => { state.externalTracks[name] = url; },
     setVolumes: ({ master, bgm, sfx: sfxV }) => {

@@ -1300,6 +1300,7 @@ window.HCMUSGame.BattleSystem = (() => {
     $("battleOverlay").classList.remove("hidden");
     Audio.sfx.encounter();
     Audio.crossfadeBgm(isBoss || !isWild ? "battle_boss" : "battle_wild");
+    if (isBoss && studentMode) Audio.preloadCutsceneTrack("./assets/incursion_end.mp3");
     syncHud(true);
     showMenu("busy");
 
