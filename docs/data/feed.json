@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29 07:33:38",
-  "next_crawl_at": "2026-12-29 09:33:38",
+  "generated_at": "2026-12-29 16:16:35",
+  "next_crawl_at": "2026-12-29 18:16:35",
   "interval_hours": 2,
-  "added_last_run": 0,
+  "added_last_run": 1,
   "sources": [
     {
       "id": 1,
@@ -26,7 +26,7 @@
       "id": 4,
       "name": "Facebook - Khoa FIT",
       "type": "rss",
-      "status": "OK (5 tin, +0 mới)"
+      "status": "OK (6 tin, +1 mới)"
     },
     {
       "id": 5,
@@ -42,6 +42,18 @@
     }
   ],
   "articles": [
+    {
+      "id": 946170566,
+      "source_id": 4,
+      "source_name": "Facebook - Khoa FIT",
+      "title": "Summer Research Internship 2027 do KAIST School of Computing (Hàn Quốc) tổ chức KAIST School of Computing chính thức giớ...",
+      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid02gzyJobo7XfhbttVYw1mewZqj88nBNnKTQFrkc9xn1V7xTojX4JYXHEGqfnG2nSKPl",
+      "summary": "Summer Research Internship 2027 do KAIST School of Computing (Hàn Quốc) tổ chức KAIST School of Computing chính thức giới thiệu chương trình Summer Research Internship 2027, mang đến cơ hội cho sinh viên đại học tham gia nghiên cứu trong 8 tuần tại Viện Khoa…",
+      "category": "Cơ hội",
+      "published_at": "2026-12-29 08:04:22",
+      "deadline_at": "2027-01-10",
+      "created_at": "2026-12-29 16:16:35"
+    },
     {
       "id": 1045589267,
       "source_id": 1,
@@ -87,7 +99,7 @@
       "summary": "🫡 [XUÂN TÌNH NGUYỆN 2027] - ĐỘI HÌNH XUÂN CHIẾN SĨ 🫡 “Xuân về mang nắng lên non, Mang theo lời chúc sắt son nghĩa tình. Áo vàng gặp áo quân binh, Góp bao hơi ấm, thắm tình mùa xuân.” 🌸 Xuân là mùa của đoàn viên, của những chuyến đi trở về và những phút giây…",
       "category": "Sự kiện",
       "published_at": "2026-12-28 13:00:51",
-      "deadline_at": "2027-01-01",
+      "deadline_at": "2026-12-31",
       "created_at": "2026-12-28 22:55:53"
     },
     {
