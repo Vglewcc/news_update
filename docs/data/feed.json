@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29 16:16:35",
-  "next_crawl_at": "2026-12-29 18:16:35",
+  "generated_at": "2026-12-30 00:48:12",
+  "next_crawl_at": "2026-12-30 02:48:12",
   "interval_hours": 2,
-  "added_last_run": 1,
+  "added_last_run": 3,
   "sources": [
     {
       "id": 1,
@@ -26,22 +26,58 @@
       "id": 4,
       "name": "Facebook - Khoa FIT",
       "type": "rss",
-      "status": "OK (6 tin, +1 mới)"
+      "status": "OK (6 tin, +0 mới)"
     },
     {
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (6 tin, +0 mới)"
+      "status": "OK (7 tin, +1 mới)"
     },
     {
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
-      "status": "OK (7 tin, +0 mới)"
+      "status": "OK (9 tin, +2 mới)"
     }
   ],
   "articles": [
+    {
+      "id": 1907963413,
+      "source_id": 6,
+      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+      "title": "📣 [XUÂN TÌNH NGUYỆN 2027] - LỜI HẸN XUÂN CHIẾN SĨ ĐÃ CHÍNH THỨC KHÉP LẠI 📣 “Gom bao nhiệt huyết thanh xuân, Gửi trao y...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid0WdLMqZVxR2VHACJ51P8cLnYzuXq62NgLnfVP1qiGLpgHz4wBCHhhpHarbzENsAKAl",
+      "summary": "📣 [XUÂN TÌNH NGUYỆN 2027] - LỜI HẸN XUÂN CHIẾN SĨ ĐÃ CHÍNH THỨC KHÉP LẠI 📣 “Gom bao nhiệt huyết thanh xuân, Gửi trao yêu mến, góp phần sắc xuân. Đơn đăng ký đã dừng chân, Hẹn nhau trên chuyến hành trình nghĩa tình.” 💚 Từ lời hẹn mang mùa xuân đến với những…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-29 14:05:20",
+      "deadline_at": "",
+      "created_at": "2026-12-30 00:48:12"
+    },
+    {
+      "id": 213917238,
+      "source_id": 6,
+      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+      "title": "🪖 [XUÂN TÌNH NGUYỆN 2027] - MỞ ĐƠN ĐĂNG KÝ ĐỘI HÌNH XUÂN CHIẾN SĨ 🪖 📣 Lệnh tập kết mùa xuân đã được phát đi, Đội hình...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid02qsF1sCUw4dpfKGMjz6RhHzYdAHZsLh7xvchWNgyqyTdrwL96obVvNzrHtort3PDxl",
+      "summary": "🪖 [XUÂN TÌNH NGUYỆN 2027] - MỞ ĐƠN ĐĂNG KÝ ĐỘI HÌNH XUÂN CHIẾN SĨ 🪖 📣 Lệnh tập kết mùa xuân đã được phát đi, Đội hình Xuân Chiến Sĩ chính thức mở đơn đăng ký: https://bit.ly/XTN27_DangkyXuanChienSi 🎼 “Mùa xuân về trong chiến khu, Tiếng chim rừng vang hót…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-29 12:59:57",
+      "deadline_at": "2027-01-24",
+      "created_at": "2026-12-30 00:48:12"
+    },
+    {
+      "id": 2583044557,
+      "source_id": 5,
+      "source_name": "Facebook - Phòng CTSV (OSA)",
+      "title": "Thông báo tuyển dụng - Bệnh viện Đại học Y Dược Buôn Ma Thuột Đơn vị Hỗ trợ sinh sản IVFMD Buôn Ma Thuột – Bệnh viện Đại...",
+      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid02Rf8MiGDTBAZXWyVeQVj56uFmCxqDRAQbGWULvU3P3xw9tdTddTEvFkHmEmN2v5pul",
+      "summary": "Thông báo tuyển dụng - Bệnh viện Đại học Y Dược Buôn Ma Thuột Đơn vị Hỗ trợ sinh sản IVFMD Buôn Ma Thuột – Bệnh viện Đại học Y Dược Buôn Ma Thuột tuyển dụng: - Vị trí: Chuyên viên Phôi học, ưu tiên các ứng viên tốt nghiệp ngành Sinh học, Công nghệ sinh học…",
+      "category": "Cơ hội",
+      "published_at": "2026-12-29 09:50:17",
+      "deadline_at": "2027-03-31",
+      "created_at": "2026-12-30 00:48:12"
+    },
     {
       "id": 946170566,
       "source_id": 4,
