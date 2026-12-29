@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30 00:48:12",
-  "next_crawl_at": "2026-12-30 02:48:12",
+  "generated_at": "2026-12-30 06:16:26",
+  "next_crawl_at": "2026-12-30 08:16:26",
   "interval_hours": 2,
-  "added_last_run": 3,
+  "added_last_run": 0,
   "sources": [
     {
       "id": 1,
@@ -32,13 +32,13 @@
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (7 tin, +1 mới)"
+      "status": "OK (7 tin, +0 mới)"
     },
     {
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
-      "status": "OK (9 tin, +2 mới)"
+      "status": "OK (9 tin, +0 mới)"
     }
   ],
   "articles": [
