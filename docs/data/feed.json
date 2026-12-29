@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-28 22:55:53",
-  "next_crawl_at": "2026-12-29 00:55:53",
+  "generated_at": "2026-12-29 07:33:38",
+  "next_crawl_at": "2026-12-29 09:33:38",
   "interval_hours": 2,
-  "added_last_run": 8,
+  "added_last_run": 0,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +5 mới)"
+      "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 2,
@@ -20,7 +20,7 @@
       "id": 3,
       "name": "Phòng Công tác Sinh viên (CTSV)",
       "type": "json",
-      "status": "OK (20 tin, +2 mới)"
+      "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 4,
@@ -38,7 +38,7 @@
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
-      "status": "OK (7 tin, +1 mới)"
+      "status": "OK (7 tin, +0 mới)"
     }
   ],
   "articles": [
