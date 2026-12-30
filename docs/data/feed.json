@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30 20:53:25",
-  "next_crawl_at": "2026-12-30 22:53:25",
+  "generated_at": "2026-12-31 06:31:35",
+  "next_crawl_at": "2026-12-31 08:31:35",
   "interval_hours": 2,
-  "added_last_run": 0,
+  "added_last_run": 1,
   "sources": [
     {
       "id": 1,
@@ -38,10 +38,22 @@
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
-      "status": "OK (9 tin, +0 mới)"
+      "status": "OK (10 tin, +1 mới)"
     }
   ],
   "articles": [
+    {
+      "id": 3330713460,
+      "source_id": 6,
+      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+      "title": "💥 [DEBUG CUỐI KỲ ĐỢT 2] - MỞ FORM ĐĂNG KÝ 💥 📌 Link đăng ký đợt 2: https://bit.ly/DEBUGCuoiKy_Dot2 💡 Tiếp nối đợt 1,...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid0sA41zV1pGWXmP5t8FZRfMPmZ1WrAVjm9dMxcN72KmFECrSijwd3G7eTyUHYXzfwWl",
+      "summary": "💥 [DEBUG CUỐI KỲ ĐỢT 2] - MỞ FORM ĐĂNG KÝ 💥 📌 Link đăng ký đợt 2: https://bit.ly/DEBUGCuoiKy_Dot2 💡 Tiếp nối đợt 1, “DEBUG Cuối Kỳ” đợt 2 chính thức mở đăng ký với phần ôn tập nội dung 2 môn học Vi tích phân 1 và Cơ sở lập trình, giúp các FITers củng cố kiến…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-30 12:59:36",
+      "deadline_at": "",
+      "created_at": "2026-12-31 06:31:35"
+    },
     {
       "id": 1907963413,
       "source_id": 6,
