@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31 06:31:35",
-  "next_crawl_at": "2026-12-31 08:31:35",
+  "generated_at": "2026-12-31 09:19:15",
+  "next_crawl_at": "2026-12-31 11:19:15",
   "interval_hours": 2,
-  "added_last_run": 1,
+  "added_last_run": 0,
   "sources": [
     {
       "id": 1,
@@ -38,7 +38,7 @@
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
-      "status": "OK (10 tin, +1 mới)"
+      "status": "OK (10 tin, +0 mới)"
     }
   ],
   "articles": [
