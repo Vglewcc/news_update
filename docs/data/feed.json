@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-31 19:00:18",
-  "next_crawl_at": "2026-12-31 21:00:18",
+  "generated_at": "2027-01-01 03:49:48",
+  "next_crawl_at": "2027-01-01 05:49:48",
   "interval_hours": 2,
-  "added_last_run": 5,
+  "added_last_run": 0,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +3 mới)"
+      "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 2,
       "name": "Khoa CNTT (FIT - HCMUS)",
       "type": "html",
-      "status": "OK (15 tin, +1 mới)"
+      "status": "OK (15 tin, +0 mới)"
     },
     {
       "id": 3,
@@ -26,7 +26,7 @@
       "id": 4,
       "name": "Facebook - Khoa FIT",
       "type": "rss",
-      "status": "OK (7 tin, +1 mới)"
+      "status": "OK (7 tin, +0 mới)"
     },
     {
       "id": 5,
