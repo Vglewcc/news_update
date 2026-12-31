@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-31 09:19:15",
-  "next_crawl_at": "2026-12-31 11:19:15",
+  "generated_at": "2026-12-31 19:00:18",
+  "next_crawl_at": "2026-12-31 21:00:18",
   "interval_hours": 2,
-  "added_last_run": 0,
+  "added_last_run": 5,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +0 mới)"
+      "status": "OK (20 tin, +3 mới)"
     },
     {
       "id": 2,
       "name": "Khoa CNTT (FIT - HCMUS)",
       "type": "html",
-      "status": "OK (15 tin, +0 mới)"
+      "status": "OK (15 tin, +1 mới)"
     },
     {
       "id": 3,
@@ -26,7 +26,7 @@
       "id": 4,
       "name": "Facebook - Khoa FIT",
       "type": "rss",
-      "status": "OK (6 tin, +0 mới)"
+      "status": "OK (7 tin, +1 mới)"
     },
     {
       "id": 5,
@@ -42,6 +42,66 @@
     }
   ],
   "articles": [
+    {
+      "id": 2516961752,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "“LỊCH SỬ DỤNG PHÒNG HỌP (Tuần 04/01/2027 đến 10/01/2027)”",
+      "url": "https://hcmus.edu.vn/lich-su-dung-phong-hop-tuan-04-01-2027-den-10-01-2027/",
+      "summary": "Ngày Giờ Địa điểm Nội dung cuộc họp Đơn vị chuẩn bị Thành phần tham dự Thứ 2 04/01/2027 10:30 I.12 Họp chi bộ CTSV P. CTSV Đảng viên CTSV…",
+      "category": "Thông báo",
+      "published_at": "2026-12-31 14:50:40",
+      "deadline_at": "",
+      "created_at": "2026-12-31 19:00:18"
+    },
+    {
+      "id": 2783681291,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "Kết quả xét Hoàn tất chương trình – đợt tháng 12/2026",
+      "url": "https://hcmus.edu.vn/ket-qua-xet-hoan-tat-chuong-trinh-dot-thang-12-2026/",
+      "summary": "Sinh viên tra cứu kết quả xét Hoàn tất chương trình tại link: https://bit.ly/tracuuxethtct Phòng Đào tạo",
+      "category": "Thông báo",
+      "published_at": "2026-12-31 14:33:39",
+      "deadline_at": "",
+      "created_at": "2026-12-31 19:00:18"
+    },
+    {
+      "id": 1097593762,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "GS.TS. Châu Văn Tạo được phong tặng danh hiệu Nhà giáo Nhân dân",
+      "url": "https://hcmus.edu.vn/gs-ts-chau-van-tao-duoc-phong-tang-danh-hieu-nha-giao-nhan-dan/",
+      "summary": "Ngày 29/12/2026, Chủ tịch nước đã ký Quyết định số 2304/QĐ-CTN, phong tặng danh hiệu “Nhà giáo Nhân dân” cho 27 cá nhân có thành tích đặc biệt xuất sắc…",
+      "category": "Thông báo",
+      "published_at": "2026-12-31 09:56:18",
+      "deadline_at": "",
+      "created_at": "2026-12-31 19:00:18"
+    },
+    {
+      "id": 2017983573,
+      "source_id": 4,
+      "source_name": "Facebook - Khoa FIT",
+      "title": "💙 Học hỏi để dẫn dắt, kết nối để lan tỏa Chương trình Tập huấn dành cho Ban cán sự lớp và cán bộ phong trào Khoa Công n...",
+      "url": "https://m.facebook.com/fit.hcmus.hoatdong/posts/pfbid03PB3UPsyg1c2uPrPP2FxMdZDXNk2TGr3yctB7uQ5hdKL9hKJysu7Fqhz3cg1GDK3l",
+      "summary": "💙 Học hỏi để dẫn dắt, kết nối để lan tỏa Chương trình Tập huấn dành cho Ban cán sự lớp và cán bộ phong trào Khoa Công nghệ thông tin tại Long Hải đã khép lại với nhiều hoạt động ý nghĩa. Trong suốt chương trình, các bạn sinh viên đã cùng tham gia những nội…",
+      "category": "Sự kiện",
+      "published_at": "2026-12-31 09:12:32",
+      "deadline_at": "",
+      "created_at": "2026-12-31 19:00:18"
+    },
+    {
+      "id": 3926084583,
+      "source_id": 2,
+      "source_name": "Khoa CNTT (FIT - HCMUS)",
+      "title": "APCS kỷ niệm 20 năm: Tiên phong đổi mới, vươn tới tầm cao mới",
+      "url": "https://www.fit.hcmus.edu.vn/tin-tuc/d/apcs-ky-niem-20-nam-tien-phong-doi-moi-vuon-toi-tam-cao-moi",
+      "summary": "Lễ kỷ niệm 20 năm Chương trình Tiên tiến ngành Khoa học máy tính (APCS) diễn ra ngày 28/12/2026, đúng 20 năm sau ngày Bộ Giáo dục và Đào tạo phê duyệt triển khai thí điểm chương trình. Sự kiện do Khoa Công nghệ thông tin, Trường Đại học Khoa học tự nhiên,…",
+      "category": "Cơ hội",
+      "published_at": "2026-12-31 08:00:00",
+      "deadline_at": "",
+      "created_at": "2026-12-31 19:00:18"
+    },
     {
       "id": 3330713460,
       "source_id": 6,
