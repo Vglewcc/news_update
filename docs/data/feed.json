@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01 09:32:25",
-  "next_crawl_at": "2027-01-01 11:32:25",
+  "generated_at": "2027-01-01 19:21:09",
+  "next_crawl_at": "2027-01-01 21:21:09",
   "interval_hours": 2,
-  "added_last_run": 2,
+  "added_last_run": 0,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +1 mới)"
+      "status": "OK (20 tin, +0 mới)"
     },
     {
       "id": 2,
@@ -32,7 +32,7 @@
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (8 tin, +1 mới)"
+      "status": "OK (8 tin, +0 mới)"
     },
     {
       "id": 6,
