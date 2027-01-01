@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01 03:49:48",
-  "next_crawl_at": "2027-01-01 05:49:48",
+  "generated_at": "2027-01-01 09:32:25",
+  "next_crawl_at": "2027-01-01 11:32:25",
   "interval_hours": 2,
-  "added_last_run": 0,
+  "added_last_run": 2,
   "sources": [
     {
       "id": 1,
       "name": "HCMUS - Thông tin chung",
       "type": "json",
-      "status": "OK (20 tin, +0 mới)"
+      "status": "OK (20 tin, +1 mới)"
     },
     {
       "id": 2,
@@ -32,7 +32,7 @@
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (7 tin, +0 mới)"
+      "status": "OK (8 tin, +1 mới)"
     },
     {
       "id": 6,
@@ -42,6 +42,30 @@
     }
   ],
   "articles": [
+    {
+      "id": 1495634777,
+      "source_id": 1,
+      "source_name": "HCMUS - Thông tin chung",
+      "title": "Ba gương mặt Trường Đại học Khoa học tự nhiên, ĐHQG-HCM được tuyên dương Công dân trẻ tiêu biểu TP.HCM năm 2026",
+      "url": "https://hcmus.edu.vn/truong-dai-hoc-khoa-hoc-tu-nhien-dhqg-hcm-vinh-du-co-ba-ca-nhan-duoc-tuyen-duong-cong-dan-tre-tieu-bieu-tp-hcm-nam-2026/",
+      "summary": "Ngày 01/01/2027, Lễ tuyên dương “Công dân trẻ tiêu biểu Thành phố Hồ Chí Minh” năm 2026 do Thành Đoàn TP. Hồ Chí Minh tổ chức, ghi nhận những gương…",
+      "category": "Thông báo",
+      "published_at": "2027-01-01 07:00:32",
+      "deadline_at": "",
+      "created_at": "2027-01-01 09:32:25"
+    },
+    {
+      "id": 1931281730,
+      "source_id": 5,
+      "source_name": "Facebook - Phòng CTSV (OSA)",
+      "title": "CHÚC MỪNG NĂM MỚI 2027 🎉 🇻🇳 🎆 🎇",
+      "url": "https://m.facebook.com/osa.hcmus/posts/1892450168867855",
+      "summary": "CHÚC MỪNG NĂM MỚI 2027 🎉 🇻🇳 🎆 🎇",
+      "category": "Thông báo",
+      "published_at": "2027-01-01 00:50:20",
+      "deadline_at": "",
+      "created_at": "2027-01-01 09:32:25"
+    },
     {
       "id": 2516961752,
       "source_id": 1,
