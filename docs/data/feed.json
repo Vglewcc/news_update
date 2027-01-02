@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-02 09:30:23",
-  "next_crawl_at": "2027-01-02 11:30:23",
+  "generated_at": "2027-01-02 18:13:08",
+  "next_crawl_at": "2027-01-02 20:13:08",
   "interval_hours": 2,
   "added_last_run": 0,
   "sources": [
@@ -14,7 +14,7 @@
       "id": 2,
       "name": "Khoa CNTT (FIT - HCMUS)",
       "type": "html",
-      "status": "OK (15 tin, +0 mới)"
+      "status": "Lỗi: HTTPSConnectionPool(host='www.fit.hcmus.edu.vn', port=443): Read timed out. (rea"
     },
     {
       "id": 3,
