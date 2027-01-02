@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-02 18:13:08",
-  "next_crawl_at": "2027-01-02 20:13:08",
+  "generated_at": "2027-01-03 01:01:02",
+  "next_crawl_at": "2027-01-03 03:01:02",
   "interval_hours": 2,
-  "added_last_run": 0,
+  "added_last_run": 2,
   "sources": [
     {
       "id": 1,
@@ -14,7 +14,7 @@
       "id": 2,
       "name": "Khoa CNTT (FIT - HCMUS)",
       "type": "html",
-      "status": "Lỗi: HTTPSConnectionPool(host='www.fit.hcmus.edu.vn', port=443): Read timed out. (rea"
+      "status": "OK (15 tin, +0 mới)"
     },
     {
       "id": 3,
@@ -32,16 +32,40 @@
       "id": 5,
       "name": "Facebook - Phòng CTSV (OSA)",
       "type": "rss",
-      "status": "OK (8 tin, +0 mới)"
+      "status": "OK (9 tin, +1 mới)"
     },
     {
       "id": 6,
       "name": "Facebook - Đoàn Khoa LCH CNTT",
       "type": "rss",
-      "status": "OK (10 tin, +0 mới)"
+      "status": "OK (11 tin, +1 mới)"
     }
   ],
   "articles": [
+    {
+      "id": 2187671233,
+      "source_id": 5,
+      "source_name": "Facebook - Phòng CTSV (OSA)",
+      "title": "THÔNG BÁO V/v triển khai thực hiện Quyết định số 50/2026/QĐ-TTg về tín dụng đối với học sinh, sinh viên Căn cứ vào Quyết...",
+      "url": "https://m.facebook.com/osa.hcmus/posts/pfbid05xnyezRcu3jnvjHCCEUGcbuDAfQeAFZRGUaUSHpSUqrAMv621C73E1mvawehrjjCl",
+      "summary": "THÔNG BÁO V/v triển khai thực hiện Quyết định số 50/2026/QĐ-TTg về tín dụng đối với học sinh, sinh viên Căn cứ vào Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026 của Thủ tướng Chính Phủ về tín dụng đối với học sinh, sinh viên; Căn cứ vào Công văn số…",
+      "category": "Thông báo",
+      "published_at": "2027-01-02 13:13:26",
+      "deadline_at": "",
+      "created_at": "2027-01-03 01:01:02"
+    },
+    {
+      "id": 517614252,
+      "source_id": 6,
+      "source_name": "Facebook - Đoàn Khoa LCH CNTT",
+      "title": "🔖 [DEBUG CUỐI KỲ ĐỢT 2] - CHÍNH THỨC KHÉP LẠI CỔNG ĐĂNG KÝ 🔖 💙 Sau thời gian mở đăng ký, “DEBUG Cuối Kỳ” Đợt 2 đã chí...",
+      "url": "https://m.facebook.com/DoanKhoaLienChiHoi.CNTT.KHTN/posts/pfbid0dXNansepPYgEPFYX4MpeQfSKNg9rHXuCCykcrUU1k4oihjTiWRbNC94L24ouro1ul",
+      "summary": "🔖 [DEBUG CUỐI KỲ ĐỢT 2] - CHÍNH THỨC KHÉP LẠI CỔNG ĐĂNG KÝ 🔖 💙 Sau thời gian mở đăng ký, “DEBUG Cuối Kỳ” Đợt 2 đã chính thức nhận được những lượt đăng kí cuối cùng từ các bạn sinh viên. Sự hưởng ứng nhiệt liệt từ các bạn hứa hẹn sẽ tạo nên những buổi ôn tập…",
+      "category": "Sự kiện",
+      "published_at": "2027-01-02 13:00:05",
+      "deadline_at": "",
+      "created_at": "2027-01-03 01:01:02"
+    },
     {
       "id": 1495634777,
       "source_id": 1,
